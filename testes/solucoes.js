@@ -32,4 +32,30 @@ const agua = {
   8: (p) => { p.usa('Parede'); p.t([[18, 76], [66, 32]]); p.usa('Pedra fria'); p.peca(134, 142); return p.ate(9000); },
 };
 
-export const SOLUCOES = { agua, fogo };
+const planta = {
+  1: (p) => { p.usa('Semente'); p.segura(77, 70, 2); return p.ate(3000); },
+  2: (p) => { p.usa('Parede'); p.t([[20, 130], [56, 130]]); return p.ate(3000); },
+  3: (p) => {
+    p.usa('Parede'); p.t([[22, 51], [22, 74]]);
+    p.usa('Água'); for (let k = 0; k < 9 && !p.jogo.J.fim; k++) { p.segura(38, 90, 40); p.quadros(80); }
+    return p.ate(4000);
+  },
+  4: (p) => {
+    p.usa('Semente'); p.segura(116, 50, 2); p.quadros(100);
+    p.usa('Água'); for (let k = 0; k < 6 && !p.jogo.J.fim; k++) { p.segura(112, 60, 24); p.quadros(200); }
+    return p.ate(3000);
+  },
+  5: (p) => {                               // corta o caule verde, perto da ponta
+    p.quadros(210); p.usa('Cortar');
+    const pts = p.jogo.plantas[0].ramos[0].p, [x, y] = pts[pts.length - 6], h = p.jogo.H - 1 - y;
+    p.t([[x - 6, h - 12], [x + 6, h + 12]], 3); return p.ate(5000);
+  },
+  6: (p) => { p.usa('Parede'); p.t([[52, 60], [104, 38]]); return p.ate(5000); },
+  7: (p) => { p.usa('Cortar'); p.t([[94, 82], [94, 136]], 3); return p.ate(5000); },
+  8: (p) => {
+    p.usa('Semente'); p.segura(20, 110, 2); p.segura(135, 60, 2); p.quadros(1100);
+    p.usa('Cortar'); p.t([[42, 86], [42, 126]], 3); return p.ate(5000);
+  },
+};
+
+export const SOLUCOES = { agua, planta, fogo };
