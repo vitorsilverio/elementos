@@ -15,7 +15,7 @@
 html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
 body{position:fixed;inset:0;display:flex;flex-direction:column;background:var(--coral);color:var(--tinta);
   font:700 16px/1.2 "Comic Neue","Comic Sans MS",ui-rounded,system-ui,sans-serif;-webkit-user-select:none;user-select:none;touch-action:manipulation}
-header{flex:none;display:flex;min-height:56px;align-items:center;gap:8px;padding:6px 16px;width:100%;max-width:640px;margin:0 auto}
+header{flex:none;display:flex;min-height:56px;align-items:center;gap:8px;padding:6px clamp(8px,4vw,16px);width:100%;max-width:640px;margin:0 auto}
 h1{margin:0;font-size:clamp(28px,8.4vw,40px);line-height:1.05;font-weight:800;letter-spacing:-.02em}
 h2{margin:0;font-size:17px;line-height:1.2;font-weight:800}
 header span{flex:1}
@@ -29,7 +29,7 @@ header span{flex:1}
 #jogar small{display:block;font-size:14px;font-weight:600;opacity:.8}
 #portas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}:is(#portas button,.porta){min-height:48px;padding:6px 12px;border-radius:24px;background:#ffb494;font-size:17px;line-height:1.15}
 #portas button:last-child:nth-child(odd){grid-column:1/-1}
-#linha{display:flex;gap:10px}#linha #jogar{flex:1}#linha .mudo{flex:none;width:62px;padding:0;border-radius:31px;background:#ffb494}header .mudo{width:44px;padding:0;flex:none}.mudo svg{display:block;width:24px;height:24px;margin:auto;fill:currentColor;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.mudo :is(.on,.off){fill:none}.mudo[aria-pressed=true] .on,.mudo:not([aria-pressed=true]) .off{display:none}
+#linha{display:flex;gap:10px}#linha #jogar{flex:1}#linha .mudo{flex:none;width:62px;padding:0;border-radius:31px;background:#ffb494}header :is(.mudo,#limpar){width:44px;padding:0;flex:none}#limpar span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}[data-tela=livre] #limpar .volta,body:not([data-tela=livre]) #limpar .lixo{display:none}#limpar svg path{fill:none}:is(.mudo,#limpar) svg{display:block;width:24px;height:24px;margin:auto;fill:currentColor;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.mudo :is(.on,.off){fill:none}.mudo[aria-pressed=true] .on,.mudo:not([aria-pressed=true]) .off{display:none}
 .volume{display:grid;grid-template-columns:1fr auto;align-items:end;gap:4px 12px;font-size:19px}.volume output{font-size:16px}
 .volume input{grid-column:1/-1;-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:none;cursor:pointer;touch-action:pan-y}
 .volume input::-webkit-slider-runnable-track{height:14px;border-radius:7px;background:linear-gradient(90deg,var(--tinta) var(--v,50%),#ffb494 0)}.volume input::-moz-range-track{height:14px;border-radius:7px;background:linear-gradient(90deg,var(--tinta) var(--v,50%),#ffb494 0)}
@@ -56,14 +56,14 @@ header span{flex:1}
 #fases button.ok{background:#8a2f4d;color:#fff1e2}
 #fim{position:absolute;inset:auto 16px 16px;margin:0 auto;max-width:420px;padding:16px;border-radius:22px;background:var(--claro);text-align:center}
 #fim.alto{inset:16px 16px auto}#fim[hidden]{display:none}#fim h2{font-size:23px}#fim p{margin:6px 0 0;font-size:16px;text-wrap:balance}#fim #fimr{font-size:14px}
-#fim div{display:flex;gap:8px;margin-top:14px}#fim button{flex:1;height:50px;border-radius:25px;background:var(--tinta);color:var(--claro);font-size:16px}
+#fim div{display:flex;gap:8px;margin-top:14px}#fim button{flex:1;min-height:50px;padding:4px 8px;line-height:1.1;border-radius:25px;background:var(--tinta);color:var(--claro);font-size:16px}
 #fim #denovo{background:#ffb494;color:var(--tinta)}
 body:not([data-tela=capitulos]) #capitulos,body:not([data-tela=bestiario]) #bestiario,body:not([data-tela=opcoes]) #opcoes,body:not([data-tela=creditos]) #creditos,body:not([data-tela=menu]) :is(#menu,#topo),body:not([data-tela=capitulo]) #capitulo,[data-tela=menu] :is(header,#alvo,nav,#dica),:is([data-tela=capitulo],[data-tela=capitulos],[data-tela=bestiario],[data-tela=opcoes],[data-tela=creditos]) :is(#palco,#alvo,nav,#ajuda,#limpar,#cena),[data-tela=livre] :is(#ajuda,#fim),[data-tela=fase] #cena{display:none}
 nav i{display:block;width:44px;height:6px;border-radius:3px;background:#2a103033;overflow:hidden}nav i:after{content:"";display:block;height:100%;width:calc(var(--q,1)*100%);background:var(--tinta)}
 nav button.fim{opacity:.55}
 [data-tela=fase] nav{display:flex;justify-content:center;gap:10px}[data-tela=fase] nav button{width:92px;white-space:nowrap;font-size:15px;padding:7px 0}[data-tela=fase] nav canvas{width:60px;height:41px}[data-tela=fase] nav i{width:60px}
-button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation}
-header button{flex:none;height:44px;padding:0 16px;border-radius:22px;background:var(--tinta);color:var(--claro)}
+button{overflow-wrap:anywhere;font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation}
+header button{flex:none;height:44px;padding:0 clamp(10px,4vw,16px);border-radius:22px;background:var(--tinta);color:var(--claro)}
 header button:active{transform:scale(.95)}
 main{flex:1;min-height:0;position:relative;background:linear-gradient(#22133a,#401b48 50%,#6c2c4c);display:flex;justify-content:center;align-items:flex-end;overflow:hidden}
 canvas{display:block}
@@ -77,15 +77,17 @@ nav canvas{width:44px;height:30px;border-radius:9px;image-rendering:pixelated;ba
 nav button[aria-pressed=true]{background:var(--claro)}
 button:focus-visible{outline:3px solid var(--tinta);outline-offset:-3px}
 header button:focus-visible{outline-color:var(--claro)}
+@media(max-width:479px){#fases{display:flex;flex-wrap:wrap}#fases button{flex:1 1 calc(50% - 5px);min-width:min-content}#fases:after{content:"";flex:1 1 calc(50% - 5px)}
+nav,[data-tela=livre] nav{display:flex;flex-wrap:wrap;justify-content:center;padding:8px}nav button{flex:1 1 40px;min-width:min-content}[data-tela=fase] nav button{flex:0 1 92px;white-space:normal}}
 @media(max-height:640px){#menu{gap:10px;padding:12px 16px 6px}h1{font-size:28px}#jogar{min-height:54px;padding:5px 20px;font-size:19px}#cartoes button{padding-bottom:8px}#capitulo,#capitulos{gap:10px}#fases{gap:8px}#fases button{min-height:54px}}
-@media(max-height:520px) and (orientation:portrait),(max-height:520px) and (max-width:479px){[data-tela=livre] nav{grid-template-columns:repeat(12,minmax(0,1fr));padding:4px 8px}[data-tela=livre] nav button{overflow:hidden}[data-tela=livre] nav canvas{width:36px;height:24px}header{padding:2px 16px}}
+@media(max-height:520px) and (orientation:portrait),(max-height:520px) and (max-width:479px){[data-tela=livre] nav{grid-template-columns:repeat(12,minmax(0,1fr));padding:4px 8px}[data-tela=livre] nav{flex-wrap:nowrap}[data-tela=livre] nav button{overflow:hidden;flex:1 1 0;min-width:0}[data-tela=livre] nav canvas{width:36px;height:24px}header{padding:2px 16px}}
 /* celular deitado: botões e objetivo de um lado, materiais do outro, e a cena com a altura toda no meio */
 @media(max-height:560px) and (min-width:480px) and (orientation:landscape){
 :root{--esq:clamp(124px,19vw,190px);--dir:112px}[data-tela=livre]{--dir:178px}
 :is([data-tela=fase],[data-tela=livre]) header{position:absolute;left:0;top:0;width:var(--esq);flex-direction:column;align-items:stretch;gap:6px;min-height:0;padding:8px 8px 0 12px;margin:0}
 :is([data-tela=fase],[data-tela=livre]) header span{display:none}
 :is([data-tela=fase],[data-tela=livre]) header button{height:40px;padding:0 6px}
-:is([data-tela=fase],[data-tela=livre]) header{display:grid;grid-template-columns:minmax(0,1fr) 44px;align-content:start}:is([data-tela=fase],[data-tela=livre]) header button:not(.mudo,#voltar){grid-column:1/-1}
+:is([data-tela=fase],[data-tela=livre]) header{display:grid;grid-template-columns:minmax(0,1fr) 44px;align-content:start}:is([data-tela=fase],[data-tela=livre]) header button:not(.mudo,#voltar){grid-column:1/-1}header #limpar{width:auto}#limpar svg{display:none}#limpar span{position:static;width:auto;height:auto;clip-path:none}
 #alvo{position:absolute;left:0;top:146px;bottom:0;width:var(--esq);padding:4px 6px 4px 14px;overflow-y:auto;font-size:16px}
 :is([data-tela=fase],[data-tela=livre]) #palco{position:absolute;left:var(--esq);right:var(--dir);top:0;bottom:0}
 nav,[data-tela=fase] nav{position:absolute;right:0;top:0;bottom:0;width:var(--dir);margin:0}
@@ -93,7 +95,7 @@ nav,[data-tela=fase] nav{position:absolute;right:0;top:0;bottom:0;width:var(--di
 [data-tela=livre] nav button{padding:3px 0;font-size:12px;gap:2px}[data-tela=livre] nav canvas{width:42px;height:27px}
 [data-tela=fase] nav{flex-direction:column;align-items:center;padding:6px 10px;gap:6px}[data-tela=fase] nav button{padding:5px 0}
 #fim,#fim.alto{position:fixed;inset:0 calc(var(--dir) + 8px) 0 calc(var(--esq) + 8px);margin:auto;height:fit-content;max-height:calc(100% - 12px);overflow-y:auto;padding:14px}
-#fim div{margin-top:10px}#fim button{height:44px}
+#fim div{margin-top:10px}#fim button{min-height:44px}
 [data-tela=menu]{--meio:min(50vw,102vh)}[data-tela=menu] :is(#topo,#palco,#menu){position:absolute}
 [data-tela=menu] #palco{left:0;width:var(--meio);top:0;bottom:0}#topo{left:var(--meio);right:0;top:0;padding:6px 16px 0;background:none!important}#logo{max-width:min(100%,108vh)}
 #menu{left:var(--meio);right:0;top:calc(min(100vw - var(--meio) - 32px,108vh)*40/176 + 8px);bottom:0;width:auto;max-height:none;gap:8px;padding:6px 16px}
@@ -110,7 +112,7 @@ nav,[data-tela=fase] nav{position:absolute;right:0;top:0;bottom:0;width:var(--di
 </style>
 </head>
 <body data-tela="menu">
-<header><button id="voltar">Voltar</button><span></span><button class="mudo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9z"/><path class="on" d="M16 8.5a5 5 0 0 1 0 7M18.6 5.6a9 9 0 0 1 0 12.8"/><path class="off" d="M16.5 9.5l5 5M21.5 9.5l-5 5"/></svg></button><button id="ajuda">Dica</button><button id="limpar">Limpar</button><button id="cena">Cena</button></header>
+<header><button id="voltar">Voltar</button><span></span><button class="mudo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9z"/><path class="on" d="M16 8.5a5 5 0 0 1 0 7M18.6 5.6a9 9 0 0 1 0 12.8"/><path class="off" d="M16.5 9.5l5 5M21.5 9.5l-5 5"/></svg></button><button id="ajuda">Dica</button><button id="limpar"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="volta" d="M5 12a7 7 0 1 0 2.6-5.4M8 2.6v4.6h4.6"/><path class="lixo" d="M4.5 7h15M9.5 7V4h5v3M7 7l1 13h8l1-13"/></svg><span>Limpar</span></button><button id="cena">Cena</button></header>
 <p id="alvo" tabindex="-1"></p>
 <h1 id="topo" tabindex="-1"><canvas id="logo" role="img" aria-label="Elementos"></canvas></h1>
 <main id="palco"><canvas id="tela" aria-label="Cena do jogo: desenhe com o dedo"></canvas><p id="dica" class="some" role="status"></p>
@@ -2165,6 +2167,7 @@ let modo='menu',fimVisto='',capAtual=null,nivel=0;
 const numero=f=>f.cap.fases.indexOf(f)+1;
 const abertos=()=>CAPITULOS.filter(c=>c.fases.length);
 let pronto=false;                         // na abertura o foco fica onde o navegador pôs
+const limpaDiz=t=>{const b=$('limpar');b.lastChild.textContent=t;b.title=t;b.setAttribute('aria-label',t)};   // em pé é só o desenho: quatro botões escritos não cabem num celular de 320 pontos
 function fala(t){$('fala').textContent=t}  // só para leitor de tela
 const SEM_CENA=['capitulo','capitulos','bestiario','opcoes','creditos'],TITULO={menu:'topo',capitulos:'capst',capitulo:'capt',bestiario:'bestt',opcoes:'opt',creditos:'credt'};
 function vai(m,x,semRegistro){
@@ -2172,9 +2175,9 @@ function vai(m,x,semRegistro){
   if(!semRegistro)registra(m==='menu'?[]:cap?[{m:'capitulos'},{m:'capitulo',c:cap.id},...m==='fase'?[{m,c:cap.id,n:x.nome}]:[]]:m==='creditos'?[{m:'opcoes'},{m}]:[{m}]);
   modo=m;capAtual=cap;fala('');document.body.dataset.tela=m;$('fim').hidden=true;fimVisto='';clearTimeout(some);dica.className='some';
   $('voltar').textContent=$('sair').textContent=m==='fase'?'Fases':m==='capitulo'?'Capítulos':m==='creditos'?'Opções':'Início';
-  if(m==='fase'){$('alvo').textContent=numero(x)+'. '+x.alvo;$('limpar').textContent='Recomeçar';J={def:x};montaPaleta(Object.keys(x.cota).map(Number))}
+  if(m==='fase'){$('alvo').textContent=numero(x)+'. '+x.alvo;limpaDiz('Recomeçar');J={def:x};montaPaleta(Object.keys(x.cota).map(Number))}
   else{
-    J=null;$('alvo').textContent='Modo livre';$('limpar').textContent='Limpar';
+    J=null;$('alvo').textContent='Modo livre';limpaDiz('Limpar');
     if(m==='livre')montaPaleta(FERR.map((_,k)=>k).slice(0,12));else if(m==='menu')pintaMenu();else if(m==='capitulos')pintaCapitulos();else if(cap)pintaCapitulo(cap);else if(m==='bestiario')pintaBestiario();else{vistas=[];if(m==='opcoes')pintaOpcoes()}
   }
   if(pronto)$(TITULO[m]||'alvo').focus({preventScroll:true});   // quem usa leitor de tela ou teclado começa pelo título da tela nova
@@ -2672,7 +2675,7 @@ function pintaOpcoes(){
 }
 for(const k of['musica','efeitos'])$('v-'+k).oninput=e=>{som.muda({[k]:e.target.value/100,mudo:false});if(k==='efeitos')som.amostra();pintaOpcoes()};
 for(const b of document.querySelectorAll('.mudo'))b.onclick=()=>{const v=som.volumes(),zero=!v.musica&&!v.efeitos;som.muda(zero?{musica:.6,efeitos:.8,mudo:false}:{mudo:!v.mudo});if(modo==='opcoes')pintaOpcoes();else pintaMudo()};
-$('abreop').onclick=()=>vai('opcoes');$('abrecred').onclick=()=>vai('creditos');$('lista').innerHTML=CREDITOS;
+$('abreop').onclick=()=>vai('opcoes');pintaMudo();$('abrecred').onclick=()=>vai('creditos');$('lista').innerHTML=CREDITOS;
 let ult=0,sobra=0,qd=0,qt=0;
 function quadro(t){
   requestAnimationFrame(quadro);
