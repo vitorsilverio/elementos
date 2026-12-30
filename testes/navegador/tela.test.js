@@ -119,7 +119,7 @@ teste('nenhum som baixa antes do primeiro toque, e depois dele a música toca', 
     await p.click('#ajuda');
     await p.waitForFunction(() => jogo.som.ctx?.state === 'running' && jogo.som.faixa && jogo.som.tempo > 0.2, null, { timeout: 15000 });
     assert.ok(sons.length && sons.every(([, s]) => s < 400), JSON.stringify(sons));
-    await p.click('header .mudo'); assert.equal(await p.getAttribute('header .mudo', 'aria-label'), 'Som desligado');
+    await p.click('header .mudo'); assert.equal((await p.textContent('header .mudo')).trim(), 'Sem som');
     assert.deepEqual(p.erros, []);
   } finally { await p.fecha(); }
 });
@@ -149,6 +149,19 @@ teste('girar o celular no modo livre não apaga o alto da cena', async () => {
     const { alto } = await retrato(p);
     await p.gira(TAMANHOS['celular deitado']); await p.gira(EM_PE);
     assert.equal((await retrato(p)).alto, alto);
+  } finally { await p.fecha(); }
+});
+
+teste('o Lume liga no Chrome e pinta a cena, e a pintura simples também', async () => {
+  const p = await abre(EM_PE);
+  const cores = () => p.evaluate(() => new Promise((ok) => {   // lê o que está na tela logo depois de um quadro
+    requestAnimationFrame(() => { const L = document.body.hasAttribute('data-lume'), c = document.createElement('canvas'), e = document.getElementById(L ? 'lume' : 'tela'); c.width = 60; c.height = 100; const g = c.getContext('2d'); if (L) jogo.lume.desenha(0, 0); g.drawImage(e, 0, 0, 60, 100); const d = g.getImageData(0, 0, 60, 100).data, s = new Set(); for (let k = 0; k < d.length; k += 4) s.add((d[k] >> 4) + ',' + (d[k + 1] >> 4) + ',' + (d[k + 2] >> 4)); ok({ L, n: s.size }); });
+  }));
+  try {
+    await p.evaluate(() => jogo.vai('livre')); await p.waitForTimeout(400);
+    const lume = await cores(); assert.ok(lume.L, 'o Lume não ligou'); assert.ok(lume.n > 60, `só ${lume.n} cores`);
+    await p.evaluate(() => jogo.lume.desiste()); await p.waitForTimeout(200);
+    const simples = await cores(); assert.ok(!simples.L && simples.n > 40, `simples: ${simples.n} cores`); assert.deepEqual(p.erros, []);
   } finally { await p.fecha(); }
 });
 
