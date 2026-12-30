@@ -42,6 +42,7 @@ Escreva em português: código, comentários, commits e PRs.
 - As medidas contam a partir do chão, numa área de 200 células de altura; acima disso é rocha.
 - `zona` é a moldura onde o dedo alcança (`zona2`, se houver duas), e `cota` é o material disponível.
 - Fase nova ou alterada precisa de uma solução em `testes/solucoes.js` e dos atalhos em `testes/<capítulo>-atalhos.test.js`.
+- Onde a pessoa ganha água e a flor tem sede, a `sede` é maior que a cota de água: senão basta derramar tudo do lado certo. `testes/derramar.js` tenta isso em toda fase que dá um material de despejar.
 - A simulação sorteia: confira com várias sementes.
 
 ## Tela
