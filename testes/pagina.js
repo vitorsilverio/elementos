@@ -21,7 +21,7 @@ export function abre({ largura = 400, altura = 570, semente = 1, parado = false 
   vc.on('jsdomError', (e) => erros.push(e.detail || e.message));
   vc.on('error', (...a) => erros.push(a));
   let fila = [];
-  const area = { altura };
+  const area = { altura, largura };
   const dom = new JSDOM(HTML, {
     runScripts: 'dangerously', url: 'https://exemplo.test/', virtualConsole: vc,
     beforeParse(w) {
@@ -33,9 +33,9 @@ export function abre({ largura = 400, altura = 570, semente = 1, parado = false 
         createImageData: (a, b) => ({ data: new w.Uint8ClampedArray(a * b * 4) }), putImageData() {},
       });
       w.HTMLElement.prototype.getBoundingClientRect = function () {
-        if (this.id === 'palco') return { left: 0, top: 56, width: largura, height: area.altura };
-        const l = parseFloat(this.style.width) || largura;
-        if (this.id === 'tela') return { left: (largura - l) / 2, top: 56, width: l, height: area.altura };
+        if (this.id === 'palco') return { left: 0, top: 56, width: area.largura, height: area.altura };
+        const l = parseFloat(this.style.width) || area.largura;
+        if (this.id === 'tela') return { left: (area.largura - l) / 2, top: 56, width: l, height: area.altura };
         return { left: 0, top: 0, width: 0, height: 0 };
       };
       w.HTMLElement.prototype.setPointerCapture = () => {};
