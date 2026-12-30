@@ -123,7 +123,7 @@ test('Ver capítulos mostra só os que existem, na ordem, com o quanto falta', (
   assert.equal(jogo.J.def, jogo.acha('agua', 'Rampa'));
   for (const f of jogo.CAPITULOS.flatMap((c) => [...c.fases])) jogo.placar.grava(f, { tempo: 9, material: 9 });
   jogo.vai('capitulos');
-  assert.deepEqual([...d.querySelectorAll('#cartoes span')].map((b) => b.textContent), ['Completo', 'Completo', 'Completo']);
+  assert.deepEqual([...d.querySelectorAll('#cartoes span')].map((b) => b.textContent), ['Completo', 'Completo', 'Completo', 'Completo']);
   jogo.vai('menu');
   assert.equal(texto({ w }, 'jogar'), 'Jogar de novo');
 });
