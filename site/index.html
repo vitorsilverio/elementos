@@ -86,8 +86,8 @@ nav,[data-tela=fase] nav{position:absolute;right:0;top:0;bottom:0;width:var(--di
 [data-tela=capitulo] header{min-height:0;padding-bottom:0}#capitulo{gap:10px;padding-top:4px}#capitulo canvas{max-height:64px}
 #fases{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}#fases button{min-height:54px;padding:6px 10px;column-gap:8px}
 }
-@media(max-height:300px) and (orientation:landscape){#faixa,#capp{display:none}}
-#virar{position:fixed;inset:0;z-index:4;display:none;place-content:center;padding:24px;background:var(--tinta);color:var(--claro);text-align:center;font-size:20px;text-wrap:balance}
+@media(max-height:300px) and (orientation:landscape){#faixa,#capp{display:none}#alvo{top:128px;font-size:14px;line-height:1.2}:is([data-tela=fase],[data-tela=livre]) header{gap:4px}:is([data-tela=fase],[data-tela=livre]) header button{height:36px}}
+#virar{position:fixed;inset:0;margin:0;z-index:4;display:none;place-content:center;padding:24px;background:var(--tinta);color:var(--claro);text-align:center;font-size:20px;text-wrap:balance}
 [data-apertado] #virar{display:grid}
 </style>
 </head>
@@ -1685,7 +1685,7 @@ function pintaFase(){
 
 /* ───────── página ───────── */
 const $=id=>document.getElementById(id),tela=$('tela'),ctx=tela.getContext('2d',{alpha:false}),palco=$('palco'),dica=$('dica');
-const MENOR=1.15;                         // pontos de tela por célula: abaixo disso o dedo não acerta
+const MENOR=1.03;                         // pontos de tela por célula. O celular deitado, com a barra do navegador e a do aplicativo, chega a 1,13
 let apertado=false;
 function alturaUsada(){                   // linhas ocupadas, contando do chão
   let i=0;while(i<N&&!mat[i])i++;let y=i/W|0;
