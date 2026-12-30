@@ -17,20 +17,29 @@ h1{margin:0;font-size:clamp(28px,8.4vw,40px);line-height:1.05;font-weight:800;le
 h2{margin:0;font-size:17px;line-height:1.2;font-weight:800}
 header span{flex:1}
 #alvo{flex:none;margin:0 auto;width:100%;max-width:640px;padding:2px 16px 10px;font-size:18px;font-weight:700;text-wrap:balance}
-#menu{flex:0 1 auto;max-height:calc(100% - 96px);overflow-y:auto;touch-action:pan-y;display:flex;flex-direction:column;gap:10px;padding:16px 16px 18px;width:100%;max-width:640px;margin:0 auto}
-#menu>*{flex:none}#menu #jogar{height:54px;border-radius:27px;background:var(--tinta);color:var(--claro);font-size:19px;font-weight:700}
-#menu #livre{height:46px;border-radius:23px;background:var(--claro)}
-#fases{display:flex;flex-direction:column;gap:7px}
-#fases h2{display:flex;align-items:center;gap:8px}#fases h2 span{font-size:13px;font-weight:600;border:1.5px dashed #2a103099;border-radius:10px;padding:2px 8px}
-#fases div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
-#fases button{height:46px;border-radius:14px;background:#ffb494;font-size:14px;line-height:1.15;padding:0}
-#fases b{display:block;font-size:16px}
+#menu,#capitulo{display:flex;flex-direction:column;width:100%;max-width:640px;margin:0 auto;overflow-y:auto;touch-action:pan-y}
+#menu>*,#capitulo>*{flex:none}
+#menu{flex:0 1 auto;max-height:calc(100% - 96px);gap:14px;padding:18px 16px 12px}
+#jogar{min-height:62px;padding:8px 20px;border-radius:31px;background:var(--tinta);color:var(--claro);font-size:21px;line-height:1.15;font-weight:700}
+#jogar small{display:block;font-size:14px;font-weight:600;opacity:.8}
+#cartoes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#cartoes button{padding:0 0 10px;border-radius:20px;background:#ffb494;overflow:hidden;text-align:left}
+#cartoes canvas{width:100%;height:auto;aspect-ratio:88/40;image-rendering:pixelated;background:var(--noite)}
+#cartoes b{display:block;padding:9px 14px 0;font-size:19px;font-weight:800}#cartoes span{display:block;padding:2px 14px 0;font-size:14px}
+#menu #livre{align-self:center;height:44px;padding:0 18px;border-radius:22px;background:none}
+#capitulo{flex:1;min-height:0;gap:14px;padding:8px 16px 18px}
+#capitulo canvas{width:100%;height:auto;max-height:26vh;object-fit:cover;aspect-ratio:176/56;border-radius:20px;image-rendering:pixelated;background:var(--noite)}
+#capitulo p{margin:-8px 0 0}
+#fases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#fases button{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;align-items:center;min-height:62px;padding:8px 14px;border-radius:18px;background:#ffb494;text-align:left;font-size:16px;line-height:1.2}
+#fases :is(span,small){grid-column:2}#fases b{grid-area:1/1/3/2;font-size:24px;font-weight:800}
+#fases small{font-size:13px;font-weight:600}#fases span:only-of-type:last-child{grid-row:1/3}
 #fases button.ok{background:#8a2f4d;color:#fff1e2}
 #fim{position:absolute;inset:auto 16px 16px;margin:0 auto;max-width:420px;padding:16px;border-radius:22px;background:var(--claro);text-align:center}
 #fim[hidden]{display:none}#fim h2{font-size:23px}#fim p{margin:6px 0 0;font-size:16px;text-wrap:balance}#fim #fimr{font-size:14px}
 #fim div{display:flex;gap:8px;margin-top:14px}#fim button{flex:1;height:50px;border-radius:25px;background:var(--tinta);color:var(--claro);font-size:16px}
 #fim #denovo{background:#ffb494;color:var(--tinta)}
-[data-tela=menu] :is(header,#alvo,nav,#dica),[data-tela=livre] :is(#menu,#ajuda,#fim),[data-tela=fase] :is(#menu,#cena){display:none}
+[data-tela=menu] :is(header,#alvo,nav,#dica,#capitulo),[data-tela=capitulo] :is(#menu,#palco,#alvo,nav,#ajuda,#limpar,#cena),[data-tela=livre] :is(#menu,#capitulo,#ajuda,#fim),[data-tela=fase] :is(#menu,#capitulo,#cena){display:none}
 nav i{display:block;width:44px;height:6px;border-radius:3px;background:#2a103033;overflow:hidden}nav i:after{content:"";display:block;height:100%;width:calc(var(--q,1)*100%);background:var(--tinta)}
 nav button.fim{opacity:.55}
 [data-tela=fase] nav{display:flex;justify-content:center;gap:10px}[data-tela=fase] nav button{width:92px;white-space:nowrap;font-size:15px;padding:7px 0}[data-tela=fase] nav canvas{width:60px;height:41px}[data-tela=fase] nav i{width:60px}
@@ -49,20 +58,21 @@ nav canvas{width:44px;height:30px;border-radius:9px;image-rendering:pixelated;ba
 nav button[aria-pressed=true]{background:var(--claro)}
 button:focus-visible{outline:3px solid var(--tinta);outline-offset:-3px}
 header button:focus-visible{outline-color:var(--claro)}
-@media(max-height:640px){#menu{gap:7px;padding:10px 16px 12px}h1{font-size:26px}#menu #jogar{height:46px}#fases button{height:44px}#menu #livre{height:44px}}
+@media(max-height:640px){#menu{gap:10px;padding:12px 16px 6px}h1{font-size:28px}#jogar{min-height:54px;padding:5px 20px;font-size:19px}#cartoes canvas{aspect-ratio:88/32}#cartoes button{padding-bottom:8px}#capitulo{gap:10px}#fases{gap:8px}#fases button{min-height:54px}}
 @media(max-height:520px){[data-tela=livre] nav{grid-template-columns:repeat(12,minmax(0,1fr));padding:4px 8px}[data-tela=livre] nav button{overflow:hidden}[data-tela=livre] nav canvas{width:36px;height:24px}header{padding:2px 16px}}
 </style>
 </head>
 <body data-tela="menu">
-<header><button id="voltar">Fases</button><span></span><button id="ajuda">Dica</button><button id="limpar">Limpar</button><button id="cena">Cena</button></header>
+<header><button id="voltar">Voltar</button><span></span><button id="ajuda">Dica</button><button id="limpar">Limpar</button><button id="cena">Cena</button></header>
 <p id="alvo"></p>
 <main id="palco"><canvas id="tela" aria-label="Caixa de areia: desenhe com o dedo"></canvas><p id="dica" class="some" role="status"></p>
 <div id="fim" hidden><h2 id="fimt"></h2><p id="fiml"></p><p id="fimr"></p><div><button id="denovo">De novo</button><button id="proxima">Próxima fase</button></div></div></main>
 <nav id="paleta" aria-label="Materiais"></nav>
 <section id="menu"><h1>Elementos</h1>
 <button id="jogar">Jogar</button>
-<div id="fases"></div>
-<button id="livre">Brincar na caixa livre</button></section>
+<div id="cartoes"></div>
+<button id="livre">Caixa livre</button></section>
+<section id="capitulo"><h1 id="capt"></h1><canvas id="faixa" aria-hidden="true"></canvas><p id="capp"></p><div id="fases"></div></section>
 
 <script>
 {
@@ -1388,36 +1398,108 @@ function amostra(f,c){
 }
 function escolhe(k){ferr=k;for(const b of pal.children)b.setAttribute('aria-pressed',b.id==='m'+k)}
 
-/* telas: menu, fase e caixa livre */
-let modo='menu',fimVisto='';
+/* telas: início, capítulo, fase e caixa livre. O Voltar do aparelho sobe um nível, como o botão da página:
+   cada nível é uma entrada no histórico, e a entrada diz que tela é. */
+let modo='menu',fimVisto='',capAtual=null,nivel=0;
 const numero=f=>f.cap.fases.indexOf(f)+1;
-function vai(m,f){
-  modo=m;mostra=false;document.body.dataset.tela=m;$('fim').hidden=true;fimVisto='';clearTimeout(some);dica.className='some';
-  if(m==='fase'){$('alvo').textContent=numero(f)+'. '+f.alvo;$('limpar').textContent='Recomeçar';J={def:f};montaPaleta(Object.keys(f.cota).map(Number))}
+const abertos=()=>CAPITULOS.filter(c=>c.fases.length);
+function vai(m,x,semRegistro){
+  const cap=m==='capitulo'?x:m==='fase'?x.cap:null;
+  if(!semRegistro)registra(m==='menu'?[]:m==='livre'?[{m}]:m==='capitulo'?[{m,c:cap.id}]:[{m:'capitulo',c:cap.id},{m,c:cap.id,n:x.nome}]);
+  modo=m;capAtual=cap;mostra=false;document.body.dataset.tela=m;$('fim').hidden=true;fimVisto='';clearTimeout(some);dica.className='some';
+  $('voltar').textContent=m==='fase'?'Fases':'Início';
+  if(m==='fase'){$('alvo').textContent=numero(x)+'. '+x.alvo;$('limpar').textContent='Recomeçar';J={def:x};montaPaleta(Object.keys(x.cota).map(Number))}
   else{
     J=null;$('alvo').textContent='Caixa livre';$('limpar').textContent='Limpar';
-    if(m==='livre')montaPaleta(FERR.map((_,k)=>k).slice(0,12));else pintaMenu();
+    if(m==='livre')montaPaleta(FERR.map((_,k)=>k).slice(0,12));else if(m==='menu')pintaMenu();else pintaCapitulo(cap);
   }
+  if(m==='capitulo'){dedos.clear();return}  // a cena não aparece aqui: nada para simular
   mede();                                 // a área muda de tamanho entre as telas
   if(H)alocaCeu();
-  if(m==='fase'){monta(f);if(f.aviso)diz(f.aviso,f.espera?0:7000)}
+  if(m==='fase'){monta(x);if(x.aviso)diz(x.aviso,x.espera?0:7000)}
   else{cena();if(m==='livre')diz('Desenhe com o dedo',3200)}
 }
+let volta=0,depois=null;                  // o histórico volta com atraso: até lá, guarda só a última tela pedida e a registra quando ele chegar
+function chegou(){clearTimeout(volta);volta=0;const p=depois;depois=null;if(p)registra(p);return!!p}
+function registra(pilha){                 // deixa o histórico com uma entrada por nível; onde o navegador não deixa, o jogo segue sem ele
+  if(volta){depois=pilha;return}
+  try{
+    if(pilha.length<nivel){const k=nivel-pilha.length;history.go(-k);volta=setTimeout(()=>{nivel=Math.max(0,nivel-k);chegou()},1500);return}
+    if(nivel)history.replaceState({nivel,...pilha[nivel-1]},'');
+    while(nivel<pilha.length){nivel++;history.pushState({nivel,...pilha[nivel-1]},'')}
+  }catch{nivel=0}
+}
+function abreTela(t){                     // mostra a tela que uma entrada do histórico descreve
+  const c=t&&CAPITULOS.find(c=>c.id===t.c&&c.fases.length),f=c&&c.fases.find(f=>f.nome===t.n);
+  nivel=t?.nivel||0;
+  if(t?.m==='livre')vai('livre',null,true);else if(t?.m==='fase'&&f)vai('fase',f,true);else if(c)vai('capitulo',c,true);else{nivel=0;vai('menu',null,true)}
+}
+addEventListener('popstate',e=>{const t=e.state,m=t?.m||'menu';nivel=t?.nivel||0;
+  if(volta&&chegou())return;
+  if(m===modo&&(m==='menu'||m==='livre'||t.c===capAtual?.id&&(m==='capitulo'||t.n===J?.def.nome)))return;   // já é a tela da vez: a volta veio do botão da página
+  abreTela(t)});
+
 function pintaMenu(){
-  const todas=CAPITULOS.flatMap(c=>c.fases),prox=todas.find(f=>!placar.de(f)),comecou=todas.some(f=>placar.de(f));
-  $('jogar').textContent=!prox?'Jogar de novo':comecou?`Continuar: ${prox.cap.nome} ${numero(prox)}`:'Jogar';
-  $('jogar').onclick=()=>vai('fase',prox||todas[0]);
+  const todas=CAPITULOS.flatMap(c=>c.fases),prox=todas.find(f=>!placar.de(f)),comecou=todas.some(f=>placar.de(f)),b=$('jogar');
+  b.textContent=!prox?'Jogar de novo':comecou?'Continuar':'Jogar';
+  if(prox){const l=document.createElement('small');l.textContent=`${prox.cap.nome}, fase ${numero(prox)}`;b.append(l)}
+  b.onclick=()=>vai('fase',prox||todas[0]);
+  $('cartoes').textContent='';
+  for(const c of abertos()){
+    const b=document.createElement('button'),v=document.createElement('canvas'),n=document.createElement('b'),q=document.createElement('span'),k=c.fases.filter(f=>placar.de(f)).length;
+    b.id='cap-'+c.id;v.id='v-'+c.id;n.textContent=c.nome;q.textContent=k===c.fases.length?'Completo':k?`${k} de ${c.fases.length} fases`:`${c.fases.length} fases`;
+    b.append(v,n,q);b.onclick=()=>vai('capitulo',c);$('cartoes').append(b);
+  }
+  vistas=abertos().map(c=>vista($('v-'+c.id),c,88,40));
+}
+function pintaCapitulo(c){
+  const k=c.fases.filter(f=>placar.de(f)).length;
+  $('capt').textContent=c.nome;
+  $('capp').textContent=k?`${k} de ${c.fases.length} resolvidas. Recordes de tempo e de material gasto.`:'Cada fase é um problema para resolver com pouco material.';
   $('fases').textContent='';
-  CAPITULOS.forEach((c,q)=>{
-    const t=document.createElement('h2'),g=document.createElement('div');t.textContent=`${q+1}. ${c.nome}`;$('fases').append(t);
-    if(!c.fases.length){const e=document.createElement('span');e.textContent='em breve';t.append(e);return}
-    c.fases.forEach((f,k)=>{
-      const b=document.createElement('button'),n=document.createElement('b');n.textContent=k+1;b.id=c.id+(k+1);b.append(n,f.nome);
-      if(placar.de(f)){b.className='ok';b.setAttribute('aria-label',`${c.nome}, fase ${k+1}, ${f.nome}, resolvida`)}
-      b.onclick=()=>vai('fase',f);g.append(b);
-    });
-    $('fases').append(g);
+  c.fases.forEach((f,q)=>{
+    const b=document.createElement('button'),n=document.createElement('b'),t=document.createElement('span'),m=placar.de(f);
+    b.id=c.id+(q+1);n.textContent=q+1;t.textContent=f.nome;b.append(n,t);
+    if(m){const l=document.createElement('small');l.textContent=`${relogio(m.tempo)} e ${m.material}%`;b.append(l);b.className='ok';b.setAttribute('aria-label',`Fase ${q+1}, ${f.nome}, resolvida em ${relogio(m.tempo)} com ${m.material}% do material`)}
+    b.onclick=()=>vai('fase',f);$('fases').append(b);
   });
+  $('capitulo').scrollTop=0;
+  vistas=[vista($('faixa'),c,176,56)];
+}
+
+/* ───────── o elemento de cada capítulo em movimento, nos cartões: desenho à parte, sem a simulação ───────── */
+let vistas=[];
+function vista(cv,c,w,h){
+  cv.width=w;cv.height=h;const g=cv.getContext('2d'),im=g.createImageData(w,h),v={g,im,u:new Uint32Array(im.data.buffer),w,h,f:VISTAS[c.id]||VISTAS.nada,ceu:c.ceu||CEU,t:ri(400)};
+  v.f(v);g.putImageData(im,0,0);return v;
+}
+const tinta32=(r,g,b)=>0xff000000|cl(b)<<16|cl(g)<<8|cl(r);
+const VISTAS={
+  nada(v){for(let y=0;y<v.h;y++){const c=tinta32(...rampa(v.ceu,y/v.h));for(let x=0;x<v.w;x++)v.u[y*v.w+x]=c}},
+  agua(v){                                // ondas em duas camadas e gotas que caem
+    const{w,h,u}=v,t=++v.t;VISTAS.nada(v);
+    for(let k=0;k<w/14;k++){const x=(k*37+11)%w,y=(t*1.6+k*23)%(h*1.4)|0;for(let q=0;q<3;q++)if(y-q>=0&&y-q<h*.62)u[(y-q)*w+x]=tinta32(110+q*20,190,240)}
+    for(let c=0;c<2;c++)for(let x=0;x<w;x++){
+      const s=h*(c?.66:.5)+Math.sin(x*.13+t*(c?.09:-.06)+c*2)*2.4+Math.sin(x*.05-t*.04)*2|0;
+      for(let y=Math.max(0,s);y<h;y++){const q=y-s,b=Math.sin(x*.35+t*.09)+Math.sin(y*.5-t*.06);u[y*w+x]=c?(q<1?tinta32(170,226,250):tinta32(46+b*7,136+b*9-q,206+b*8-q)):q<1?tinta32(96,160,214):tinta32(34,92,158)}
+    }
+  },
+  fogo(v){                                // línguas que crescem e balançam, e fagulhas que sobem
+    const{w,h,u}=v,t=++v.t;VISTAS.nada(v);
+    for(let x=0;x<w;x++){
+      const a=h*(.56+.2*Math.sin(x*.19+t*.13)+.14*Math.sin(x*.47-t*.21)+.1*Math.sin(x*.11-t*.07));
+      for(let k=0;k<h;k++){
+        const q=1-k/a+.13*Math.sin(x*.62+(k-t*2.1)*.33)+.09*Math.sin(x*1.3-(k-t*2.7)*.5);if(q<=.1){if(k>a*1.2)break;continue}
+        u[(h-1-k)*w+x]=q<.3?tinta32(206,66,64):q<.52?tinta32(244,112,62):q<.78?tinta32(255,166,80):tinta32(255,222,140);
+      }
+    }
+    for(let k=0;k<w/11;k++){const y=h-1-(t*(.8+k%3*.35)+k*17)%(h*1.15)|0,x=(k*29+7+3*Math.sin(t*.12+k)+w)%w|0;if(y>=0)u[y*w+x]=tinta32(255,190,120)}
+  }
+};
+let passoVista=0;
+function moveVistas(){                    // doze vezes por segundo basta; com movimento reduzido, fica a imagem parada
+  if(CLAROS<1||++passoVista%5)return;
+  for(const v of vistas){v.f(v);v.g.putImageData(v.im,0,0)}
 }
 const relogio=s=>(s/60|0)+':'+String(s%60).padStart(2,'0');
 function mostraFase(){                    // barras de material e cartão do fim
@@ -1430,11 +1512,11 @@ function mostraFase(){                    // barras de material e cartão do fim
   $('denovo').textContent=g?'De novo':'Recomeçar';$('proxima').hidden=!g;$('proxima').textContent=ultima?'Ver as fases':'Próxima fase';
   dica.className='some';$('fim').hidden=false;
 }
-$('voltar').onclick=()=>vai('menu');
+$('voltar').onclick=()=>modo==='fase'?vai('capitulo',J.def.cap):vai('menu');
 $('livre').onclick=()=>vai('livre');
 $('ajuda').onclick=()=>diz(J.def.dica,9000);
 $('denovo').onclick=()=>vai('fase',J.def);
-$('proxima').onclick=()=>{const l=J.def.cap.fases,f=l[numero(J.def)];f?vai('fase',f):vai('menu')};
+$('proxima').onclick=()=>{const c=J.def.cap,f=c.fases[numero(J.def)];f?vai('fase',f):vai('capitulo',c)};
 $('limpar').onclick=()=>{if(J)vai('fase',J.def);else{limpa();diz(FERR[ferr].d,3200)}};
 $('cena').onclick=()=>{cena();diz('Desenhe com o dedo',3200)};
 let mostra=false,rotulo='';$('alvo').onclick=()=>{mostra=!mostra;if(mostra)rotulo=$('alvo').textContent;else $('alvo').textContent=rotulo};
@@ -1442,8 +1524,9 @@ let mostra=false,rotulo='';$('alvo').onclick=()=>{mostra=!mostra;if(mostra)rotul
 let ult=0,sobra=0,qd=0,qt=0;
 function quadro(t){
   requestAnimationFrame(quadro);
-  if(!H)return;
   const dt=Math.min(100,t-ult);ult=t;sobra+=dt;
+  if((modo==='menu'||modo==='capitulo')&&sobra>=15.6)moveVistas();
+  if(modo==='capitulo'||!H){sobra%=15.6;return}
   if(sobra<15.6)return;                   // telas de 90/120 Hz continuam a 60 passos por segundo
   const n=Math.min(2,Math.max(1,Math.round(sobra/16.67)));sobra=Math.max(0,Math.min(10,sobra-n*16.67));
   if(!(J&&J.def.espera&&!J.tocou))for(let k=0;k<n;k++){for(const p of dedos.values())if(p.peca===undefined&&![FIO,VAZIO].includes(FERR[ferr].m))traco(p);passo()}
@@ -1452,7 +1535,8 @@ function quadro(t){
 }
 const b64=u=>{let s='';for(let k=0;k<u.length;k+=8192)s+=String.fromCharCode(...u.subarray(k,k+8192));return btoa(s)},de64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 function inicia(s){
-  placar.ler();vai('menu');new ResizeObserver(mede).observe(palco);
+  placar.ler();let t=null;try{t=history.state}catch{}
+  abreTela(t?.nivel?t:null);new ResizeObserver(mede).observe(palco);
   if(s&&s.modo==='fase'&&acha(s.cap,s.n))vai('fase',acha(s.cap,s.n));
   else if(s&&s.modo==='livre'){vai('livre');if(s.h===H)try{limpa();mat.set(de64(s.m));dat.set(de64(s.d));own.set(de64(s.o));comps=s.c;escolhe(s.f);sujo=true}catch{cena()}}
   requestAnimationFrame(quadro);

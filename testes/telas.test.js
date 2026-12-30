@@ -20,6 +20,7 @@ test('perder, recomeçar, vencer, guardar recorde e seguir', () => {
   p.botao('proxima'); p.quadros(2);
   assert.match(texto(p, 'alvo'), /^8\./);
   p.botao('voltar'); p.quadros(2);
+  assert.equal(p.w.document.body.dataset.tela, 'capitulo');
   assert.equal(p.w.document.querySelectorAll('#fases .ok').length, 1);
 });
 
@@ -77,11 +78,11 @@ test('trocar a ordem dos capítulos e das fases não mexe nos recordes', () => {
   placar.grava(acha('agua', 2), { tempo: 5, material: 9 });
   const canal = acha('agua', 2), chuva = acha('fogo', 3);
   CAPITULOS.reverse(); for (const c of CAPITULOS) c.fases.reverse();
-  placar.ler(); jogo.vai('menu');
+  placar.ler(); jogo.vai('capitulo', CAPITULOS.find((c) => c.id === 'fogo'));
   assert.deepEqual(le(), SALVO);
   assert.equal(placar.de(canal).tempo, 5);
   assert.deepEqual({ ...placar.de(chuva) }, SALVO.Chuva);
-  assert.equal(w.document.querySelectorAll('#fases .ok').length, 4);
+  assert.equal(w.document.querySelectorAll('#fases .ok').length, 3);
   jogo.vai('fase', chuva);
   assert.match(w.document.getElementById('alvo').textContent, /^6\. Faça chover/);
 });
@@ -93,13 +94,78 @@ test('ids e nomes que guardam recordes não mudam', () => {
   for (const c of jogo.CAPITULOS) assert.equal(new Set(c.fases.map((f) => f.nome)).size, c.fases.length);
 });
 
-test('o menu segue a ordem dos capítulos e continua da primeira fase não resolvida', () => {
-  const { w, jogo } = comSalvo();
+test('o início mostra só os capítulos que existem, na ordem, com o quanto falta', () => {
+  const { w, jogo } = comSalvo(), d = w.document;
   jogo.vai('menu');
-  assert.deepEqual([...w.document.querySelectorAll('#fases h2')].map((h) => h.textContent), ['1. Água', '2. Plantaem breve', '3. Fogo', '4. Eletricidadeem breve']);
-  assert.equal(w.document.getElementById('jogar').textContent, 'Continuar: Água 1');
-  w.document.getElementById('jogar').click();
+  assert.deepEqual([...d.querySelectorAll('#cartoes button')].map((b) => b.textContent), ['Água8 fases', 'Fogo3 de 8 fases']);
+  assert.equal(texto({ w }, 'jogar'), 'ContinuarÁgua, fase 1');
+  d.getElementById('jogar').click();
   assert.equal(jogo.J.def, jogo.acha('agua', 1));
+  for (const f of jogo.CAPITULOS.flatMap((c) => [...c.fases])) jogo.placar.grava(f, { tempo: 9, material: 9 });
+  jogo.vai('menu');
+  assert.deepEqual([...d.querySelectorAll('#cartoes span')].map((b) => b.textContent), ['Completo', 'Completo']);
+  assert.equal(texto({ w }, 'jogar'), 'Jogar de novo');
+});
+
+test('a tela do capítulo mostra as fases com os recordes', () => {
+  const { w, jogo } = comSalvo(), d = w.document;
+  jogo.vai('menu'); d.getElementById('cap-fogo').click();
+  assert.equal(d.body.dataset.tela, 'capitulo');
+  assert.equal(texto({ w }, 'capt'), 'Fogo');
+  assert.equal(d.querySelectorAll('#fases button').length, 8);
+  assert.equal(texto({ w }, 'fogo3'), '3Chuva0:33 e 51%');
+  assert.equal(texto({ w }, 'fogo2'), '2Atalho');
+});
+
+// O histórico anda por conta própria: espera ele chegar ao nível da tela, em vez de um tempo fixo.
+const NIVEL = { menu: 0, livre: 1, capitulo: 1, fase: 2 };
+const ate = async (cond, oQue) => { for (let k = 0; k < 400; k++) { if (cond()) return; await new Promise((r) => setTimeout(r, 10)); } assert.fail(`não aconteceu em 4 s: ${oQue}`); };
+const assenta = (w) => (tela) => ate(() => { const m = w.document.body.dataset.tela; return (!tela || m === tela) && (w.history.state?.nivel || 0) === NIVEL[m]; }, `histórico na tela ${tela || 'atual'}`);
+
+test('o Voltar do aparelho sobe um nível, igual ao botão da página, e só sai do jogo no início', async () => {
+  const { w, jogo } = comSalvo(), d = w.document, tela = () => d.body.dataset.tela, espera = assenta(w);
+  jogo.vai('menu'); await espera('menu');
+  d.getElementById('jogar').click();          // Continuar pula direto para a fase, mas Voltar passa pelo capítulo
+  assert.equal(tela(), 'fase');
+  w.history.back(); await espera('capitulo');
+  w.history.back(); await espera('menu');
+  w.history.forward(); await espera('capitulo');
+  d.getElementById('agua2').click(); d.getElementById('voltar').click(); await espera('capitulo');
+  d.getElementById('voltar').click(); await espera('menu');
+  d.getElementById('livre').click(); assert.equal(tela(), 'livre');
+  w.history.back(); await espera('menu');
+  // passar de fase não empilha: um Voltar basta para chegar ao capítulo
+  jogo.vai('fase', jogo.acha('agua', 1)); jogo.vai('fase', jogo.acha('agua', 2)); jogo.vai('fase', jogo.acha('agua', 3));
+  w.history.back(); await espera('capitulo');
+});
+
+test('tocar em Voltar e logo em outra fase: a volta atrasada não tira ninguém da fase', async () => {
+  const { w, jogo } = comSalvo(), d = w.document, tela = () => d.body.dataset.tela, espera = assenta(w), toca = (id) => d.getElementById(id).click();
+  jogo.vai('menu'); await espera('menu');
+  const go = w.history.go.bind(w.history); let chegou = 0;
+  w.history.go = (n) => setTimeout(() => go(n), 120);
+  w.addEventListener('popstate', () => chegou++);
+  toca('jogar'); assert.equal(jogo.J.def.nome, 'Rampa');
+  toca('voltar'); toca('agua3');              // antes de o histórico andar
+  assert.equal(jogo.J.def.nome, 'Poços');
+  await ate(() => chegou === 1, 'a volta atrasada'); await espera('fase');
+  assert.equal(jogo.J.def.nome, 'Poços');
+  assert.equal(w.history.state.n, 'Poços');
+  w.history.back(); await espera('capitulo');
+  // duas voltas seguidas e, no meio delas, outro capítulo
+  toca('agua2'); toca('voltar'); toca('voltar'); toca('cap-fogo');
+  await ate(() => chegou >= 3, 'a segunda volta atrasada'); await espera('capitulo');
+  assert.equal(d.getElementById('capt').textContent, 'Fogo');
+  assert.equal(w.history.state.c, 'fogo');
+  w.history.back(); await espera('menu');
+});
+
+test('sem histórico do navegador, os botões da página continuam funcionando', () => {
+  const { w, jogo } = fase('agua', 1), d = w.document;
+  w.history.pushState = w.history.replaceState = w.history.go = () => { throw new Error('bloqueado'); };
+  d.getElementById('voltar').click(); assert.equal(d.body.dataset.tela, 'capitulo');
+  d.getElementById('agua3').click(); assert.equal(jogo.J.def.nome, 'Poços');
+  d.getElementById('voltar').click(); d.getElementById('voltar').click(); assert.equal(d.body.dataset.tela, 'menu');
 });
 
 test('toda fase do jogo tem uma solução nos testes', () => {

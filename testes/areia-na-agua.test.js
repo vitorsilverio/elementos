@@ -13,6 +13,7 @@ function alturas({ jogo }, x0, x1) {        // altura da água mais alta de cada
 }
 
 // Até onde a coluna está cheia, de água ou de areia, sem vão: não pode ser a altura da água somada à da areia.
+// Em 48 quedas, o pico de um quadro foi de 1,8 a 3; com o defeito, de 5,7 a 12,7.
 function cheio({ jogo }, x0, x1) {
   const { W, H, mat } = jogo, v = [];
   for (let x = x0; x <= x1; x++) { let y = H - 1; while (y > 0 && mat[y * W + x]) y--; v.push(H - 1 - y); }
@@ -42,7 +43,7 @@ for (const [nome, x0, x1, xc] of [['largo', 6, 68, 36], ['estreito', 105, 127, 1
       assert.ok(areia > 200, `só ${areia} de areia`);
       assert.ok(r.morroMedio < 1, `a água fica ${r.morroMedio.toFixed(1)} mais alta onde a areia cai`);
       assert.ok(r.morro < 2, `a água chega a ficar ${r.morro.toFixed(1)} mais alta onde a areia cai`);
-      assert.ok(r.soma < 3, `areia e água somadas passam ${r.soma.toFixed(1)} do nível em volta`);
+      assert.ok(r.soma < 4, `areia e água somadas passam ${r.soma.toFixed(1)} do nível em volta`);
       assert.ok(r.desnivel <= 2, `desnível de ${r.desnivel}`);
       assert.ok(Math.abs(r.subiu - areia / (x1 - x0 + 1)) < 1.5, `subiu ${r.subiu.toFixed(1)} com ${areia} de areia`);
       assert.equal(r.sumiu, 0);
