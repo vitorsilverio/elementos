@@ -23,7 +23,10 @@ export const TAMANHOS = {
 
 let servidor, navegador;
 export async function liga() {
-  servidor = createServer(async (_, r) => { r.setHeader('content-type', 'text/html; charset=utf-8'); r.end(await readFile(SITE)); });
+  servidor = createServer(async (q, r) => {
+    const som = q.url.match(/^\/sons\/[a-z-]+\.mp3$/)?.[0];
+    r.setHeader('content-type', som ? 'audio/mpeg' : 'text/html; charset=utf-8'); r.end(await readFile(som ? new URL(`../../site${som}`, import.meta.url) : SITE));
+  });
   await new Promise((ok) => servidor.listen(0, '127.0.0.1', ok));
   navegador = await ({ webkit, firefox }[NAVEGADOR] || chromium).launch(NAVEGADOR === 'chrome' ? { channel: 'chrome' } : {});
 }
@@ -50,7 +53,7 @@ export async function telas(p) {
   const [cap] = fases[0];
   return [
     { nome: 'início', vai: () => p.evaluate(() => jogo.vai('menu')) },
-    { nome: 'capítulos', vai: () => p.evaluate(() => jogo.vai('capitulos')) },
+    ...[['capítulos', 'capitulos'], ['opções', 'opcoes'], ['créditos', 'creditos']].map(([nome, id]) => ({ nome, vai: () => p.evaluate((id) => jogo.vai(id), id) })),
     ...fases.map(([c]) => ({ nome: `capítulo ${c}`, vai: () => p.evaluate((c) => jogo.vai('capitulo', jogo.CAPITULOS.find((k) => k.id === c)), c) })),
     ...fases.flatMap(([c, n]) => Array.from({ length: n }, (_, k) => ({ nome: `fase ${c} ${k + 1}`, jogavel: true, vai: () => fase(p, c, k + 1) }))),
     { nome: 'modo livre', jogavel: true, vai: () => livre(p) },
