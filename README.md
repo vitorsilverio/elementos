@@ -1,3 +1,5 @@
+![Elementos](docs/logo.png)
+
 # Elementos
 
 Um jogo de quebra-cabeça em que areia, água, fogo, planta e eletricidade reagem entre si. Você desenha com o dedo, e cada material se comporta do seu jeito.
@@ -39,3 +41,5 @@ Cada merge no `main` publica o site no GitHub Pages.
 ## Licença
 
 [PolyForm Noncommercial 1.0.0](LICENSE): você pode ver, jogar, modificar e compartilhar o código sem fins comerciais. Uso comercial só com autorização do autor.
+
+A fonte [Comic Neue](https://github.com/crozynski/comicneue), embutida na página, é de Craig Rozynski e Hrant Papazian e tem licença própria: [SIL Open Font License 1.1](licencas/ComicNeue-OFL.txt).
