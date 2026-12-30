@@ -631,18 +631,32 @@ function passo(){                        // limo: no capítulo da Água, a rocha
 let imas=[],pontas=[],limou=false;
 function prego(x,y,w){                    // prego deitado: cabeça à esquerda, ponta à direita. O fio passa por cima dele
   for(let b=0;b<6;b++)for(let a=0;a<w;a++)if(a<3||b>0&&b<5&&a<w-6||b>1&&b<4||b>0&&b<5&&a<w-3)set(x+a,y-b,PREGO,b*30+ri(14));
-  const o={x,y:Y(y),w,h:6,voltas:0,f:0};imas.push(o);return o;
+  const o={x,y:Y(y),w,h:6,voltas:0,f:0,passou:0};imas.push(o);return o;
 }
 const noPrego=(x,y)=>imas.some(o=>x>=o.x&&x<o.x+o.w&&y>=o.y&&y<o.y+o.h&&(x<o.x+3||y>o.y&&y<o.y+5));
-function magnetiza(){                     // cada passada do fio por cima do prego, com corrente, é uma volta
+function magnetiza(){                     // cada passada do fio por cima do prego é meia volta, torta ou não, encostada na outra ou não
   for(const o of imas){
     let n=9;
-    for(const y of[o.y-1,o.y+o.h]){let k=0,antes=false;if(y<0||y>=H)continue;
-      for(let x=o.x-1;x<=o.x+o.w;x++){const i=y*W+x,q=ehFio(i)&&(flow[i]&127)>5;if(q&&!antes)k++;antes=q}n=Math.min(n,k)}
-    o.voltas=n;if(n>=VOLTAS)reage('prego-fio');o.f+=((n>=VOLTAS?1:0)-o.f)*.08;
+    const v=vivo(o);if(v<0)o.passou=0;if(v<1)n=0;
+    else for(const y of[o.y-1,o.y+o.h]){let k=0,antes=false;if(y<0||y>=H)continue;
+      for(let x=Math.max(0,o.x-1);x<=o.x+o.w&&x<W;x++){const q=ehFio(y*W+x);if(q&&!antes)k++;antes=q}n=Math.min(n,k)}
+    if(v>0)n=Math.max(n,Math.min(9,o.passou));o.voltas=n;if(n>=VOLTAS)reage('prego-fio');o.f+=((n>=VOLTAS?1:n===VOLTAS-1?.3:n?.14:0)-o.f)*.08;
   }
 }
-const VOLTAS=4;
+function vivo(o){                         // fio em cima do prego: 1 com corrente, 0 sem, -1 se não há fio
+  let r=-1;
+  for(let y=Math.max(0,o.y-1);y<=o.y+o.h&&y<H;y++)for(let x=Math.max(0,o.x-1);x<=o.x+o.w&&x<W;x++){const i=y*W+x;if(mat[i]===FIO||mat[i]===ENCAPADO){if((flow[i]&127)>5)return 1;r=0}}
+  return r;
+}
+function passada(p,x,y){                  // o dedo subiu ou desceu por cima do prego: conta mesmo que o fio caia sobre o que já estava lá
+  for(const o of imas){
+    if(x<o.x-2||x>o.x+o.w+1){p.lado=undefined;continue}
+    if(p.lado===undefined){p.lado=0;p.alto=p.baixo=y}
+    const eixo=o.y+2.5;p.alto=Math.min(p.alto,y);p.baixo=Math.max(p.baixo,y);
+    for(const l of[-1,1])if(p.lado!==l&&(l<0?y<=p.baixo-7&&p.baixo>eixo&&y<eixo:y>=p.alto+7&&p.alto<eixo&&y>eixo)){p.lado=l;p.alto=p.baixo=y;o.passou++;break}
+  }
+}
+const VOLTAS=3;
 function puxao(x,y){                      // para onde o ímã mais perto puxa, e a que distância
   let m=null;
   for(const o of imas){if(o.f<.35)continue;const cx=Math.max(o.x,Math.min(o.x+o.w-1,x)),cy=Math.max(o.y,Math.min(o.y+o.h-1,y)),d=Math.hypot(cx-x,cy-y);if(d<34+4*o.voltas&&(!m||d<m[2]))m=[cx-x,cy-y,d]}
@@ -676,6 +690,10 @@ function pintaEletrica(){
   for(const o of imas){                   // linhas do campo, que correm de uma ponta à outra do prego
     if(o.f<.1)continue;const cx=o.x+o.w/2,cy=o.y+o.h/2;
     for(let k=1;k<=4;k++)for(const s of[-1,1])for(let q=0;q<64;q++){if((q*2+(tk>>1)*CLAROS|0)%7>2)continue;const t=q/64*Math.PI,x=Math.round(cx-Math.cos(t)*(o.w/2+k*2.4)),y=Math.round(cy+s*(3+Math.sin(t)*k*7.5));if(x>=0&&x<W&&y>=0&&y<H&&gas(mat[y*W+x]))soma(y*W+x,30*o.f,90*o.f/k**.4,170*o.f/k**.4)}
+    if(o.f<.35){                          // quase um ímã: o pó de ferro se arrepia para o lado do prego, e não chega a correr
+      for(let x=Math.max(1,o.x-24);x<Math.min(W-1,o.x+o.w+24);x++)for(let d=1;d<64;d++){const y=o.y+d;if(y>=H)break;const i=y*W+x;if(mat[i]!==LIMALHA)continue;
+        if(gas(mat[i-W])){const k=Math.round(o.f*10*(.5+.5*Math.sin(x*1.9+tk*.23*CLAROS)));for(let q=1;q<=k;q++){const j=i-q*W+Math.round(q*.4*Math.sign(cx-x));if(j>=0&&gas(mat[j]))cor(j,150,156,176)}}break}
+      }
     for(let x=o.x-2;x<o.x+o.w+2;x+=3)emite(Math.max(0,Math.min(W-1,x)),o.y+3,.01*o.f,.03*o.f,.07*o.f);
   }
   if(J.predios){                          // a cidade: cada janela acende com a lâmpada da rua
@@ -1187,7 +1205,7 @@ function ponto(cx,cy,m){
     if(J){if(!naZona(x,y)){if(!a&&!b)J.fora=16;continue}if(J.cota[ferr]<=0)continue}
     const i=y*W+x,o=mat[i],jato=J?.22:1;     // nas fases o material sai mais devagar
     if(J&&FERR[ferr].desfaz){              // tira só o fio que a pessoa pôs, e devolve o material
-      if((o===FIO||o===ENCAPADO)&&ordem[i]){poe(i,noPrego(x,y)?PREGO:VAZIO,noPrego(x,y)?60:0);ordem[i]=0;sujo=true;if(J.cota[F_FIO]!==undefined)J.cota[F_FIO]++}
+      if((o===FIO||o===ENCAPADO)&&ordem[i]){poe(i,noPrego(x,y)?PREGO:VAZIO,noPrego(x,y)?60:0);ordem[i]=0;sujo=true;for(const o of imas)if(noPrego(x,y))o.passou=0;if(J.cota[F_FIO]!==undefined)J.cota[F_FIO]++}
       continue}
     if(J&&(m===VAZIO?o!==TERRA:o>=LENHA&&o!==PALHA))continue;
     const antes=o*256+dat[i];
@@ -1220,14 +1238,27 @@ function haFio(x,y,e,cauda){              // célula de fio antiga perto do quad
   }
   return b;
 }
-function ima(x,y,cauda){                  // ponta de fio perto de um terminal ou de outro fio gruda nele
-  let b=null,db=8.5;
-  for(let v=-8;v<=8;v++)for(let u=-8;u<=8;u++){
-    const X=Math.round(x)+u,Yy=Math.round(y)+v;if(X<0||X>=W||Yy<0||Yy>=H)continue;const i=Yy*W+X;
-    if(mat[i]!==COMP||dat[i]>2||comps[own[i]-1]?.k===LUPA)continue;
-    const d=Math.hypot(u,v);if(d<db){db=d;b=[X,Yy]}
+function solta(i){                       // ponta de fio que não continua: em volta dela o fio só aparece de um lado
+  const x=i%W,y=i/W|0,fio=(a,b)=>a>=0&&a<W&&b>=0&&b<H&&(mat[b*W+a]===FIO||mat[b*W+a]===ENCAPADO||mat[b*W+a]===COMP);
+  let k=0,antes=fio(x-3,y-2);
+  for(const[u,v]of ANEL){const q=fio(x+u,y+v);if(q&&!antes)k++;antes=q}
+  return k<2;
+}
+const ANEL=[];for(let q=-3;q<3;q++)ANEL.push([q,-3]);for(let q=-3;q<3;q++)ANEL.push([3,q]);for(let q=3;q>-3;q--)ANEL.push([q,3]);for(let q=3;q>-3;q--)ANEL.push([-3,q]);
+function ima(x,y,cauda,de,ini){               // o dedo cobre a ponta: perto de um terminal, de uma ponta solta ou de outro fio, a linha gruda
+  let b=null,db=99;const X0=Math.round(x),Y0=Math.round(y);
+  for(let v=-12;v<=12;v++)for(let u=-12;u<=12;u++){
+    const d=Math.hypot(u,v),X=X0+u,Yy=Y0+v;if(d>12.5||X<0||X>=W||Yy<0||Yy>=H)continue;const i=Yy*W+X,m=mat[i];
+    if(m===COMP){if(d<db&&dat[i]<=2&&comps[own[i]-1]?.k!==LUPA){db=d;b=[X,Yy]}}
+    else if((m===FIO||m===ENCAPADO)&&d+1<db&&ordem[i]<=cauda&&!(de&&Math.hypot(X-de[0],Yy-de[1])<9)&&solta(i)){db=d+1;b=[X,Yy]}
   }
-  if(!b){const i=haFio(Math.round(x),Math.round(y),3,cauda);if(i>=0)b=[i%W,i/W|0]}
+  if(!b){let i=haFio(X0,Y0,7,ini?ini-1:cauda);if(i<0&&ini)i=haFio(X0,Y0,3,cauda);if(i>=0)b=[i%W,i/W|0]}
+  return b;
+}
+const FOLGA=10;                           // o fio que passa da moldura corre pela borda, em vez de se partir
+function naBorda(x,y){                    // o ponto da moldura mais perto, e a que distância ele está
+  const h=H-1-y;let b=null;
+  for(const z of[J.def.zona,J.def.zona2]){if(!z)continue;const X=Math.max(z[0],Math.min(z[2]-1,x)),h2=Math.max(z[1]+1,Math.min(z[3],h)),d=Math.hypot(X-x,h2-h);if(!b||d<b[2])b=[X,H-1-h2,d]}
   return b;
 }
 function crava(x,y,m){                    // bota um quadradinho da linha
@@ -1245,6 +1276,7 @@ function crava(x,y,m){                    // bota um quadradinho da linha
 function anda(p,x,y,m){                   // um passo da linha, já em células
   nPasso++;
   if(m===FIO){
+    if(imas.length)passada(p,x,y);
     const cauda=Math.max(p.ini-1,nPasso-7);
     if(p.junto){
       p.salto.push([x,y]);
@@ -1271,8 +1303,14 @@ function traco(p,fim){
     p.rx=p.ux;p.ry=p.uy;p.ux=x;p.uy=y;return}
   const m=FERR[ferr].m,corda=CORDA[m];
   if(corda!==undefined){
-    if(p.bx===undefined){p.bx=p.ux;p.by=p.uy;p.ini=nPasso+1;const t=m===FIO&&ima(p.bx,p.by,nPasso);if(t)[p.bx,p.by]=t;if(m===FIO||m===PLANTA)linha(p,p.bx,p.by,m);else ponto(Math.round(p.bx),Math.round(p.by),m)}
-    const t=fim&&m===FIO&&ima(p.x,p.y,Math.max(p.ini-1,nPasso-12));if(t){traco(p);[p.x,p.y]=t}
+    let t=null;
+    if(m===FIO){
+      if(p.bx===undefined)t=ima(p.x,p.y,nPasso);
+      else if(fim)t=ima(p.x,p.y,Math.max(p.ini-1,nPasso-12),p.de,p.ini);
+      if(J&&!t){const b=naBorda(p.x,p.y);if(b[2]>3)J.fora=16;if(b[2]>FOLGA){if(!fim){p.ux=p.x;p.uy=p.y;return}}else{p.x=b[0];p.y=b[1]}}
+    }
+    if(p.bx===undefined){[p.bx,p.by]=t||(m===FIO?[p.x,p.y]:[p.ux,p.uy]);p.de=[p.bx,p.by];p.ini=nPasso+1;if(m===FIO||m===PLANTA)linha(p,p.bx,p.by,m);else ponto(Math.round(p.bx),Math.round(p.by),m)}
+    else if(fim&&t){traco(p);[p.x,p.y]=t}
     const dx=p.x-p.bx,dy=p.y-p.by,d=Math.hypot(dx,dy),q=fim?d:d-corda;
     if(q>0&&d>0){
       const n=Math.ceil(q*2),x0=p.bx,y0=p.by;
@@ -1779,7 +1817,7 @@ const ELETRICA_FASES=[
 
 {nome:'Prego',cristais:[[3,40,1,0],[172,150,-1,1],[172,20,-1,0]],alvo:'Solte o lago em cima da flor',dica:'O monte de ferro segura a água. E se o fio der várias voltas no prego?',
  licao:'Fio enrolado com corrente vira ímã.',sede:60,ralo:[3,172],
- zona:[46,78,132,116],cota:{[F_FIO]:560,[F_DESFAZ]:1},
+ zona:[46,78,132,116],cota:{[F_FIO]:900,[F_DESFAZ]:1},
  monta(){caverna();poco(120,130);
   lousa(3,54,112,60);for(let h=61;h<=77;h++){const e=(h-61)*1.05;for(let x=Math.ceil(58+e);x<=100-e;x++)set(x,h,LIMALHA,ri(256))}
   for(let h=61;h<=74;h++)for(let x=3;x<=70;x++)if(mat[Y(h)*W+x]===VAZIO)set(x,h,AGUA,ri(2));
