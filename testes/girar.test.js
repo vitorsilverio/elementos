@@ -43,7 +43,7 @@ test('uma solução dada com o celular deitado funciona', () => {
   }
 });
 
-test('a criação da caixa livre encolhe em vez de perder o topo', () => {
+test('a criação do modo livre encolhe em vez de perder o topo', () => {
   const p = livre({ largura: 360, altura: 560 }), alto = p.jogo.H;
   p.usa('Parede'); p.traco([[20, 12], [150, 12]]); p.traco([[20, alto - 30], [150, alto - 30]]);
   const antes = parado(p, 1);

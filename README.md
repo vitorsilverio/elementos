@@ -18,11 +18,11 @@ Cada capítulo explora um elemento, e cada fase é um problema para resolver com
 
 O que cada capítulo apresenta está em [`ELEMENTOS.md`](ELEMENTOS.md), sem estragar as surpresas.
 
-A **caixa livre** deixa todos os materiais à mão, sem objetivo.
+A **modo livre** deixa todos os materiais à mão, sem objetivo.
 
 ## Como funciona
 
-Tudo está em [`site/index.html`](site/index.html): uma página só, sem dependências, sem servidor e sem etapa de build.
+Tudo está em [`site/index.html`](site/index.html): uma página só, sem dependências, sem servidor e sem etapa de build. Só as gravações ficam ao lado, em [`site/sons/`](site/sons), e nada delas baixa antes do primeiro toque.
 
 - Os materiais vivem numa grade de 176 colunas, atualizada 60 vezes por segundo.
 - O circuito é calculado de verdade, por análise nodal, com série, paralelo e a resistência interna da pilha.
@@ -47,3 +47,5 @@ Cada merge no `main` publica o site no GitHub Pages.
 [PolyForm Noncommercial 1.0.0](LICENSE): você pode ver, jogar, modificar e compartilhar o código sem fins comerciais. Uso comercial só com autorização do autor.
 
 A fonte [Comic Neue](https://github.com/crozynski/comicneue), embutida na página, é de Craig Rozynski e Hrant Papazian e tem licença própria: [SIL Open Font License 1.1](licencas/ComicNeue-OFL.txt).
+
+A licença do código não vale para as músicas e os sons gravados. Cada um tem a sua, livre, em [`site/sons/CREDITOS.md`](site/sons/CREDITOS.md) e na tela de créditos do jogo.

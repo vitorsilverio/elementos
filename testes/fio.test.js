@@ -46,7 +46,7 @@ test('a espiral continua com voltas separadas', () => {
 
 test('conduz só o que encosta', () => {
   const p = livre(); p.usa('Fio');
-  p.traco(reta(20, 60, 150, 60), 1, 2); p.traco(reta(20, 65, 150, 65), 1, 2); p.quadros(4);
+  p.traco(reta(20, 60, 150, 60), 1, 2); p.traco([[40, 80], [42, 65], [128, 65], [130, 80]], 1, 2); p.quadros(4);
   const nos = () => new Set([...p.jogo.net].filter((n) => n)).size;
   assert.equal(nos(), 2);
   p.traco(reta(80, 40, 80, 90), 1, 2); p.quadros(4);
