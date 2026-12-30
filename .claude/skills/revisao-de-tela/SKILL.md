@@ -25,7 +25,7 @@ Abra as imagens. `medidas.json` acha o que está cortado, coberto ou pequeno; se
 
 ## Todas as telas
 
-Início, tela de cada capítulo, cada fase, caixa livre, dica aberta, vitória e derrota. Vitória e derrota são cartões por cima da fase: confira se os botões deles aparecem e respondem.
+Início, tela de cada capítulo, cada fase, modo livre, dica aberta, vitória e derrota. Vitória e derrota são cartões por cima da fase: confira se os botões deles aparecem e respondem.
 
 ## Relatar
 
