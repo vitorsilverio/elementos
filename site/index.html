@@ -84,7 +84,7 @@ header button:focus-visible{outline-color:var(--claro)}
 {
 'use strict';
 /* ───────── materiais ───────── */
-const VAZIO=0,PAREDE=1,AREIA=2,AGUA=3,PLANTA=4,FOGO=5,BRASA=6,FUMACA=7,VAPOR=8,FIO=9,ENCAPADO=10,BORRACHA=11,COMP=12,NASCENTE=13,RAIZ=14,CINZA=15,VIDRO=16,LENHA=17,PALHA=18,FLOR=19,GELO=21,QUENTE=22,RACHA=23,TERRA=24;
+const VAZIO=0,PAREDE=1,AREIA=2,AGUA=3,PLANTA=4,FOGO=5,BRASA=6,FUMACA=7,VAPOR=8,FIO=9,ENCAPADO=10,BORRACHA=11,COMP=12,NASCENTE=13,RAIZ=14,CINZA=15,VIDRO=16,LENHA=17,PALHA=18,FLOR=19,GELO=21,QUENTE=22,RACHA=23,TERRA=24,SEIVA=25,CAULE=26;
 const FAGULHA=20;                       // só existe como partícula solta
 const PILHA=0,LAMPADA=1,MOTOR=2,LUPA=3,FRIA=4; // tipos de componente
 const eletrica=c=>c&&c.k<LUPA;
@@ -96,10 +96,10 @@ let tk=0,comps=[],sujo=true,nAgua=0;
 const R=Math.random, ri=n=>Math.random()*n|0;
 const gas=m=>m===VAZIO||m===FUMACA||m===VAPOR||m===FOGO;
 const queima=m=>m===PLANTA||m===BORRACHA||m===PALHA||m===FLOR||m===LENHA;
-const solto=m=>m===AREIA||m===AGUA||m===CINZA||m===FOGO||m===FUMACA||m===VAPOR;
-const parado=m=>m===PAREDE||m===FIO||m===ENCAPADO||m===BORRACHA||m===COMP||m===NASCENTE||m>=VIDRO;
+const solto=m=>m===AREIA||m===AGUA||m===CINZA||m===FOGO||m===FUMACA||m===VAPOR||m===SEIVA;
+const parado=m=>m===PAREDE||m===FIO||m===ENCAPADO||m===BORRACHA||m===COMP||m===NASCENTE||m>=VIDRO&&m!==SEIVA;
 const QUIETO=new Uint8Array(32);           // materiais que não fazem nada por conta própria
-for(const m of[VAZIO,PAREDE,FIO,COMP,ENCAPADO,BORRACHA,LENHA,PALHA,FLOR,RACHA,TERRA])QUIETO[m]=1;
+for(const m of[VAZIO,PAREDE,FIO,COMP,ENCAPADO,BORRACHA,LENHA,PALHA,FLOR,RACHA,TERRA,CAULE])QUIETO[m]=1;
 
 function aloca(h){
   H=h;N=W*H;
@@ -262,6 +262,181 @@ function esfria(c){                       // a pedra fria congela a água que en
   for(let k=0;k<9;k++){const a=ri(p.w),b=ri(p.h);if(!p.f(a,b))continue;const x=c.x+a,j=vizinho((c.y+b)*W+x,x);if(j>=0&&mat[j]===AGUA)gela(j,ALCANCE)}
 }
 
+/* ───────── planta de verdade: semente, caule que engrossa, folhas, galhos e flor ─────────
+   Só no capítulo da Planta. Cada planta é uma árvore de ramos; cada ramo é a linha por onde a ponta andou.
+   O caule ocupa células (segura água e areia). Folhas, flores e borboletas são só desenho.
+   A ponta anda uma célula por gota bebida, vira para a luz mais perto que enxerga e floresce depois de um tempo nela. */
+const LENHO=4.4;                          // grossura em que o caule verde vira tronco
+let plantas=[],sementes=[],caidas=[];
+const deixaLuz=m=>gas(m)||m===AGUA||m===CAULE||m===VIDRO||m===SEIVA;
+const passaP=(x,y)=>{x|=0;y|=0;if(x<1||x>=W-1||y<1||y>=H)return false;const m=mat[y*W+x];return gas(m)||m===AGUA||m===SEIVA};
+function enxerga(x0,y0,x1,y1){
+  const n=Math.ceil(Math.max(Math.abs(x1-x0),Math.abs(y1-y0)));
+  for(let k=0;k<=n;k++){const x=Math.round(x0+(x1-x0)*k/(n||1)),y=Math.round(y0+(y1-y0)*k/(n||1));if(x<0||x>=W||y<0||y>=H||!deixaLuz(mat[y*W+x]))return false}
+  return true;
+}
+const noSol=(x,y)=>{x=Math.round(x);return J.sois.some(s=>x>=s[0]&&x<=s[1])&&y<=solY[x]+1};
+function luzes(x,y,lado=0){                      // as luzes que a ponta enxerga: [distância, para onde ir, qual é]
+  const l=[];
+  J.sois.forEach((s,q)=>{const X=Math.max(s[0]+(lado>0?14:4),Math.min(s[1]-(lado<0?14:4),x)),d=Math.abs(X-x);
+    for(const f of[.25,.6,1.1,0,1.8]){const Z=y-f*d;if(Z>1&&noSol(X,Z)&&enxerga(x,y,X,Z)){l.push([d,X,Z-(d<6?12:0),q]);break}}});
+  comps.forEach((c,k)=>{if(c&&c.k===LAMPADA&&c.on>.4){const X=c.x+10,Z=c.y+8;for(const[a,b]of[[X,c.y-2],[c.x-2,Z],[c.x+22,Z],[X,c.y+23]])if(enxerga(x,y,a,b)){l.push([Math.hypot(X-x,Z-y),X,Z,100+k]);break}}});
+  return l.sort((a,b)=>a[0]-b[0]);
+}
+const ramo=(x,y,a,pai,no)=>({p:[[x,y]],a,pai,no,viva:true,luz:-1,sol:0,flor:null,talho:null,dorme:0,base:pai?pai.base+no:0,s:R()*6,cor:0});
+function planta(x,y){                     // y é a linha logo acima da terra
+  const p={x,y,agua:0,bebeu:0,ramos:[],folhas:[],vez:0,sobe:0,cor:ri(3)};
+  p.fonte=mat[Math.min(H-1,y+8)*W+x]===NASCENTE;p.ramos.push(ramo(x,y,-Math.PI/2,null,0));plantas.push(p);return p;
+}
+const peso=(p,r)=>{let n=r.p.length;for(const f of p.ramos)if(f.pai===r)n+=peso(p,f);return n};
+function grossura(p,r,k){                 // quem sustenta mais, engrossa mais
+  let n=r.p.length-k;for(const f of p.ramos)if(f.pai===r&&f.no>=k)n+=peso(p,f);
+  return Math.min(8,1.8+n*.055);
+}
+function engrossa(p,r,k){                 // pinta um disco de caule em volta de um ponto do ramo
+  const g=grossura(p,r,k),q=g/2,[x,y]=r.p[k],lenho=g>LENHO&&r.base+k<p.ramos[0].p.length*2;
+  // só para o desenho, em vel: a idade (0 verde, 15 casca velha) e de que lado do eixo a célula está (8 é o meio)
+  const u=r.p[Math.min(k+3,r.p.length-1)],v=r.p[Math.max(0,k-3)],n=Math.hypot(u[0]-v[0],u[1]-v[1])||1,nx=(v[1]-u[1])/n,ny=(u[0]-v[0])/n,idade=lenho?Math.max(2,Math.min(15,Math.round((g-3.9)*5))):0;
+  for(let b=-4;b<=4;b++)for(let a=-4;a<=4;a++){
+    if(Math.hypot(a,b)>q)continue;const X=Math.round(x+a),Z=Math.round(y+b);if(X<1||X>=W-1||Z<1||Z>=H)continue;
+    const i=Z*W+X,m=mat[i];if(m===CAULE){if(lenho)dat[i]|=128}else if(gas(m)||m===AGUA&&q>.9||m===SEIVA)poe(i,CAULE,(lenho?128:0)|r.base+k&127);else continue;
+    vel[i]=Math.max(vel[i]>>4,idade)<<4|Math.max(0,Math.min(15,Math.round(8+a*nx+b*ny)));
+  }
+}
+function avanca(p,r){                     // a ponta anda uma célula; devolve se andou
+  const n=r.p.length,[x,y]=r.p[n-1],vistas=luzes(x,y,r.lado),outras=vistas.filter(l=>!p.ramos.some(o=>o!==r&&(o.viva||o.flor)&&o.luz===l[3])),l=outras[0]||vistas[0];
+  let dx=.22*Math.sin(n*.16+r.s),dy=-1,claro=noSol(x,y);
+  if(l){r.luz=l[3];const d=Math.hypot(l[1]-x,l[2]-y)||1;dx+=(l[1]-x)/d*1.9;dy=-.3+(l[2]-y)/d*1.9;if(l[3]>99&&d<27){claro=true;if(d<20){floresce(p,r);return false}}}
+  else r.luz=-1;
+  if(n<7){dx*=.3;dy=-1}                   // o broto sai reto da terra
+  if(claro&&++r.sol>26){floresce(p,r);return false}
+  if(y<6){r.dorme=60;return false}
+  const quer=Math.atan2(dy,dx),dif=((quer-r.a+3*Math.PI)%(2*Math.PI))-Math.PI,vai=r.a+Math.max(-.16,Math.min(.16,dif));
+  const cabe=(a,q)=>{for(let k=1;k<=q;k++){const X=x+Math.cos(a)*k,Z=y+Math.sin(a)*k;if(!passaP(X,Z)&&mat[(Z|0)*W+(X|0)]!==CAULE)return false}return !!l||passaP(x+Math.cos(a)*4,y+Math.sin(a)*4)};   // rumo à luz, passa até por trás do próprio caule
+  let a=vai;
+  if(!cabe(a,4)){a=null;for(let k=1;k<=15&&a===null;k++)for(const s of dif>=0?[1,-1]:[-1,1]){const t=quer+s*k*.2;if(Math.sin(t)<(l?.97:-.35)&&cabe(t,3)){a=t;break}}   // contorna o que estiver na frente
+    if(a===null){r.dorme=40;return false}}
+  r.a=a;r.p.push([x+Math.cos(a),y+Math.sin(a)]);
+  const k=r.p.length-1;engrossa(p,r,k);
+  if(k%5===4){const q=k/5|0,g=q%4===2;p.folhas.push({r,k,l:q%2?1:-1,t:0,q:g?4+R()*1.5:4.5+R()*2.5,h:g?10+R()*6:1.5+R()*2.5,c:ri(3),g,b:g&&R()<.6?ri(3):-1})}
+  return true;
+}
+function floresce(p,r){r.viva=false;const[x,y]=r.p[r.p.length-1];r.flor={x,y:y-1,t:0,cor:(p.cor+p.ramos.indexOf(r))%3,solta:0,m:0}}
+const abertas=()=>{const l=[];for(const p of plantas)for(const r of p.ramos)if(r.flor&&r.flor.t>=1)l.push(r);return l};
+function cuida(){                         // um passo de todas as plantas e sementes
+  for(const p of plantas){
+    const chao=Math.round(p.y)+1;
+    for(let k=0;k<14;k++){const X=Math.round(p.x)-9+ri(19),Z=chao-ri(4);if(X<0||X>=W||Z<0||Z>=H)continue;const i=Z*W+X;if(mat[i]===AGUA&&p.agua<150){poe(i,VAZIO);p.agua++;p.bebeu++;p.sobe=40}}
+    if(p.fonte&&p.agua<60&&R()<.4){p.agua++;p.sobe=20}
+    if(p.sobe)p.sobe--;
+    for(const f of p.folhas)if(f.t<1)f.t=Math.min(1,f.t+.02);
+    for(const r of p.ramos){
+      if(r.flor){const f=r.flor;if(f.t<1)f.t=Math.min(1,f.t+.014);else if(!f.solta&&p.agua>20&&++f.m>150){f.solta=1;p.agua-=20;sementes.push({x:f.x,y:f.y+2,vx:0,vy:-.6,t:0,n:0})}}
+      if(r.talho)sangra(p,r);
+    }
+    if(tk%2===0){const r=p.ramos[ri(p.ramos.length)];engrossa(p,r,ri(r.p.length))}
+    if(tk%4||p.agua<1)continue;
+    const vivos=p.ramos.filter(r=>r.viva&&!(r.dorme&&r.dorme--));if(!vivos.length)continue;
+    if(avanca(p,vivos[p.vez++%vivos.length]))p.agua--;
+  }
+  for(let k=sementes.length-1;k>=0;k--)if(rola(sementes[k]))sementes.splice(k,1);
+  for(let k=caidas.length-1;k>=0;k--){const f=caidas[k];f.y+=.28;f.x+=Math.sin(f.t++*.09+f.s)*.45;if(f.t>260||f.y>=H-1||!passaP(f.x,f.y+1)&&f.t>30)caidas.splice(k,1)}
+}
+function rola(s){                         // a semente cai, escorrega nas rampas e boia; na terra, brota
+  const m=(x,y)=>{x=Math.round(x);y=Math.round(y);if(x<0||x>=W||y>=H)return PAREDE;const c=y<0?VAZIO:mat[y*W+x];return c===CAULE?VAZIO:c},livre=q=>gas(q)||q===AGUA;
+  s.t++;
+  const raso=[1,2,3,4].some(k=>m(s.x,s.y+k)===TERRA);
+  if((m(s.x,s.y)===AGUA||m(s.x,s.y+1)===AGUA)&&!raso){   // boia: sobe até a superfície e vai com ela
+    s.vy=0;if(m(s.x,s.y)===AGUA&&livre(m(s.x,s.y-1)))s.y-=.5;
+    s.vx=Math.max(-.5,Math.min(.5,s.vx*.985+(R()-.5)*.07));
+    for(const d of[-1,1])if(gas(m(s.x+d*2,s.y+1))&&livre(m(s.x+d,s.y)))s.vx+=d*.05;
+    if(livre(m(s.x+Math.sign(s.vx),s.y)))s.x+=s.vx;else s.vx*=-.8;
+    return false;
+  }
+  s.vy=Math.min(1.8,s.vy+.06);let caiu=false;
+  for(let k=0;k<Math.ceil(s.vy);k++)if(gas(m(s.x,s.y+1))||raso&&m(s.x,s.y+1)===AGUA){s.y+=Math.min(1,s.vy);caiu=true}
+  s.y=Math.min(H-1,s.y);
+  if(caiu){if(Math.abs(s.vx)>.05&&livre(m(s.x+Math.sign(s.vx),s.y)))s.x+=s.vx;return false}
+  s.vy=0;const b=m(s.x,s.y+1);
+  if(b===TERRA){if(plantas.some(p=>Math.abs(p.x-s.x)<9&&Math.abs(p.y-s.y)<6)){s.x+=s.x<W/2?.3:-.3;return s.t>900}if(++s.n>24){planta(Math.round(s.x),Math.round(s.y));return true}return false}
+  const l=s.vx>=0?[1,-1]:[-1,1];for(const d of l)if(gas(m(s.x+d,s.y+1))&&gas(m(s.x+d,s.y))){s.vx=d*Math.min(.9,Math.max(.3,s.vx*d+.05));s.x+=d*Math.max(.5,Math.abs(s.vx));return false}
+  if(Math.abs(s.vx)>.05&&gas(m(s.x+Math.sign(s.vx),s.y))){s.x+=s.vx;s.vx*=.97}
+  return false;
+}
+function sangra(p,r){                     // o corte no tronco solta seiva
+  const t=r.talho;if(!t.resta||tk%4)return;
+  const[x,y]=r.p[t.k],g=grossura(p,r,t.k)/2+1;
+  for(let v=0;v<6;v++){const X=Math.round(x+t.l*(g+v*.5)),Z=Math.round(y+(t.l?v*.4:g*.8+v));if(X<0||X>=W||Z<0||Z>=H)return;const i=Z*W+X;if(gas(mat[i])||mat[i]===AGUA){poe(i,SEIVA,215+ri(40));t.resta--;return}}
+}
+function corta(p,X,Y0,X1,Y1){             // ponta verde cortada vira duas; tronco cortado só sangra
+  const perto=(x,y)=>{const vx=X1-X,vy=Y1-Y0,u=Math.max(0,Math.min(1,((x-X)*vx+(y-Y0)*vy)/(vx*vx+vy*vy||1)));return Math.hypot(x-X-vx*u,y-Y0-vy*u)};
+  for(const r of p.ramos){
+    let k=-1,d=3.2;r.p.forEach(([x,y],q)=>{const e=perto(x,y);if(e<d&&naZona(Math.round(x),Math.round(y))){d=e;k=q}});
+    if(k<0||k<4&&!r.pai)continue;
+    const[x,y]=r.p[k];
+    if(grossura(p,r,k)>LENHO){if(r.talho&&r.talho.resta)continue;const u=r.p[Math.min(k+4,r.p.length-1)],v=r.p[Math.max(0,k-4)];r.talho={k,l:Math.abs(u[0]-v[0])>Math.abs(u[1]-v[1])*.7?0:X1<X?-1:1,resta:150};return true}
+    if(r.p.length-k<2&&!r.viva&&!r.flor)continue;
+    const some=new Set(),leva=o=>{for(const f of p.ramos)if(f.pai===o&&!some.has(f)){some.add(f);leva(f)}};
+    for(const f of p.ramos)if(f.pai===r&&f.no>=k){some.add(f);leva(f)}
+    const solto=r.p.splice(k);for(const f of some)solto.push(...f.p);
+    for(const[a,b]of solto)for(let v=-4;v<=4;v++)for(let u=-4;u<=4;u++){const i=(Math.round(b)+v)*W+Math.round(a)+u;if(i>=0&&i<N&&mat[i]===CAULE&&Math.hypot(u,v)<4)poe(i,VAZIO)}
+    for(let q=0;q<solto.length;q+=3)if(caidas.length<60)caidas.push({x:solto[q][0],y:solto[q][1],t:0,s:R()*6,c:ri(3)});
+    p.ramos=p.ramos.filter(o=>!some.has(o));p.folhas=p.folhas.filter(f=>!some.has(f.r)&&!(f.r===r&&f.k>=k-1));
+    for(const o of p.ramos)for(let q=0;q<o.p.length;q++)engrossa(p,o,q);
+    r.viva=false;r.flor=null;r.luz=-1;const[bx,by]=r.p[r.p.length-1];
+    for(const s of[-1,1]){const o=ramo(bx,by,-1.57+s*.8,r,r.p.length-1);o.lado=s;p.ramos.push(o)}
+    return true;
+  }
+  return false;
+}
+/* seiva: grossa, escorre devagar e endurece encostada em alguma coisa */
+function escorre(i,x,y){
+  if(R()<.55)return;
+  const viz=[i+W<N?i+W:-1,x>0?i-1:-1,x<W-1?i+1:-1,i-W];let toca=y===H-1;
+  for(const j of viz){if(j<0)continue;const m=mat[j];if(m===FIO){mat[j]=ENCAPADO;sujo=true}if(!gas(m)&&m!==AGUA&&m!==SEIVA&&m!==CAULE)toca=true}
+  const firme=j=>j>=0&&(mat[j]===PAREDE||mat[j]===BORRACHA||mat[j]===ENCAPADO),gruda=firme(viz[1])||firme(viz[2]);   // gruda na borda do furo e vai fechando
+  dat[i]=Math.max(0,dat[i]-(gruda?6:toca?3:viz[0]>=0&&!gas(mat[viz[0]])&&mat[viz[0]]!==AGUA?1:0));if(!dat[i]){poe(i,BORRACHA,ri(256));return}
+  if(gruda&&R()<.85)return;
+  if(y===H-1)return;
+  const passa=j=>gas(mat[j])||mat[j]===AGUA;
+  if(passa(i+W)){troca(i,i+W);return}
+  const s=R()<.5?1:-1;
+  for(const a of[s,-s])for(let k=1;k<=3;k++){   // procura um degrau por perto: assim ela se espalha quase plana
+    const X=x+a*k;if(X<0||X>=W||!passa(i+a*k))break;if(passa(i+W+a*k)){troca(i,i+W+a*k);return}}
+}
+/* desenho do que não é célula */
+const PETALAS=[[255,122,168],[255,196,92],[198,136,255]],VERDES=[[66,164,78],[92,186,84],[48,142,82]];
+function pintaPlantas(){
+  const bota=(x,y,c,a=1,forte=false)=>{x=Math.round(x);y=Math.round(y);if(x<0||x>=W||y<0||y>=H)return;const i=y*W+x,m=mat[i];if(!gas(m)&&m!==AGUA&&!(forte&&m===CAULE))return;const l=(y>>2)*LW+(x>>2),e=Math.min(1.25,.62+Lr[l]*.9);mescla(i,c[0]*e,c[1]*e,c[2]*e,a)};
+  const folha=(x,y,d,L,c)=>{              // gota comprida, com nervura clara
+    const u=Math.cos(d),v=Math.sin(d);for(let k=0;k<=L;k+=.6){if(k>1&&!passaP(x+u*k,y+v*k)&&mat[(y+v*k|0)*W+(x+u*k|0)]!==CAULE)break;const w=Math.sin(Math.PI*Math.min(1,(k+.7)/(L+1)))*L*.34;for(let s=-w;s<=w;s+=.6)bota(x+u*k-v*s,y+v*k+u*s,Math.abs(s)<.35?[156,216,108]:s*u<0?c:[c[0]*.78,c[1]*.8,c[2]*.85])}
+  };
+  for(const p of plantas)for(const f of p.folhas){
+    const n=Math.min(f.k,f.r.p.length-1),q=f.r.p[n],w=f.r.p[Math.max(0,n-3)],g=grossura(p,f.r,f.k),t=f.t*(f.g?1:Math.min(1,Math.max(0,7-g)));if(t<=0)continue;
+    const v=Math.sin(tk*.03+f.k*.7)*.1*CLAROS,sobe=Math.atan2(q[1]-w[1],q[0]-w[0]);let d=sobe+f.l*(f.g?.85:1.1)+v,x=q[0]+Math.cos(sobe+f.l*1.57)*g*.4,y=q[1]+Math.sin(sobe+f.l*1.57)*g*.4;
+    const h=f.h*t,c=VERDES[f.c];
+    for(let k=1;k<=h;k++){                // o galho sobe um pouco enquanto se afasta, com folhas dos dois lados
+      if(f.g)d+=(Math.atan2(Math.sin(-1.57-d),Math.cos(-1.57-d)))*.035;x+=Math.cos(d);y+=Math.sin(d);if(!passaP(x,y)&&k>g*.5+1)break;bota(x,y,k<h*.4&&f.g&&g>LENHO?[124,88,62]:[58,140,72]);
+      if(f.g&&k%4===2)folha(x,y,d+(k%8===2?1:-1),f.q*.75*Math.min(1,(h-k)/4+.4),VERDES[(f.c+k)%3]);
+    }
+    folha(x,y,d+(f.g?0:f.l*.3),(f.q+1.5)*t,c);
+    if(f.b>=0&&f.r.p.length>f.k+25&&t>=1){const o=PETALAS[p.cor];for(const[a,b]of[[0,-1],[1,0],[-1,0],[0,1]])bota(x+a,y+b,o);bota(x,y,[255,226,110])}   // florzinha do galho
+  }
+  for(const p of plantas)for(const r of p.ramos){
+    if(r.viva&&r.p.length>1){const[x,y]=r.p[r.p.length-1],b=Math.sin(tk*.1)*.3;for(const s of[-1,1])for(let k=0;k<3;k++)bota(x+s*(k*.7+.5),y-1-k*.8+b,[150,226,110])}   // broto de duas folhinhas
+    if(r.talho){const[x,y]=r.p[Math.min(r.talho.k,r.p.length-1)],q=grossura(p,r,r.talho.k)/2,c=r.talho.resta?[250,240,214]:[196,132,70];for(let k=-q;k<=q;k+=.5)bota(x+k*.45,y+k,c,1,true)}   // o talho fica à vista
+    if(!r.flor)continue;
+    const f=r.flor,t=f.t,R1=7.4*Math.min(1,t*1.15),c=PETALAS[f.cor],v=Math.sin(tk*.025+f.x)*.1*CLAROS;
+    for(let b=-8;b<=8;b++)for(let a=-8;a<=8;a++){const d=Math.hypot(a,b),z=Math.atan2(b,a)+v;if(d>R1)continue;
+      if(d<2.3*t+.4)bota(f.x+a,f.y+b,[255,226,110],1,true);else if(Math.cos(z*5+1.57)>-.35+(d-R1+2.2)*.5){const e=d<3.4?.78:1;bota(f.x+a,f.y+b,[c[0]*e,c[1]*e,c[2]*e],1,true)}}
+    if(t>=1&&CLAROS===1)for(let k=0;k<2;k++){   // borboletas
+      const u=tk*(.011+k*.004)+k*3+f.x,x=f.x+Math.sin(u*1.7)*15,y=f.y-3+Math.sin(u*2.3+1)*9,ab=Math.abs(Math.sin(tk*.22+k)),c=k?[255,214,120]:[150,214,255];
+      bota(x,y,[60,40,60]);bota(x,y+1,[60,40,60]);for(const s of[-1,1])for(let q=1;q<=1+ab*2;q++){bota(x+s*q,y-(q>1?1:0),c);bota(x+s*q,y+1,c)}}
+  }
+  for(const s of sementes)for(const[a,b,c]of[[0,-1,0],[-1,0,1],[0,0,1],[1,0,1],[-1,-1,1],[0,-2,2],[1,-1,1]])bota(s.x+a,s.y+b,[[176,112,64],[140,84,50],[190,214,110]][c]);
+  for(const f of caidas){bota(f.x,f.y,VERDES[f.c]);bota(f.x+1,f.y+(f.t>>4&1?0:1),VERDES[f.c])}
+}
+
 /* ───────── um passo da simulação ───────── */
 /* O grão que entra na água toma o lugar dela, e a água deslocada vai para o ponto mais baixo da superfície em volta.
    Trocar os dois de lugar, um grão por vez, erguia uma coluna de água bem embaixo do jorro. */
@@ -304,7 +479,7 @@ function cai(i,x,y,m){                    // queda livre com aceleração
   vel[i]=0;return false;
 }
 function passo(){                        // limo: no capítulo da Água, a rocha molhada cria musgo, e a água corre mais solta
-  tk++;const limo=J!==null&&J.def.cap.id==='agua';const t8=tk&255;
+  tk++;const limo=J!==null&&(J.def.cap.id==='agua'||J.def.cap.id==='planta');const t8=tk&255;
   for(let y=H-1;y>=0;y--){
     const ltr=(tk+y)&1;
     for(let q=0;q<W;q++){
@@ -396,8 +571,10 @@ function passo(){                        // limo: no capítulo da Água, a rocha
         if(dat[i]>FRIO&&R()<.5){const j=vizinho(i,x);if(j>=0&&mat[j]===AGUA)gela(j,dat[i]-FRIO)}
       }else if(m===QUENTE){
         if(R()<.5){const j=vizinho(i,x);if(j>=0){if(mat[j]===AGUA)poe(j,VAPOR,190+ri(60));else if(mat[j]===GELO)poe(j,AGUA,ri(2))}}
-      }else if(m===NASCENTE){
-        const g=dat[i],c=tk%620;
+      }else if(m===SEIVA)escorre(i,x,y);
+      else if(m===NASCENTE){
+        const g=dat[i],c=tk%620;if(g===5)continue;   // 5 é a fonte embaixo da jardineira: só a raiz alcança
+       
         const p=g===1?(c>130&&c<215?.8:0):g===2?.022:g===3?.34:g===4?.07:.1;
         if(R()<p&&nAgua<N*.16&&i+W<N&&gas(mat[i+W]))poe(i+W,AGUA,ri(2));
       }
@@ -405,6 +582,7 @@ function passo(){                        // limo: no capítulo da Água, a rocha
   }
   passoP();
   ceu();
+  if(J&&(plantas.length||sementes.length||caidas.length))cuida();
   if(sujo||tk%3===0)circuito();
   for(const c of comps)if(c){if(c.k===MOTOR)gira(c);else if(c.k===FRIA)esfria(c)}
   if(J)regras();
@@ -540,7 +718,7 @@ function circuito(){
       if(Math.abs(L[4])<.2)continue;
       const l=L[2],k=ri(l.length/2)*2,w=l[k],x=w%W,y=w/W|0;
       pontos.push([l[k+1],-L[4]]);
-      for(let q=0;q<3;q++){const z=l[ri(l.length/2)*2];if(R()<I*.17&&mat[z]===AGUA)poe(z,VAPOR,190+ri(60))}
+      for(let q=0;q<3;q++){const z=l[ri(l.length/2)*2];if(R()<I*.17&&mat[z]===AGUA&&!(J&&J.def.morna))poe(z,VAPOR,190+ri(60))}
       if(R()<I*.11)fagulhas(x,y,2+ri(4),1.15);
     }
     const u=p.lig.reduce((a,b)=>b[4]>a[4]?b:a),d=p.lig.reduce((a,b)=>b[4]<a[4]?b:a);
@@ -639,7 +817,7 @@ function espalha(dir){                    // difusão com paredes que fazem somb
 }
 
 /* ───────── cores ───────── */
-const LUT=new Uint8Array(25*256*3);
+const LUT=new Uint8Array(27*256*3);
 const mist=(a,b,t)=>a.map((v,k)=>v+(b[k]-v)*t);
 const rampa=(cs,t)=>{t=Math.max(0,Math.min(.9999,t))*(cs.length-1);return mist(cs[t|0],cs[(t|0)+1],t%1)};
 {
@@ -649,13 +827,14 @@ const rampa=(cs,t)=>{t=Math.max(0,Math.min(.9999,t))*(cs.length-1);return mist(c
   def(AREIA,d=>rampa([[255,205,104],[252,158,84],[240,104,96],[206,84,138],[142,92,186],[232,128,110],[255,205,104]],d/256));
   def(AGUA,()=>[52,148,214]);def(RAIZ,g([112,72,56],24));def(CINZA,g([120,112,122],40));
   def(VIDRO,()=>[150,214,214]);def(PALHA,g([224,184,104],70));
-  def(LENHA,d=>d>=128?[104,74,66]:g([150,92,62],50)(d));
+  def(LENHA,d=>d>=128?[104,74,66]:d<32?g([112,62,42],16)(d):d<64?g([206,146,92],20)(d):g([164,100,62],50)(d));   // miolo e casca da tora; o resto é madeira comum
   def(FLOR,d=>[[46,140,84],[88,186,96],[88,150,255],[150,200,255],[255,232,130],[176,104,76]][d%6]);
-  def(GELO,()=>[176,224,246]);def(QUENTE,d=>d<70?[255,150+d,60]:g([112,58,58],36)(d));def(RACHA,d=>d<40?[52,40,74]:g([124,122,166],26)(d));def(TERRA,d=>d<16?[176,136,104]:g([122,84,72],26)(d));
+  def(GELO,()=>[176,224,246]);def(QUENTE,d=>d<70?[255,150+d,60]:g([112,58,58],36)(d));def(RACHA,d=>d<40?[52,40,74]:g([124,122,166],26)(d));def(TERRA,d=>d<16?[186,146,112]:d%5===0?[70,44,44]:d%7===0?[134,88,70]:g([104,66,58],24)(d));
+  def(SEIVA,d=>rampa([[64,64,84],[150,136,140],[250,240,214],[255,250,232]],d/255));def(CAULE,d=>g([74,150,74],20)(d&127));
   def(PLANTA,d=>d>=250?[255,226,110]:d>=230?[255,246,236]:d>=220?[198,136,255]:d>=210?[255,196,92]:d>=200?[255,122,168]:rampa([[36,122,72],[66,164,78],[128,204,88]],d/170));
 }
 const CORP=[0,[214,218,228],[242,190,120],[58,46,84],[240,96,74],[255,236,214],[70,58,96],[150,164,190],[255,214,150],[196,208,226],[146,146,168],[250,200,96],[96,62,60],[190,236,240],[236,250,252],[86,150,226],[128,200,248],[214,244,255]];
-const CEU=[[44,24,74],[82,34,92],[138,56,98]],CEU_AGUA=[[28,32,92],[30,62,116],[44,100,130]];
+const CEU=[[44,24,74],[82,34,92],[138,56,98]],CEU_AGUA=[[28,32,92],[30,62,116],[44,100,130]],CEU_PLANTA=[[30,30,70],[34,66,84],[78,112,92]];
 let ceuR,ceuG,ceuB;
 function alocaCeu(){const CEU_=J&&J.def.cap.ceu||CEU;ceuR=new Float32Array(H);ceuG=new Float32Array(H);ceuB=new Float32Array(H);for(let y=0;y<H;y++){const c=rampa(CEU_,y/H);ceuR[y]=c[0];ceuG[y]=c[1];ceuB[y]=c[2]}}
 
@@ -682,7 +861,7 @@ function pinta(){
     else if(m===VAPOR)Vn[l]++;
     else if(m===GELO){T[l]-=.003;Er[l]+=.0006;Eg[l]+=.0012;Eb[l]+=.0018}
     else if(m===QUENTE){T[l]-=.02;if(dat[i]<70){Er[l]+=.05;Eg[l]+=.017;Eb[l]+=.004}}
-    else if(m===PLANTA)T[l]-=.004;
+    else if(m===PLANTA||m===CAULE||m===SEIVA)T[l]-=.004;
     else if(m!==FUMACA&&m!==VAPOR&&m!==FIO&&!(m===COMP&&(dat[i]>6&&dat[i]<10||dat[i]>12)))T[l]-=.026;
   }}
   for(let k=0;k<np;k++)if(pm[k]===FAGULHA)emite(px[k],py[k],.07,.05,.03);
@@ -691,7 +870,7 @@ function pinta(){
   espalha(1);espalha(0);
   nevoa();
   // 2. células
-  const A=.66,teto=J?H-200:0;let i=0;
+  const A=.66,teto=J?H-200:0,bebendo=plantas.some(p=>p.sobe);let i=0;
   for(let y=0;y<H;y++){
     const fy=(y+.5)/C-.5,y0=Math.max(0,Math.floor(fy)),y1=Math.min(LH-1,y0+1),ty=Math.max(0,fy-y0),a0=y0*LW,a1=y1*LW;
     for(let lx=0;lx<LW;lx++){             // interpola a luz na vertical uma vez por linha
@@ -739,6 +918,14 @@ function pinta(){
             if(u>2){const k=Math.min(1,u/14);r+=(74-r)*k;g+=(150+(x*7%5)*9-g)*k;b+=(92-b)*k;
               if(u>12&&up===VAZIO){const n=(x*31+7)%13;if(n<8)cor(i-W,70+n*9,150+n*9,86);if(n<3&&u>20&&y>2&&mat[i-2*W]===VAZIO)cor(i-2*W,n?120:255,n?200:190+n,n?96:150)}}
             if(up!==m){r+=34;g+=30;b+=34}else if(y<H-1&&mat[i+W]!==m){r*=.72;g*=.72;b*=.76}}
+          else if(m===CAULE){               // tronco: veios ao longo do caule, luz em cima e sombra embaixo. Terra é que é granulada
+            const id=vel[i]>>4,la=(vel[i]&15)-8,k=d&127,e=x>0?mat[i-1]:0,f=x<W-1?mat[i+1]:0,b2=y<H-1?mat[i+W]:0;
+            if(id){
+              const c=Math.min(1,id/11),veio=((la+Math.round(.9*Math.sin(k*.21))+32)%3===0)&&(k+la*7+64)%15<11,no=(k*5+la*9+512)%67<2;   // o verde vai virando casca clara aos poucos
+              r+=(172-r)*c;g+=(140-g)*c;b+=(104-b)*c;if(veio||no){const z=.86-.34*c;r*=z;g*=z;b*=z}
+            }
+            if(up!==CAULE||e!==CAULE&&f===CAULE&&la!==0){r=r*1.12+20;g=g*1.12+20;b=b*1.1+14}else if(b2!==CAULE||f!==CAULE){r*=.5;g*=.5;b*=.55}
+            if(bebendo&&((d&127)-tk*.5%32+64)%32<4){const z=id?.55:.35;r+=(id?250-r:176-r)*z;g+=(id?240-g:244-g)*z;b+=(id?214-b:120-b)*z}}   // a seiva que sobe: clara no tronco, da cor da que pinga
           else if(m===AREIA&&gas(up)){r+=16;g+=14;b+=12}
           else if(m===GELO){               // facetas em diagonal, com brilho na borda de cima
             const v=((x+y*2)%13<2?.95:(x*2-y+99)%17<2?.55:.72)+(up!==GELO?.2:0),q=(x*7+y*11+(tk>>3))%97===0?60:0;
@@ -766,6 +953,7 @@ function pinta(){
     }
   }
   if(CLAROS===1){balanca();pintaOndas()}else{sN.fill(0);toques.length=0}
+  if(J&&(plantas.length||sementes.length||caidas.length))pintaPlantas();
   pintaNevoa();for(const n of nuvens)pintaNuvem(n);
   // 3. por cima: pás, partículas, raios e a peça na ponta do dedo
   for(const c of comps)if(c&&c.k===MOTOR)pas(c.x+10,c.y+5,c.ang,Math.abs(c.on));
@@ -874,8 +1062,8 @@ const FERR=[
   {n:'Borracha',m:BORRACHA,d:'Em cima do fio, encapa. Fora dele, vira bloco'},
   {n:'Apagar',m:VAZIO,d:'Apaga o que o dedo tocar'},
   {n:'Lupa',p:LUPA,d:'Arraste e solte dentro do raio de sol'},
-  {n:'Cavar',m:VAZIO,terra:1},{n:'Pedra fria',p:FRIA}];
-const F_AREIA=0,F_AGUA=1,F_PLANTA=2,F_FOGO=3,F_PEDRA=4,F_FIO=7,F_MOTOR=9,F_LUPA=12,F_CAVAR=13,F_FRIA=14;
+  {n:'Cavar',m:VAZIO,terra:1},{n:'Pedra fria',p:FRIA},{n:'Semente',semente:1},{n:'Cortar',corta:1}];
+const F_AREIA=0,F_AGUA=1,F_PLANTA=2,F_FOGO=3,F_PEDRA=4,F_FIO=7,F_MOTOR=9,F_LUPA=12,F_CAVAR=13,F_FRIA=14,F_SEMENTE=15,F_CORTAR=16;
 let ferr=0,tom=0;
 function ponto(cx,cy,m){
   const rr=m===FIO?1.2:m===VAZIO?(J?3.4:6.5):m===PAREDE||m===BORRACHA?2.6:m===PLANTA?1.4:m===NASCENTE?1:4.6;
@@ -958,6 +1146,11 @@ function linha(p,X,Yy,m){                 // junta os pontos sem degraus dobrado
   p.pend=[x,y];
 }
 function traco(p,fim){
+  if(FERR[ferr].corta){                   // cada passada do dedo corta uma vez
+    if(p.feito||J.cota[ferr]<=0)return;const x=p.x,y=p.y;if(Math.hypot(x-p.ux,y-p.uy)<1.5)return;
+    if(!naZona(Math.round(x),Math.round(y)))J.fora=16;
+    for(const q of plantas)if(corta(q,p.ux,p.uy,x,y)){p.feito=true;J.cota[ferr]--;break}
+    p.rx=p.ux;p.ry=p.uy;p.ux=x;p.uy=y;return}
   const m=FERR[ferr].m,corda=CORDA[m];
   if(corda!==undefined){
     if(p.bx===undefined){p.bx=p.ux;p.by=p.uy;p.ini=nPasso+1;const t=m===FIO&&ima(p.bx,p.by,nPasso);if(t)[p.bx,p.by]=t;if(m===FIO||m===PLANTA)linha(p,p.bx,p.by,m);else ponto(Math.round(p.bx),Math.round(p.by),m)}
@@ -992,6 +1185,9 @@ function aperta(id,x,y){
   const f=FERR[ferr],p={x,y,ux:x,uy:y};
   if(J&&(J.fim||ferr<0))return;
   if(J)J.tocou=true;
+  if(f.semente){
+    const X=Math.round(x),Z=Math.round(y);if(J.cota[ferr]<=0)return;
+    if(!naZona(X,Z)||!passaP(X,Z)){J.fora=16;return}J.cota[ferr]--;sementes.push({x:X,y:Z,vx:0,vy:0,t:0,n:0});return}
   if(f.p!==undefined){
     const i=Math.floor(y)*W+Math.floor(x);let o=i>=0&&i<N?own[i]:0;
     if(J&&!o)o=1+comps.findIndex(c=>c&&!c.fixo&&x>c.x-5&&x<c.x+30&&y>c.y-6&&y<c.y+26);
@@ -1014,7 +1210,7 @@ function larga(id){const p=dedos.get(id);if(!p)return;dedos.delete(id);if(p.peca
 function bate(t,x,y){const q=PECAS[t];for(let b=0;b<q.h;b++)for(let a=0;a<q.w;a++)if(q.f(a,b)){const m=mat[(y+b)*W+x+a];if(m===COMP||m===PAREDE||m===LENHA||m===FLOR||m===PALHA||m===RACHA||m===TERRA||m===QUENTE)return true}return false}
 
 /* ───────── cena de abertura ───────── */
-function limpa(){mat.fill(0);dat.fill(0);vel.fill(0);own.fill(0);zap.fill(0);flow.fill(0);Lr.fill(0);Lg.fill(0);Lb.fill(0);comps=[];nuvens=[];np=0;raios=[];Va.fill(0);sujo=true;tk=tremor=0;semOndas()}
+function limpa(){mat.fill(0);dat.fill(0);vel.fill(0);own.fill(0);zap.fill(0);flow.fill(0);Lr.fill(0);Lg.fill(0);Lb.fill(0);comps=[];nuvens=[];plantas=[];sementes=[];caidas=[];np=0;raios=[];Va.fill(0);sujo=true;tk=tremor=0;semOndas()}
 const Y=h=>H-1-h,set=(x,h,m,d)=>{const y=Y(h);if(x>=0&&x<W&&y>=0&&y<H)poe(y*W+x,m,d===undefined?ri(256):d)};
 const ret=(x0,h0,x1,h1,m,d)=>{for(let h=h0;h<=h1;h++)for(let x=x0;x<=x1;x++)set(x,h,m,d)};
 const lin=(pts,m,e=1,d)=>{for(let k=1;k<pts.length;k++){const[a,b]=pts[k-1],[c,f]=pts[k],n=Math.max(Math.abs(c-a),Math.abs(f-b))||1;for(let q=0;q<=n;q++){const x=Math.round(a+(c-a)*q/n),h=Math.round(b+(f-b)*q/n);for(let v=0;v<=e;v++)for(let u=0;u<=e;u++)set(x+u,h+v,m,d)}}};
@@ -1059,14 +1255,14 @@ function cena(){
 /* ───────── fases: o que todas usam ───────── */
 let J=null;                               // fase em andamento; null no menu e na caixa livre
 const FOCO=46,solY=new Int16Array(W);
-const naZona=(x,y)=>{const h=H-1-y,d=J.def,f=z=>z&&x>=z[0]&&x<=z[2]&&h>=z[1]&&h<=z[3];return f(d.zona)||f(d.zona2)||false};
+const naZona=(x,y)=>{if(!J)return true;const h=H-1-y,d=J.def,f=z=>z&&x>=z[0]&&x<=z[2]&&h>=z[1]&&h<=z[3];return f(d.zona)||f(d.zona2)||false};
 const conta=(m,x0=0,h0=0,x1=W-1,h1=H-1)=>{let n=0;for(let h=h0;h<=h1;h++){const l=Y(h)*W;for(let x=x0;x<=x1;x++)if(mat[l+x]===m)n++}return n};
 const ardendo=()=>{let n=0;for(let i=0;i<N;i++)if(mat[i]===FOGO||mat[i]===BRASA)n++;return n};
 
-function caverna(sol){                    // moldura de pedra; acima de 200 a rocha fecha a tela, menos no poço de sol
+function caverna(sol,sois=sol?[sol]:[]){                    // moldura de pedra; acima de 200 a rocha fecha a tela, menos no poço de sol
   for(let x=0;x<W;x++){
     ret(x,0,x,4+Math.round(1.3*Math.sin(x*.13)+Math.sin(x*.31)),PAREDE);
-    if(!sol||x<sol[0]||x>sol[1])ret(x,195-Math.round(1.6*Math.sin(x*.09+2)+Math.sin(x*.23)),x,H-1,PAREDE);
+    if(!sois.some(s=>x>=s[0]&&x<=s[1]))ret(x,195-Math.round(1.6*Math.sin(x*.09+2)+Math.sin(x*.23)),x,H-1,PAREDE);
   }
   for(let h=0;h<H;h++){const a=2+Math.round(.8*Math.sin(h*.15)+.7*Math.sin(h*.37));ret(0,h,a,h,PAREDE);ret(W-1-a,h,W-1,h,PAREDE)}
 }
@@ -1074,7 +1270,7 @@ function lousa(x0,h0,x1,h1){for(let x=x0;x<=x1;x++)ret(x,h0+Math.round(Math.max(
 function corda(p){lin(p,PALHA,1)}
 function tufo(x0,h0,x1,h1){for(let h=h0;h<=h1;h++)for(let x=x0;x<=x1;x++)if(h<h1-1||R()<.55)set(x,h,PALHA)}
 function fogueira(x,h){
-  for(let t=-10;t<=10;t++)for(let e=0;e<3;e++){const a=Math.round((t+10)*.28);set(x+t,h+a+e,LENHA,ri(110));set(x-t,h+a+e,LENHA,ri(110))}
+  for(let t=-10;t<=10;t++)for(let e=0;e<3;e++){const a=Math.round((t+10)*.28);const d=[0,32,32][e];set(x+t,h+a+e,LENHA,d+ri(32));set(x-t,h+a+e,LENHA,d+ri(32))}
   J.fog=[x,h+7];
 }
 function tocha(x,h){ret(x-1,h,x+1,h+9,LENHA,140);ret(x-2,h+8,x+2,h+10,LENHA,160);J.tochas.push([x,h+11])}
@@ -1173,6 +1369,81 @@ const AGUA_FASES=[
   lin([[3,140],[100,172],[134,186],[172,172]],PAREDE,4)},
  ganha:bebida}
 ];
+/* ── capítulo Planta: semente, luz, caule, poda, flor que semeia e seiva ── */
+const canteiro=(x0,x1,h)=>{ret(x0,h-6,x1,h,TERRA);for(let q=h-6;q<=h;q++)for(let x=x0;x<=x1;x++)set(x,q,TERRA,(x*13+q*7+(x*q>>3))%89<4?ri(16):16+ri(240));ret(x0-3,h-6,x0-1,h+2,PAREDE);ret(x1+1,h-6,x1+3,h+2,PAREDE);ret(x0-3,h-9,x1+3,h-7,PAREDE)};   // terra numa jardineira de pedra
+const fonte=(x0,x1,h)=>{for(let x=x0;x<=x1;x++)set(x,h-7,NASCENTE,5)};         // água que sobe por baixo da terra
+const muda=(x,h,agua=0)=>{const p=planta(x,Y(h+1));p.agua=agua;return p};
+const florNo=(a,b)=>abertas().some(r=>r.flor.x>=a-3&&r.flor.x<=b+3);
+const PLANTA_FASES=[
+{nome:'Semente',cristais:[[3,150,1,0],[172,60,-1,1],[172,130,-1,0]],alvo:'Faça uma flor abrir no sol',dica:'Semente quer terra molhada. E o broto precisa enxergar o sol.',
+ licao:'A planta bebe, cresce e vira para a luz.',aviso:'Toque em cima da terra para soltar a semente',sois:[[116,142]],ralo:[3,172],
+ zona:[12,30,148,112],cota:{[F_SEMENTE]:1},
+ monta(){caverna(null,this.sois);poco(5,11);poco(52,64);poco(90,110);
+  canteiro(16,36,28);ret(40,5,43,82,PAREDE);ret(3,80,43,86,PAREDE);mina(26,26,79,3);
+  canteiro(66,88,46);ret(70,5,84,36,PAREDE);mina(77,77,150,3);ret(70,151,84,156,PAREDE);
+  canteiro(118,140,30);ret(122,5,136,20,PAREDE)},
+ ganha:()=>florNo(116,142)},
+
+{nome:'Janela',cristais:[[3,40,1,0],[172,40,-1,1],[88,6,1,0]],alvo:'Faça a flor abrir na janela da direita',dica:'O broto vai para a luz mais perto. E se ela ficar escondida?',
+ licao:'Sombra também guia a planta.',espera:true,aviso:'A planta só começa a crescer quando você tocar',sois:[[26,50],[132,158]],
+ zona:[14,70,84,176],cota:{[F_PEDRA]:210},
+ monta(){caverna(null,this.sois);
+  canteiro(76,98,30);ret(82,5,92,20,PAREDE);fonte(76,98,30);muda(86,30);J.janela=[132,158]},
+ ganha:()=>florNo(132,158),perde:()=>florNo(26,50)&&'A flor abriu na outra janela'},
+
+{nome:'Boia',cristais:[[3,120,1,1],[172,50,-1,0],[172,150,-1,1]],alvo:'Tire a semente do poço e faça a flor abrir',dica:'Semente boia. Mas o poço transborda pelo lado mais baixo.',
+ licao:'A semente viaja com a água até achar terra.',sois:[[122,148]],ralo:[3,172],
+ zona:[8,44,64,120],cota:{[F_AGUA]:1300,[F_PEDRA]:110},
+ monta(){caverna(null,this.sois);poco(5,16);poco(60,70);poco(100,114);
+  ret(20,5,24,52,PAREDE);ret(52,5,56,62,PAREDE);ret(25,5,51,34,PAREDE);lin([[56,60],[70,52]],PAREDE,2);
+  canteiro(72,94,46);ret(76,5,90,36,PAREDE);sementes.push({x:38,y:Y(36),vx:0,vy:0,t:0,n:0})},
+ ganha:()=>florNo(122,148)},
+
+{nome:'Tronco',cristais:[[172,150,-1,1],[172,90,-1,0],[70,6,1,0]],alvo:'Leve a água até a flor sedenta',dica:'O caule é firme, e a água escorre por cima dele. De onde ele teria que vir?',
+ licao:'Tronco também é caminho.',sois:[[14,36]],ralo:[3,172],sede:40,
+ zona:[10,32,132,110],cota:{[F_SEMENTE]:1,[F_AGUA]:420},
+ monta(){caverna(null,this.sois);poco(44,62);poco(84,100);
+  canteiro(14,34,30);ret(18,5,30,20,PAREDE);mina(50,51,150,3);ret(44,151,57,156,PAREDE);
+  canteiro(106,126,34);ret(110,5,122,24,PAREDE);ret(127,35,129,36,VAZIO,0);lin([[130,32],[142,24]],PAREDE,2);lousa(140,12,172,19);flor(154,20)},
+ ganha:bebida},
+
+{nome:'Poda',cristais:[[88,6,1,1],[3,60,1,0],[172,60,-1,0]],alvo:'Abra uma flor em cada janela',dica:'Uma ponta só faz uma flor só. O que nasce no lugar de uma ponta cortada?',
+ licao:'Onde se corta uma ponta, nascem duas.',sois:[[18,42],[136,160]],
+ zona:[30,44,146,150],cota:{[F_CORTAR]:1},
+ monta(){caverna(null,this.sois);
+  canteiro(76,98,30);ret(82,5,92,20,PAREDE);fonte(76,98,30);muda(86,30);J.janela=[18,42];J.janela2=[136,160]},
+ ganha:()=>florNo(18,42)&&florNo(136,160)},
+
+{nome:'Viagem',cristais:[[3,150,1,1],[172,30,-1,0],[88,6,1,0]],alvo:'Faça uma flor abrir na janela da direita',dica:'Flor bem regada solta semente. Prepare o caminho dela.',
+ licao:'Toda flor guarda a próxima planta.',sois:[[52,74],[146,168]],
+ zona:[44,30,122,74],cota:{[F_PEDRA]:260},
+ monta(){caverna(null,this.sois);
+  canteiro(10,30,40);ret(14,5,26,30,PAREDE);fonte(10,30,40);muda(22,40);ret(98,46,102,194,PAREDE);
+  canteiro(108,130,24);ret(112,5,126,14,PAREDE);fonte(108,130,24);J.janela=[146,168]},
+ ganha:()=>florNo(146,168)},
+
+{nome:'Vazamento',cristais:[[3,30,1,0],[172,150,-1,1],[172,40,-1,0]],alvo:'Encha o tanque até a linha',dica:'O tanque vaza. O que sai de um tronco quando ele é cortado?',
+ licao:'A seiva escorre, endurece e vira borracha.',sois:[[140,164]],ralo:[3,172],
+ zona:[40,76,130,140],cota:{[F_CORTAR]:2},
+ monta(){caverna(null,this.sois);poco(84,104);
+  canteiro(10,30,78);ret(3,60,33,69,PAREDE);fonte(10,30,78);
+  ret(48,24,51,64,PAREDE);ret(134,24,137,64,PAREDE);lousa(48,18,137,24);ret(91,16,93,26,VAZIO,0);
+  ret(52,61,60,64,PAREDE);mina(56,58,60,3);J.tanque=[52,25,133,42];J.cheio=1100;
+  sol();const p=muda(20,78,900);for(let k=0;k<1800;k++){tk++;cuida()}p.agua=60},
+ ganha:()=>conta(AGUA,...J.tanque)+conta(BORRACHA,...J.tanque)>J.cheio},
+
+{nome:'Estufa',cristais:[[3,30,1,0],[88,6,1,1],[172,130,-1,0]],alvo:'Faça uma flor abrir na luz da lâmpada',dica:'A água rouba a corrente do fio pelado. O que poderia cobrir o fio lá no fundo?',
+ licao:'Semente, água, luz e seiva: a planta faz o resto.',sois:[[74,96]],morna:true,
+ zona:[8,34,152,128],cota:{[F_SEMENTE]:2,[F_CORTAR]:2},
+ monta(){caverna(null,this.sois);
+  canteiro(8,28,84);ret(3,66,31,75,PAREDE);fonte(8,28,84);
+  ret(33,14,36,46,PAREDE);ret(59,14,62,46,PAREDE);ret(33,12,62,18,PAREDE);enche(37,19,58,42);
+  ret(118,14,121,96,PAREDE);ret(122,90,172,96,PAREDE);canteiro(126,144,24);ret(130,5,140,14,PAREDE);fonte(126,144,24);
+  lousa(82,16,110,24);carimba(PILHA,84,Y(33)).fixo=1;lousa(147,42,172,48);carimba(LAMPADA,151,Y(70)).fixo=1;
+  lin([[82,28],[70,28],[70,19],[38,19],[38,8],[148,8],[148,50],[150,50]],FIO,1);
+  lin([[109,28],[113,28],[113,100],[173,100]],FIO,1);lin([[172,100],[172,50]],FIO,1);lin([[113,52],[55,52],[55,32]],FIO,1)},
+ ganha:()=>abertas().some(r=>r.luz>99)}
+];
 const FOGO_FASES=[
 {nome:'Pavio',cristais:[[3,150,1,0],[172,60,-1,1],[172,172,-1,0]],alvo:'Leve o fogo da tocha até a fogueira',dica:'O pavio não é inteiro. Dá para começar pelo fim e deixar a tocha para depois.',
  licao:'Planta e palha levam o fogo aonde você quiser.',
@@ -1264,7 +1535,7 @@ const FOGO_FASES=[
    O recorde é guardado pelo id do capítulo e pelo nome da fase, então mudar a ordem não mexe nele. Mudar id ou nome, sim. */
 const CAPITULOS=[
   {id:'agua',nome:'Água',fases:AGUA_FASES,ceu:CEU_AGUA},
-  {id:'planta',nome:'Planta',fases:[]},
+  {id:'planta',nome:'Planta',fases:PLANTA_FASES,ceu:CEU_PLANTA},
   {id:'fogo',nome:'Fogo',fases:FOGO_FASES},
   {id:'eletricidade',nome:'Eletricidade',fases:[]}
 ];
@@ -1273,12 +1544,13 @@ const acha=(cap,n)=>CAPITULOS.find(c=>c.id===cap)?.fases[n-1];
 
 function monta(def){
   J=null;limpa();
-  J={def,cota:{...def.cota},acesa:false,vico:0,bebeu:0,fim:'',t:0,tocou:false,ok:0,tochas:[],cristais:[],parado:0,avanco:0,cheio:330,fora:0,motivo:''};
+  J={def,cota:{...def.cota},acesa:false,vico:0,bebeu:0,fim:'',t:0,tocou:false,ok:0,tochas:[],cristais:[],sois:def.sois||[],parado:0,avanco:0,cheio:330,fora:0,motivo:''};
   dedos.clear();def.monta();sujo=true;
   J.cristais=def.cristais;
   const f=Object.keys(def.cota);ferr=+f[0];
 }
 function sol(){
+  for(const[a,b]of J.sois)for(let x=a;x<=b;x++){let y=0;while(y<H&&deixaLuz(mat[y*W+x]))y++;solY[x]=y}
   if(!J.def.sol)return;
   for(let x=J.def.sol[0];x<=J.def.sol[1];x++){
     let y=0;for(;y<H;y++){const m=mat[y*W+x];if(!gas(m)&&m!==VIDRO&&m!==AGUA&&m!==CINZA)break}
@@ -1314,16 +1586,16 @@ function regras(){                        // chamada no fim de cada passo
   }
   if(d.ralo)for(let x=d.ralo[0];x<=d.ralo[1];x++)for(let h=0;h<2;h++){const i=Y(h)*W+x;if(mat[i]===AGUA)poe(i,VAZIO)}
   if(J.fora)J.fora--;
-  if(J.fim){J.depois++;if(J.fim==='ganhou'&&J.depois<70&&J.depois%5===1){const[x,h]=J.fog||(J.flor?[(J.flor[0]+J.flor[2])/2|0,J.flor[3]]:[(J.tanque[0]+J.tanque[2])/2|0,J.tanque[3]]);fagulhas(x-12+ri(25),Y(h+4),5,1.3)}return}
+  if(J.fim){J.depois++;if(J.fim==='ganhou'&&J.depois<70&&J.depois%5===1){const l=abertas(),[x,h]=J.fog||(l.length?(f=>[f.x|0,H-5-f.y|0])(l[ri(l.length)].flor):J.flor?[(J.flor[0]+J.flor[2])/2|0,J.flor[3]]:[(J.tanque[0]+J.tanque[2])/2|0,J.tanque[3]]);fagulhas(x-12+ri(25),Y(h+4),5,1.3)}return}
   if(tk%6)return;
   const mal=d.perde&&d.perde();
   if(mal){acaba('perdeu',mal);return}
   J.ok=d.ganha()?J.ok+1:0;
   if(J.ok>=(J.fog?4:8)){acaba('ganhou');return}
   // sem material e sem nada acontecendo: avisa que é hora de recomeçar
-  if(d.cap.id==='agua'){                  // aqui a água corre sem parar: conta como parado quando nada avança
-    const a=J.bebeu+(J.tanque?conta(AGUA,...J.tanque):0)+conta(GELO)+conta(RACHA),quieto=!dedos.size&&Object.values(J.cota).every(v=>v<9);
-    if(!quieto||Math.abs(a-J.avanco)>3||nuvens.length||conta(VAPOR)){J.avanco=a;J.parado=0}
+  if(d.cap.id==='agua'||d.cap.id==='planta'){   // aqui a água corre sem parar: conta como parado quando nada avança
+    const a=J.bebeu+(J.tanque?conta(AGUA,...J.tanque):0)+conta(GELO)+conta(RACHA)+cresceu(),quieto=!dedos.size&&Object.entries(J.cota).every(([k,v])=>v<(FERR[k].semente||FERR[k].corta?1:9));
+    if(!quieto||Math.abs(a-J.avanco)>3||sementes.some(s=>s.t<900)||nuvens.length||conta(VAPOR)){J.avanco=a;J.parado=0}
     else if(++J.parado>130)acaba('perdeu','Acabou o material');
     return;
   }
@@ -1331,6 +1603,7 @@ function regras(){                        // chamada no fim de cada passo
   J.parado=vazio&&!ardendo()&&!emCurto&&np<4&&!nuvens.length&&!conta(VAPOR)?J.parado+1:0;
   if(J.parado>50)acaba('perdeu','Acabou o material');
 }
+const cresceu=()=>plantas.reduce((s,p)=>s+40+p.ramos.reduce((a,r)=>a+r.p.length+(r.flor?20*r.flor.t:0)+(r.talho?4*(150-r.talho.resta):0),0),0)+conta(BORRACHA)*4;
 function gasto(){const l=Object.keys(J.def.cota);return Math.round(100*l.reduce((s,k)=>s+1-Math.max(0,J.cota[k])/J.def.cota[k],0)/l.length)}
 function acaba(r,motivo=''){
   J.fim=r;J.motivo=motivo;J.depois=0;
@@ -1359,6 +1632,8 @@ function luzFase(){for(const[x,h,l,c]of J.cristais){const f=.17+.03*Math.sin(tk*
 function pintaFase(){
   for(const[x,h,l,c]of J.cristais)for(const[a,b,z]of CRISTAIS)mescla(Y(h+b)*W+x+a*l,(c?238:120)*(z===2?1.05:.8),(c?140:226)*(z===2?1.1:.8),(c?214:232)*(z===2?1.1:.85),.95);
   const d=J.def,t=tk>>2;
+  if(J.sois.length)sol();
+  for(const[a,b]of J.sois)for(let x=a;x<=b;x++){const v=(.8+.2*Math.sin(x*.5+tk*.01)+.1*Math.sin(x*1.6-tk*.017))*Math.min(1,(Math.min(x-a,b-x)+2)/5),y1=solY[x];for(let y=0;y<y1;y++)soma(y*W+x,54*v,46*v,18*v);if(y1<H&&x%4===0)emite(x,Math.max(0,y1-2),.05,.042,.02)}
   if(d.sol){
     sol();
     const lupas=comps.filter(l=>l&&l.k===LUPA).map(l=>[l.x,l.y]);
@@ -1376,6 +1651,7 @@ function pintaFase(){
   }
   if(J.brilho){J.brilho--;const z=J.brilho/60*150;for(const l of comps)if(l&&l.k===LUPA)for(let y=l.y;y<l.y+9;y++)for(let x=l.x;x<l.x+25;x++)soma(y*W+x,z,z,z)}
   if(J.tanque){const[x0,,x1,h1]=J.tanque,y=Y(h1),q=conta(AGUA,...J.tanque)>J.cheio;for(let x=x0;x<=x1;x++)if(x%6<3)mescla(y*W+x,q?140:255,q?255:233,q?170:214,.85)}
+  for(const j of[J.janela,J.janela2])if(j){const q=florNo(...j);for(const x of[j[0]-1,j[1]+1])for(let y=0;y<solY[Math.max(j[0],Math.min(j[1],x))];y++)if(y%6<3)mescla(y*W+x,q?140:255,q?255:233,q?170:214,.8)}
   if(J.fim)return;
   // moldura tracejada: o dedo só alcança o que está dentro dela
   const o=J.fora?.95:.5,g=J.fora?130:233,z=(x,h,k)=>{if((k+t)%8<4)mescla(Y(h)*W+x,255,g,J.fora?90:214,o)};
@@ -1392,16 +1668,18 @@ function mede(){
   tela.style.width=w+'px';tela.style.height=Math.max(r.height,menu?200*w/W:0)+'px';
   if(menu){const c=rampa(CEU,Math.max(0,1-r.height/(200*w/W)));$('topo').style.background=`linear-gradient(#2c184a 40%,rgb(${c.map(v=>v*.82|0)}))`}   // o céu do logo emenda com o da cena, cortada em cima
   if(H&&Math.abs(h-H)<6)return;
-  const velho=H&&{H,mat,dat,own,comps,N};
+  const velho=H&&{H,mat,dat,own,vel,comps,N};
   aloca(h);alocaLuz();alocaCeu();
   tela.width=W;tela.height=H;img=ctx.createImageData(W,H);buf=new Uint32Array(img.data.buffer);
   if(!velho)return;
   const o=(H-velho.H)*W;                  // mantém o desenho apoiado no chão
-  for(let i=0;i<N;i++){const j=i-o;if(j>=0&&j<velho.N){mat[i]=velho.mat[j];dat[i]=velho.dat[j];own[i]=velho.own[j]}}
+  for(let i=0;i<N;i++){const j=i-o;if(j>=0&&j<velho.N){mat[i]=velho.mat[j];dat[i]=velho.dat[j];own[i]=velho.own[j];if(mat[i]===CAULE)vel[i]=velho.vel[j]}}
   comps=velho.comps;comps.forEach((c,k)=>{if(c){c.y+=H-velho.H;if(c.y<0)retira(k)}});
+  for(const p of plantas){p.y+=H-velho.H;for(const r of p.ramos){for(const q of r.p)q[1]+=H-velho.H;if(r.flor)r.flor.y+=H-velho.H}}
+  for(const s of[...sementes,...caidas])s.y+=H-velho.H;
   for(let k=0;k<np;k++)py[k]=Math.max(0,py[k]+H-velho.H);
   for(const n of nuvens)n.y=Math.max(4,n.y+H-velho.H);
-  if(J)for(let x=0;x<W;x++)if(!J.def.sol||x<J.def.sol[0]||x>J.def.sol[1])for(let h=200;h<H;h++)set(x,h,PAREDE);
+  if(J)for(let x=0;x<W;x++)if(!(J.def.sois||(J.def.sol?[J.def.sol]:[])).some(s=>x>=s[0]&&x<=s[1]))for(let h=200;h<H;h++)set(x,h,PAREDE);
   sujo=true;raios=[];semOndas();
 }
 const pos=e=>{const r=tela.getBoundingClientRect();return[(e.clientX-r.left)/r.width*W,(e.clientY-r.top)/r.height*H]};
@@ -1428,7 +1706,11 @@ function amostra(f,c){
   const g=c.getContext('2d'),im=g.createImageData(44,30),u=new Uint32Array(im.data.buffer);
   for(let y=0;y<30;y++)for(let x=0;x<44;x++){
     let q=rampa(CEU,y/30);
-    if(f.p!==undefined){
+    if(f.semente){const a=(x-22)/1.1,b=y-16,r=Math.hypot(a,b*(b<0?.72:.95));if(r<7)q=r<6&&a<-1&&b<1?[206,144,88]:[164,102,58];if(y<8&&y>2&&Math.abs(x-22-(8-y)*.5)<1.2||Math.hypot(x-28,(y-4)*1.6)<3.6)q=[128,204,88]}
+    else if(f.corta){                       // tesoura
+      const l=(x0,y0,x1,y1)=>{const vx=x1-x0,vy=y1-y0,u=Math.max(0,Math.min(1,((x-x0)*vx+(y-y0)*vy)/(vx*vx+vy*vy)));return Math.hypot(x-x0-vx*u,y-y0-vy*u)},a=Math.hypot(x-12,y-8),b=Math.hypot(x-12,y-22);
+      if(l(16,10,35,20)<1.5||l(16,20,35,10)<1.5)q=[226,232,240];if(a<5&&a>2.4||b<5&&b>2.4)q=[240,96,74];if(Math.hypot(x-25,y-15)<1.6)q=[96,82,110]}
+    else if(f.p!==undefined){
       const p=PECAS[f.p],ox=22-(p.w>>1),oy=f.p===PILHA||f.p===LUPA?10:f.p===FRIA?9:f.p===LAMPADA?4:7,a=x-ox,v=y-oy,z=a>=0&&a<p.w&&v>=0&&v<p.h?p.f(a,v):0;
       if(f.p===LAMPADA){const r=Math.hypot(x-22,y-11);q=mist(q,[255,206,120],Math.max(0,.75-r/24))}
       if(f.p===MOTOR){const r=Math.hypot(x-22,y-12);let t=(Math.atan2(y-12,x-22)/2.0944+r*.035+3.4)%1;if(r<10&&t<.32)q=[120,226,214]}
@@ -1530,6 +1812,18 @@ const VISTAS={
     for(let c=0;c<2;c++)for(let x=0;x<w;x++){
       const s=h*(c?.66:.5)+Math.sin(x*.13+t*(c?.09:-.06)+c*2)*2.4+Math.sin(x*.05-t*.04)*2|0;
       for(let y=Math.max(0,s);y<h;y++){const q=y-s,b=Math.sin(x*.35+t*.09)+Math.sin(y*.5-t*.06);u[y*w+x]=c?(q<1?tinta32(170,226,250):tinta32(46+b*7,136+b*9-q,206+b*8-q)):q<1?tinta32(96,160,214):tinta32(34,92,158)}
+    }
+  },
+  planta(v){                              // caules que sobem, balançam e abrem flor; depois recomeçam, um de cada vez
+    const{w,h,u}=v,t=++v.t;VISTAS.nada(v);const bota=(x,y,r,g,b)=>{x=Math.round(x);y=Math.round(y);if(x>=0&&x<w&&y>=0&&y<h)u[y*w+x]=tinta32(r,g,b)};
+    for(let x=0;x<w;x++){const s=h-5+Math.sin(x*.21)*1.2|0;for(let y=s;y<h;y++){const z=(x*7+y*13)%5*6;u[y*w+x]=y===s?tinta32(150,108,88):tinta32(112+z,76+z*.7,66+z*.6)}}
+    for(let k=0;k<w/17;k++){
+      const c=((t+k*67)%520)/520,a=(h*.52+k*31%11*h*.03)*Math.min(1,c*2.2)*(c>.94?(1-c)/.06:1),x0=9+k*17+k*5%4,F=(q)=>x0+Math.sin(q*.13+k)*2.4+Math.sin(t*.05+k)*q*.05;
+      for(let q=0;q<a;q++){const g=q<a*.45?1:0,x=F(q),y=h-5-q;for(let e=-g;e<=1;e++)bota(x+e,y,e<0?96:58,e<0?180:142,e<0?92:74);
+        if(q%8===5&&q<a-3){const s=q%16>8?1:-1,l=Math.min(6,(a-q)*.4);for(let e=1;e<=l;e++)for(let d=0;d<=Math.sin(Math.PI*e/(l+1))*2.2;d++)bota(x+s*(e+g),y-e*.6+d,d?72:128,d?168:204,82)}}
+      const x=F(a),y=h-5-a,o=Math.min(1,Math.max(0,(c-.45)*8))*(c>.94?0:1)*4.4,p=PETALAS[k%3];
+      if(o>.5)for(let b=-5;b<=5;b++)for(let e=-5;e<=5;e++){const d=Math.hypot(e,b);if(d<o*.35)bota(x+e,y+b,255,226,110);else if(d<o&&Math.cos(Math.atan2(b,e)*5+1.57)>-.3)bota(x+e,y+b,...p)}
+      else for(const s of[-1,1]){bota(x+s,y-1,150,226,110);bota(x+s*2,y-2,150,226,110)}
     }
   },
   fogo(v){                                // línguas que crescem e balançam, e fagulhas que sobem
@@ -1648,7 +1942,7 @@ function quadro(t){
   if(modo==='capitulo'||!H){sobra%=15.6;return}
   if(sobra<15.6)return;                   // telas de 90/120 Hz continuam a 60 passos por segundo
   const n=Math.min(2,Math.max(1,Math.round(sobra/16.67)));sobra=Math.max(0,Math.min(10,sobra-n*16.67));
-  if(!(J&&J.def.espera&&!J.tocou))for(let k=0;k<n;k++){for(const p of dedos.values())if(p.peca===undefined&&![FIO,VAZIO].includes(FERR[ferr].m))traco(p);passo()}
+  if(!(J&&J.def.espera&&!J.tocou))for(let k=0;k<n;k++){for(const p of dedos.values())if(p.peca===undefined&&![FIO,VAZIO].includes(FERR[ferr].m)&&!FERR[ferr].corta)traco(p);passo()}
   pinta();const v=tremor&&CLAROS===1?tremor--/7:tremor=0;ctx.putImageData(img,Math.round((R()*2-1)*v),Math.round((R()*2-1)*v));if(J)mostraFase();
   if(mostra){qd++;if(t-qt>500){$('alvo').textContent=Math.round(qd*1000/(t-qt))+' quadros/s';qt=t;qd=0}}
 }
@@ -1665,7 +1959,7 @@ hot?.snapshot?.(()=>modo==='livre'?{modo,h:H,m:b64(mat),d:b64(dat),o:b64(own),c:
 if(hot?.ready)hot.ready(inicia);else inicia(hot?.data);
 
 // para brincar no console: jogo.carimba(1, 40, 40), jogo.passo()…
-window.jogo={W,get net(){return net},get nuvens(){return nuvens},vai,placar,CAPITULOS,acha,conta,get J(){return J},get H(){return H},get mat(){return mat},get dat(){return dat},get comps(){return comps},get np(){return np},logo(cv){const v=vista(cv,{id:'logo'},176,40);return{largura:v.w,altura:v.h,pontos:v.u}},get ondas(){return{agitada,altura:oH,quantas:oN,linha:oY}},empurra,get pm(){return pm},get buf(){return buf},get emCurto(){return emCurto},get tk(){return tk},get flow(){return flow},get raios(){return raios},FERR,poe,passo,pinta,limpa,cena,carimba,escolhe,mede};
+window.jogo={W,get net(){return net},get nuvens(){return nuvens},vai,placar,CAPITULOS,acha,conta,get J(){return J},get H(){return H},get mat(){return mat},get dat(){return dat},get comps(){return comps},get plantas(){return plantas},get sementes(){return sementes},abertas,get np(){return np},logo(cv){const v=vista(cv,{id:'logo'},176,40);return{largura:v.w,altura:v.h,pontos:v.u}},get ondas(){return{agitada,altura:oH,quantas:oN,linha:oY}},empurra,get pm(){return pm},get buf(){return buf},get emCurto(){return emCurto},get tk(){return tk},get flow(){return flow},get raios(){return raios},FERR,poe,passo,pinta,limpa,cena,carimba,escolhe,mede};
 }
 </script>
 </body>

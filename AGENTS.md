@@ -5,7 +5,7 @@ Escreva em português: código, comentários, commits e PRs.
 ## O jogo
 
 - **Capítulos por mecânica.** Cada capítulo explora um elemento, e cada fase é um problema a resolver com ele. O jogo não tem um objetivo único.
-- **Transformação escondida.** Todo capítulo esconde um material que vira outro, e esse outro vira ferramenta, sem ninguém explicar antes. No capítulo do Fogo, a areia vira vidro, e o vidro vira lupa. No da Água, a água vira gelo, que tapa furo e parte rocha trincada. Não conte isso no README, em PR nem em texto do jogo antes da fase.
+- **Transformação escondida.** Todo capítulo esconde um material que vira outro, e esse outro vira ferramenta, sem ninguém explicar antes. No capítulo do Fogo, a areia vira vidro, e o vidro vira lupa. No da Água, a água vira gelo, que tapa furo e parte rocha trincada. No da Planta, a seiva do tronco cortado vira borracha, que tapa furo e encapa fio. Não conte isso no README, em PR nem em texto do jogo antes da fase.
 - **Causa e efeito se veem.** Se é preciso explicar por que algo aconteceu, o desenho está errado.
 - A fase ensina pela cena. O objetivo cabe numa frase curta, e a dica só aparece quando pedida.
 - **Tela inicial folgada.** Mostra Continuar, um cartão por capítulo que já existe e a caixa livre, discreta. Fases e recordes ficam na tela do capítulo. O movimento dos cartões (`VISTAS`) é um desenho à parte, doze vezes por segundo; capítulo novo precisa do seu.
@@ -25,12 +25,16 @@ Escreva em português: código, comentários, commits e PRs.
 - **Areia e entulho na água:** o grão toma o lugar da água, e a água deslocada vai para o ponto mais baixo da superfície em volta (`desloca`). Trocar os dois de lugar ergue uma coluna embaixo do jorro.
 - **Ondas:** só no desenho. Cada trecho de superfície é uma mola ligada às vizinhas, e quem cai na água chama `empurra`. Não sorteiam nem mexem em `mat`: com ou sem elas, o jogo é o mesmo. Com movimento reduzido, não aparecem.
 - **Gelo:** a pedra fria congela a água que encosta nela, e o frio (`dat`) passa de célula em célula até acabar (`ALCANCE`, `FRIO`). O gelo continua sem a pedra. Se congela encostado em rocha trincada, espreme; com `FORCA` células espremidas, a rocha inteira se parte. Fogo, vapor e pedra em brasa derretem.
-- **Só no capítulo da Água** (`limo`): rocha molhada cria musgo, e parede de água se espalha mais depressa. Os outros capítulos ficam como estavam.
+- **Duas plantas:** o material `PLANTA`, fio verde do Fogo e da caixa livre, continua como sempre foi. A planta de verdade só existe no capítulo dela: é uma árvore de ramos (`plantas`), e só o caule (`CAULE`) ocupa célula. Folha, galho, flor e borboleta são desenho.
+- **Crescimento:** uma célula por gota bebida, no máximo quinze por segundo. A ponta vira para a luz mais perto que enxerga em linha reta (`luzes`: janelas de sol em `sois` e lâmpada acesa) e floresce depois de um tempo nela. Quem sustenta mais ramo engrossa mais (`grossura`); acima de `LENHO` vira tronco. Ponta verde cortada vira duas; tronco cortado só solta `SEIVA`, que gruda, endurece e vira `BORRACHA`.
+- **Tronco não é terra:** material parecido se distingue pelo desenho, não só pela cor. Tronco tem veios ao longo do caule, luz em cima e sombra embaixo; terra é granulada e mais escura. O verde vira casca aos poucos, de baixo para cima: a idade e o lado do eixo vão em `vel`, que o caule não usa para mais nada.
+- **Semente:** cai, rola em rampa, boia em água funda e brota na terra. Flor bem regada solta uma. A fonte embaixo da jardineira é `NASCENTE` com `dat` 5: não pinga, só a raiz alcança.
+- **Nos capítulos da Água e da Planta** (`limo`): rocha molhada cria musgo, e parede de água se espalha mais depressa. Os outros capítulos ficam como estavam.
 - **Fio:** linha de duas células que segue o dedo com uma folga, para tremor não engrossar. Encostou, conduz; com vão visível, não conduz.
 
 ## Fases
 
-- Cada capítulo tem a sua lista (`AGUA_FASES`, `FOGO_FASES`), reunidas em `CAPITULOS`. A ordem do jogo é a ordem dessas listas: para reordenar, mude a posição e mais nada.
+- Cada capítulo tem a sua lista (`AGUA_FASES`, `PLANTA_FASES`, `FOGO_FASES`), reunidas em `CAPITULOS`. A ordem do jogo é a ordem dessas listas: para reordenar, mude a posição e mais nada.
 - O recorde fica em `elementos:<id do capítulo>`, pelo nome da fase. Reordenar não mexe nele; mudar id ou nome apaga.
 - As medidas contam a partir do chão, numa área de 200 células de altura; acima disso é rocha.
 - `zona` é a moldura onde o dedo alcança (`zona2`, se houver duas), e `cota` é o material disponível.

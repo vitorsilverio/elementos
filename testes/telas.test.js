@@ -97,13 +97,13 @@ test('ids e nomes que guardam recordes não mudam', () => {
 test('o início mostra só os capítulos que existem, na ordem, com o quanto falta', () => {
   const { w, jogo } = comSalvo(), d = w.document;
   jogo.vai('menu');
-  assert.deepEqual([...d.querySelectorAll('#cartoes button')].map((b) => b.textContent), ['Água8 fases', 'Fogo3 de 8 fases']);
+  assert.deepEqual([...d.querySelectorAll('#cartoes button')].map((b) => b.textContent), ['Água8 fases', 'Planta8 fases', 'Fogo3 de 8 fases']);
   assert.equal(texto({ w }, 'jogar'), 'ContinuarÁgua, fase 1');
   d.getElementById('jogar').click();
   assert.equal(jogo.J.def, jogo.acha('agua', 1));
   for (const f of jogo.CAPITULOS.flatMap((c) => [...c.fases])) jogo.placar.grava(f, { tempo: 9, material: 9 });
   jogo.vai('menu');
-  assert.deepEqual([...d.querySelectorAll('#cartoes span')].map((b) => b.textContent), ['Completo', 'Completo']);
+  assert.deepEqual([...d.querySelectorAll('#cartoes span')].map((b) => b.textContent), ['Completo', 'Completo', 'Completo']);
   assert.equal(texto({ w }, 'jogar'), 'Jogar de novo');
 });
 
