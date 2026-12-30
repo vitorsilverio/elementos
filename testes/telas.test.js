@@ -18,7 +18,7 @@ test('perder, recomeçar, vencer, guardar recorde e seguir', () => {
   assert.equal(texto(p, 'fimt'), 'Fase resolvida!');
   assert.ok(JSON.parse(p.w.localStorage.getItem('elementos:fogo')).Sol.tempo >= 0);
   p.botao('proxima'); p.quadros(2);
-  assert.match(texto(p, 'alvo'), /^8\./);
+  assert.match(texto(p, 'alvo'), /^9\. Acenda a fogueira com o sol/);
   p.botao('voltar'); p.quadros(2);
   assert.equal(p.w.document.body.dataset.tela, 'capitulo');
   assert.equal(p.w.document.querySelectorAll('#fases .ok').length, 1);
@@ -84,20 +84,20 @@ test('trocar a ordem dos capítulos e das fases não mexe nos recordes', () => {
   assert.deepEqual({ ...placar.de(chuva) }, SALVO.Chuva);
   assert.equal(w.document.querySelectorAll('#fases .ok').length, 3);
   jogo.vai('fase', chuva);
-  assert.match(w.document.getElementById('alvo').textContent, /^6\. Faça chover/);
+  assert.match(w.document.getElementById('alvo').textContent, /^8\. Faça chover/);
 });
 
 test('ids e nomes que guardam recordes não mudam', () => {
   const { jogo } = fase('fogo', 'Pavio');
   assert.deepEqual([...jogo.acha('fogo', 'Pavio').cap.fases].map((f) => f.nome).sort(),
-    ['Ampulheta', 'Atalho', 'Atrito', 'Chuva', 'Curto', 'Pavio', 'Sol', 'Tudo junto']);
+    ['Ampulheta', 'Atalho', 'Atrito', 'Chuva', 'Curto', 'Motor', 'Pavio', 'Sol', 'Tudo junto', 'Vidraça']);
   for (const c of jogo.CAPITULOS) assert.equal(new Set(c.fases.map((f) => f.nome)).size, c.fases.length);
 });
 
 test('o início mostra só os capítulos que existem, na ordem, com o quanto falta', () => {
   const { w, jogo } = comSalvo(), d = w.document;
   jogo.vai('menu');
-  assert.deepEqual([...d.querySelectorAll('#cartoes button')].map((b) => b.textContent), ['Água8 fases', 'Planta9 fases', 'Fogo3 de 8 fases']);
+  assert.deepEqual([...d.querySelectorAll('#cartoes button')].map((b) => b.textContent), ['Água9 fases', 'Planta11 fases', 'Fogo3 de 10 fases']);
   assert.equal(texto({ w }, 'jogar'), 'ContinuarÁgua, fase 1');
   d.getElementById('jogar').click();
   assert.equal(jogo.J.def, jogo.acha('agua', 'Rampa'));
@@ -112,7 +112,7 @@ test('a tela do capítulo mostra as fases com os recordes', () => {
   jogo.vai('menu'); d.getElementById('cap-fogo').click();
   assert.equal(d.body.dataset.tela, 'capitulo');
   assert.equal(texto({ w }, 'capt'), 'Fogo');
-  assert.equal(d.querySelectorAll('#fases button').length, 8);
+  assert.equal(d.querySelectorAll('#fases button').length, 10);
   assert.equal(texto({ w }, 'fogo3'), '3Chuva0:33 e 51%');
   assert.equal(texto({ w }, 'fogo2'), '2Atalho');
 });
