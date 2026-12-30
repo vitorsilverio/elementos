@@ -64,7 +64,31 @@ nav button[aria-pressed=true]{background:var(--claro)}
 button:focus-visible{outline:3px solid var(--tinta);outline-offset:-3px}
 header button:focus-visible{outline-color:var(--claro)}
 @media(max-height:640px){#menu{gap:10px;padding:12px 16px 6px}h1{font-size:28px}#jogar{min-height:54px;padding:5px 20px;font-size:19px}#cartoes canvas{aspect-ratio:88/32}#cartoes button{padding-bottom:8px}#capitulo{gap:10px}#fases{gap:8px}#fases button{min-height:54px}}
-@media(max-height:520px){[data-tela=livre] nav{grid-template-columns:repeat(12,minmax(0,1fr));padding:4px 8px}[data-tela=livre] nav button{overflow:hidden}[data-tela=livre] nav canvas{width:36px;height:24px}header{padding:2px 16px}}
+@media(max-height:520px) and (orientation:portrait){[data-tela=livre] nav{grid-template-columns:repeat(12,minmax(0,1fr));padding:4px 8px}[data-tela=livre] nav button{overflow:hidden}[data-tela=livre] nav canvas{width:36px;height:24px}header{padding:2px 16px}}
+/* celular deitado: botões e objetivo de um lado, materiais do outro, e a cena com a altura toda no meio */
+@media(max-height:560px) and (orientation:landscape){
+:root{--esq:clamp(124px,19vw,190px);--dir:112px}[data-tela=livre]{--dir:178px}
+:is([data-tela=fase],[data-tela=livre]) header{position:absolute;left:0;top:0;width:var(--esq);flex-direction:column;align-items:stretch;gap:6px;min-height:0;padding:8px 8px 0 12px;margin:0}
+:is([data-tela=fase],[data-tela=livre]) header span{display:none}
+:is([data-tela=fase],[data-tela=livre]) header button{height:40px;padding:0 6px}
+#alvo{position:absolute;left:0;top:146px;bottom:0;width:var(--esq);padding:4px 6px 4px 14px;overflow-y:auto;font-size:16px}
+:is([data-tela=fase],[data-tela=livre]) #palco{position:absolute;left:var(--esq);right:var(--dir);top:0;bottom:0}
+nav,[data-tela=fase] nav{position:absolute;right:0;top:0;bottom:0;width:var(--dir);margin:0}
+[data-tela=livre] nav{grid-template-columns:repeat(3,minmax(0,1fr));align-content:center;gap:2px;padding:4px 8px}
+[data-tela=livre] nav button{padding:3px 0;font-size:12px;gap:2px}[data-tela=livre] nav canvas{width:42px;height:27px}
+[data-tela=fase] nav{flex-direction:column;align-items:center;padding:6px 10px;gap:6px}[data-tela=fase] nav button{padding:5px 0}
+#fim{position:fixed;inset:0 16px;margin:auto;height:fit-content;max-height:calc(100% - 12px);overflow-y:auto;padding:14px}
+#fim div{margin-top:10px}#fim button{height:44px}
+[data-tela=menu] :is(#topo,#palco,#menu){position:absolute}#logo{max-width:none}
+#topo{left:0;top:0;width:50%;padding:8px 12px 2px}[data-tela=menu] #palco{left:0;width:50%;top:calc((50vw - 24px)*40/176 + 10px);bottom:0}
+#menu{left:50%;right:0;top:0;bottom:0;width:auto;max-height:none;gap:10px;padding:10px 16px}
+#cartoes{align-items:start}#jogar{margin-top:auto;min-height:52px;padding:4px 20px;font-size:19px}#cartoes canvas{aspect-ratio:88/30}#cartoes b{padding-top:6px;font-size:17px}#cartoes button{padding-bottom:7px}#menu #livre{height:40px;margin-bottom:auto}
+[data-tela=capitulo] header{min-height:0;padding-bottom:0}#capitulo{gap:10px;padding-top:4px}#capitulo canvas{max-height:64px}
+#fases{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}#fases button{min-height:54px;padding:6px 10px;column-gap:8px}
+}
+@media(max-height:300px) and (orientation:landscape){#faixa,#capp{display:none}}
+#virar{position:fixed;inset:0;z-index:4;display:none;place-content:center;padding:24px;background:var(--tinta);color:var(--claro);text-align:center;font-size:20px;text-wrap:balance}
+[data-apertado] #virar{display:grid}
 </style>
 </head>
 <body data-tela="menu">
@@ -74,6 +98,7 @@ header button:focus-visible{outline-color:var(--claro)}
 <main id="palco"><canvas id="tela" aria-label="Caixa de areia: desenhe com o dedo"></canvas><p id="dica" class="some" role="status"></p>
 <div id="fim" hidden><h2 id="fimt"></h2><p id="fiml"></p><p id="fimr"></p><div><button id="denovo">De novo</button><button id="proxima">Próxima fase</button></div></div></main>
 <nav id="paleta" aria-label="Materiais"></nav>
+<p id="virar" role="status">Vire o celular em pé para jogar. Está pausado, e nada se perde.</p>
 <section id="menu">
 <button id="jogar">Jogar</button>
 <div id="cartoes"></div>
@@ -1384,11 +1409,22 @@ function pintaFase(){
 
 /* ───────── página ───────── */
 const $=id=>document.getElementById(id),tela=$('tela'),ctx=tela.getContext('2d',{alpha:false}),palco=$('palco'),dica=$('dica');
+const MENOR=1.15;                         // pontos de tela por célula: abaixo disso o dedo não acerta
+let apertado=false;
+function alturaUsada(){                   // linhas ocupadas, contando do chão
+  let i=0;while(i<N&&!mat[i])i++;let y=i/W|0;
+  for(const n of nuvens)y=Math.min(y,n.y-altN(n)-2);for(let k=0;k<np;k++)y=Math.min(y,py[k]);
+  return Math.ceil(H-Math.max(0,y));
+}
 function mede(){
-  const r=palco.getBoundingClientRect();if(r.width<40||r.height<40)return;
+  let r=palco.getBoundingClientRect();const joga=modo==='fase'||modo==='livre';
+  apertado=joga&&Math.min(r.width/W,r.height/200)<MENOR;document.body.toggleAttribute('data-apertado',apertado);   // pequeno demais para o dedo: pausa e pede para virar
+  if(r.width<40||r.height<40){if(H)return;r={width:W,height:200}}   // sem espaço para a cena, ela ainda precisa existir
   const menu=modo==='menu';               // no menu a cena ocupa a largura toda e corta em cima
   let w=menu?r.width:Math.min(r.width,r.height*W/200),h=Math.round(r.height/(w/W));
   h=Math.max(200,Math.min(340,h));
+  if(modo==='livre'&&H>h){const a=Math.max(h,Math.min(H,alturaUsada()));if(a>h){h=a;w=Math.min(r.width,r.height*W/h)}}   // girou: a criação encolhe em vez de perder o topo
+  if(joga&&H&&Math.abs(h-H)>=6)for(const id of[...dedos.keys()])larga(id);   // o que estava na ponta do dedo fica onde estava
   tela.style.width=w+'px';tela.style.height=Math.max(r.height,menu?200*w/W:0)+'px';
   if(menu){const c=rampa(CEU,Math.max(0,1-r.height/(200*w/W)));$('topo').style.background=`linear-gradient(#2c184a 40%,rgb(${c.map(v=>v*.82|0)}))`}   // o céu do logo emenda com o da cena, cortada em cima
   if(H&&Math.abs(h-H)<6)return;
@@ -1645,7 +1681,7 @@ function quadro(t){
   requestAnimationFrame(quadro);
   const dt=Math.min(100,t-ult);ult=t;sobra+=dt;
   if((modo==='menu'||modo==='capitulo')&&sobra>=15.6)moveVistas();
-  if(modo==='capitulo'||!H){sobra%=15.6;return}
+  if(modo==='capitulo'||!H||apertado){sobra%=15.6;return}
   if(sobra<15.6)return;                   // telas de 90/120 Hz continuam a 60 passos por segundo
   const n=Math.min(2,Math.max(1,Math.round(sobra/16.67)));sobra=Math.max(0,Math.min(10,sobra-n*16.67));
   if(!(J&&J.def.espera&&!J.tocou))for(let k=0;k<n;k++){for(const p of dedos.values())if(p.peca===undefined&&![FIO,VAZIO].includes(FERR[ferr].m))traco(p);passo()}
