@@ -21,14 +21,14 @@ test('água escorre e nivela', () => {
 
 test('planta cresce com água', () => {
   const p = livre(), Y = p.jogo.H - 1;
-  p.usa('Planta'); p.traco([[80, Y], [90, Y]]); const antes = p.conta(PLANTA);
+  p.usa('Cipó'); p.traco([[80, Y], [90, Y]]); const antes = p.conta(PLANTA);
   p.usa('Água'); for (let k = 0; k < 5; k++) { p.ev('pointerdown', 70, Y - 10); p.quadros(8); p.ev('pointerup', 70, Y - 10); p.quadros(200); }
   assert.ok(p.conta(PLANTA) > antes * 2, `${antes} para ${p.conta(PLANTA)}`);
 });
 
 test('fogo queima planta, e água apaga fogo', () => {
   const p = livre(), { jogo } = p;
-  p.usa('Planta'); p.traco([[60, 240], [60, 150]]); const antes = p.conta(PLANTA);
+  p.usa('Cipó'); p.traco([[60, 240], [60, 150]]); const antes = p.conta(PLANTA);
   p.usa('Fogo'); p.traco([[56, 150], [64, 150]]); p.quadros(900);
   assert.ok(p.conta(PLANTA) < antes * 0.35);
   for (let x = 60; x < 80; x++) jogo.poe((jogo.H - 1) * jogo.W + x, BRASA, 200);

@@ -951,6 +951,9 @@ function pinta(){
             }
             if(up!==CAULE||e!==CAULE&&f===CAULE&&la!==0){r=r*1.12+20;g=g*1.12+20;b=b*1.1+14}else if(b2!==CAULE||f!==CAULE){r*=.5;g*=.5;b*=.55}
             if(bebendo&&((d&127)-tk*.5%32+64)%32<4){const z=id?.55:.35;r+=(id?250-r:176-r)*z;g+=(id?240-g:244-g)*z;b+=(id?214-b:120-b)*z}}   // a seiva que sobe: clara no tronco, da cor da que pinga
+          else if(m===PLANTA&&d<170){       // cipó: corda de fibras torcidas, com folhinhas aos pares penduradas dela
+            const c=(x+y*2)%7<2?.62:(x*3+y)%5===0?1.22:1;r=(r*.7+46)*c;g=(g*.86+8)*c;b=(b*.7+14)*c;
+            if((x*31+y*17)%23===0)folhinhas.push(i)}
           else if(m===AREIA&&gas(up)){r+=16;g+=14;b+=12}
           else if(m===GELO){               // facetas em diagonal, com brilho na borda de cima
             const v=((x+y*2)%13<2?.95:(x*2-y+99)%17<2?.55:.72)+(up!==GELO?.2:0),q=(x*7+y*11+(tk>>3))%97===0?60:0;
@@ -977,6 +980,7 @@ function pinta(){
       buf[i]=0xff000000|(b>255?255:b<0?0:b)<<16|(g>255?255:g<0?0:g)<<8|(r>255?255:r<0?0:r);
     }
   }
+  pintaCipo();
   if(CLAROS===1){balanca();pintaOndas()}else{sN.fill(0);toques.length=0}
   if(J&&(plantas.length||sementes.length||caidas.length))pintaPlantas();
   pintaNevoa();for(const n of nuvens)pintaNuvem(n);
@@ -999,6 +1003,15 @@ function nevoa(){                         // espalha a contagem de vapor num cam
   for(let i=0;i<Va.length;i++){const a=1-Math.exp(-Vs[i]*.95);Va[i]+=(a-Va[i])*(a>Va[i]?.22:.07);if(Va[i]<.004)Va[i]=0}
 }
 const ondaX=new Float32Array(W+200);
+const folhinhas=[];                       // folhas do cipó: só desenho, nas laterais da corda
+const FOLHA=[[1,0,.8],[2,0,1],[2,-1,1.12],[3,-1,1.2],[3,0,.9],[4,-1,1]];
+function pintaCipo(){
+  for(const i of folhinhas){
+    const x=i%W,y=i/W|0,s=(x*7+y*3)%2?1:-1,l=.62+Math.min(1,luzEm(x,y)*1.4);
+    for(const[a,b,c]of FOLHA){const X=x+a*s,Z=y+b;if(X>0&&X<W-1&&Z>0&&gas(mat[Z*W+X]))cor(Z*W+X,118*c*l,186*c*l,78*c*l)}
+  }
+  folhinhas.length=0;
+}
 function pintaNevoa(){
   for(let x=0;x<W+200;x++)ondaX[x]=.12*Math.sin(x*.31+tk*.05)+.09*Math.sin(x*-.17+tk*.03);
   for(let y=0;y<H;y++){
@@ -1075,9 +1088,9 @@ function fantasma(p){
 const dedos=new Map();
 const FERR=[
   {n:'Areia',m:AREIA,d:'Segure o dedo para despejar'},
-  {n:'Água',m:AGUA,d:'Molha a planta, apaga o fogo e ferve até virar nuvem'},
-  {n:'Planta',m:PLANTA,d:'Cresce com água, na direção da luz'},
-  {n:'Fogo',m:FOGO,d:'Queima planta e borracha'},
+  {n:'Água',m:AGUA,d:'Molha o cipó, apaga o fogo e ferve até virar nuvem'},
+  {n:'Cipó',m:PLANTA,d:'Desenhe com o dedo. Bebe água e estica para a luz'},
+  {n:'Fogo',m:FOGO,d:'Queima cipó e borracha'},
   {n:'Parede',m:PAREDE,d:'Segura tudo e faz sombra'},
   {n:'Nascente',m:NASCENTE,d:'Pinga água sem parar'},
   {n:'Pilha',p:PILHA,d:'Toque para pôr. Ligue as duas pontas com fio'},
@@ -1399,6 +1412,7 @@ const canteiro=(x0,x1,h)=>{ret(x0,h-6,x1,h,TERRA);for(let q=h-6;q<=h;q++)for(let
 const fonte=(x0,x1,h)=>{for(let x=x0;x<=x1;x++)set(x,h-7,NASCENTE,5)};         // água que sobe por baixo da terra
 const muda=(x,h,agua=0)=>{const p=planta(x,Y(h+1));p.agua=agua;return p};
 const florNo=(a,b)=>abertas().some(r=>r.flor.x>=a-3&&r.flor.x<=b+3);
+const baixo=([a,h,b])=>conta(AGUA,a,h,b,H-1)<10;   // a água do poço já está abaixo da linha
 const PLANTA_FASES=[
 {nome:'Semente',cristais:[[3,150,1,0],[172,60,-1,1],[172,130,-1,0]],alvo:'Faça uma flor abrir no sol',dica:'Semente quer terra molhada. E o broto precisa enxergar o sol.',
  licao:'A planta bebe, cresce e vira para a luz.',aviso:'Toque em cima da terra para soltar a semente',sois:[[116,142]],ralo:[3,172],
@@ -1431,6 +1445,15 @@ const PLANTA_FASES=[
   canteiro(14,34,30);ret(18,5,30,20,PAREDE);mina(50,51,150,3);ret(44,151,57,156,PAREDE);
   canteiro(106,126,34);ret(110,5,122,24,PAREDE);ret(127,35,129,36,VAZIO,0);lin([[130,32],[142,24]],PAREDE,2);lousa(140,12,172,19);flor(154,20)},
  ganha:bebida},
+
+{nome:'Cipó',cristais:[[3,150,1,1],[172,60,-1,0],[88,6,1,0]],alvo:'Baixe a água dos dois poços até a linha',dica:'Onde o cipó encosta na água, ele bebe e cresce. Uma corda só alcança os dois?',
+ licao:'Cipó não precisa de terra: onde tem água, ele bebe e cresce.',aviso:'Desenhe o cipó com o dedo, como uma corda',sois:[[66,110]],
+ zona:[34,48,142,120],cota:{[F_PLANTA]:330},
+ monta(){caverna(null,this.sois);
+  ret(3,40,56,46,PAREDE);ret(52,47,56,72,PAREDE);enche(3,47,51,60);
+  ret(120,40,172,46,PAREDE);ret(120,47,124,72,PAREDE);enche(125,47,172,60);
+  ret(84,5,91,84,PAREDE);lousa(74,84,101,90);J.pocos=[[3,54,51],[125,54,172]]},
+ ganha:()=>J.pocos.every(baixo)},
 
 {nome:'Poda',cristais:[[88,6,1,1],[3,60,1,0],[172,60,-1,0]],alvo:'Abra uma flor em cada janela',dica:'Uma ponta só faz uma flor só. O que nasce no lugar de uma ponta cortada?',
  licao:'Onde se corta uma ponta, nascem duas.',sois:[[18,42],[136,160]],
@@ -1471,7 +1494,7 @@ const PLANTA_FASES=[
 ];
 const FOGO_FASES=[
 {nome:'Pavio',cristais:[[3,150,1,0],[172,60,-1,1],[172,172,-1,0]],alvo:'Leve o fogo da tocha até a fogueira',dica:'O pavio não é inteiro. Dá para começar pelo fim e deixar a tocha para depois.',
- licao:'Planta e palha levam o fogo aonde você quiser.',
+ licao:'Cipó e palha levam o fogo aonde você quiser.',
  zona:[9,22,132,140],cota:{[F_PLANTA]:180},
  monta(){caverna();lousa(3,36,26,42);tocha(17,43);
   lousa(134,92,172,99);fogueira(152,100);
@@ -1565,7 +1588,7 @@ const CAPITULOS=[
   {id:'eletricidade',nome:'Eletricidade',fases:[]}
 ];
 for(const cap of CAPITULOS)cap.fases.forEach(f=>{f.cap=cap});
-const acha=(cap,n)=>CAPITULOS.find(c=>c.id===cap)?.fases[n-1];
+const acha=(cap,n)=>CAPITULOS.find(c=>c.id===cap)?.fases.find((f,k)=>f.nome===n||k===n-1);   // pelo nome, que não muda com a ordem, ou pelo número
 
 function monta(def){
   J=null;limpa();
@@ -1611,7 +1634,7 @@ function regras(){                        // chamada no fim de cada passo
   }
   if(d.ralo)for(let x=d.ralo[0];x<=d.ralo[1];x++)for(let h=0;h<2;h++){const i=Y(h)*W+x;if(mat[i]===AGUA)poe(i,VAZIO)}
   if(J.fora)J.fora--;
-  if(J.fim){J.depois++;if(J.fim==='ganhou'&&J.depois<70&&J.depois%5===1){const l=abertas(),[x,h]=J.fog||(l.length?(f=>[f.x|0,H-5-f.y|0])(l[ri(l.length)].flor):J.flor?[(J.flor[0]+J.flor[2])/2|0,J.flor[3]]:[(J.tanque[0]+J.tanque[2])/2|0,J.tanque[3]]);fagulhas(x-12+ri(25),Y(h+4),5,1.3)}return}
+  if(J.fim){J.depois++;if(J.fim==='ganhou'&&J.depois<70&&J.depois%5===1){const l=abertas(),[x,h]=J.fog||(l.length?(f=>[f.x|0,H-5-f.y|0])(l[ri(l.length)].flor):J.flor?[(J.flor[0]+J.flor[2])/2|0,J.flor[3]]:J.tanque?[(J.tanque[0]+J.tanque[2])/2|0,J.tanque[3]]:J.janela?[(J.janela[0]+J.janela[1])/2|0,100]:[W>>1,100]);fagulhas(x-12+ri(25),Y(h+4),5,1.3)}return}
   if(tk%6)return;
   const mal=d.perde&&d.perde();
   if(mal){acaba('perdeu',mal);return}
@@ -1619,7 +1642,7 @@ function regras(){                        // chamada no fim de cada passo
   if(J.ok>=(J.fog?4:8)){acaba('ganhou');return}
   // sem material e sem nada acontecendo: avisa que é hora de recomeçar
   if(d.cap.id==='agua'||d.cap.id==='planta'){   // aqui a água corre sem parar: conta como parado quando nada avança
-    const a=J.bebeu+(J.tanque?conta(AGUA,...J.tanque):0)+conta(GELO)+conta(RACHA)+cresceu(),quieto=!dedos.size&&Object.entries(J.cota).every(([k,v])=>v<(FERR[k].semente||FERR[k].corta?1:9));
+    const a=J.bebeu+(J.tanque?conta(AGUA,...J.tanque):0)+conta(GELO)+conta(RACHA)+conta(PLANTA)+cresceu(),quieto=!dedos.size&&Object.entries(J.cota).every(([k,v])=>v<(FERR[k].semente||FERR[k].corta?1:9));
     if(!quieto||Math.abs(a-J.avanco)>3||sementes.some(s=>s.t<900)||nuvens.length||conta(VAPOR)){J.avanco=a;J.parado=0}
     else if(++J.parado>130)acaba('perdeu','Acabou o material');
     return;
@@ -1675,6 +1698,7 @@ function pintaFase(){
     }
   }
   if(J.brilho){J.brilho--;const z=J.brilho/60*150;for(const l of comps)if(l&&l.k===LUPA)for(let y=l.y;y<l.y+9;y++)for(let x=l.x;x<l.x+25;x++)soma(y*W+x,z,z,z)}
+  if(J.pocos)for(const p of J.pocos){const q=baixo(p),y=Y(p[1]);for(let x=p[0];x<=p[2];x++)if(x%6<3)mescla(y*W+x,q?140:255,q?255:233,q?170:214,.85)}
   if(J.tanque){const[x0,,x1,h1]=J.tanque,y=Y(h1),q=conta(AGUA,...J.tanque)>J.cheio;for(let x=x0;x<=x1;x++)if(x%6<3)mescla(y*W+x,q?140:255,q?255:233,q?170:214,.85)}
   for(const j of[J.janela,J.janela2])if(j){const q=florNo(...j);for(const x of[j[0]-1,j[1]+1])for(let y=0;y<solY[Math.max(j[0],Math.min(j[1],x))];y++)if(y%6<3)mescla(y*W+x,q?140:255,q?255:233,q?170:214,.8)}
   if(J.fim)return;
@@ -1755,7 +1779,7 @@ function amostra(f,c){
     else if(f.m===VAZIO){const r=Math.abs((x-22)*.7+(y-15)*.7),s=Math.abs((x-22)*.7-(y-15)*.7);if(x>13&&x<31&&y>5&&y<25&&(r<1.8||s<1.8))q=[255,233,214]}
     else if(f.m===FOGO){const h=30-(12+9*Math.sin(x*.5)*Math.sin(x*.21+1)+R()*4);if(y>h){const t=(y-h)/16;q=[255,Math.min(240,70+t*150),30+t*50]}}
     else if(f.m===FIO){const l=15+7*Math.sin(x*.17);if(Math.abs(y-l)<2)q=x%14<4?[255,240,190]:[206,120,68]}
-    else if(f.m===PLANTA){const s=[8,17,25,35].some((v,k)=>y>6+k*37%11&&Math.abs(x-v-Math.sin(y*.4+k)*2)<1.2),l=[8,17,25,35].findIndex((v,k)=>Math.hypot(x-v-Math.sin(3+k)*2,y-6-k*37%11)<2.6);if(s)q=[66,164,78];if(l>=0)q=[[255,122,168],[128,204,88],[255,246,236],[255,196,92]][l]}
+    else if(f.m===PLANTA){const s=[8,17,25,35].some((v,k)=>y>6+k*37%11&&Math.abs(x-v-Math.sin(y*.4+k)*2)<1.2),l=[8,17,25,35].findIndex((v,k)=>Math.hypot(x-v-Math.sin(3+k)*2,y-6-k*37%11)<2.6);if(s)q=(x+y*2)%7<2?[52,98,52]:[92,150,74];if(l>=0)q=[150,206,92]}
     else if(f.m===NASCENTE){if(y>4&&y<10&&x>14&&x<30)q=[92,196,206];else if(Math.abs(x-22)<2&&y>9&&(y*7%11)>2)q=[90,180,236]}
     else{const topo=f.m===AREIA?8+Math.abs(x-22)*.5:f.m===AGUA?9+1.6*Math.sin(x*.4):6;if(y>topo){const o=(f.m*256+(f.m===AREIA?(y*7+ri(24))&255:ri(256)))*3;q=[LUT[o],LUT[o+1],LUT[o+2]];if(y<topo+1.5)q=q.map(v=>v+44)}}
     u[y*44+x]=0xff000000|cl(q[2])<<16|cl(q[1])<<8|cl(q[0]);
@@ -1991,7 +2015,7 @@ function inicia(s){
   requestAnimationFrame(quadro);
 }
 const hot=window.claude?.hot;
-hot?.snapshot?.(()=>modo==='livre'?{modo,h:H,m:b64(mat),d:b64(dat),o:b64(own),c:comps,f:ferr}:{modo,cap:J?.def.cap.id,n:J&&numero(J.def)});
+hot?.snapshot?.(()=>modo==='livre'?{modo,h:H,m:b64(mat),d:b64(dat),o:b64(own),c:comps,f:ferr}:{modo,cap:J?.def.cap.id,n:J&&J.def.nome});
 if(hot?.ready)hot.ready(inicia);else inicia(hot?.data);
 
 // para brincar no console: jogo.carimba(1, 40, 40), jogo.passo()…

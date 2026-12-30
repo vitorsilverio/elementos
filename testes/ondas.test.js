@@ -13,13 +13,13 @@ const joga = (p) => {
 };
 
 test('água parada fica parada', () => {
-  const p = fase('agua', 3); p.quadros(300);
+  const p = fase('agua', 'Poços'); p.quadros(300);
   assert.equal(p.jogo.ondas.agitada, false);
   assert.equal(maior(alturas(p)), 0);
 });
 
 test('areia que cai abre a água e faz onda, que depois para', () => {
-  const p = fase('agua', 3), y = p.jogo.H - 1 - 112; let fundo = 0, longe = 0;
+  const p = fase('agua', 'Poços'), y = p.jogo.H - 1 - 112; let fundo = 0, longe = 0;
   p.usa('Areia'); p.ev('pointerdown', 36, y);
   for (let k = 0; k < 90; k++) {
     p.quadros(1);
@@ -34,7 +34,7 @@ test('areia que cai abre a água e faz onda, que depois para', () => {
 });
 
 test('com e sem ondas, o jogo é o mesmo, célula por célula', () => {
-  const a = fase('agua', 3, { semente: 4 }), b = fase('agua', 3, { semente: 4, parado: true });
+  const a = fase('agua', 'Poços', { semente: 4 }), b = fase('agua', 'Poços', { semente: 4, parado: true });
   joga(a); joga(b);
   assert.equal(maior(alturas(b)), 0);
   assert.deepEqual([...a.jogo.mat], [...b.jogo.mat]);
