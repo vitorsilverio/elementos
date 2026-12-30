@@ -169,7 +169,7 @@ function cresce(i){                       // a seiva anda pela planta até uma p
 }
 
 /* ───────── nuvens: juntam vapor, sobem rente ao teto, escurecem e chovem ───────── */
-const CHEIA=46;
+const CHEIA=46,PARADA=150;       // gotas que a fazem chover na hora; quadros quieta até chover sozinha
 let nuvens=[];
 const largN=n=>5+2.5*Math.sqrt(Math.min(n.m,70)),altN=n=>Math.min(3+1.05*Math.sqrt(Math.min(n.m,70)),n.vao/2);
 const passaN=(x,y)=>{x|=0;y|=0;return x>=0&&x<W&&y>=0&&y<H&&(gas(mat[y*W+x])||mat[y*W+x]===AGUA)};
@@ -178,8 +178,8 @@ function condensa(i,x,y){                 // o vapor entra na nuvem mais próxim
   poe(i,VAZIO);let b=null,db=1e9;
   for(const n of nuvens){const d=Math.max(0,Math.abs(n.x-x)-largN(n))+Math.abs(n.y-y)*.8;if(d<db&&d<34&&livreN(x,y,n.x,n.y)){b=n;db=d}}
   const q=J?1:.5;                          // na caixa livre metade se perde no ar, senão o curto nunca seca
-  if(b){b.m+=q;if(!b.chove)b.parada=Math.min(b.parada,300)}
-  else if(nuvens.length<16)nuvens.push({x,y,m:1,vao:20,chove:0,parada:0,g:0,s:ri(1000)});
+  if(b){b.m+=q;b.parada=0}
+  else if(nuvens.length<16)nuvens.push({x,y,m:1,vao:20,chove:0,parada:0,vx:0,g:0,s:ri(1000)});
 }
 const tetoN=(x,y)=>{x|=0;y|=0;let k=y;while(k>0&&passaN(x,k-1))k--;return k};
 function ceu(){
@@ -187,22 +187,26 @@ function ceu(){
     const n=nuvens[q],w=largN(n),h=altN(n);
     if(!passaN(n.x,n.y)){n.preso=(n.preso|0)+1;if(n.y<H-2)n.y+=.5;if(n.preso>40){nuvens.splice(q,1);continue}}else n.preso=0;
     // vapor que encosta é absorvido
-    for(let k=0;k<26;k++){const x=n.x+(R()*2-1)*w|0,y=n.y+(R()*2-.7)*(h+2)|0;if(x<0||x>=W||y<0||y>=H)continue;const i=y*W+x;if(mat[i]===VAPOR&&livreN(x,y,n.x,n.y)){poe(i,VAZIO);n.m+=J?1:.5;n.parada=Math.min(n.parada,300)}}
+    for(let k=0;k<26;k++){const x=n.x+(R()*2-1)*w|0,y=n.y+(R()*2-.7)*(h+2)|0;if(x<0||x>=W||y<0||y>=H)continue;const i=y*W+x;if(mat[i]===VAPOR&&livreN(x,y,n.x,n.y)){poe(i,VAZIO);n.m+=J?1:.5;n.parada=0}}
     // sobe até o teto e escorrega para onde ele é mais alto
     const t=tetoN(n.x,n.y);let f=n.y|0;while(f<H-1&&f-t<40&&passaN(n.x,f+1))f++;
     n.vao=Math.max(4,f-t);
-    const alvo=t+(t<3?8:1)+altN(n);n.y+=Math.max(-.45,Math.min(.45,alvo-n.y));
-    if(Math.abs(alvo-n.y)<3){
-      const e=passaN(n.x-5,n.y)?tetoN(n.x-5,n.y):1e9,d=passaN(n.x+5,n.y)?tetoN(n.x+5,n.y):1e9,g=Math.min(e,d);
-      if(g<t&&e!==d)n.x+=(e<d?-1:1)*.3;
-    }
+    const alvo=t+(t<3?8:1)+altN(n),dy=Math.max(-.45,Math.min(.45,alvo-n.y));n.y+=dy;
     n.xl=n.x|0;while(n.x-n.xl<w+2&&passaN(n.xl-1,n.y))n.xl--;       // paredes dos lados: a nuvem se ajeita entre elas
     n.xr=n.x|0;while(n.xr-n.x<w+2&&passaN(n.xr+1,n.y))n.xr++;
-    const ml=n.x-n.xl,mr=n.xr-n.x;if(ml<w*.8&&mr>ml+1)n.x+=.35;else if(mr<w*.8&&ml>mr+1)n.x-=.35;
-    n.x=Math.max(w*.6,Math.min(W-1-w*.6,n.x));
-    // cheia, chove até esvaziar; sem vapor novo, a pequena também cai e o fiapo some
-    n.parada++;
-    if(!n.chove&&(n.m>=CHEIA||n.parada>660&&n.m>=8))n.chove=1;
+    // uma vontade só, e com inércia: teto e parede puxando cada um para um lado faziam a nuvem tremer no canto
+    let quer=0;
+    if(Math.abs(alvo-n.y)<3){
+      const lado=s=>{let a=0,k=0;for(const d of[3,5,7])if(passaN(n.x+s*d,n.y)){a+=tetoN(n.x+s*d,n.y);k++}return k?a/k:1e9};
+      const e=lado(-1),d=lado(1);
+      if(Math.min(e,d)<t-.4&&Math.abs(e-d)>.7)quer=e<d?-.3:.3;
+    }
+    const folga=Math.min(w*.8,(n.xr-n.xl)/2),lo=Math.max(n.xl+folga,w*.6),hi=Math.min(n.xr-folga,W-1-w*.6);
+    if(n.x+quer*8<lo||n.x+quer*8>hi)quer=Math.max(-.35,Math.min(.35,(quer<0||n.x<lo?lo-n.x:hi-n.x)*.12));
+    n.vx+=(quer-n.vx)*.1;n.x+=n.vx;
+    // cheia, chove; parada e sem vapor novo, também cai; o fiapo some
+    n.parada+=Math.abs(n.vx)<.06&&Math.abs(dy)<.06?1:.2;
+    if(!n.chove&&(n.m>=CHEIA||n.parada>PARADA&&n.m>=4))n.chove=1;
     if(n.chove){
       n.g+=n.m>10?.5*Math.max(1,n.m/CHEIA):.25;
       while(n.g>1&&n.m>0){n.g--;const x=n.x+(R()+R()-1)*w*.85|0;let y=n.y+h*.6|0;
@@ -210,9 +214,9 @@ function ceu(){
         else{y=n.y|0;const i=y*W+(n.x|0);if(gas(mat[i]))poe(i,AGUA,ri(2));else continue}
         n.m--}
       if(n.m<1){nuvens.splice(q,1);continue}
-    }else if(n.parada>660&&(n.m-=.02)<=0){nuvens.splice(q,1);continue}
+    }else if(n.parada>PARADA&&(n.m-=.02)<=0){nuvens.splice(q,1);continue}
     for(let o=q-1;o>=0;o--){const v=nuvens[o];if(Math.abs(v.x-n.x)<(w+largN(v))*.55&&Math.abs(v.y-n.y)<10&&livreN(v.x,v.y,n.x,n.y)){
-      const g=n.m>v.m?n:v,t=n.m+v.m;v.x=(n.x*n.m+v.x*v.m)/t;v.y=g.y;v.vao=g.vao;v.m=t;v.chove=n.chove|v.chove;v.parada=Math.min(n.parada,v.parada);v.s=g.s;nuvens.splice(q,1);break}}
+      const g=n.m>v.m?n:v,t=n.m+v.m;v.x=(n.x*n.m+v.x*v.m)/t;v.y=g.y;v.vao=g.vao;v.m=t;v.chove=n.chove|v.chove;v.parada=0;v.vx=0;v.s=g.s;nuvens.splice(q,1);break}}
   }
 }
 
@@ -669,7 +673,7 @@ const GOMOS=[[0,-.1,.62],[-.42,.12,.46],[.4,.1,.5],[-.72,.34,.3],[.74,.32,.32],[
 const gx=new Float32Array(8),gi=GOMOS.map(o=>1/(o[2]*o[2]));
 function pintaNuvem(n){
   for(let k=0;k<8;k++)gx[k]=GOMOS[k][0]+Math.sin(tk*.017+n.s+k*1.9)*.035;
-  const xl=n.xl??0,xr=n.xr??W-1,cabe=(xr-xl)/2+1.5,w=Math.min(largN(n)*1.12,cabe),h=altN(n)*1.25+1.5,c=n.tom=(n.tom||0)+(Math.max(Math.min(1,n.m/CHEIA),n.chove?.85:n.m>=8?Math.max(0,(n.parada-420)/240):0)-(n.tom||0))*.06,op=Math.min(.96,.35+n.m*.06);
+  const xl=n.xl??0,xr=n.xr??W-1,cabe=(xr-xl)/2+1.5,w=Math.min(largN(n)*1.12,cabe),h=altN(n)*1.25+1.5,c=n.tom=(n.tom||0)+(Math.max(Math.min(1,n.m/CHEIA),n.chove?.85:n.m>=4?Math.min(.85,n.parada/PARADA):0)-(n.tom||0))*.06,op=Math.min(.96,.35+n.m*.06);
   const X=Math.max(Math.min(n.x,xr+1.5-w*.92),xl-1.5+w*.92),Yc=n.y,x0=Math.max(n.xl??0,X-w-2|0),x1=Math.min(n.xr??W-1,X+w+2|0);
   for(let x=x0;x<=x1;x++){
     let y0=Yc|0,y1=y0;while(y0>Yc-h-2&&passaN(x,y0-1))y0--;while(y1<Yc+h+2&&passaN(x,y1+1))y1++;
@@ -968,7 +972,7 @@ const FASES=[
  ganha:()=>florViva()&&conta(AGUA,...J.tanque)>330&&ardendo()===0,perde:()=>!florViva()&&'A flor queimou'},
 
 {nome:'Chuva',cristais:[[31,118,1,1],[115,96,-1,0],[172,120,-1,0],[3,140,1,1]],alvo:'Faça chover na flor lá do alto',dica:'Fogo em cima da água faz vapor, e o vapor sobe até virar nuvem. Falta abrir a passagem.',
- licao:'Fogo ferve a água, o vapor vira nuvem, e nuvem cheia chove.',sede:20,
+ licao:'Fogo ferve a água, o vapor vira nuvem, e nuvem cheia chove.',sede:14,
  zona:[34,18,142,71],cota:{[F_FOGO]:1300},
  monta(){caverna();
   ret(28,5,33,34,PAREDE);ret(143,5,148,34,PAREDE);ret(3,5,28,30,PAREDE);ret(148,5,172,30,PAREDE);

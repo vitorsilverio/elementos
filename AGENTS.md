@@ -18,7 +18,7 @@ Escreva em português: código, comentários, commits e PRs.
 
 ## Materiais
 
-- **Vapor e nuvem:** o vapor é célula na simulação e névoa no desenho. Ao encontrar um teto, entra numa nuvem, que cresce, escurece e chove. Nas fases nenhuma água se perde; na caixa livre metade evapora, para um curto poder secar.
+- **Vapor e nuvem:** o vapor é célula na simulação e névoa no desenho. Ao encontrar um teto, entra numa nuvem, que cresce, escurece e chove. Chove quando enche ou quando fica quieta por dois segundos e meio (`PARADA`). O movimento lateral é uma velocidade só, com inércia: dois empurrões independentes a fazem tremer nos cantos. Nas fases nenhuma água se perde; na caixa livre metade evapora, para um curto poder secar.
 - **Fio:** linha de duas células que segue o dedo com uma folga, para tremor não engrossar. Encostou, conduz; com vão visível, não conduz.
 
 ## Fases
