@@ -2286,7 +2286,7 @@ function pintaOpcoes(){
 }
 for(const k of['musica','efeitos'])$('v-'+k).oninput=e=>{som.muda({[k]:e.target.value/100,mudo:false});if(k==='efeitos')som.amostra();pintaOpcoes()};
 for(const b of document.querySelectorAll('.mudo'))b.onclick=()=>{const v=som.volumes(),zero=!v.musica&&!v.efeitos;som.muda(zero?{musica:.6,efeitos:.8,mudo:false}:{mudo:!v.mudo});if(modo==='opcoes')pintaOpcoes();else pintaMudo()};
-$('abreop').onclick=()=>vai('opcoes');$('abrecred').onclick=()=>vai('creditos');$('lista').innerHTML=CREDITOS;
+$('abreop').onclick=()=>vai('opcoes');pintaMudo();$('abrecred').onclick=()=>vai('creditos');$('lista').innerHTML=CREDITOS;
 let ult=0,sobra=0,qd=0,qt=0;
 function quadro(t){
   requestAnimationFrame(quadro);
