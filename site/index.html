@@ -1238,7 +1238,7 @@ function haFio(x,y,e,cauda){              // célula de fio antiga perto do quad
   }
   return b;
 }
-function solta(i){                       // ponta de fio que não continua: em volta dela o fio só aparece de um lado
+function pontaSolta(i){                  // ponta de fio que não continua: em volta dela o fio só aparece de um lado
   const x=i%W,y=i/W|0,fio=(a,b)=>a>=0&&a<W&&b>=0&&b<H&&(mat[b*W+a]===FIO||mat[b*W+a]===ENCAPADO||mat[b*W+a]===COMP);
   let k=0,antes=fio(x-3,y-2);
   for(const[u,v]of ANEL){const q=fio(x+u,y+v);if(q&&!antes)k++;antes=q}
@@ -1250,7 +1250,7 @@ function ima(x,y,cauda,de,ini){               // o dedo cobre a ponta: perto de 
   for(let v=-12;v<=12;v++)for(let u=-12;u<=12;u++){
     const d=Math.hypot(u,v),X=X0+u,Yy=Y0+v;if(d>12.5||X<0||X>=W||Yy<0||Yy>=H)continue;const i=Yy*W+X,m=mat[i];
     if(m===COMP){if(d<db&&dat[i]<=2&&comps[own[i]-1]?.k!==LUPA){db=d;b=[X,Yy]}}
-    else if((m===FIO||m===ENCAPADO)&&d+1<db&&ordem[i]<=cauda&&!(de&&Math.hypot(X-de[0],Yy-de[1])<9)&&solta(i)){db=d+1;b=[X,Yy]}
+    else if((m===FIO||m===ENCAPADO)&&d+1<db&&ordem[i]<=cauda&&!(de&&Math.hypot(X-de[0],Yy-de[1])<9)&&pontaSolta(i)){db=d+1;b=[X,Yy]}
   }
   if(!b){let i=haFio(X0,Y0,7,ini?ini-1:cauda);if(i<0&&ini)i=haFio(X0,Y0,3,cauda);if(i>=0)b=[i%W,i/W|0]}
   return b;
