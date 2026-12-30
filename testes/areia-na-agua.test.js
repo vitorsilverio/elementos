@@ -36,7 +36,7 @@ function despeja(p, { x0, x1, xc, y, gotas }) {
 for (const [nome, x0, x1, xc] of [['largo', 6, 68, 36], ['estreito', 105, 127, 116]]) {
   for (const semente of [1, 2, 3]) {
     test(`agua 3, poço ${nome}: a areia afunda e o nível sobe por igual (semente ${semente})`, () => {
-      const p = fase('agua', 3, { semente }), { jogo } = p, y = jogo.H - 1 - 112;
+      const p = fase('agua', 'Poços', { semente }), { jogo } = p, y = jogo.H - 1 - 112;
       p.usa('Areia');
       const r = despeja(p, { x0, x1, xc, gotas: (liga) => p.ev(liga ? 'pointerdown' : 'pointerup', xc, y) });
       const areia = p.conta(AREIA);

@@ -6,7 +6,6 @@ import { createRequire } from 'node:module';
 import { TAMANHOS, abre, assenta, desliga, fase, liga, mede, telas } from './pagina.js';
 
 const CONHECIDOS = {
-  'celular deitado com duas barras (616 x 226): tudo aparece e dá para tocar': 'o jogo ainda pede para virar o aparelho abaixo de 230 px de altura',
   'a página não proíbe ampliar': 'a página ainda proíbe o zoom',
   'o foco do teclado aparece em todos os botões': 'o contorno é escuro e some nos botões escuros',
 };

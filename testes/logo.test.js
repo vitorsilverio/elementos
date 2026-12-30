@@ -31,7 +31,7 @@ test('com movimento reduzido, o logo fica parado', () => {
 
 test('fora do início, o logo não gasta nada', () => {
   const { p, quadros } = filma(), n = () => quadros.length;
-  p.jogo.vai('fase', p.jogo.acha('agua', 1)); const antes = n(); p.quadros(200);
+  p.jogo.vai('fase', p.jogo.acha('agua', 'Rampa')); const antes = n(); p.quadros(200);
   assert.equal(n(), antes);
 });
 
