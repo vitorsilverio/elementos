@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Caixa de areia viva</title>
+<meta name="claude:search" content="Brinquedo de simulação em pixels, do tipo falling sand, em português. A pessoa desenha com o dedo areia, água, planta, fogo, parede e borracha, e monta circuitos com pilha, fio, lâmpada e motor. A água causa curto, a faísca queima a planta e o motor arremessa areia. Tela escura cor de vinho com luz e brilho, e uma bandeja coral com os materiais.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<style>
+:root{color-scheme:light;--coral:#ff8d69;--claro:#ffe9d6;--tinta:#2a1030;--noite:#20122e}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
+body{position:fixed;inset:0;display:flex;flex-direction:column;background:var(--coral);color:var(--tinta);
+  font:600 15px/1.2 ui-rounded,"Nunito","Baloo 2",system-ui,sans-serif;-webkit-user-select:none;user-select:none;touch-action:none}
+header{flex:none;display:flex;align-items:center;gap:8px;padding:6px 16px;width:100%;max-width:640px;margin:0 auto}
+h1{flex:1;margin:0;font-size:clamp(16px,4.7vw,19px);line-height:1.05;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation}
+header button{flex:none;height:44px;padding:0 16px;border-radius:22px;background:var(--tinta);color:var(--claro)}
+header button:active{transform:scale(.95)}
+main{flex:1;min-height:0;position:relative;background:linear-gradient(#22133a,#401b48 50%,#6c2c4c);display:flex;justify-content:center;align-items:flex-end;overflow:hidden}
+canvas{display:block}
+#tela{image-rendering:pixelated;touch-action:none;cursor:crosshair}
+#dica{position:absolute;top:10px;left:16px;right:16px;margin:0 auto;width:fit-content;max-width:calc(100% - 32px);padding:8px 14px;border-radius:18px;
+  background:#2a1030d9;color:var(--claro);text-align:center;pointer-events:none;transition:opacity .5s}
+#dica.some{opacity:0}
+nav{flex:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;padding:8px 10px 10px;width:100%;max-width:640px;margin:0 auto}
+nav button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:5px 0 6px;border-radius:14px;background:none;font-size:13px;letter-spacing:-.01em}
+nav canvas{width:44px;height:30px;border-radius:9px;image-rendering:pixelated;background:var(--noite)}
+nav button[aria-pressed=true]{background:var(--claro)}
+button:focus-visible{outline:3px solid var(--tinta);outline-offset:-3px}
+header button:focus-visible{outline-color:var(--claro)}
+@media(max-height:520px){nav{grid-template-columns:repeat(12,minmax(0,1fr));padding:4px 8px}nav button{font-size:13px;overflow:hidden}nav canvas{width:36px;height:24px}header{padding:2px 16px}}
+</style>
+</head>
+<body>
+<header><h1 id="titulo">Caixa de areia viva</h1><button id="limpar">Limpar</button><button id="cena">Cena</button></header>
+<main id="palco"><canvas id="tela" aria-label="Caixa de areia: desenhe com o dedo"></canvas><p id="dica" role="status">Desenhe com o dedo</p></main>
+<nav id="paleta" aria-label="Materiais"></nav>
+
+<script>
+{
+'use strict';
+/* ───────── materiais ───────── */
+const VAZIO=0,PAREDE=1,AREIA=2,AGUA=3,PLANTA=4,FOGO=5,BRASA=6,FUMACA=7,VAPOR=8,FIO=9,ENCAPADO=10,BORRACHA=11,COMP=12,NASCENTE=13,RAIZ=14,CINZA=15;
+const FAGULHA=20;                       // só existe como partícula solta
+const PILHA=0,LAMPADA=1,MOTOR=2;        // tipos de componente
+const W=176;                            // células na largura, sempre
+let H=0,N=0;
+let mat,dat,vel,st,own,net,zap,dist,flow,lbl;
+let tk=0,comps=[],sujo=true,nAgua=0;
+
+const R=Math.random, ri=n=>Math.random()*n|0;
+const gas=m=>m===VAZIO||m===FUMACA||m===VAPOR||m===FOGO;
+const solto=m=>m===AREIA||m===AGUA||m===CINZA||m===FOGO||m===FUMACA||m===VAPOR;
+const parado=m=>m===PAREDE||m===FIO||m===ENCAPADO||m===BORRACHA||m===COMP||m===NASCENTE;
+
+function aloca(h){
+  H=h;N=W*H;
+  mat=new Uint8Array(N);dat=new Uint8Array(N);vel=new Uint8Array(N);st=new Uint8Array(N);own=new Uint8Array(N);
+  net=new Uint16Array(N);zap=new Uint8Array(N);dist=new Uint16Array(N);flow=new Uint8Array(N);lbl=new Int32Array(N);
+}
+function poe(i,m,d=0){mat[i]=m;dat[i]=d;vel[i]=0;own[i]=0}
+function troca(a,b){
+  let t=mat[a];mat[a]=mat[b];mat[b]=t;t=dat[a];dat[a]=dat[b];dat[b]=t;t=vel[a];vel[a]=vel[b];vel[b]=t;
+  st[a]=st[b]=tk&255;
+}
+
+/* ───────── partículas soltas (respingos, faíscas, areia arremessada) ───────── */
+const PM=1400,px=new Float32Array(PM),py=new Float32Array(PM),pvx=new Float32Array(PM),pvy=new Float32Array(PM),pm=new Uint8Array(PM),pd=new Uint8Array(PM),pl=new Uint8Array(PM);
+let np=0;
+function solta(x,y,vx,vy,m,d,l=255){if(np>=PM)return false;px[np]=x;py[np]=y;pvx[np]=vx;pvy[np]=vy;pm[np]=m;pd[np]=d;pl[np]=l;np++;return true}
+function tiraP(k){np--;px[k]=px[np];py[k]=py[np];pvx[k]=pvx[np];pvy[k]=pvy[np];pm[k]=pm[np];pd[k]=pd[np];pl[k]=pl[np]}
+function fagulhas(x,y,n,f=1){for(let k=0;k<n;k++){const a=R()*6.283,v=(.5+R()*1.7)*f;solta(x,y,Math.cos(a)*v,Math.sin(a)*v-.8*f,FAGULHA,ri(256),22+ri(40))}}
+function passoP(){
+  for(let k=np-1;k>=0;k--){
+    pvy[k]+=.065;
+    const n=Math.max(1,Math.ceil(Math.max(Math.abs(pvx[k]),Math.abs(pvy[k]))));
+    const dx=pvx[k]/n,dy=pvy[k]/n,f=pm[k]===FAGULHA;
+    let fim=false;
+    for(let s=0;s<n;s++){
+      let nx=px[k]+dx,ny=py[k]+dy;
+      if(nx<0||nx>=W){pvx[k]*=-.5;break}
+      if(ny<0){pvy[k]=.2;break}
+      const c=ny>=H?PAREDE:mat[(ny|0)*W+(nx|0)];
+      if(f&&(c===PLANTA||c===BORRACHA)&&R()<.3){acende((ny|0)*W+(nx|0));fim=true;break}
+      if(f&&c===AGUA){fim=true;break}
+      if(gas(c)||(pvy[k]<0&&!parado(c)&&c!==RAIZ)){px[k]=nx;py[k]=ny;continue}
+      if(f){if(Math.abs(pvy[k])>.5&&R()<.7){pvy[k]*=-.45;pvx[k]*=.7}else fim=true;break}
+      if(pvy[k]<0){pvy[k]=.1;pvx[k]*=.5;break}
+      // pousa: procura a primeira célula livre para cima
+      let j=(py[k]|0)*W+(px[k]|0),t=0;
+      while(t<8&&j>=0&&!gas(mat[j])){j-=W;t++}
+      if(j>=0&&gas(mat[j])){poe(j,pm[k],pd[k]);fim=true}else{px[k]+=R()<.5?-1:1;if(px[k]<0||px[k]>=W)px[k]=W/2;py[k]=Math.max(0,py[k]-3)}
+      break;
+    }
+    if(f&&--pl[k]===0)fim=true;
+    if(fim)tiraP(k);
+  }
+}
+
+/* ───────── vida: planta e fogo ───────── */
+function acende(i){
+  const m=mat[i];
+  if(m===PLANTA){
+    const x=i%W;
+    if((x>0&&mat[i-1]===AGUA)||(x<W-1&&mat[i+1]===AGUA)||(i>=W&&mat[i-W]===AGUA)||(i<N-W&&mat[i+W]===AGUA))return;
+    poe(i,BRASA,45+ri(70));
+  }else if(m===BORRACHA)poe(i,BRASA,160+ri(90));
+  else if(m===ENCAPADO){mat[i]=FIO;dat[i]=ri(40)}
+}
+function vizPlanta(i){
+  let n=0;const x=i%W;
+  for(let b=-1;b<=1;b++)for(let a=-1;a<=1;a++){if(!a&&!b||x+a<0||x+a>=W)continue;const j=i+b*W+a;if(j>=0&&j<N&&(mat[j]===PLANTA||mat[j]===RAIZ))n++}
+  return n;
+}
+function cresce(i){                       // a seiva anda pela planta até uma ponta e brota rumo à luz
+  let j=i;
+  for(let s=0;s<90;s++){
+    const x=j%W,y=j/W|0,[gx,gy]=rumoLuz(x,y);
+    let a=0,b=0;
+    if(R()<.78)b=(gy>0&&R()<gy)?1:-1;
+    if(R()<.46)a=R()<.5+gx*.45?1:-1;
+    if(!a&&!b||x+a<0||x+a>=W||y+b<0||y+b>=H)continue;
+    const n=j+b*W+a,m=mat[n];
+    if(m===PLANTA||m===RAIZ){j=n;continue}
+    const v=(gas(m)||m===AGUA)&&m!==FOGO?vizPlanta(n):9;
+    if(v<=2||v===3&&b<0&&R()<.5){
+      poe(n,PLANTA,ri(170));
+      if(s>7&&y>4&&x>2&&x<W-3&&R()<.022+Math.min(.05,luzEm(x,y)*.05)){
+        const c=200+ri(4)*10;
+        for(const w of[-1,1,-W,W])if(mat[n+w]===VAZIO||mat[n+w]===PLANTA)poe(n+w,PLANTA,c+ri(4));
+        dat[n]=250;
+      }
+      return true;
+    }
+  }
+  return false;
+}
+
+/* ───────── um passo da simulação ───────── */
+function cai(i,x,y,m){                    // queda livre com aceleração
+  let v=vel[i];if(v<16)v++;
+  const q=1+(v>>2);let j=i,k=0;
+  for(;k<q;k++){
+    const b=j+W;if(b>=N)break;
+    const mb=mat[b];
+    if(gas(mb)){j=b;continue}
+    if(m!==AGUA&&mb===AGUA&&k===0&&R()<.45){vel[i]=2;troca(i,b);return true}
+    break;
+  }
+  if(j!==i){vel[i]=v;troca(i,j);return true}
+  if(v>9&&m===AGUA&&R()<.35){             // respingo
+    vel[i]=0;
+    if(solta(x,y-1,(R()-.5)*1.5,-.5-R()*.9,AGUA,ri(2))){poe(i,VAZIO);return true}
+  }
+  vel[i]=0;return false;
+}
+function passo(){
+  tk++;const t8=tk&255;
+  for(let y=H-1;y>=0;y--){
+    const ltr=(tk+y)&1;
+    for(let q=0;q<W;q++){
+      const x=ltr?q:W-1-q,i=y*W+x,m=mat[i];
+      if(m===VAZIO||m===PAREDE||m===FIO||m===COMP||m===ENCAPADO||m===BORRACHA||st[i]===t8)continue;
+      if(m===AREIA||m===CINZA){
+        if(cai(i,x,y,m))continue;
+        if(m===CINZA&&R()<.004){poe(i,VAZIO);continue}
+        if(y===H-1)continue;
+        const s=R()<.5?1:-1;
+        for(let k=0;k<2;k++){
+          const a=k?-s:s,nx=x+a;if(nx<0||nx>=W)continue;
+          const d=mat[i+W+a],l=mat[i+a];
+          if((gas(d)||d===AGUA&&R()<.3)&&(gas(l)||l===AGUA)){troca(i,i+W+a);break}
+        }
+      }else if(m===AGUA){
+        if(cai(i,x,y,m))continue;
+        const a=dat[i]&1?1:-1;
+        if(y<H-1){
+          if(x+a>=0&&x+a<W&&gas(mat[i+W+a])&&gas(mat[i+a])){troca(i,i+W+a);continue}
+          if(x-a>=0&&x-a<W&&gas(mat[i+W-a])&&gas(mat[i-a])){dat[i]^=1;troca(i,i+W-a);continue}
+        }
+        let j=i,nx=x;
+        for(let k=0;k<6;k++){nx+=a;if(nx<0||nx>=W||!gas(mat[j+a]))break;j+=a;if(y<H-1&&gas(mat[j+W]))break}
+        if(j!==i)troca(i,j);else dat[i]^=1;
+      }else if(m===FOGO||m===BRASA){
+        const v=ri(4),j=v===0?i-W:v===1?i+W:v===2?(x>0?i-1:i):(x<W-1?i+1:i);
+        const mj=j>=0&&j<N?mat[j]:PAREDE;
+        if(mj===AGUA){poe(i,VAPOR,60+ri(80));if(R()<.35)poe(j,VAPOR,60+ri(80));continue}
+        if(mj===PLANTA){if(R()<(m===BRASA?.17:.3))acende(j)}
+        else if(mj===BORRACHA||mj===ENCAPADO){if(R()<.02)acende(j)}
+        if(dat[i]===0||--dat[i]===0){
+          if(m===BRASA){
+            const chao=(i+W<N&&(mat[i+W]===PAREDE||mat[i+W]===AREIA||mat[i+W]===RAIZ))||(i>=W&&mat[i-W]===PAREDE);
+            if(chao&&R()<.6)poe(i,RAIZ,ri(60));else if(R()<.12)poe(i,CINZA,ri(80));else poe(i,R()<.5?FUMACA:VAZIO,50+ri(90));
+          }else poe(i,R()<.22?FUMACA:VAZIO,40+ri(80));
+          continue;
+        }
+        if(m===BRASA){
+          const u=x+(R()<.5?1:-1),z=(y+(R()<.5?1:-1))*W+u;   // a brasa também passa na diagonal
+          if(u>=0&&u<W&&z>=0&&z<N&&mat[z]===PLANTA&&R()<.12)acende(z);
+          if(gas(mj)&&mj!==FOGO&&v!==1&&R()<.42)poe(j,FOGO,8+ri(20));
+        }else if(y>0&&R()<.62){
+          const a=ri(3)-1,nx=x+a;
+          if(nx>=0&&nx<W){const u=mat[i-W+a];if(u===VAZIO||u===FUMACA||u===VAPOR)troca(i,i-W+a)}
+        }
+      }else if(m===FUMACA||m===VAPOR){
+        if(dat[i]===0||--dat[i]===0||y===0){
+          if(m===VAPOR&&R()<.4)poe(i,AGUA,ri(2));else poe(i,VAZIO);continue;
+        }
+        if(R()<.7&&y>0){
+          const a=ri(3)-1,nx=x+a;if(nx<0||nx>=W)continue;
+          const u=mat[i-W+a];
+          if(u===VAZIO)troca(i,i-W+a);else if(m===VAPOR&&u===AGUA&&R()<.3)troca(i,i-W+a);else if(mat[i+a]===VAZIO)troca(i,i+a);
+        }
+      }else if(m===PLANTA||m===RAIZ){
+        if(R()<.12){
+          const v=ri(4),j=v===0?i-W:v===1?i+W:v===2?(x>0?i-1:i):(x<W-1?i+1:i);
+          if(j>=0&&j<N){const mj=mat[j];if(mj===AGUA||mj===VAPOR&&R()<.3){if(cresce(i)&&R()<.75)poe(j,VAZIO)}}
+        }
+      }else if(m===NASCENTE){
+        const g=dat[i],c=tk%620;
+        const p=g===1?(c>130&&c<215?.8:0):g===2?.022:.1;
+        if(R()<p&&nAgua<N*.16&&i+W<N&&gas(mat[i+W]))poe(i+W,AGUA,ri(2));
+      }
+    }
+  }
+  passoP();
+  if(sujo||tk%3===0)circuito();
+  for(const c of comps)if(c&&c.k===MOTOR)gira(c);
+}
+
+/* ───────── componentes ───────── */
+// cada peça é uma matriz de códigos: 1 e 2 são os terminais, os demais são só aparência
+const PECAS=[
+  {w:25,h:9,f(x,y){
+    if(x<3||x>21)return y>1&&y<7?(x<3?1:2):0;
+    if(x===3||x===21){if(y===0||y===8)return 0}
+    if(x>13)return x>15&&x<20&&y===4||x>16&&x<19&&y>2&&y<6?5:4;
+    return x>5&&x<10&&y===4?5:3}},
+  {w:21,h:22,f(x,y){
+    if(y>16)return x<4?1:x>16?2:y===17&&(x<5||x>15)?0:6;
+    const a=x-10,b=y-7.5,r=a*a+b*b;
+    if(y>5&&y<12&&Math.abs(a)<4&&(y<9?((x+y)&1)===0&&y>6:Math.abs(a)===2))return 8;
+    if(r<=60)return r>46?9:7;
+    return y>12&&Math.abs(a)<5?(y>14?10:7):0}},
+  {w:21,h:20,f(x,y){
+    if(y>14)return x<4?1:x>16?2:6;
+    const a=x-10,b=y-5,r=a*a+b*b;
+    if(r<=10)return r<3?12:11;
+    return y>7&&Math.abs(a)<2?10:0}}];
+const RAIO=10;                            // alcance das pás do motor
+const eixo=c=>[c.x+10,c.y+5];
+function retira(k){if(!comps[k])return;for(let i=0;i<N;i++)if(own[i]===k+1)poe(i,VAZIO);comps[k]=null;sujo=true}
+function carimba(tipo,x,y){
+  const p=PECAS[tipo];x=Math.max(0,Math.min(W-p.w,x));y=Math.max(0,Math.min(H-p.h,y));
+  for(let b=0;b<p.h;b++)for(let a=0;a<p.w;a++)if(p.f(a,b)){const o=own[(y+b)*W+x+a];if(o)retira(o-1)}
+  let k=comps.findIndex(c=>!c);if(k<0)k=comps.length;if(k>250)return null;
+  for(let b=0;b<p.h;b++)for(let a=0;a<p.w;a++){const f=p.f(a,b);if(f){const i=(y+b)*W+x+a;poe(i,COMP,f);own[i]=k+1}}
+  sujo=true;return comps[k]={k:tipo,x,y,on:0,v:0,i:0,ang:0,hot:0};
+}
+function gira(c){
+  const alvo=Math.max(-1.2,Math.min(1.2,c.v/6.5));c.on+=(alvo-c.on)*.035;c.ang+=c.on*.42;
+  const s=Math.abs(c.on);if(s<.18)return;
+  const[ex,ey]=eixo(c),d=Math.sign(c.on);
+  for(let b=-RAIO;b<=RAIO;b++)for(let a=-RAIO;a<=RAIO;a++){
+    if(a*a+b*b>RAIO*RAIO)continue;const x=ex+a,y=ey+b;if(x<0||x>=W||y<0||y>=H)continue;
+    const i=y*W+x,m=mat[i];if(!solto(m)||m===VAZIO||R()>s*.3)continue;
+    const r=Math.hypot(a,b)||1,vx=-b/r*d*.2*s+(R()-.5)*1.0,vy=-(1.4+R()*1.6)*s+a/r*d*.35;
+    if(m===AREIA||m===AGUA||m===CINZA){if(solta(x,y,vx,vy,m,dat[i]))poe(i,VAZIO)}
+    else if(m===FOGO){solta(x,y,vx,vy,FAGULHA,ri(256),30);poe(i,VAZIO)}
+    else{const nx=x+Math.round(vx*2),ny=y-2;if(ny>=0&&nx>=0&&nx<W&&mat[ny*W+nx]===VAZIO)troca(i,ny*W+nx)}
+  }
+}
+
+/* ───────── eletricidade: resolve o circuito de verdade (análise nodal) ───────── */
+const FEM=9,G_INT=1/1.2,G_LAMP=1/12,G_MOTOR=1/10;
+let uf=[],nNets=0,condutores=[],pega=[],raios=[],emCurto=false;
+const raiz=a=>{while(uf[a]!==a)a=uf[a]=uf[uf[a]];return a};
+const une=(a,b)=>{uf[raiz(a)]=raiz(b)};
+const fila=new Int32Array(90000);
+function terminais(c){const p=PECAS[c.k],h=c.k===PILHA?[2,6]:[p.h-5,p.h-1],l=c.k===PILHA?3:4;
+  return[[c.x,c.y+h[0],c.x+l-1,c.y+h[1]],[c.x+p.w-l,c.y+h[0],c.x+p.w-1,c.y+h[1]]]}
+function mapeia(){                        // nós: 1..nNets são trechos de fio; depois, dois por componente
+  sujo=false;net.fill(0);nNets=0;condutores=[];pega=[];
+  const ef=m=>m===FIO||m===ENCAPADO;
+  for(let i=0;i<N;i++){
+    if(mat[i]===FIO||mat[i]===COMP&&dat[i]<3)condutores.push(i);
+    if(!ef(mat[i])||net[i])continue;
+    const id=++nNets;let a=0,b=0;fila[b++]=i;net[i]=id;
+    while(a<b){const j=fila[a++],x=j%W;for(let v=-1;v<=1;v++)for(let u=-1;u<=1;u++){if(x+u<0||x+u>=W)continue;const n=j+v*W+u;if(n>=0&&n<N&&!net[n]&&ef(mat[n])){net[n]=id;fila[b++]=n}}}
+  }
+  uf=Array.from({length:nNets+1+comps.length*2},(_,k)=>k);
+  const caixas=[];
+  comps.forEach((c,k)=>{if(!c)return;terminais(c).forEach((r,l)=>{
+    const no=nNets+1+k*2+l;c[l?'nR':'nL']=no;caixas.push([no,r,k]);
+    const vis=new Set(),F=3,x0=Math.max(0,r[0]-(l?0:F)),x1=Math.min(W-1,r[2]+(l?F:0));
+    for(let y=Math.max(0,r[1]-F);y<=Math.min(H-1,r[3]+F);y++)for(let x=x0;x<=x1;x++){const n=net[y*W+x];if(n&&!vis.has(n)){vis.add(n);une(no,n);pega.push({n,i:y*W+x,k,l})}}
+  })});
+  for(const[a,r,k]of caixas)for(const[b,q,o]of caixas)if(a<b&&k!==o&&r[0]<=q[2]+2&&q[0]<=r[2]+2&&r[1]<=q[3]+2&&q[1]<=r[3]+2)une(a,b);
+}
+let ger=0;
+function circuito(){
+  if(sujo)mapeia();
+  emCurto=false;
+  if(!comps.some(c=>c&&c.k===PILHA)){for(const c of comps)if(c)c.v=c.i=0;flow.fill(0);return}
+  const noDe=i=>raiz(mat[i]===FIO?net[i]:nNets+1+(own[i]-1)*2+(dat[i]===2?1:0));
+  // poças que encostam em metal descoberto
+  const pocas=[];ger++;const g0=ger;
+  for(const c of condutores){
+    if(mat[c]!==FIO&&mat[c]!==COMP)continue;
+    const x=c%W;
+    for(let v=0;v<4;v++){
+      const j=v===0?c-W:v===1?c+W:v===2?(x>0?c-1:-1):(x<W-1?c+1:-1);
+      if(j<0||j>=N||mat[j]!==AGUA)continue;
+      if(lbl[j]<g0){
+        ger++;const p={id:ger,t:new Map(),cel:[]};pocas.push(p);
+        let a=0,b=0;fila[b++]=j;lbl[j]=ger;
+        while(a<b){const u=fila[a++],ux=u%W;if(p.cel.length<500)p.cel.push(u);
+          for(let s=0;s<4;s++){const n=s===0?u-W:s===1?u+W:s===2?(ux>0?u-1:-1):(ux<W-1?u+1:-1);if(n>=0&&n<N&&mat[n]===AGUA&&lbl[n]<g0){lbl[n]=ger;fila[b++]=n}}}
+      }
+      const p=pocas.find(q=>q.id===lbl[j]),no=noDe(c);
+      if(!p.t.has(no))p.t.set(no,[]);p.t.get(no).push(j,c);
+    }
+  }
+  // matriz de condutâncias
+  const idx=new Map(),ix=n=>{if(!idx.has(n))idx.set(n,idx.size);return idx.get(n)};
+  const el=[];
+  for(const c of comps)if(c){const a=ix(raiz(c.nL)),b=ix(raiz(c.nR));el.push([a,b,c.k===PILHA?G_INT:c.k===LAMPADA?G_LAMP:G_MOTOR,c])}
+  const ativas=pocas.filter(p=>p.t.size>1);
+  for(const p of ativas){p.no=ix('p'+p.id);p.lig=[];for(const[n,l]of p.t){const a=ix(n),g=Math.min(4,l.length*.2)*(.65+R()*.7);p.lig.push([a,g,l,n]);el.push([a,p.no,g,null])}}
+  const n=idx.size,A=Array.from({length:n},()=>new Float64Array(n+1));
+  for(let k=0;k<n;k++)A[k][k]=1e-7;
+  for(const[a,b,g,c]of el){if(a!==b){A[a][a]+=g;A[b][b]+=g;A[a][b]-=g;A[b][a]-=g;if(c&&c.k===PILHA){A[b][n]+=FEM*g;A[a][n]-=FEM*g}}}
+  for(let k=0;k<n;k++){let p=k;for(let r=k+1;r<n;r++)if(Math.abs(A[r][k])>Math.abs(A[p][k]))p=r;[A[k],A[p]]=[A[p],A[k]];
+    for(let r=k+1;r<n;r++){const f=A[r][k]/A[k][k];if(f)for(let q=k;q<=n;q++)A[r][q]-=f*A[k][q]}}
+  const V=new Float64Array(n);
+  for(let k=n-1;k>=0;k--){let s=A[k][n];for(let q=k+1;q<n;q++)s-=A[k][q]*V[q];V[k]=s/A[k][k]}
+  for(const[a,b,g,c]of el)if(c){c.v=V[b]-V[a];c.i=c.k===PILHA?(FEM-c.v)*g:c.v*g}
+  // efeitos do curto na água: ferve, faísca e raio
+  const pontos=[];raios=[];
+  for(const p of ativas){
+    let I=0;for(const L of p.lig){L[4]=(V[L[0]]-V[p.no])*L[1];I+=Math.abs(L[4])/2}
+    p.I=I;if(I<.35)continue;
+    for(const L of p.lig){
+      if(Math.abs(L[4])<.2)continue;
+      const l=L[2],k=ri(l.length/2)*2,w=l[k],x=w%W,y=w/W|0;
+      pontos.push([l[k+1],-L[4]]);
+      for(let q=0;q<3;q++){const z=l[ri(l.length/2)*2];if(R()<I*.17&&mat[z]===AGUA)poe(z,VAPOR,70+ri(110))}
+      if(R()<I*.11)fagulhas(x,y,2+ri(4),1.15);
+    }
+    const u=p.lig.reduce((a,b)=>b[4]>a[4]?b:a),d=p.lig.reduce((a,b)=>b[4]<a[4]?b:a);
+    if(R()<.8)raios.push([u[2][ri(u[2].length/2)*2],d[2][ri(d[2].length/2)*2]]);
+    for(let k=0;k<p.cel.length;k++)if(R()<.13)zap[p.cel[k]]=110+ri(145);
+  }
+  // pilha em curto: esquenta, solta fumaça e faísca
+  for(const c of comps)if(c&&c.k===PILHA){
+    const curto=Math.abs(c.i)>4;if(curto)emCurto=true;
+    c.hot+=((curto?1:0)-c.hot)*.02;
+    if(curto){
+      const x=c.x+4+ri(17),i=(c.y-1)*W+x;if(c.y>1&&R()<.35&&mat[i]===VAZIO)poe(i,FUMACA,60+ri(120));
+      if(R()<.12)fagulhas(R()<.5?c.x-1:c.x+25,c.y+4,2+ri(4),.9);
+    }
+  }
+  correntes(pontos);
+}
+function correntes(pontos){               // marca por onde a corrente passa, para desenhar os pulsos
+  flow.fill(0);if(!nNets)return;
+  const por=new Map(),add=(n,i,I)=>{if(!por.has(n))por.set(n,[]);por.get(n).push([i,I])};
+  for(const p of pega){const c=comps[p.k];if(!c||Math.abs(c.i)<.03)continue;   // I > 0 entra no fio
+    const s=(c.k===PILHA?1:-1)*(p.l?1:-1);add(p.n,p.i,s*c.i)}
+  for(const[c,I]of pontos)if(mat[c]===FIO)add(net[c],c,I);
+  for(const[id,l]of por){
+    if(l.length<2)continue;
+    const o=l.reduce((a,b)=>Math.abs(b[1])>Math.abs(a[1])?b:a),pai=paiDe;
+    let a=0,b=0;fila[b++]=o[0];ger++;lbl[o[0]]=ger;pai[o[0]]=-1;dist[o[0]]=0;
+    while(a<b){const j=fila[a++],x=j%W;for(let v=-1;v<=1;v++)for(let u=-1;u<=1;u++){if(x+u<0||x+u>=W)continue;const n=j+v*W+u;if(n>=0&&n<N&&net[n]===id&&lbl[n]!==ger){lbl[n]=ger;pai[n]=j;dist[n]=dist[j]+1;fila[b++]=n}}}
+    const ida=o[1]>0?128:0;
+    for(const[i,I]of l){if(i===o[0]||I*o[1]>0)continue;
+      const f=Math.max(1,Math.min(127,Math.abs(I)*20))|0;
+      for(let j=i,s=0;j>=0&&s<6000;j=pai[j],s++){const x=j%W;for(let v=-1;v<=1;v++)for(let u=-1;u<=1;u++){if(x+u<0||x+u>=W)continue;const n=j+v*W+u;if(n>=0&&n<N&&net[n]===id&&(flow[n]&127)<f)flow[n]=ida|f}}}
+  }
+}
+let paiDe;
+
+/* ───────── luz ───────── */
+const C=4,LW=W/C;let LH,Lr,Lg,Lb,Er,Eg,Eb,T;
+function alocaLuz(){LH=Math.ceil(H/C);const n=LW*LH;[Lr,Lg,Lb,Er,Eg,Eb,T]=Array.from({length:7},()=>new Float32Array(n));T.fill(1);paiDe=new Int32Array(N)}
+function emite(x,y,r,g,b){const i=(y/C|0)*LW+(x/C|0);if(i>=0&&i<Er.length){Er[i]+=r;Eg[i]+=g;Eb[i]+=b}}
+const luzEm=(x,y)=>Lr[(y/C|0)*LW+(x/C|0)];
+function rumoLuz(x,y){
+  const a=x/C|0,b=y/C|0,i=b*LW+a,c=Lr[i]+.02;
+  const gx=(a<LW-1?Lr[i+1]:c)-(a>0?Lr[i-1]:c),gy=(b<LH-1?Lr[i+LW]:c)-(b>0?Lr[i-LW]:c);
+  return[Math.max(-1,Math.min(1,gx/c*2.4)),Math.max(-1,Math.min(1,gy/c*2.4))];
+}
+function espalha(dir){                    // difusão com paredes que fazem sombra
+  const K=.2492,n=LW*LH;
+  for(let q=0;q<n;q++){
+    const i=dir?q:n-1-q,x=i%LW,t=T[i]*K;
+    const e=x>0?i-1:i,d=x<LW-1?i+1:i,c=i>=LW?i-LW:i,b=i<n-LW?i+LW:i;
+    Lr[i]=(Lr[e]+Lr[d]+Lr[c]+Lr[b])*t+Er[i];Lg[i]=(Lg[e]+Lg[d]+Lg[c]+Lg[b])*t+Eg[i];Lb[i]=(Lb[e]+Lb[d]+Lb[c]+Lb[b])*t+Eb[i];
+  }
+}
+
+/* ───────── cores ───────── */
+const LUT=new Uint8Array(16*256*3);
+const mist=(a,b,t)=>a.map((v,k)=>v+(b[k]-v)*t);
+const rampa=(cs,t)=>{t=Math.max(0,Math.min(.9999,t))*(cs.length-1);return mist(cs[t|0],cs[(t|0)+1],t%1)};
+{
+  const def=(m,f)=>{for(let d=0;d<256;d++){const c=f(d);for(let k=0;k<3;k++)LUT[(m*256+d)*3+k]=Math.max(0,Math.min(255,c[k]))}};
+  const g=(c,a)=>d=>c.map(v=>v+((d*37%64)/64-.5)*a);
+  def(PAREDE,g([126,108,142],30));def(BORRACHA,g([58,60,78],16));def(FIO,g([206,120,68],26));def(ENCAPADO,g([74,78,108],14));def(NASCENTE,g([92,196,206],40));
+  def(AREIA,d=>rampa([[255,205,104],[252,158,84],[240,104,96],[206,84,138],[142,92,186],[232,128,110],[255,205,104]],d/256));
+  def(AGUA,()=>[52,148,214]);def(RAIZ,g([112,72,56],24));def(CINZA,g([120,112,122],40));
+  def(PLANTA,d=>d>=250?[255,226,110]:d>=230?[255,246,236]:d>=220?[198,136,255]:d>=210?[255,196,92]:d>=200?[255,122,168]:rampa([[36,122,72],[66,164,78],[128,204,88]],d/170));
+}
+const CORP=[0,[214,218,228],[242,190,120],[58,46,84],[240,96,74],[255,236,214],[70,58,96],[150,164,190],[255,214,150],[196,208,226],[146,146,168],[250,200,96],[96,62,60]];
+const CEU=[[44,24,74],[82,34,92],[138,56,98]];
+let ceuR,ceuG,ceuB;
+function alocaCeu(){ceuR=new Float32Array(H);ceuG=new Float32Array(H);ceuB=new Float32Array(H);for(let y=0;y<H;y++){const c=rampa(CEU,y/H);ceuR[y]=c[0];ceuG[y]=c[1];ceuB[y]=c[2]}}
+
+/* ───────── desenho ───────── */
+const CLAROS=typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches?.35:1;
+let img,buf;
+function pinta(){
+  // 1. luzes emitidas
+  Er.fill(0);Eg.fill(0);Eb.fill(0);
+  for(const c of comps)if(c){
+    if(c.k===LAMPADA){
+      const a=Math.min(1.25,(c.v/6.6)**2);c.on+=(a-c.on)*.22;
+      if(c.on>.01){const e=c.on*.24;for(let b=1;b<15;b+=3)for(let a=3;a<18;a+=3)emite(c.x+a,c.y+b,e,e*.8,e*.46)}
+    }else if(c.k===PILHA&&c.hot>.03)emite(c.x+12,c.y+4,c.hot*.4,c.hot*.09,.0);
+  }
+  T.fill(1);nAgua=0;
+  for(let y=0,i=0;y<H;y++){const lb=(y/C|0)*LW;for(let x=0;x<W;x++,i++){
+    const m=mat[i];if(m===VAZIO)continue;const l=lb+(x>>2);
+    if(m===FOGO){Er[l]+=.045;Eg[l]+=.021;Eb[l]+=.007}
+    else if(m===BRASA){Er[l]+=.03;Eg[l]+=.011;Eb[l]+=.003}
+    else if(m===AGUA){nAgua++;T[l]-=.002}
+    else if(m===PLANTA)T[l]-=.004;
+    else if(m!==FUMACA&&m!==VAPOR&&m!==FIO&&!(m===COMP&&dat[i]>6&&dat[i]<10))T[l]-=.026;
+  }}
+  for(let k=0;k<np;k++)if(pm[k]===FAGULHA)emite(px[k],py[k],.07,.05,.03);
+  for(const[a,b]of raios){const e=.55*CLAROS;emite(a%W,a/W|0,e*.5,e*.75,e);emite(b%W,b/W|0,e*.5,e*.75,e)}
+  espalha(1);espalha(0);
+  // 2. células
+  const A=.66;let i=0;
+  for(let y=0;y<H;y++){
+    const fy=(y+.5)/C-.5,y0=Math.max(0,Math.floor(fy)),y1=Math.min(LH-1,y0+1),ty=Math.max(0,fy-y0),a0=y0*LW,a1=y1*LW;
+    for(let lx=0;lx<LW;lx++){             // interpola a luz na vertical uma vez por linha
+      const p=a0+lx,q=a1+lx;let v=Lr[p]+(Lr[q]-Lr[p])*ty;lr[lx]=v*1.25/(1+v*.45);v=Lg[p]+(Lg[q]-Lg[p])*ty;lg[lx]=v*1.25/(1+v*.45);v=Lb[p]+(Lb[q]-Lb[p])*ty;lb[lx]=v*1.25/(1+v*.45);
+    }
+    const cr=ceuR[y],cg=ceuG[y],cb=ceuB[y];
+    for(let x=0;x<W;x++,i++){
+      const fx=(x+.5)/C-.5,x0=fx<0?0:fx|0,x1=x0<LW-1?x0+1:x0,tx=fx<0?0:fx-x0;
+      const kr=lr[x0]+(lr[x1]-lr[x0])*tx,kg=lg[x0]+(lg[x1]-lg[x0])*tx,kb=lb[x0]+(lb[x1]-lb[x0])*tx;
+      const br=cr*(.78+kr*.35)+kr*70,bg=cg*(.78+kg*.35)+kg*66,bb=cb*(.78+kb*.2)+kb*38;
+      const m=mat[i];let r,g,b;
+      if(m===VAZIO){r=br;g=bg;b=bb}
+      else if(m===FOGO){const t=dat[i]/28;r=255;g=70+t*170;b=30+t*t*110}
+      else if(m===BRASA){const f=.72+.28*Math.sin(tk*.21+i*1.7);r=255*f;g=96*f*f;b=34*f}
+      else if(m===FUMACA||m===VAPOR){
+        const o=Math.min(.62,dat[i]/110),v=m===VAPOR;const q=v?216:78;
+        r=br*(1-o)+q*(A+kr)*o*(v?.86:1);g=bg*(1-o)+q*(A+kg)*o*(v?.98:.94);b=bb*(1-o)+q*(A+kb)*o*(v?1.1:1.04);
+      }else{
+        const d=dat[i];let e=0;
+        if(m===COMP){
+          const c=comps[own[i]-1],p=CORP[d];r=p[0];g=p[1];b=p[2];
+          if(d>2&&d<6&&c){const yy=(y-c.y);const s=yy<3?1.18:yy>6?.72:1;r=r*s+c.hot*120;g*=s;b*=s}
+          if(d===6&&(y-c.y)%5===2){r*=1.25;g*=1.25;b*=1.25}
+          if(d>6&&d<10&&c){
+            const o=c.on;
+            if(d===8){r=120+o*220;g=92+o*220;b=84+o*170;e=o}
+            else{const v=d===9?.62:.3;r=br*(1-v)+p[0]*v*.7;g=bg*(1-v)+p[1]*v*.7;b=bb*(1-v)+p[2]*v*.7;
+              const ax=x-c.x-10,ay=y-c.y-7;if(ax<-2&&ax>-5&&ay<-2&&ay>-5){r+=60;g+=60;b+=60}
+              r+=o*225;g+=o*182;b+=o*104;buf[i]=0xff000000|(b>255?255:b)<<16|(g>255?255:g)<<8|(r>255?255:r);continue}
+          }
+        }else{
+          const q=(m*256+d)*3;r=LUT[q];g=LUT[q+1];b=LUT[q+2];
+          const up=y>0?mat[i-W]:PAREDE;
+          if(m===AGUA){
+            const s=Math.sin(x*.35+tk*.09)+Math.sin(y*.5-tk*.06+x*.12);r+=s*7;g+=s*11;b+=s*9;
+            if(gas(up)){r+=74;g+=66;b+=36}
+            if(zap[i]){const z=zap[i]*CLAROS;r+=z*.8;g+=z;b+=z;e=z/420}
+            r=r*.84+br*.16;g=g*.84+bg*.16;b=b*.84+bb*.16;
+          }else if(m===PAREDE||m===BORRACHA){if(up!==m){r+=34;g+=30;b+=34}else if(y<H-1&&mat[i+W]!==m){r*=.72;g*=.72;b*=.76}}
+          else if(m===AREIA&&gas(up)){r+=16;g+=14;b+=12}
+          else if((m===FIO||m===ENCAPADO)&&flow[i]){
+            const f=flow[i]&127,h=f>78?1:0,ph=((flow[i]&128?dist[i]:-dist[i])-tk*(.25+Math.min(f,90)*.007))%18,z=ph<0?ph+18:ph;
+            const p=z>13?(z-13)/5:0,w=m===FIO?1:.35;
+            r+=(p*150+h*70)*w;g+=(p*165-h*34)*w;b+=(p*120-h*30)*w;e=(p*.55+h*.25)*w;
+          }
+        }
+        r*=A+kr+e;g*=A+kg+e;b*=A+kb+e;
+      }
+      if(zap[i])zap[i]=zap[i]>40?zap[i]-40:0;
+      buf[i]=0xff000000|(b>255?255:b<0?0:b)<<16|(g>255?255:g<0?0:g)<<8|(r>255?255:r<0?0:r);
+    }
+  }
+  // 3. por cima: pás, partículas, raios e a peça na ponta do dedo
+  for(const c of comps)if(c&&c.k===MOTOR)pas(c.x+10,c.y+5,c.ang,Math.abs(c.on));
+  for(let k=0;k<np;k++){
+    const x=px[k]|0,y=py[k]|0;if(x<0||x>=W||y<0||y>=H)continue;const i=y*W+x;
+    if(pm[k]===FAGULHA){const t=Math.min(1,pl[k]/30);soma(i,255*t,(150+pd[k]*.4)*t,(60+pd[k]*.6)*t);const j=i-Math.round(pvy[k])*W-Math.round(pvx[k]);if(j>=0&&j<N)soma(j,150*t,80*t,26*t)}
+    else{const q=(pm[k]*256+pd[k])*3,l=(y>>2)*LW+(x>>2);cor(i,LUT[q]*(.62+Lr[l]),LUT[q+1]*(.62+Lg[l]),LUT[q+2]*(.62+Lb[l]))}
+  }
+  for(const[a,b]of raios)raio(a%W,a/W|0,b%W,b/W|0);
+  for(const p of dedos.values())if(p.peca!==undefined)fantasma(p);
+}
+const lr=new Float32Array(LW),lg=new Float32Array(LW),lb=new Float32Array(LW);
+const cl=v=>v>255?255:v<0?0:v|0;
+const cor=(i,r,g,b)=>{buf[i]=0xff000000|cl(b)<<16|cl(g)<<8|cl(r)};
+const soma=(i,r,g,b)=>{const c=buf[i];cor(i,(c&255)+r,(c>>8&255)+g,(c>>16&255)+b)};
+const mescla=(i,r,g,b,o)=>{const c=buf[i],q=1-o;cor(i,(c&255)*q+r*o,(c>>8&255)*q+g*o,(c>>16&255)*q+b*o)};
+function pas(ex,ey,ang,s){
+  for(let b=-RAIO;b<=RAIO;b++)for(let a=-RAIO;a<=RAIO;a++){
+    const r=Math.sqrt(a*a+b*b);if(r>RAIO-.3||r<3.3)continue;const x=ex+a,y=ey+b;if(x<0||x>=W||y<0||y>=H)continue;
+    let t=((Math.atan2(b,a)-ang)/2.0944+r*.035)%1;if(t<0)t+=1;
+    const larg=.26+s*.1;if(t<larg){const l=(y>>2)*LW+(x>>2),v=1.05-t*1.3,o=.95-Math.min(.3,s*.27);mescla(y*W+x,132*v*(.95+Lr[l]),240*v*(.95+Lg[l]),224*v*(.95+Lb[l]),o)}
+    else if(s>.3)mescla(y*W+x,120,226,214,.1*s);
+  }
+}
+function raio(x0,y0,x1,y1){
+  const n=Math.max(2,Math.hypot(x1-x0,y1-y0)/4|0);let ax=x0,ay=y0;
+  for(let k=1;k<=n;k++){
+    const t=k/n,j=k===n?0:5,bx=x0+(x1-x0)*t+(R()-.5)*j,by=y0+(y1-y0)*t+(R()-.5)*j*1.4,s=Math.max(1,Math.ceil(Math.max(Math.abs(bx-ax),Math.abs(by-ay))));
+    for(let q=0;q<=s;q++){const x=Math.round(ax+(bx-ax)*q/s),y=Math.round(ay+(by-ay)*q/s);if(x<1||x>=W-1||y<1||y>=H-1)continue;const i=y*W+x,z=CLAROS;soma(i,210*z,240*z,255*z);soma(i-1,50*z,90*z,120*z);soma(i+1,50*z,90*z,120*z);soma(i-W,50*z,90*z,120*z);soma(i+W,50*z,90*z,120*z)}
+    ax=bx;ay=by;
+  }
+}
+function fantasma(p){
+  const q=PECAS[p.peca],[x,y]=encaixe(p);
+  for(let b=0;b<q.h;b++)for(let a=0;a<q.w;a++){const f=q.f(a,b);if(f){const c=CORP[f];mescla((y+b)*W+x+a,c[0],c[1],c[2],.8)}}
+  if(p.peca===MOTOR)pas(x+10,y+5,p.ang||0,0);
+}
+
+/* ───────── dedos e pincéis ───────── */
+const dedos=new Map();
+const FERR=[
+  {n:'Areia',m:AREIA,d:'Segure o dedo para despejar'},
+  {n:'Água',m:AGUA,d:'Molha a planta, apaga o fogo e dá curto no fio'},
+  {n:'Planta',m:PLANTA,d:'Cresce com água, na direção da luz'},
+  {n:'Fogo',m:FOGO,d:'Queima planta e borracha'},
+  {n:'Parede',m:PAREDE,d:'Segura tudo e faz sombra'},
+  {n:'Nascente',m:NASCENTE,d:'Pinga água sem parar'},
+  {n:'Pilha',p:PILHA,d:'Toque para pôr. Ligue as duas pontas com fio'},
+  {n:'Fio',m:FIO,d:'Desenhe a volta completa, de uma ponta à outra'},
+  {n:'Lâmpada',p:LAMPADA,d:'Solte em cima de um fio deitado e ela se encaixa'},
+  {n:'Motor',p:MOTOR,d:'Gira e arremessa o que cair nele'},
+  {n:'Borracha',m:BORRACHA,d:'Passe sobre o fio para encapar contra a água'},
+  {n:'Apagar',m:VAZIO,d:'Apaga o que o dedo tocar'}];
+let ferr=0,tom=0;
+function ponto(cx,cy,m){
+  const rr=m===FIO?1.2:m===VAZIO?6.5:m===PAREDE||m===BORRACHA?2.6:m===PLANTA?1.4:m===NASCENTE?1:4.6;
+  const n=Math.ceil(rr);
+  for(let b=-n;b<=n;b++)for(let a=-n;a<=n;a++){
+    if(a*a+b*b>rr*rr+.3)continue;const x=cx+a,y=cy+b;if(x<0||x>=W||y<0||y>=H)continue;
+    const i=y*W+x,o=mat[i];
+    switch(m){
+      case VAZIO:if(own[i])retira(own[i]-1);else if(o){if(o===FIO||o===ENCAPADO)sujo=true;poe(i,VAZIO)}break;
+      case AREIA:if(gas(o)&&R()<.3)poe(i,AREIA,(tom+ri(22))&255);break;
+      case AGUA:if((gas(o))&&R()<.4)poe(i,AGUA,ri(2));break;
+      case FOGO:if(o===PLANTA||o===BORRACHA){if(R()<.3)acende(i)}else if(o===VAZIO&&R()<.3)poe(i,FOGO,14+ri(16));break;
+      case PLANTA:if((gas(o)||o===AGUA)&&R()<.7)poe(i,PLANTA,ri(170));break;
+      case PAREDE:if(o!==FIO&&o!==ENCAPADO&&o!==COMP&&o!==PAREDE)poe(i,PAREDE,ri(256));break;
+      case NASCENTE:if(o!==COMP&&o!==FIO&&o!==ENCAPADO&&o!==NASCENTE)poe(i,NASCENTE,0);break;
+      case FIO:if(o!==COMP&&o!==FIO&&o!==ENCAPADO){poe(i,FIO,ri(256));sujo=true}break;
+      case BORRACHA:if(o===FIO){mat[i]=ENCAPADO;sujo=true}else if(o!==COMP&&o!==ENCAPADO&&o!==PAREDE&&o!==BORRACHA)poe(i,BORRACHA,ri(256));break;
+    }
+  }
+}
+function traco(p){
+  const m=FERR[ferr].m,dx=p.x-p.ux,dy=p.y-p.uy,solido=m===FIO||m===PAREDE||m===BORRACHA||m===VAZIO||m===PLANTA||m===NASCENTE;
+  const n=Math.max(1,Math.ceil(Math.max(Math.abs(dx),Math.abs(dy))/(solido?1:4)));
+  for(let k=n===1?1:0;k<=n;k++)ponto(Math.round(p.ux+dx*k/n),Math.round(p.uy+dy*k/n),m);
+  p.ux=p.x;p.uy=p.y;
+  if(m===AREIA)tom=(tom+.35)%256;
+}
+function encaixe(p){                      // procura um fio deitado por perto para alinhar os terminais
+  const q=PECAS[p.peca],lim=(v,m)=>Math.max(0,Math.min(m,v)),x=lim(Math.round(p.x-(q.w>>1)),W-q.w),y0=lim(Math.round(p.y-(q.h>>1)),H-q.h);
+  const meio=p.peca===PILHA?4:q.h-3,fio=(a,b)=>a>=0&&a<W&&b>=0&&b<H&&(mat[b*W+a]===FIO||mat[b*W+a]===ENCAPADO);
+  for(let k=0;k<=16;k++)for(const s of k?[-1,1]:[1]){const y=y0+k*s;if(y<0||y>H-q.h)continue;if(fio(x-1,y+meio)&&fio(x+q.w,y+meio))return[x,y]}
+  return[x,y0];
+}
+function aperta(id,x,y){
+  const f=FERR[ferr],p={x,y,ux:x,uy:y};
+  if(f.p!==undefined){
+    p.peca=f.p;const i=Math.floor(y)*W+Math.floor(x),o=i>=0&&i<N?own[i]:0;
+    if(o){p.peca=comps[o-1].k;retira(o-1)}   // tocar numa peça a pega de volta
+  }
+  dedos.set(id,p);if(p.peca===undefined)traco(p);
+}
+function arrasta(id,x,y){const p=dedos.get(id);if(!p)return;p.x=x;p.y=y;if(p.peca===undefined)traco(p)}
+function larga(id){const p=dedos.get(id);if(!p)return;dedos.delete(id);if(p.peca!==undefined)carimba(p.peca,...encaixe(p))}
+
+/* ───────── cena de abertura ───────── */
+function limpa(){mat.fill(0);dat.fill(0);vel.fill(0);own.fill(0);zap.fill(0);flow.fill(0);Lr.fill(0);Lg.fill(0);Lb.fill(0);comps=[];np=0;raios=[];sujo=true;tk=0}
+function cena(){
+  limpa();
+  const Y=h=>H-1-h,set=(x,h,m,d)=>{const y=Y(h);if(x>=0&&x<W&&y>=0&&y<H)poe(y*W+x,m,d===undefined?ri(256):d)};
+  const ret=(x0,h0,x1,h1,m,d)=>{for(let h=h0;h<=h1;h++)for(let x=x0;x<=x1;x++)set(x,h,m,d)};
+  const lin=(pts,m,e=1,d)=>{for(let k=1;k<pts.length;k++){const[a,b]=pts[k-1],[c,f]=pts[k],n=Math.max(Math.abs(c-a),Math.abs(f-b))||1;for(let q=0;q<=n;q++){const x=Math.round(a+(c-a)*q/n),h=Math.round(b+(f-b)*q/n);for(let v=0;v<=e;v++)for(let u=0;u<=e;u++)set(x+u,h+v,m,d)}}};
+  // chão
+  for(let x=0;x<W;x++)ret(x,0,x,3+Math.round(1.5+Math.sin(x*.11)+Math.sin(x*.27)*.7),PAREDE);
+  // jardim à esquerda: canteiro com terra colorida
+  const terra=x=>20+Math.round(3*Math.sin(x*.12+1)),raizes=[];
+  for(let x=4;x<66;x++){const t=terra(x);ret(x,4,x,t-4,PAREDE);for(let h=t-3;h<=t;h++)set(x,h,AREIA,(x*2+h*9)&255)}
+  ret(0,4,3,30,PAREDE);ret(66,4,69,29,PAREDE);
+  for(const x of[11,19,27,34,42,50,58]){const h=terra(x)+1;set(x,h,RAIZ,20);for(let k=1;k<6;k++)set(x,h+k,PLANTA,40);raizes.push(Y(h)*W+x)}
+  lin([[76,66],[63,53]],PAREDE,2);          // escorregador do copo para o jardim
+  // bacia à direita, com o motor no fundo
+  lin([[104,82],[104,64],[125,43],[125,28]],PAREDE,2);lin([[173,66],[151,44],[151,28]],PAREDE,2);
+  ret(125,26,153,30,PAREDE);ret(134,4,143,26,PAREDE);
+  for(let h=44;h<78;h++)for(let x=107;x<W;x++){const i=Y(h)*W+x;if(mat[i]===VAZIO&&Math.abs(x-139)<h-38)poe(i,AREIA,((h-44)*8+x*.5+ri(16))&255)}
+  // copo onde a água encontra os dois polos
+  ret(80,66,99,69,PAREDE);
+  // pedra suspensa com a nascente e cipós
+  const topo=146;
+  for(let x=74;x<=98;x++){const e=Math.round(5*Math.sqrt(Math.max(0,1-((x-86)/13)**2)));ret(x,topo-e,x,topo+Math.round(e*.8),PAREDE)}
+  for(let x=108;x<=166;x++){const e=Math.round(6*Math.sqrt(Math.max(0,1-((x-137)/30)**2)));ret(x,topo+6-e,x,topo+6+Math.round(e*.7),PAREDE)}
+  for(const x of[88,89,90])set(x,topo-6,NASCENTE,1);
+  for(const x of[76,80,113,119,126,148,156,161]){let a=x,h=topo+8;while(h>0&&mat[Y(h)*W+a]!==PAREDE)h--;while(mat[Y(h)*W+a]===PAREDE)h--;const n=x<82?22+ri(14):14+ri(26);for(let k=0;k<n;k++){set(a,h-k,PLANTA,ri(170));if(R()<.18)a+=R()<.5?1:-1;if(k%5===3)set(a+(k%2?1:-1),h-k,PLANTA,150)}}
+  // fio d'água para o jardim
+  ret(0,84,9,87,PAREDE);set(9,83,NASCENTE,2);set(8,83,NASCENTE,2);
+  // circuito: lâmpada e motor em paralelo, e uma sonda do outro polo dentro do copo
+  lin([[78,11],[78,80]],FIO,1);
+  lin([[78,11],[73,11],[73,2],[166,2],[166,33],[149,33]],FIO,1);
+  lin([[104,11],[108,11],[108,33],[128,33]],FIO,1);
+  lin([[108,33],[108,38],[100,38],[100,170],[66,170],[66,112],[55,112]],FIO,1);
+  lin([[34,112],[1,112],[1,2],[73,2]],FIO,1);
+  carimba(PILHA,79,Y(16));carimba(LAMPADA,35,Y(131));carimba(MOTOR,129,Y(50));
+  for(let k=0;k<90;k++)pinta();             // acende a lâmpada antes de crescer o jardim
+  for(let k=0;k<520;k++)cresce(raizes[k%raizes.length]);
+  mapeia();
+  // a ponta de um cipó já começa em brasa
+  for(let h=60;h<topo;h++){const i=Y(h)*W+[...Array(14)].findIndex((_,k)=>mat[Y(h)*W+150+k]===PLANTA)+150;if(mat[i]===PLANTA){poe(i,BRASA,110);break}}
+}
+
+/* ───────── página ───────── */
+const $=id=>document.getElementById(id),tela=$('tela'),ctx=tela.getContext('2d',{alpha:false}),palco=$('palco'),dica=$('dica');
+function mede(){
+  const r=palco.getBoundingClientRect();if(r.width<40||r.height<40)return;
+  let w=Math.min(r.width,r.height*W/200),h=Math.round(r.height/(w/W));
+  h=Math.max(200,Math.min(340,h));
+  tela.style.width=w+'px';tela.style.height=r.height+'px';
+  if(H&&Math.abs(h-H)<6)return;
+  const velho=H&&{H,mat,dat,own,comps,N};
+  aloca(h);alocaLuz();alocaCeu();
+  tela.width=W;tela.height=H;img=ctx.createImageData(W,H);buf=new Uint32Array(img.data.buffer);
+  if(!velho){cena();return}
+  const o=(H-velho.H)*W;                  // mantém o desenho apoiado no chão
+  for(let i=0;i<N;i++){const j=i-o;if(j>=0&&j<velho.N){mat[i]=velho.mat[j];dat[i]=velho.dat[j];own[i]=velho.own[j]}}
+  comps=velho.comps;comps.forEach((c,k)=>{if(c){c.y+=H-velho.H;if(c.y<0)retira(k)}});
+  for(let k=0;k<np;k++)py[k]=Math.max(0,py[k]+H-velho.H);
+  sujo=true;raios=[];
+}
+const pos=e=>{const r=tela.getBoundingClientRect();return[(e.clientX-r.left)/r.width*W,(e.clientY-r.top)/r.height*H]};
+let some=0;
+function diz(t,ms){dica.textContent=t;dica.className='';clearTimeout(some);if(ms)some=setTimeout(()=>dica.className='some',ms)}
+tela.addEventListener('pointerdown',e=>{e.preventDefault();try{tela.setPointerCapture(e.pointerId)}catch{}aperta(e.pointerId,...pos(e));dica.className='some'});
+tela.addEventListener('pointermove',e=>{if(!dedos.has(e.pointerId))return;const l=e.getCoalescedEvents?.()||[];for(const c of l.length?l:[e])arrasta(e.pointerId,...pos(c))});
+for(const t of['pointerup','pointercancel','lostpointercapture'])tela.addEventListener(t,e=>larga(e.pointerId));
+for(const t of['touchstart','touchmove'])tela.addEventListener(t,e=>e.preventDefault(),{passive:false});
+document.addEventListener('contextmenu',e=>e.preventDefault());
+document.addEventListener('gesturestart',e=>e.preventDefault());
+
+const pal=$('paleta');
+FERR.forEach((f,k)=>{
+  const b=document.createElement('button'),c=document.createElement('canvas');b.id='m'+k;c.width=44;c.height=30;
+  const g=c.getContext('2d'),im=g.createImageData(44,30),u=new Uint32Array(im.data.buffer);
+  for(let y=0;y<30;y++)for(let x=0;x<44;x++){
+    let q=rampa(CEU,y/30);
+    if(f.p!==undefined){
+      const p=PECAS[f.p],ox=22-(p.w>>1),oy=f.p===PILHA?10:f.p===LAMPADA?4:7,a=x-ox,v=y-oy,z=a>=0&&a<p.w&&v>=0&&v<p.h?p.f(a,v):0;
+      if(f.p===LAMPADA){const r=Math.hypot(x-22,y-11);q=mist(q,[255,206,120],Math.max(0,.75-r/24))}
+      if(f.p===MOTOR){const r=Math.hypot(x-22,y-12);let t=(Math.atan2(y-12,x-22)/2.0944+r*.035+3.4)%1;if(r<10&&t<.32)q=[120,226,214]}
+      if(z)q=z===7||z===9?[255,232,170]:CORP[z];
+    }else if(f.m===VAZIO){const r=Math.abs((x-22)*.7+(y-15)*.7),s=Math.abs((x-22)*.7-(y-15)*.7);if(x>13&&x<31&&y>5&&y<25&&(r<1.8||s<1.8))q=[255,233,214]}
+    else if(f.m===FOGO){const h=30-(12+9*Math.sin(x*.5)*Math.sin(x*.21+1)+R()*4);if(y>h){const t=(y-h)/16;q=[255,Math.min(240,70+t*150),30+t*50]}}
+    else if(f.m===FIO){const l=15+7*Math.sin(x*.17);if(Math.abs(y-l)<2)q=x%14<4?[255,240,190]:[206,120,68]}
+    else if(f.m===PLANTA){const s=[8,17,25,35].some((v,k)=>y>6+k*37%11&&Math.abs(x-v-Math.sin(y*.4+k)*2)<1.2),l=[8,17,25,35].findIndex((v,k)=>Math.hypot(x-v-Math.sin(3+k)*2,y-6-k*37%11)<2.6);if(s)q=[66,164,78];if(l>=0)q=[[255,122,168],[128,204,88],[255,246,236],[255,196,92]][l]}
+    else if(f.m===NASCENTE){if(y>4&&y<10&&x>14&&x<30)q=[92,196,206];else if(Math.abs(x-22)<2&&y>9&&(y*7%11)>2)q=[90,180,236]}
+    else{const topo=f.m===AREIA?8+Math.abs(x-22)*.5:f.m===AGUA?9+1.6*Math.sin(x*.4):6;if(y>topo){const o=(f.m*256+(f.m===AREIA?(y*7+ri(24))&255:ri(256)))*3;q=[LUT[o],LUT[o+1],LUT[o+2]];if(y<topo+1.5)q=q.map(v=>v+44)}}
+    u[y*44+x]=0xff000000|cl(q[2])<<16|cl(q[1])<<8|cl(q[0]);
+  }
+  g.putImageData(im,0,0);
+  b.append(c,f.n);b.setAttribute('aria-pressed',k===0);
+  b.onclick=()=>{escolhe(k);diz(f.d,3200)};pal.append(b);
+});
+function escolhe(k){ferr=k;[...pal.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===k))}
+$('limpar').onclick=()=>{limpa();diz(FERR[ferr].d,3200)};
+$('cena').onclick=()=>{cena();diz('Desenhe com o dedo',3200)};
+let mostra=false;$('titulo').onclick=()=>{mostra=!mostra;$('titulo').textContent='Caixa de areia viva'};
+
+let ult=0,sobra=0,qd=0,qt=0;
+function quadro(t){
+  requestAnimationFrame(quadro);
+  if(!H)return;
+  const dt=Math.min(100,t-ult);ult=t;sobra+=dt;
+  if(sobra<15.6)return;                   // telas de 90/120 Hz continuam a 60 passos por segundo
+  const n=Math.min(2,Math.max(1,Math.round(sobra/16.67)));sobra=Math.max(0,Math.min(10,sobra-n*16.67));
+  for(let k=0;k<n;k++){for(const p of dedos.values())if(p.peca===undefined&&![FIO,VAZIO].includes(FERR[ferr].m))traco(p);passo()}
+  pinta();ctx.putImageData(img,0,0);
+  if(mostra){qd++;if(t-qt>500){$('titulo').textContent=Math.round(qd*1000/(t-qt))+' quadros/s';qt=t;qd=0}}
+}
+const b64=u=>{let s='';for(let k=0;k<u.length;k+=8192)s+=String.fromCharCode(...u.subarray(k,k+8192));return btoa(s)},de64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+function inicia(s){
+  mede();new ResizeObserver(mede).observe(palco);
+  if(s&&s.h===H)try{limpa();mat.set(de64(s.m));dat.set(de64(s.d));own.set(de64(s.o));comps=s.c;escolhe(s.f);sujo=true}catch{cena()}
+  requestAnimationFrame(quadro);
+}
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({h:H,m:b64(mat),d:b64(dat),o:b64(own),c:comps,f:ferr}));
+if(hot?.ready)hot.ready(inicia);else inicia(hot?.data);
+
+// para brincar no console: caixa.carimba(1, 40, 40), caixa.passo()…
+window.caixa={W,get H(){return H},get mat(){return mat},get dat(){return dat},get comps(){return comps},get np(){return np},get pm(){return pm},get buf(){return buf},get emCurto(){return emCurto},get tk(){return tk},get flow(){return flow},get raios(){return raios},FERR,poe,passo,pinta,limpa,cena,carimba,escolhe,mede};
+}
+</script>
+</body>
+</html>
