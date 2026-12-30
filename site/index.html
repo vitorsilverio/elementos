@@ -79,7 +79,7 @@ button:focus-visible{outline:3px solid #fff6e4;outline-offset:2px;box-shadow:0 0
 :is([data-tela=capitulo],[data-tela=capitulos],[data-tela=bestiario],[data-tela=opcoes],[data-tela=creditos]) #palco{order:9;flex:none;height:clamp(96px,20vh,190px)}
 #lume{position:fixed;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none;display:none}[data-lume] #lume{display:block}[data-lume] #tela{opacity:0}[data-lume] main{background:none}[data-lume] #topo{background:none!important}
 #alvo,h1,#capp,#bestp,#calado,.volume,#fichas h2{text-shadow:0 1px 3px #150a22,0 0 10px #150a22}
-@media(max-width:340px){header{gap:3px;padding:4px}header button{padding:2px;min-width:46px}}
+@media(max-width:340px){#fim button{padding:4px;gap:4px}header{gap:3px;padding:4px}header button{padding:2px;min-width:46px}}
 @media(max-width:479px){#fases{display:flex;flex-wrap:wrap}#fases button{flex:1 1 calc(50% - 5px);min-width:min-content}#fases:after{content:"";flex:1 1 calc(50% - 5px)}
 nav,[data-tela=livre] nav{display:flex;flex-wrap:wrap;justify-content:center;padding:8px}nav button{flex:1 1 40px;min-width:min-content}[data-tela=fase] nav button{flex:0 1 92px;white-space:normal}}
 @media(max-height:640px){#menu{gap:10px;padding:12px 16px 6px}h1{font-size:28px}#jogar{min-height:54px;padding:5px 20px;font-size:19px}#cartoes button{padding-bottom:8px}#capitulo,#capitulos{gap:10px}#fases{gap:8px}#fases button{min-height:54px}}
