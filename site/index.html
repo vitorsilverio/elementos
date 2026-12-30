@@ -15,7 +15,7 @@
 html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
 body{position:fixed;inset:0;display:flex;flex-direction:column;background:var(--coral);color:var(--tinta);
   font:700 16px/1.2 "Comic Neue","Comic Sans MS",ui-rounded,system-ui,sans-serif;-webkit-user-select:none;user-select:none;touch-action:manipulation}
-header{flex:none;display:flex;min-height:56px;align-items:center;gap:8px;padding:6px clamp(8px,4vw,16px);width:100%;max-width:640px;margin:0 auto}
+header{flex:none;display:flex;min-height:56px;align-items:center;gap:6px;padding:4px clamp(6px,3vw,16px);width:100%;max-width:640px;margin:0 auto}
 h1{margin:0;font-size:clamp(28px,8.4vw,40px);line-height:1.05;font-weight:800;letter-spacing:-.02em}
 h2{margin:0;font-size:17px;line-height:1.2;font-weight:800}
 header span{flex:1}
@@ -29,7 +29,7 @@ header span{flex:1}
 #jogar small{display:block;font-size:14px;font-weight:600;opacity:.8}
 #portas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}:is(#portas button,.porta){min-height:48px;padding:6px 12px;border-radius:24px;background:#ffb494;font-size:17px;line-height:1.15}
 #portas button:last-child:nth-child(odd){grid-column:1/-1}
-#linha{display:flex;gap:10px}#linha #jogar{flex:1}#linha .mudo{flex:none;width:62px;padding:0;border-radius:31px;background:#ffb494}header :is(.mudo,#limpar){width:44px;padding:0;flex:none}#limpar span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}[data-tela=livre] #limpar .volta,body:not([data-tela=livre]) #limpar .lixo{display:none}#limpar svg path{fill:none}:is(.mudo,#limpar) svg{display:block;width:24px;height:24px;margin:auto;fill:currentColor;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.mudo :is(.on,.off){fill:none}.mudo[aria-pressed=true] .on,.mudo:not([aria-pressed=true]) .off{display:none}
+#linha{display:flex;gap:10px}#linha #jogar{flex:1}#linha .mudo{flex:none;width:62px;padding:0;border-radius:31px;background:#ffb494}.ic{display:block;flex:none;width:22px;height:22px;fill:currentColor;shape-rendering:crispEdges}:is(#portas button,.porta,#jogar,#fim button){display:flex;align-items:center;justify-content:center;gap:9px}#jogar .ic{width:18px;height:18px}#fim .ic{width:16px;height:16px}.mudo{font-size:.75rem}#linha .mudo{display:grid;justify-items:center;align-content:center;gap:2px}
 .volume{display:grid;grid-template-columns:1fr auto;align-items:end;gap:4px 12px;font-size:19px}.volume output{font-size:16px}
 .volume input{grid-column:1/-1;-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:none;cursor:pointer;touch-action:pan-y}
 .volume input::-webkit-slider-runnable-track{height:14px;border-radius:7px;background:linear-gradient(90deg,var(--tinta) var(--v,50%),#ffb494 0)}.volume input::-moz-range-track{height:14px;border-radius:7px;background:linear-gradient(90deg,var(--tinta) var(--v,50%),#ffb494 0)}
@@ -44,7 +44,7 @@ header span{flex:1}
 #capitulo canvas{width:min(100%,82vh);height:auto;aspect-ratio:176/56;border-radius:20px;image-rendering:pixelated;background:var(--noite)}
 #capitulo p,#bestp{margin:-8px 0 0}
 #fichas{display:grid;gap:18px}#fichas h2{display:flex;justify-content:space-between;gap:12px;margin:0 0 8px;font-size:19px}#fichas h2 span{font-size:14px;align-self:end}
-#fichas section{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}#fichas h2,.sobre{grid-column:1/-1}
+#fichas section{display:grid;grid-template-columns:repeat(auto-fill,minmax(6em,1fr));gap:8px;font-size:15px}#fichas h2,.sobre{grid-column:1/-1}
 #fichas button{display:grid;justify-items:center;align-content:start;gap:4px;padding:8px 4px;border-radius:16px;background:#ffb494;font-size:15px;line-height:1.15}
 #fichas canvas{width:66px;height:45px;border-radius:9px;image-rendering:pixelated;background:var(--noite)}#fichas small{font-size:12px;font-weight:700}
 #fichas .falta{background:none;box-shadow:inset 0 0 0 2px #2a103055}
@@ -63,7 +63,7 @@ nav i{display:block;width:44px;height:6px;border-radius:3px;background:#2a103033
 nav button.fim{opacity:.55}
 [data-tela=fase] nav{display:flex;justify-content:center;gap:10px}[data-tela=fase] nav button{width:92px;white-space:nowrap;font-size:15px;padding:7px 0}[data-tela=fase] nav canvas{width:60px;height:41px}[data-tela=fase] nav i{width:60px}
 button{overflow-wrap:break-word;font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation}
-header button{flex:none;height:44px;padding:0 clamp(10px,4vw,16px);border-radius:22px;background:var(--tinta);color:var(--claro)}
+header button{flex:none;display:grid;justify-items:center;align-content:center;gap:2px;min-width:50px;min-height:48px;padding:2px 5px;border-radius:14px;background:var(--tinta);color:var(--claro);font-size:.75rem;line-height:1.05}header .ic{width:20px;height:20px}
 header button:active{transform:scale(.95)}
 main{flex:1;min-height:0;position:relative;background:linear-gradient(#22133a,#401b48 50%,#6c2c4c);display:flex;justify-content:center;align-items:flex-end;overflow:hidden}
 canvas{display:block}
@@ -77,6 +77,7 @@ nav canvas{width:44px;height:30px;border-radius:9px;image-rendering:pixelated;ba
 nav button[aria-pressed=true]{background:var(--claro)}
 button:focus-visible{outline:3px solid var(--tinta);outline-offset:-3px}
 header button:focus-visible{outline-color:var(--claro)}
+@media(max-width:340px){#fim button{padding:4px;gap:4px}header{gap:3px;padding:4px}header button{padding:2px;min-width:46px}}
 @media(max-width:479px){#fases{display:flex;flex-wrap:wrap}#fases button{flex:1 1 calc(50% - 5px);min-width:min-content}#fases:after{content:"";flex:1 1 calc(50% - 5px)}
 nav,[data-tela=livre] nav{display:flex;flex-wrap:wrap;justify-content:center;padding:8px}nav button{flex:1 1 40px;min-width:min-content}[data-tela=fase] nav button{flex:0 1 92px;white-space:normal}}
 @media(max-height:640px){#menu{gap:10px;padding:12px 16px 6px}h1{font-size:28px}#jogar{min-height:54px;padding:5px 20px;font-size:19px}#cartoes button{padding-bottom:8px}#capitulo,#capitulos{gap:10px}#fases{gap:8px}#fases button{min-height:54px}}
@@ -84,11 +85,11 @@ nav,[data-tela=livre] nav{display:flex;flex-wrap:wrap;justify-content:center;pad
 /* celular deitado: botões e objetivo de um lado, materiais do outro, e a cena com a altura toda no meio */
 @media(max-height:560px) and (min-width:480px) and (orientation:landscape){
 :root{--esq:clamp(124px,19vw,190px);--dir:112px}[data-tela=livre]{--dir:178px}
-:is([data-tela=fase],[data-tela=livre]) header{position:absolute;left:0;top:0;width:var(--esq);flex-direction:column;align-items:stretch;gap:6px;min-height:0;padding:8px 8px 0 12px;margin:0}
+:is([data-tela=fase],[data-tela=livre]) header{position:absolute;left:0;top:0;width:var(--esq);align-items:stretch;gap:4px;min-height:0;padding:6px 4px 0 8px;margin:0}
 :is([data-tela=fase],[data-tela=livre]) header span{display:none}
-:is([data-tela=fase],[data-tela=livre]) header button{height:40px;padding:0 6px}
-:is([data-tela=fase],[data-tela=livre]) header{display:grid;grid-template-columns:minmax(0,1fr) 44px;align-content:start}:is([data-tela=fase],[data-tela=livre]) header button:not(.mudo,#voltar){grid-column:1/-1}header #limpar{width:auto}#limpar svg{display:none}#limpar span{position:static;width:auto;height:auto;clip-path:none}
-#alvo{position:absolute;left:0;top:146px;bottom:0;width:var(--esq);padding:4px 6px 4px 14px;overflow-y:auto;font-size:16px}
+:is([data-tela=fase],[data-tela=livre]) header button{min-width:0;min-height:44px;padding:2px 3px}
+:is([data-tela=fase],[data-tela=livre]) header{display:grid;grid-template-columns:1fr auto;align-content:start}
+#alvo{position:absolute;left:0;top:104px;bottom:0;width:var(--esq);padding:4px 6px 4px 14px;overflow-y:auto;font-size:16px}
 :is([data-tela=fase],[data-tela=livre]) #palco{position:absolute;left:var(--esq);right:var(--dir);top:0;bottom:0}
 nav,[data-tela=fase] nav{position:absolute;right:0;top:0;bottom:0;width:var(--dir);margin:0}
 [data-tela=livre] nav{grid-template-columns:repeat(3,minmax(0,1fr));align-content:center;gap:2px;padding:4px 8px}
@@ -104,7 +105,7 @@ nav,[data-tela=fase] nav{position:absolute;right:0;top:0;bottom:0;width:var(--di
 :is([data-tela=capitulo],[data-tela=capitulos],[data-tela=bestiario],[data-tela=opcoes],[data-tela=creditos]) header{min-height:0;padding-bottom:0}#capitulo,#capitulos{gap:10px;padding-top:4px}#capitulo canvas{width:200px}
 #fases{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}#fases button{min-height:54px;padding:6px 10px;column-gap:8px}
 }
-@media(max-height:300px) and (min-width:480px) and (orientation:landscape){#faixa,#capp{display:none}#alvo{top:128px;font-size:14px;line-height:1.2}:is([data-tela=fase],[data-tela=livre]) header{gap:4px}:is([data-tela=fase],[data-tela=livre]) header button{height:36px}}
+@media(max-height:300px) and (min-width:480px) and (orientation:landscape){#faixa,#capp{display:none}#alvo{top:100px;font-size:14px;line-height:1.2}:is([data-tela=fase],[data-tela=livre]) header{gap:4px}}
 #virar{position:fixed;inset:0;z-index:4;display:none;place-content:center;justify-items:center;gap:14px;padding:16px 24px;overflow-y:auto;background:var(--tinta);color:var(--claro);text-align:center;font-size:20px;text-wrap:balance}
 #virar p{margin:0;max-width:34em}#virar button{height:44px;padding:0 22px;border-radius:22px;background:var(--claro);color:var(--tinta)}#virar button:focus-visible{outline-color:var(--claro);outline-offset:3px}
 [data-apertado] #virar{display:grid}
@@ -112,22 +113,22 @@ nav,[data-tela=fase] nav{position:absolute;right:0;top:0;bottom:0;width:var(--di
 </style>
 </head>
 <body data-tela="menu">
-<header><button id="voltar">Voltar</button><span></span><button class="mudo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9z"/><path class="on" d="M16 8.5a5 5 0 0 1 0 7M18.6 5.6a9 9 0 0 1 0 12.8"/><path class="off" d="M16.5 9.5l5 5M21.5 9.5l-5 5"/></svg></button><button id="ajuda">Dica</button><button id="limpar"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="volta" d="M5 12a7 7 0 1 0 2.6-5.4M8 2.6v4.6h4.6"/><path class="lixo" d="M4.5 7h15M9.5 7V4h5v3M7 7l1 13h8l1-13"/></svg><span>Limpar</span></button><button id="cena">Cena</button></header>
+<header><button id="voltar" data-i="volta">Voltar</button><span></span><button class="mudo" data-i="som">Com som</button><button id="ajuda" data-i="duvida">Dica</button><button id="limpar" data-i="lixo">Limpar</button><button id="cena" data-i="quadro">Cena</button></header>
 <p id="alvo" tabindex="-1"></p>
 <h1 id="topo" tabindex="-1"><canvas id="logo" role="img" aria-label="Elementos"></canvas></h1>
 <main id="palco"><canvas id="tela" aria-label="Cena do jogo: desenhe com o dedo"></canvas><p id="dica" class="some" role="status"></p>
-<div id="fim" hidden><h2 id="fimt"></h2><p id="fiml"></p><p id="fimr"></p><div><button id="denovo">De novo</button><button id="proxima">Próxima fase</button></div></div></main>
+<div id="fim" hidden><h2 id="fimt"></h2><p id="fiml"></p><p id="fimr"></p><div><button id="denovo" data-i="recomeca">De novo</button><button id="proxima" data-i="avanca">Próxima fase</button></div></div></main>
 <nav id="paleta" aria-label="Materiais"></nav>
-<div id="virar"><p role="status">A tela está pequena demais. Vire o celular em pé ou aumente a janela. O jogo está pausado, e nada se perde.</p><button id="sair">Fases</button></div>
+<div id="virar"><p role="status">A tela está pequena demais. Vire o celular em pé ou aumente a janela. O jogo está pausado, e nada se perde.</p><button id="sair" data-i="volta">Fases</button></div>
 <p id="fala" role="status"></p>
 <section id="menu">
-<div id="linha"><button id="jogar">Iniciar</button><button class="mudo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9z"/><path class="on" d="M16 8.5a5 5 0 0 1 0 7M18.6 5.6a9 9 0 0 1 0 12.8"/><path class="off" d="M16.5 9.5l5 5M21.5 9.5l-5 5"/></svg></button></div>
-<div id="portas"><button id="vercap">Ver capítulos</button><button id="abrebest">Bestiário</button><button id="abreop">Opções</button><button id="livre">Modo livre</button></div></section>
+<div id="linha"><button id="jogar">Iniciar</button><button class="mudo" data-i="som">Com som</button></div>
+<div id="portas"><button id="vercap" data-i="capitulos">Ver capítulos</button><button id="abrebest" data-i="livro">Bestiário</button><button id="abreop" data-i="ajustes">Opções</button><button id="livre" data-i="lapis">Modo livre</button></div></section>
 <section id="opcoes"><h1 id="opt" tabindex="-1">Opções</h1>
 <div class="volume"><label for="v-musica">Música</label><output id="t-musica" for="v-musica" aria-hidden="true"></output><input id="v-musica" type="range" min="0" max="100" step="5"></div>
 <div class="volume"><label for="v-efeitos">Efeitos</label><output id="t-efeitos" for="v-efeitos" aria-hidden="true"></output><input id="v-efeitos" type="range" min="0" max="100" step="5"></div>
 <p id="calado" hidden>O som está desligado. Mexa em um dos volumes ou toque no alto-falante para ligar.</p>
-<button id="abrecred" class="porta">Créditos</button></section>
+<button id="abrecred" class="porta" data-i="estrela">Créditos</button></section>
 <section id="creditos"><h1 id="credt" tabindex="-1">Créditos</h1><dl id="lista"></dl></section>
 <section id="capitulos"><h1 id="capst" tabindex="-1">Capítulos</h1><div id="cartoes"></div></section>
 <section id="bestiario"><h1 id="bestt" tabindex="-1">Bestiário</h1><p id="bestp"></p><div id="fichas"></div></section>
@@ -1924,14 +1925,36 @@ let modo='menu',fimVisto='',capAtual=null,nivel=0;
 const numero=f=>f.cap.fases.indexOf(f)+1;
 const abertos=()=>CAPITULOS.filter(c=>c.fases.length);
 let pronto=false;                         // na abertura o foco fica onde o navegador pôs
-const limpaDiz=t=>{const b=$('limpar');b.lastChild.textContent=t;b.title=t;b.setAttribute('aria-label',t)};   // em pé é só o desenho: quatro botões escritos não cabem num celular de 320 pontos
+/* Ícones em pontos, como o resto do jogo. O nome vem sempre escrito junto, e é ele que o leitor de tela lê. Dica é um balão: lâmpada aqui é material. */
+const ICONES={
+  volta:'....##......|...##.......|..##........|.###########|############|.###########|..##........|...##.......|....##......',
+  avanca:'......##....|.......##...|........##..|###########.|############|###########.|........##..|.......##...|......##....',
+  som:'.....#......|....##..#...|...###...#..|######.#..#.|######..#.#.|######..#.#.|######.#..#.|...###...#..|....##..#...|.....#......',
+  mudo:'.....#......|....##......|...###......|######.#...#|######..#.#.|######...#..|######..#.#.|...###.#...#|....##......|.....#......',
+  duvida:'.##########.|####...#####|###.###.####|#######.####|######.#####|#####.######|############|#####.######|.##########.|..###.......|..##........|..#.........',
+  recomeca:'....####..##|..##########|.###....####|.##....#####|##..........|##..........|##........##|##........##|.##......##.|.###....###.|..########..|....####....',
+  lixo:'....####....|############|............|.##########.|.##.#..#.##.|.##.#..#.##.|.##.#..#.##.|.##.#..#.##.|.##.#..#.##.|.##########.|..########..',
+  quadro:'############|#..........#|#.##.......#|#.##....#..#|#......###.#|#..#..#####.|#.##########|############|############',
+  capitulos:'#####..#####|#####..#####|#####..#####|#####..#####|............|............|#####..#####|#####..#####|#####..#####|#####..#####',
+  livro:'.####..####.|#....##....#|#.##.##.##.#|#....##....#|#.##.##.##.#|#....##....#|#.##.##.##.#|#....##....#|############|.....##.....',
+  ajustes:'..###.......|############|..###.......|............|.......###..|############|.......###..|............|...###......|############|...###......',
+  lapis:'........##..|.......####.|......#.####|.....#...##.|....#...##..|...#...##...|..#...##....|.##..##.....|.###.#......|.####.......|.##.........',
+  estrela:'.....##.....|.....##.....|....####....|############|.##########.|..########..|...######...|..########..|..###..###..|.##......##.',
+  toca:'##..........|####........|######......|########....|##########..|############|##########..|########....|######......|####........|##..........'
+};
+function rotula(b,texto,i=b.dataset.i){    // o ícone e o nome de um botão
+  const l=ICONES[i].split('|'),y0=(12-l.length)/2;let d='';l.forEach((r,y)=>{for(const m of r.matchAll(/#+/g))d+=`M${m.index} ${y+y0}h${m[0].length}v1h-${m[0].length}z`});
+  b.innerHTML=`<svg class="ic" viewBox="0 0 12 12" aria-hidden="true"><path d="${d}"/></svg><span></span>`;b.lastChild.textContent=texto;return b.lastChild;
+}
+for(const b of document.querySelectorAll('[data-i]'))rotula(b,b.textContent);
+const limpaDiz=t=>rotula($('limpar'),t,t==='Limpar'?'lixo':'recomeca');
 function fala(t){$('fala').textContent=t}  // só para leitor de tela
 const SEM_CENA=['capitulo','capitulos','bestiario','opcoes','creditos'],TITULO={menu:'topo',capitulos:'capst',capitulo:'capt',bestiario:'bestt',opcoes:'opt',creditos:'credt'};
 function vai(m,x,semRegistro){
   const cap=m==='capitulo'?x:m==='fase'?x.cap:null;
   if(!semRegistro)registra(m==='menu'?[]:cap?[{m:'capitulos'},{m:'capitulo',c:cap.id},...m==='fase'?[{m,c:cap.id,n:x.nome}]:[]]:m==='creditos'?[{m:'opcoes'},{m}]:[{m}]);
   modo=m;capAtual=cap;fala('');document.body.dataset.tela=m;$('fim').hidden=true;fimVisto='';clearTimeout(some);dica.className='some';
-  $('voltar').textContent=$('sair').textContent=m==='fase'?'Fases':m==='capitulo'?'Capítulos':m==='creditos'?'Opções':'Início';
+  for(const b of[$('voltar'),$('sair')])rotula(b,m==='fase'?'Fases':m==='capitulo'?'Capítulos':m==='creditos'?'Opções':'Início');
   if(m==='fase'){$('alvo').textContent=numero(x)+'. '+x.alvo;limpaDiz('Recomeçar');J={def:x};montaPaleta(Object.keys(x.cota).map(Number))}
   else{
     J=null;$('alvo').textContent='Modo livre';limpaDiz('Limpar');
@@ -1967,8 +1990,8 @@ addEventListener('popstate',e=>{const t=e.state,m=t?.m||'menu';nivel=t?.nivel||0
 
 function pintaMenu(){
   const todas=CAPITULOS.flatMap(c=>c.fases),prox=todas.find(f=>!placar.de(f)),comecou=todas.some(f=>placar.de(f)),b=$('jogar');
-  b.textContent=!prox?'Jogar de novo':comecou?'Continuar':'Iniciar';
-  if(prox){const l=document.createElement('small');l.textContent=`${prox.cap.nome}, fase ${numero(prox)}`;b.append(l)}
+  const r=rotula(b,!prox?'Jogar de novo':comecou?'Continuar':'Iniciar','toca');
+  if(prox){const l=document.createElement('small');l.textContent=`${prox.cap.nome}, fase ${numero(prox)}`;r.append(l)}
   b.onclick=()=>vai('fase',prox||todas[0]);
   vistas=[vista($('logo'),{id:'logo'},176,40)];
 }
@@ -2174,7 +2197,7 @@ function mostraFase(){                    // barras de material e cartão do fim
   $('fimt').textContent=g?(ultima?`Capítulo ${f.cap.nome} completo!`:'Fase resolvida!'):J.motivo;
   $('fiml').textContent=g?J.def.licao:'';
   $('fimr').textContent=g?`${relogio(Math.round(J.t/60))} e ${gasto()}% do material. Recorde: ${relogio(m.tempo)} e ${m.material}%`+(J.novo?', agora':''):'';
-  $('denovo').textContent=g?'De novo':'Recomeçar';$('proxima').hidden=!g;$('proxima').textContent=ultima?'Ver as fases':'Próxima fase';
+  rotula($('denovo'),g?'De novo':'Recomeçar');$('proxima').hidden=!g;rotula($('proxima'),ultima?'Ver as fases':'Próxima fase');
   dica.className='some';$('fim').className=foco()<100?'alto':'';$('fim').hidden=false;   // o cartão fica na metade em que o alvo não está
   fala(['fimt','fiml','fimr'].map(k=>$(k).textContent).filter(Boolean).join('. '));$(g?'proxima':'denovo').focus({preventScroll:true});
 }
@@ -2412,7 +2435,7 @@ document.addEventListener('click',e=>{if(e.target.closest('button'))som.toca('to
 /* Opções, créditos e o botão de silenciar. Tudo o que toca tem também um desenho: ninguém precisa do som para jogar */
 function pintaMudo(){
   const v=som.volumes(),m=v.mudo||!v.musica&&!v.efeitos;
-  for(const b of document.querySelectorAll('.mudo')){b.setAttribute('aria-pressed',m);b.setAttribute('aria-label',m?'Som desligado':'Som ligado');b.title=m?'Ligar o som':'Desligar o som'}
+  for(const b of document.querySelectorAll('.mudo')){rotula(b,m?'Sem som':'Com som',m?'mudo':'som');b.title=m?'Ligar o som':'Desligar o som'}
 }
 function pintaOpcoes(){
   const v=som.volumes();

@@ -47,9 +47,9 @@ test('Opções muda os dois volumes, guarda, e o botão de silenciar volta como 
   assert.deepEqual({ ...jogo.som.volumes() }, { musica: 0.35, efeitos: 0, mudo: false });
   assert.deepEqual(JSON.parse(w.localStorage.getItem('elementos:som')), { musica: 0.35, efeitos: 0, mudo: false });
   assert.equal(m.getAttribute('aria-valuetext'), '35%'); assert.equal(f.getAttribute('aria-valuetext'), 'Sem efeitos');
-  for (const b of d.querySelectorAll('.mudo')) assert.equal(b.getAttribute('aria-label'), 'Som ligado');   // com nome desde a abertura
-  const b = d.querySelector('header .mudo'); assert.equal(b.getAttribute('aria-label'), 'Som ligado');
-  b.click(); assert.equal(b.getAttribute('aria-label'), 'Som desligado'); assert.equal(jogo.som.volumes().mudo, true); assert.equal(d.getElementById('calado').hidden, false);
+  for (const b of d.querySelectorAll('.mudo')) assert.equal(b.textContent, 'Com som');   // com nome desde a abertura
+  const b = d.querySelector('header .mudo'); assert.equal(b.textContent, 'Com som');
+  b.click(); assert.equal(b.textContent, 'Sem som'); assert.equal(jogo.som.volumes().mudo, true); assert.equal(d.getElementById('calado').hidden, false);
   b.click(); assert.deepEqual({ ...jogo.som.volumes() }, { musica: 0.35, efeitos: 0, mudo: false });
   d.getElementById('abrecred').click(); assert.equal(d.body.dataset.tela, 'creditos'); assert.match(d.getElementById('lista').textContent, /Vítor Silvério Rodrigues.*Claude, da Anthropic/s);
   d.getElementById('voltar').click(); assert.equal(d.body.dataset.tela, 'opcoes'); d.getElementById('voltar').click(); assert.equal(d.body.dataset.tela, 'menu');
