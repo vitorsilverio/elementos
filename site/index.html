@@ -2,8 +2,9 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<title>Caixa de areia viva</title>
-<meta name="claude:search" content="Jogo de quebra-cabeça em pixels, do tipo falling sand, em português. O capítulo Fogo tem oito fases: levar a chama pelo pavio, ferver água, derreter areia em vidro e criar fogo com curto, atrito e sol, com material limitado. Também há uma caixa livre para desenhar areia, água, planta, fogo e circuitos. Tela cor de vinho com luz e brilho, bandeja coral.">
+<title>Elementos</title>
+<meta name="description" content="Elementos é um jogo de quebra-cabeça em que areia, água, fogo, planta e eletricidade reagem entre si. Cada capítulo explora um elemento, e cada fase é um problema para resolver com ele.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='4' fill='%2320122e'/%3E%3Cpath d='M8 2c1 3 4 4 4 8a4 4 0 0 1-8 0c0-2 1-3 2-4 0 1 1 2 1 2 1-2 1-4 1-6z' fill='%23ff8d69'/%3E%3Cpath d='M8 9c1 1 2 2 2 3a2 2 0 0 1-4 0c0-1 1-2 2-3z' fill='%23ffe9d6'/%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <style>
 :root{color-scheme:light;--coral:#ff8d69;--claro:#ffe9d6;--tinta:#2a1030;--noite:#20122e}
@@ -58,7 +59,7 @@ header button:focus-visible{outline-color:var(--claro)}
 <main id="palco"><canvas id="tela" aria-label="Caixa de areia: desenhe com o dedo"></canvas><p id="dica" class="some" role="status"></p>
 <div id="fim" hidden><h2 id="fimt"></h2><p id="fiml"></p><p id="fimr"></p><div><button id="denovo">De novo</button><button id="proxima">Próxima fase</button></div></div></main>
 <nav id="paleta" aria-label="Materiais"></nav>
-<section id="menu"><h1>Caixa de areia viva</h1>
+<section id="menu"><h1>Elementos</h1>
 <button id="jogar">Jogar</button>
 <h2>Capítulo 1: Fogo</h2><div id="fases"></div>
 <div id="breve"><b>Em breve</b><span>Água</span><span>Planta</span><span>Eletricidade</span></div>
@@ -902,8 +903,8 @@ function acaba(r,motivo=''){
 
 /* Progresso e recordes passam só por aqui. Hoje ficam no aparelho; para usar o Firebase, basta trocar ler e guardar. */
 const placar={
-  chave:'caixa-viva:fogo',dados:{},dura:true,
-  ler(){try{const d=JSON.parse(localStorage.getItem(this.chave)||'{}');this.dados=d&&typeof d==='object'?d:{}}catch{this.dura=false}},
+  chave:'elementos:fogo',antiga:'caixa-viva:fogo',dados:{},dura:true,
+  ler(){try{const d=JSON.parse(localStorage.getItem(this.chave)||localStorage.getItem(this.antiga)||'{}');this.dados=d&&typeof d==='object'?d:{}}catch{this.dura=false}},
   guardar(){try{localStorage.setItem(this.chave,JSON.stringify(this.dados))}catch{this.dura=false}},
   de(n){return this.dados[FASES[n].nome]},
   grava(n,r){                             // guarda o melhor tempo e o menor gasto de cada fase
@@ -1068,8 +1069,8 @@ const hot=window.claude?.hot;
 hot?.snapshot?.(()=>modo==='livre'?{modo,h:H,m:b64(mat),d:b64(dat),o:b64(own),c:comps,f:ferr}:{modo,n:J?.n});
 if(hot?.ready)hot.ready(inicia);else inicia(hot?.data);
 
-// para brincar no console: caixa.carimba(1, 40, 40), caixa.passo()…
-window.caixa={W,vai,placar,FASES,conta,get J(){return J},get H(){return H},get mat(){return mat},get dat(){return dat},get comps(){return comps},get np(){return np},get pm(){return pm},get buf(){return buf},get emCurto(){return emCurto},get tk(){return tk},get flow(){return flow},get raios(){return raios},FERR,poe,passo,pinta,limpa,cena,carimba,escolhe,mede};
+// para brincar no console: jogo.carimba(1, 40, 40), jogo.passo()…
+window.jogo={W,vai,placar,FASES,conta,get J(){return J},get H(){return H},get mat(){return mat},get dat(){return dat},get comps(){return comps},get np(){return np},get pm(){return pm},get buf(){return buf},get emCurto(){return emCurto},get tk(){return tk},get flow(){return flow},get raios(){return raios},FERR,poe,passo,pinta,limpa,cena,carimba,escolhe,mede};
 }
 </script>
 </body>

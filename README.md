@@ -1,0 +1,35 @@
+# Elementos
+
+Um jogo de quebra-cabeça em que areia, água, fogo, planta e eletricidade reagem entre si. Você desenha com o dedo, e cada material se comporta do seu jeito.
+
+**Jogar:** https://elementos.vitorsilverio.dev
+
+## Capítulos
+
+Cada capítulo explora um elemento, e cada fase é um problema para resolver com ele, usando pouco material.
+
+1. **Fogo:** oito fases sobre o que o fogo faz com os outros materiais e sobre como criá-lo sem ter fogo.
+2. Água, planta e eletricidade: em breve.
+
+A **caixa livre** deixa todos os materiais à mão, sem objetivo.
+
+## Como funciona
+
+Tudo está em [`site/index.html`](site/index.html): uma página só, sem dependências, sem servidor e sem etapa de build.
+
+- Os materiais vivem numa grade de 176 colunas, atualizada 60 vezes por segundo.
+- O circuito é calculado de verdade, por análise nodal, com série, paralelo e a resistência interna da pilha.
+- O progresso e os recordes ficam no aparelho de quem joga.
+
+## Desenvolvimento
+
+Abra `site/index.html` no navegador. Para os testes, é preciso o Node 22 ou mais novo:
+
+```sh
+npm ci
+npm test
+```
+
+Os testes jogam as fases num DOM simulado: conferem que cada uma tem solução, que nenhuma se resolve sozinha e que os atalhos óbvios não funcionam. `testes/solucoes.js` contém as respostas.
+
+Cada merge no `main` publica o site no GitHub Pages.

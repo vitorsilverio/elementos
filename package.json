@@ -1,0 +1,16 @@
+{
+  "name": "elementos",
+  "private": true,
+  "type": "module",
+  "description": "Jogo de quebra-cabeça em que os elementos reagem entre si",
+  "homepage": "https://elementos.vitorsilverio.dev",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test testes/*.test.js"
+  },
+  "devDependencies": {
+    "jsdom": "^31.3.0"
+  }
+}
