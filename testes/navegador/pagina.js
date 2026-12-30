@@ -1,0 +1,107 @@
+// Abre o jogo num navegador de verdade (o Chrome que já está na máquina) e mede o que ele desenhou.
+// O jsdom dos outros testes não calcula posição nem tamanho: tudo o que é de tela mora aqui.
+import { createServer } from 'node:http';
+import { readFile } from 'node:fs/promises';
+import { chromium, webkit, firefox } from 'playwright-core';
+
+const SITE = process.env.SITE || new URL('../../site/index.html', import.meta.url);
+const NAVEGADOR = process.env.NAVEGADOR || 'chrome';
+
+// Largura e altura da página em px de CSS, já sem as barras do navegador.
+export const TAMANHOS = {
+  'celular estreito em pé': [320, 568],       // também é um celular grande com a tela ampliada nas configurações
+  'celular em pé': [360, 640],
+  'celular alto em pé': [412, 780],
+  'celular estreito deitado': [568, 256],
+  'celular deitado': [740, 300],
+  'celular deitado com duas barras': [616, 226],   // a página dentro de outro aplicativo
+  'tablet em pé': [768, 954],
+  'tablet deitado': [1024, 698],
+  computador: [1366, 650],
+  monitor: [1920, 950],
+};
+
+let servidor, navegador;
+export async function liga() {
+  servidor = createServer(async (_, r) => { r.setHeader('content-type', 'text/html; charset=utf-8'); r.end(await readFile(SITE)); });
+  await new Promise((ok) => servidor.listen(0, '127.0.0.1', ok));
+  navegador = await ({ webkit, firefox }[NAVEGADOR] || chromium).launch(NAVEGADOR === 'chrome' ? { channel: 'chrome' } : {});
+}
+export async function desliga() { await navegador?.close(); servidor?.close(); }
+
+export async function abre([width, height], opcoes = {}) {
+  const contexto = await navegador.newContext({ viewport: { width, height }, hasTouch: width < 1200, locale: 'pt-BR', ...opcoes });
+  const p = await contexto.newPage(), erros = [];
+  p.on('pageerror', (e) => erros.push(e.message));
+  await p.goto(`http://127.0.0.1:${servidor.address().port}/`);
+  await p.evaluate(() => document.fonts.ready);
+  p.erros = erros;
+  p.morta = !(await p.evaluate(() => 'jogo' in window));   // a página quebrou antes de começar
+  p.fecha = () => contexto.close();
+  p.gira = async (tamanho) => { await p.setViewportSize({ width: tamanho[0], height: tamanho[1] }); await assenta(p); };
+  return p;
+}
+// Dois quadros desenhados: o observador de tamanho e a primeira pintura já rodaram.
+export const assenta = (p) => p.evaluate(() => new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(ok, 30)))));
+
+// Todas as telas do jogo, montadas direto, sem jogar. As fases vêm da própria página: capítulo novo entra sozinho.
+export async function telas(p) {
+  const fases = await p.evaluate(() => jogo.CAPITULOS.filter((c) => c.fases.length).map((c) => [c.id, c.fases.length]));
+  const [cap] = fases[0];
+  return [
+    { nome: 'início', vai: () => p.evaluate(() => jogo.vai('menu')) },
+    ...fases.map(([c]) => ({ nome: `capítulo ${c}`, vai: () => p.evaluate((c) => jogo.vai('capitulo', jogo.CAPITULOS.find((k) => k.id === c)), c) })),
+    ...fases.flatMap(([c, n]) => Array.from({ length: n }, (_, k) => ({ nome: `fase ${c} ${k + 1}`, jogavel: true, vai: () => fase(p, c, k + 1) }))),
+    { nome: 'caixa livre', jogavel: true, vai: () => livre(p) },
+    { nome: 'bestiário', vai: () => p.evaluate(() => jogo.vai('bestiario')) },
+    { nome: 'bestiário, ficha aberta', vai: () => p.evaluate(() => { jogo.placar.anota('e', ['agua']); jogo.vai('bestiario'); document.getElementById('b-agua').click(); }) },
+    { nome: 'dica', vai: async () => { await fase(p, cap, 1); await p.evaluate(() => document.getElementById('ajuda').click()); } },
+    { nome: 'vitória', vai: () => fim(p, cap, 1, 'ganhou') },
+    { nome: 'derrota', vai: () => fim(p, cap, 1, 'perdeu') },
+  ];
+}
+export async function livre(p) {            // como o jogador: só se chega nela pelo início, e o histórico precisa acompanhar
+  await p.evaluate(() => jogo.vai('menu')); await p.waitForFunction(() => !history.state?.nivel);
+  await p.evaluate(() => jogo.vai('livre'));
+}
+export const fase = (p, cap, n) => p.evaluate(([c, n]) => jogo.vai('fase', jogo.acha(c, n)), [cap, n]);
+// Tela pequena demais para o dedo: o jogo para e pede para virar o aparelho.
+const pausada = (p) => p.evaluate(() => 'apertado' in document.body.dataset);
+export async function fim(p, cap, n, qual) {
+  await fase(p, cap, n);
+  await p.evaluate((qual) => {
+    const { J, placar } = jogo;
+    if (qual === 'ganhou') placar.grava(J.def, { tempo: 12, material: 40 });
+    J.fim = qual; J.motivo = 'Acabou o material'; J.depois = 200;
+  }, qual);
+  if (!(await pausada(p))) await p.waitForSelector('#fim:not([hidden])', { state: 'attached' });
+}
+
+// Mede a tela atual. Tudo em px de CSS.
+export const mede = (p) => p.evaluate(() => {
+  const L = innerWidth, A = innerHeight, r1 = (v) => Math.round(v * 10) / 10;
+  const corta = (e) => {                      // o pedaço do elemento que sobra depois do que o esconde
+    const r = e.getBoundingClientRect(); let [x0, y0, x1, y1] = [r.left, r.top, r.right, r.bottom];
+    for (let f = e, q = e.parentElement; q && getComputedStyle(f).position !== 'fixed'; f = q, q = q.parentElement) if (getComputedStyle(q).overflow !== 'visible') { const c = q.getBoundingClientRect(); x0 = Math.max(x0, c.left); y0 = Math.max(y0, c.top); x1 = Math.min(x1, c.right); y1 = Math.min(y1, c.bottom); }
+    x0 = Math.max(0, x0); y0 = Math.max(0, y0); x1 = Math.min(L, x1); y1 = Math.min(A, y1);
+    return { x0, y0, x1, y1, l: Math.max(0, x1 - x0), a: Math.max(0, y1 - y0) };
+  };
+  const m = { tela: document.body.dataset.tela, pausada: 'apertado' in document.body.dataset, janela: [L, A], transborda: document.documentElement.scrollWidth > L || document.body.scrollWidth > L };
+  const tela = document.getElementById('tela'), t = tela.getBoundingClientRect(), v = corta(tela);
+  if (t.width && m.tela !== 'menu') {
+    m.desenho = { largura: r1(t.width), altura: r1(t.height), visivel: r1(v.l * v.a / (t.width * t.height)), celula: r1(t.width / jogo.W * 100) / 100, esticada: r1(t.height / jogo.H / (t.width / jogo.W) * 100) / 100 };
+    const z = jogo.J?.def.zona;
+    if (z) {                                  // a moldura onde o dedo alcança: quanto dela aparece e quantos px tem
+      const X = (x) => t.left + x / jogo.W * t.width, Y = (h) => t.top + (jogo.H - 1 - h) / jogo.H * t.height;
+      const a = [X(z[0]), Y(z[3]), X(z[2] + 1), Y(z[1] - 1)], c = Math.max(0, Math.min(a[2], v.x1) - Math.max(a[0], v.x0)) * Math.max(0, Math.min(a[3], v.y1) - Math.max(a[1], v.y0));
+      m.moldura = { largura: r1(a[2] - a[0]), altura: r1(a[3] - a[1]), visivel: r1(c / ((a[2] - a[0]) * (a[3] - a[1])) * 100) / 100 };
+    }
+  }
+  m.botoes = [...document.querySelectorAll('button')].filter((b) => b.checkVisibility()).map((b) => {
+    b.scrollIntoView({ block: 'nearest' });   // o que só precisa de rolagem conta como alcançável
+    const r = b.getBoundingClientRect(), v = corta(b), alvo = document.elementFromPoint((v.x0 + v.x1) / 2, (v.y0 + v.y1) / 2);
+    return { nome: b.getAttribute('aria-label') || b.innerText.replace(/\s+/g, ' ').trim(), largura: r1(r.width), altura: r1(r.height), visivel: r1(v.l * v.a / (r.width * r.height) * 100) / 100, alcanca: v.l > 0 && v.a > 0 && b.contains(alvo), cortado: b.scrollWidth > b.clientWidth + 1 || b.scrollHeight > b.clientHeight + 1 };
+  });
+  m.textos = [...document.querySelectorAll('h1,h2,p,small,span,b')].filter((e) => e.checkVisibility({ opacityProperty: true }) && e.innerText.trim()).map((e) => { e.scrollIntoView({ block: 'nearest' }); const v = corta(e), r = e.getBoundingClientRect(); return { texto: e.innerText.trim().slice(0, 60), visivel: r1(v.l * v.a / (r.width * r.height || 1) * 100) / 100, cortado: e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== 'inline' }; }).filter((e) => e.visivel < 1 || e.cortado);
+  return m;
+});

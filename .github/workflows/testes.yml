@@ -22,3 +22,20 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
+      - name: Falta apresentar (só um lembrete)
+        if: always()
+        continue-on-error: true
+        run: node ferramentas/catalogo.mjs --resumo >> "$GITHUB_STEP_SUMMARY"
+
+  # Usa o Chrome que já vem na máquina do GitHub: não baixa navegador.
+  tela:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run test:tela

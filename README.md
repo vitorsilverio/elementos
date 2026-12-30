@@ -10,10 +10,12 @@ Um jogo de quebra-cabeça em que areia, água, fogo, planta e eletricidade reage
 
 Cada capítulo explora um elemento, e cada fase é um problema para resolver com ele, usando pouco material.
 
-1. **Água:** oito fases para conduzir, juntar e transformar a água. Também ensinam a jogar.
-2. **Planta:** oito fases para plantar, guiar o caule pela luz, podar e fazer florescer.
-3. **Fogo:** oito fases sobre o que o fogo faz com os outros materiais e sobre como criá-lo sem ter fogo.
-4. **Eletricidade:** em breve.
+1. **Água:** fases para conduzir, juntar e transformar a água. Também ensinam a jogar.
+2. **Planta:** fases para plantar, guiar o caule pela luz, podar e fazer florescer.
+3. **Fogo:** fases sobre o que o fogo faz com os outros materiais e sobre como criá-lo sem ter fogo.
+4. **Eletricidade:** fases para levar a corrente aonde ela precisa chegar, e descobrir o que ela faz pelo caminho.
+
+O que cada capítulo apresenta está em [`ELEMENTOS.md`](ELEMENTOS.md), sem estragar as surpresas.
 
 A **caixa livre** deixa todos os materiais à mão, sem objetivo.
 
@@ -32,9 +34,10 @@ Abra `site/index.html` no navegador. Para os testes, é preciso o Node 22 ou mai
 ```sh
 npm ci
 npm test
+npm run test:tela   # precisa do Google Chrome instalado
 ```
 
-Os testes jogam as fases num DOM simulado: conferem que cada uma tem solução, que nenhuma se resolve sozinha e que os atalhos óbvios não funcionam. `testes/solucoes.js` contém as respostas.
+Os testes jogam as fases num DOM simulado: conferem que cada uma tem solução, que nenhuma se resolve sozinha e que os atalhos óbvios não funcionam. `testes/solucoes.js` contém as respostas. Os de tela abrem o jogo no Chrome em dez tamanhos e conferem se tudo aparece, dá para tocar e sobrevive ao giro do celular.
 
 Cada merge no `main` publica o site no GitHub Pages.
 

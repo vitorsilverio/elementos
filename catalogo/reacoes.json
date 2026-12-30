@@ -1,0 +1,23 @@
+[
+  {"id": "areia-agua", "de": ["areia", "agua"], "texto": "A areia afunda, e a água sobe em volta."},
+  {"id": "agua-calor", "de": ["agua", "pedra-em-brasa"], "texto": "A água ferve e vira vapor."},
+  {"id": "vapor-nuvem", "de": ["vapor", "nuvem"], "texto": "Vapor junto vira nuvem, e nuvem cheia chove."},
+  {"id": "agua-frio", "de": ["agua", "pedra-fria"], "texto": "A água endurece e vira gelo.", "revela": "surpresa-agua"},
+  {"id": "gelo-rocha", "de": ["surpresa-agua", "rocha-rachada"], "texto": "O gelo cresce na trinca e parte a rocha."},
+  {"id": "semente-terra", "de": ["semente", "terra", "agua"], "texto": "A semente brota."},
+  {"id": "planta-sol", "de": ["planta", "sol"], "texto": "A flor abre na luz."},
+  {"id": "planta-corte", "de": ["planta", "cortar"], "texto": "Da ponta cortada nascem duas."},
+  {"id": "tronco-corte", "de": ["planta", "cortar"], "texto": "O tronco solta seiva, que endurece e vira borracha.", "revela": "surpresa-planta"},
+  {"id": "cipo-agua", "de": ["cipo", "agua"], "texto": "O cipó bebe e cresce."},
+  {"id": "fogo-cipo", "de": ["fogo", "cipo"], "texto": "O cipó seco vira pavio."},
+  {"id": "fogo-palha", "de": ["fogo", "palha"], "texto": "A palha pega fogo na hora."},
+  {"id": "fogo-agua", "de": ["fogo", "agua"], "texto": "O fogo ferve a água, ou a água apaga o fogo."},
+  {"id": "fogo-areia", "de": ["fogo", "areia"], "texto": "A areia derrete e vira vidro.", "revela": "surpresa-fogo"},
+  {"id": "sol-lupa", "de": ["sol", "lupa"], "texto": "A luz se junta num ponto e queima."},
+  {"id": "pilha-curto", "de": ["pilha", "fio"], "texto": "Em curto, o fio fica em brasa."},
+  {"id": "motor-parede", "de": ["motor", "parede"], "texto": "A pá raspa na parede e solta faísca."},
+  {"id": "lampada-volta", "de": ["pilha", "fio", "lampada"], "texto": "Volta fechada, lâmpada acesa."},
+  {"id": "agua-corrente", "de": ["agua", "pilha", "fio"], "texto": "A corrente atravessa a água, mas perde força."},
+  {"id": "prego-fio", "de": ["prego", "fio", "pilha"], "texto": "Quatro voltas de fio com corrente, e o prego vira ímã.", "revela": "surpresa-eletricidade"},
+  {"id": "ima-ferro", "de": ["po-de-ferro", "surpresa-eletricidade"], "texto": "O ímã levanta o pó de ferro."}
+]

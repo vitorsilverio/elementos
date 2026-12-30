@@ -38,14 +38,14 @@ test('água na trinca não parte a rocha; água que congela na trinca, sim', () 
 });
 
 test('sem material e sem água avançando, a fase da Água avisa', () => {
-  const p = fase('agua', 1);
+  const p = fase('agua', 'Rampa');
   p.usa('Parede'); for (let k = 0; k < 6; k++) p.t([[58, 118 - k * 5], [130, 118 - k * 5]]);
   assert.equal(p.ate(2500), 'perdeu');
   assert.equal(p.jogo.J.motivo, 'Acabou o material');
 });
 
 test('cavar só tira terra', () => {
-  const p = fase('agua', 2), { jogo } = p, antes = p.conta(PAREDE);
+  const p = fase('agua', 'Canal'), { jogo } = p, antes = p.conta(PAREDE);
   p.usa('Cavar'); p.t([[60, 110], [120, 110]], 2);
   assert.equal(p.conta(PAREDE), antes);
 });
