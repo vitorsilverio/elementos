@@ -15,7 +15,7 @@
 html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
 body{position:fixed;inset:0;display:flex;flex-direction:column;background:var(--pedra);color:var(--claro);
   font:700 16px/1.2 "Comic Neue","Comic Sans MS",ui-rounded,system-ui,sans-serif;-webkit-user-select:none;user-select:none;touch-action:manipulation}
-header{flex:none;display:flex;min-height:56px;align-items:center;gap:8px;padding:6px 16px;width:100%;max-width:640px;margin:0 auto}
+header{flex:none;display:flex;min-height:56px;align-items:center;gap:8px;padding:6px clamp(8px,4vw,16px);width:100%;max-width:640px;margin:0 auto}
 h1{margin:0;font-size:clamp(28px,8.4vw,40px);line-height:1.05;font-weight:800;letter-spacing:-.02em}
 h2{margin:0;font-size:17px;line-height:1.2;font-weight:800}
 header span{flex:1}
@@ -29,7 +29,7 @@ header span{flex:1}
 #jogar small{display:block;font-size:14px;font-weight:600;opacity:.8}
 #portas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}:is(#portas button,.porta){min-height:48px;padding:6px 12px;border-radius:24px;background:var(--nicho);font-size:17px;line-height:1.15}
 #portas button:last-child:nth-child(odd){grid-column:1/-1}
-#linha{display:flex;gap:10px}#linha #jogar{flex:1}#linha .mudo{flex:none;width:62px;padding:0;border-radius:31px;background:var(--nicho)}header .mudo{width:44px;padding:0;flex:none}.mudo svg{display:block;width:24px;height:24px;margin:auto;fill:currentColor;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.mudo :is(.on,.off){fill:none}.mudo[aria-pressed=true] .on,.mudo:not([aria-pressed=true]) .off{display:none}
+#linha{display:flex;gap:10px}#linha #jogar{flex:1}#linha .mudo{flex:none;width:62px;padding:0;border-radius:31px;background:var(--nicho)}header :is(.mudo,#limpar){width:44px;padding:0;flex:none}#limpar span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}[data-tela=livre] #limpar .volta,body:not([data-tela=livre]) #limpar .lixo{display:none}#limpar svg path{fill:none}:is(.mudo,#limpar) svg{display:block;width:24px;height:24px;margin:auto;fill:currentColor;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.mudo :is(.on,.off){fill:none}.mudo[aria-pressed=true] .on,.mudo:not([aria-pressed=true]) .off{display:none}
 .volume{display:grid;grid-template-columns:1fr auto;align-items:end;gap:4px 12px;font-size:19px}.volume output{font-size:16px}
 .volume input{grid-column:1/-1;-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:none;cursor:pointer;touch-action:pan-y}
 .volume input::-webkit-slider-runnable-track{height:14px;border-radius:7px;box-shadow:0 0 0 2px var(--borda);background:linear-gradient(90deg,var(--luz) var(--v,50%),#3a2750 0)}.volume input::-moz-range-track{height:14px;border-radius:7px;box-shadow:0 0 0 2px var(--borda);background:linear-gradient(90deg,var(--luz) var(--v,50%),#3a2750 0)}
@@ -56,14 +56,14 @@ header span{flex:1}
 #fases button.ok{background:#4d2745f0;border-color:var(--luz)}
 #fim{position:absolute;inset:auto 16px 16px;margin:0 auto;max-width:420px;padding:16px;border-radius:22px;border:2px solid var(--luz);background:#1b0f2bf5;text-align:center}
 #fim.alto{inset:16px 16px auto}#fim[hidden]{display:none}#fim h2{font-size:23px}#fim p{margin:6px 0 0;font-size:16px;text-wrap:balance}#fim #fimr{font-size:14px}
-#fim div{display:flex;gap:8px;margin-top:14px}#fim button{flex:1;height:50px;border-radius:25px;border:0;background:var(--brasa);color:var(--tinta);font-size:16px}
+#fim div{display:flex;gap:8px;margin-top:14px}#fim button{flex:1;min-height:50px;padding:4px 8px;line-height:1.1;border-radius:25px;border:0;background:var(--brasa);color:var(--tinta);font-size:16px}
 #fim #denovo{border:2px solid var(--borda);background:var(--nicho);color:var(--claro)}
 body:not([data-tela=capitulos]) #capitulos,body:not([data-tela=bestiario]) #bestiario,body:not([data-tela=opcoes]) #opcoes,body:not([data-tela=creditos]) #creditos,body:not([data-tela=menu]) :is(#menu,#topo),body:not([data-tela=capitulo]) #capitulo,[data-tela=menu] :is(header,#alvo,nav,#dica),:is([data-tela=capitulo],[data-tela=capitulos],[data-tela=bestiario],[data-tela=opcoes],[data-tela=creditos]) :is(#alvo,nav,#ajuda,#limpar,#cena),[data-tela=livre] :is(#ajuda,#fim),[data-tela=fase] #cena{display:none}
 nav i{display:block;width:44px;height:6px;border-radius:3px;background:#0a0512;overflow:hidden}nav i:after{content:"";display:block;height:100%;width:calc(var(--q,1)*100%);background:var(--luz)}
 nav button.fim{opacity:.55}
 [data-tela=fase] nav{display:flex;justify-content:center;gap:10px}[data-tela=fase] nav button{width:92px;white-space:nowrap;font-size:15px;padding:7px 0}[data-tela=fase] nav canvas{width:60px;height:41px}[data-tela=fase] nav button{position:relative}[data-tela=fase] nav i{position:absolute;top:7px;left:50%;width:60px;height:41px;margin-left:-30px;border-radius:9px;background:none}[data-tela=fase] nav i:after{width:auto;height:calc((1 - var(--q,1))*100%);background:#150a22d8;box-shadow:0 2px 0 var(--luz)}
-button{font:inherit;color:inherit;border:2px solid var(--borda);background:var(--nicho);cursor:pointer;touch-action:manipulation}
-header button{flex:none;height:44px;padding:0 16px;border-radius:22px}
+button{overflow-wrap:anywhere;font:inherit;color:inherit;border:2px solid var(--borda);background:var(--nicho);cursor:pointer;touch-action:manipulation}
+header button{flex:none;height:44px;padding:0 clamp(10px,4vw,16px);border-radius:22px}
 header button:active{transform:scale(.95)}
 main{flex:1;min-height:0;position:relative;background:linear-gradient(#22133a,#401b48 50%,#6c2c4c);display:flex;justify-content:center;align-items:flex-end;overflow:hidden}
 canvas{display:block}
@@ -79,8 +79,10 @@ button:focus-visible{outline:3px solid #fff6e4;outline-offset:2px;box-shadow:0 0
 :is([data-tela=capitulo],[data-tela=capitulos],[data-tela=bestiario],[data-tela=opcoes],[data-tela=creditos]) #palco{order:9;flex:none;height:clamp(96px,20vh,190px)}
 #lume{position:fixed;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none;display:none}[data-lume] #lume{display:block}[data-lume] #tela{opacity:0}[data-lume] main{background:none}[data-lume] #topo{background:none!important}
 #alvo,h1,#capp,#bestp,#calado,.volume,#fichas h2{text-shadow:0 1px 3px #150a22,0 0 10px #150a22}
+@media(max-width:479px){#fases{display:flex;flex-wrap:wrap}#fases button{flex:1 1 calc(50% - 5px);min-width:min-content}#fases:after{content:"";flex:1 1 calc(50% - 5px)}
+nav,[data-tela=livre] nav{display:flex;flex-wrap:wrap;justify-content:center;padding:8px}nav button{flex:1 1 40px;min-width:min-content}[data-tela=fase] nav button{flex:0 1 92px;white-space:normal}}
 @media(max-height:640px){#menu{gap:10px;padding:12px 16px 6px}h1{font-size:28px}#jogar{min-height:54px;padding:5px 20px;font-size:19px}#cartoes button{padding-bottom:8px}#capitulo,#capitulos{gap:10px}#fases{gap:8px}#fases button{min-height:54px}}
-@media(max-height:520px) and (orientation:portrait),(max-height:520px) and (max-width:479px){[data-tela=livre] nav{grid-template-columns:repeat(12,minmax(0,1fr));padding:4px 8px}[data-tela=livre] nav button{overflow:hidden}[data-tela=livre] nav canvas{width:36px;height:24px}header{padding:2px 16px}}
+@media(max-height:520px) and (orientation:portrait),(max-height:520px) and (max-width:479px){[data-tela=livre] nav{grid-template-columns:repeat(12,minmax(0,1fr));padding:4px 8px}[data-tela=livre] nav{flex-wrap:nowrap}[data-tela=livre] nav button{overflow:hidden;flex:1 1 0;min-width:0}[data-tela=livre] nav canvas{width:36px;height:24px}header{padding:2px 16px}}
 /* celular deitado: botões e objetivo de um lado, materiais do outro, e a cena com a altura toda no meio */
 @media(max-height:560px){:is([data-tela=capitulo],[data-tela=capitulos],[data-tela=bestiario],[data-tela=opcoes],[data-tela=creditos]) #palco{display:none}}
 @media(max-height:560px) and (min-width:480px) and (orientation:landscape){
@@ -88,7 +90,7 @@ button:focus-visible{outline:3px solid #fff6e4;outline-offset:2px;box-shadow:0 0
 :is([data-tela=fase],[data-tela=livre]) header{position:absolute;left:0;top:0;width:var(--esq);flex-direction:column;align-items:stretch;gap:6px;min-height:0;padding:8px 8px 0 12px;margin:0}
 :is([data-tela=fase],[data-tela=livre]) header span{display:none}
 :is([data-tela=fase],[data-tela=livre]) header button{height:40px;padding:0 6px}
-:is([data-tela=fase],[data-tela=livre]) header{display:grid;grid-template-columns:minmax(0,1fr) 44px;align-content:start}:is([data-tela=fase],[data-tela=livre]) header button:not(.mudo,#voltar){grid-column:1/-1}
+:is([data-tela=fase],[data-tela=livre]) header{display:grid;grid-template-columns:minmax(0,1fr) 44px;align-content:start}:is([data-tela=fase],[data-tela=livre]) header button:not(.mudo,#voltar){grid-column:1/-1}header #limpar{width:auto}#limpar svg{display:none}#limpar span{position:static;width:auto;height:auto;clip-path:none}
 #alvo{position:absolute;left:0;top:146px;bottom:0;width:var(--esq);padding:4px 6px 4px 14px;overflow-y:auto;font-size:16px}
 :is([data-tela=fase],[data-tela=livre]) #palco{position:absolute;left:var(--esq);right:var(--dir);top:0;bottom:0}
 nav,[data-tela=fase] nav{position:absolute;right:0;top:0;bottom:0;width:var(--dir);margin:0}
@@ -96,7 +98,7 @@ nav,[data-tela=fase] nav{position:absolute;right:0;top:0;bottom:0;width:var(--di
 [data-tela=livre] nav button{padding:3px 0;font-size:12px;gap:2px}[data-tela=livre] nav canvas{width:42px;height:27px}
 [data-tela=fase] nav{flex-direction:column;align-items:center;padding:6px 10px;gap:6px}[data-tela=fase] nav button{padding:5px 0}
 #fim,#fim.alto{position:fixed;inset:0 calc(var(--dir) + 8px) 0 calc(var(--esq) + 8px);margin:auto;height:fit-content;max-height:calc(100% - 12px);overflow-y:auto;padding:14px}
-#fim div{margin-top:10px}#fim button{height:44px}
+#fim div{margin-top:10px}#fim button{min-height:44px}
 [data-tela=menu]{--meio:min(50vw,102vh)}[data-tela=menu] :is(#topo,#palco,#menu){position:absolute}
 [data-tela=menu] #palco{left:0;width:var(--meio);top:0;bottom:0}#topo{left:var(--meio);right:0;top:0;padding:6px 16px 0;background:none!important}#logo{max-width:min(100%,108vh)}
 #menu{left:var(--meio);right:0;top:calc(min(100vw - var(--meio) - 32px,108vh)*40/176 + 8px);bottom:0;width:auto;max-height:none;gap:8px;padding:6px 16px}
@@ -114,7 +116,7 @@ nav,[data-tela=fase] nav{position:absolute;right:0;top:0;bottom:0;width:var(--di
 </head>
 <body data-tela="menu">
 <canvas id="lume" aria-hidden="true"></canvas>
-<header><button id="voltar">Voltar</button><span></span><button class="mudo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9z"/><path class="on" d="M16 8.5a5 5 0 0 1 0 7M18.6 5.6a9 9 0 0 1 0 12.8"/><path class="off" d="M16.5 9.5l5 5M21.5 9.5l-5 5"/></svg></button><button id="ajuda">Dica</button><button id="limpar">Limpar</button><button id="cena">Cena</button></header>
+<header><button id="voltar">Voltar</button><span></span><button class="mudo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9z"/><path class="on" d="M16 8.5a5 5 0 0 1 0 7M18.6 5.6a9 9 0 0 1 0 12.8"/><path class="off" d="M16.5 9.5l5 5M21.5 9.5l-5 5"/></svg></button><button id="ajuda">Dica</button><button id="limpar"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="volta" d="M5 12a7 7 0 1 0 2.6-5.4M8 2.6v4.6h4.6"/><path class="lixo" d="M4.5 7h15M9.5 7V4h5v3M7 7l1 13h8l1-13"/></svg><span>Limpar</span></button><button id="cena">Cena</button></header>
 <p id="alvo" tabindex="-1"></p>
 <h1 id="topo" tabindex="-1"><canvas id="logo" role="img" aria-label="Elementos"></canvas></h1>
 <main id="palco"><canvas id="tela" aria-label="Cena do jogo: desenhe com o dedo"></canvas><p id="dica" class="some" role="status"></p>
@@ -651,30 +653,66 @@ function passo(){                        // limo: no capítulo da Água, a rocha
 let imas=[],pontas=[],limou=false;
 function prego(x,y,w){                    // prego deitado: cabeça à esquerda, ponta à direita. O fio passa por cima dele
   for(let b=0;b<6;b++)for(let a=0;a<w;a++)if(a<3||b>0&&b<5&&a<w-6||b>1&&b<4||b>0&&b<5&&a<w-3)set(x+a,y-b,PREGO,b*30+ri(14));
-  const o={x,y:Y(y),w,h:6,voltas:0,f:0,passou:0};imas.push(o);return o;
+  const o={x,y:Y(y),w,h:6,voltas:0,f:0,a:0,vivo:-1};imas.push(o);return o;
 }
 const noPrego=(x,y)=>imas.some(o=>x>=o.x&&x<o.x+o.w&&y>=o.y&&y<o.y+o.h&&(x<o.x+3||y>o.y&&y<o.y+5));
-function magnetiza(){                     // cada passada do fio por cima do prego é meia volta, torta ou não, encostada na outra ou não
+function magnetiza(){                     // com voltas e corrente, o prego puxa
   for(const o of imas){
-    let n=9;
-    const v=vivo(o);if(v<0)o.passou=0;if(v<1)n=0;
-    else for(const y of[o.y-1,o.y+o.h]){let k=0,antes=false;if(y<0||y>=H)continue;
-      for(let x=Math.max(0,o.x-1);x<=o.x+o.w&&x<W;x++){const q=ehFio(y*W+x);if(q&&!antes)k++;antes=q}n=Math.min(n,k)}
-    if(v>0)n=Math.max(n,Math.min(9,o.passou));o.voltas=n;if(n>=VOLTAS)reage('prego-fio');o.f+=((n>=VOLTAS?1:n===VOLTAS-1?.3:n?.14:0)-o.f)*.08;
+    if(!o.voltas)o.vivo=-1;else if(tk%4===0)o.vivo=vivo(o);
+    const n=o.vivo>0?o.voltas:0;if(n>=VOLTAS)reage('prego-fio');o.f+=((n>=VOLTAS?1:n===VOLTAS-1?.3:n?.14:0)-o.f)*.08;
   }
 }
-function vivo(o){                         // fio em cima do prego: 1 com corrente, 0 sem, -1 se não há fio
-  let r=-1;
-  for(let y=Math.max(0,o.y-1);y<=o.y+o.h&&y<H;y++)for(let x=Math.max(0,o.x-1);x<=o.x+o.w&&x<W;x++){const i=y*W+x;if(mat[i]===FIO||mat[i]===ENCAPADO){if((flow[i]&127)>5)return 1;r=0}}
-  return r;
+function vivo(o){                         // a corrente passa pelo fio enrolado? 1 sim, 0 não. Vale o fio inteiro: se ele se encosta em outro ponto, a corrente ainda é dele
+  const id=net[(o.y+2)*W+o.a+4];if(!id)return 0;
+  for(let y=Math.max(0,o.y-18);y<=o.y+24&&y<H;y++)for(let x=Math.max(0,o.x-4);x<=o.x+o.w+4&&x<W;x++){const i=y*W+x;if(net[i]===id&&(flow[i]&127)>5)return 1}
+  return 0;
 }
-function passada(p,x,y){                  // o dedo subiu ou desceu por cima do prego: conta mesmo que o fio caia sobre o que já estava lá
+/* Enrolar. Cada vez que o dedo passa de um lado do prego para o outro, o fio se arruma numa volta justa em torno dele, e o que sobrou do traço
+   entre uma passada e outra some e volta para o material. Assim não importa se o desenho é torto, apertado ou se encosta em si mesmo. */
+const gesto=()=>!!J&&!J.fim&&imas.some(o=>o.voltas<VOLTAS)&&(J.tentou>=6||J.tentou>=3&&J.t>2400);   // mostrar o gesto é só para quem já tentou bastante
+const VAO=4,BEIRA=1.6;                    // células por volta, e o quanto o dedo precisa passar do meio do prego
+const cabem=o=>(o.w-11)/VAO|0;
+const bobina=(x,y)=>{for(const o of imas)if(o.voltas&&x>=o.a&&x<o.a+o.voltas*VAO+2&&y>=o.y&&y<o.y+o.h)return o;return null};
+const naVolta=(o,x,y)=>{const q=x-o.a-((o.y+5-y)*.45|0);return q<0||q>=o.voltas*VAO?-1:q};   // onde o ponto cai no fio enrolado: cada volta sobe inclinada
+function desfazAte(p,k){                  // tira o que este traço pôs desde o ponto k e devolve o material
+  while(p.feitos.length>k){const[i,m,d,q]=p.feitos.pop();if(mat[i]!==FIO)continue;poe(i,m,d);ordem[i]=q;if(J)J.cota[ferr]++}
+  sujo=true;
+}
+function volteia(p,x,y){
   for(const o of imas){
-    if(x<o.x-2||x>o.x+o.w+1){p.lado=undefined;continue}
-    if(p.lado===undefined){p.lado=0;p.alto=p.baixo=y}
-    const eixo=o.y+2.5;p.alto=Math.min(p.alto,y);p.baixo=Math.max(p.baixo,y);
-    for(const l of[-1,1])if(p.lado!==l&&(l<0?y<=p.baixo-7&&p.baixo>eixo&&y<eixo:y>=p.alto+7&&p.alto<eixo&&y>eixo)){p.lado=l;p.alto=p.baixo=y;o.passou++;break}
+    const meio=o.y+2.5;if(p.bx!==undefined&&(Math.abs(p.by-meio)>5||p.bx<o.x-1||p.bx>o.x+o.w))p.fora=[p.feitos.length,p.bx,p.by];
+    if(x<o.x-2||x>o.x+o.w+1){if(p.em===o)p.em=p.lado=undefined;continue}
+    const l=y<=meio-BEIRA?-1:y>=meio+BEIRA?1:0;if(p.em!==o){p.em=o;p.lado=l;p.saiu=undefined;p.longe=0;continue}
+    p.longe=Math.max(p.longe,Math.abs(y-meio));
+    if(!l||l===p.lado)continue;
+    if(!p.lado){p.lado=l;continue}
+    p.lado=l;enrola(p,o,x,l);
   }
+}
+function enrola(p,o,x,l){
+  const e=o.x+4,d=o.x+o.w-7,arruma=p.saiu!==undefined&&p.longe<=22;   // foi longe do prego: aquele fio pode estar ligando alguma coisa, e fica
+  if(arruma)desfazAte(p,p.saiu);else if(p.fora)desfazAte(p,p.fora[0]);
+  let k=0;
+  if(!o.voltas){o.a=Math.max(e,Math.min(d-VAO,Math.round(x)-1));o.voltas=1}
+  else{
+    let c=x<o.a+o.voltas*VAO/2?-1:1;
+    if(o.voltas<cabem(o)){if(c<0&&o.a-VAO<e)c=1;else if(c>0&&o.a+(o.voltas+1)*VAO>d)c=-1;if(c<0)o.a-=VAO;o.voltas++}
+    k=c<0?0:o.voltas-1;
+  }
+  nPasso++;
+  for(let y=o.y;y<o.y+o.h;y++)for(let X=o.a;X<o.a+o.voltas*VAO+2;X++){   // por dentro o fio é uma peça só: as voltas nunca se soltam
+    const i=y*W+X,eixo=y>o.y&&y<o.y+5,q=naVolta(o,X,y);if(q<0||!eixo&&q%VAO===VAO-1)continue;const m=mat[i];
+    if(m===FIO){if(!ordem[i])ordem[i]=nPasso;continue}if(m!==PREGO&&!gas(m)&&m!==AGUA&&m!==LIMALHA)continue;
+    poe(i,FIO,ri(170));ordem[i]=nPasso;if(J&&J.cota[ferr]>0)J.cota[ferr]--;
+  }
+  const px=o.a+k*VAO,sai=v=>v<0?[px+2,o.y-2]:[px,o.y+6];
+  if(!arruma&&p.fora){                    // o fio chega esticado até onde a volta começa
+    const[X,Z]=sai(-l),x0=Math.round(p.fora[1]-.5),y0=Math.round(p.fora[2]-.5),n=Math.max(1,Math.abs(X-x0),Math.abs(Z-y0));for(let q=0;q<=n;q++)crava(Math.round(x0+(X-x0)*q/n),Math.round(y0+(Z-y0)*q/n),FIO,p)}
+  const[X,Z]=sai(l);p.saiu=p.feitos.length;p.longe=0;crava(X,Z,FIO,p);p.bx=X+.5;p.by=Z+.5;p.pend=[X,Z];p.ante=null;p.junto=false;p.salto=[];sujo=true;som.toca('peca',{v:.5});
+}
+function desenrola(o){                    // Apagar em cima do prego solta tudo o que estava enrolado
+  for(let y=o.y;y<o.y+o.h;y++)for(let x=o.a;x<o.a+o.voltas*VAO+2;x++){const i=y*W+x;if(mat[i]!==FIO||!ordem[i])continue;const r=noPrego(x,y);poe(i,r?PREGO:VAZIO,r?(o.y+5-y)*30+7:0);ordem[i]=0;if(J&&J.cota[F_FIO]!==undefined)J.cota[F_FIO]++}
+  o.voltas=0;o.vivo=-1;sujo=true;
 }
 const VOLTAS=3;
 function puxao(x,y){                      // para onde o ímã mais perto puxa, e a que distância
@@ -703,6 +741,10 @@ function achaPontas(){                    // fio preso a um polo só: a ponta ma
     while(a<b){u=fila[a++];const x=u%W;for(let v=-1;v<=1;v++)for(let q=-1;q<=1;q++){if(x+q<0||x+q>=W)continue;const n=u+v*W+q;if(n>=0&&n<N&&net[n]===id&&lbl[n]!==ger){lbl[n]=ger;fila[b++]=n}}}
     pontas.push(u);
   }
+  for(const o of imas){                   // enrolado, mas sem ligação nenhuma: piscam as duas pontas
+    const i=(o.y+2)*W+o.a+4,id=o.voltas&&net[i];if(!id||por.has(id))continue;
+    let u=i;for(let q=0;q<2;q++){let a=0,b=0;fila[b++]=u;ger++;lbl[u]=ger;while(a<b){u=fila[a++];const x=u%W;for(let v=-1;v<=1;v++)for(let c=-1;c<=1;c++){if(x+c<0||x+c>=W)continue;const n=u+v*W+c;if(n>=0&&n<N&&net[n]===id&&lbl[n]!==ger){lbl[n]=ger;fila[b++]=n}}}pontas.push(u)}
+  }
 }
 function pintaEletrica(){
   const z=.55+.45*Math.sin(tk*.14);
@@ -715,6 +757,17 @@ function pintaEletrica(){
         if(gas(mat[i-W])){const k=Math.round(o.f*10*(.5+.5*Math.sin(x*1.9+tk*.23*CLAROS)));for(let q=1;q<=k;q++){const j=i-q*W+Math.round(q*.4*Math.sign(cx-x));if(j>=0&&gas(mat[j]))cor(j,150,156,176)}}break}
       }
     for(let x=o.x-2;x<o.x+o.w+2;x+=3)emite(Math.max(0,Math.min(W-1,x)),o.y+3,.01*o.f,.03*o.f,.07*o.f);
+  }
+  for(const o of imas)if(o.voltas<VOLTAS&&!J.fim){
+    if(o.voltas&&o.vivo>0){               // já passa corrente, e ainda faltam voltas: o lugar delas pisca
+      const a=o.a+o.voltas*VAO+(VOLTAS-o.voltas)*VAO>o.x+o.w-7?-1:1;
+      for(let k=0;k<VOLTAS-o.voltas;k++)for(let y=o.y;y<o.y+6;y++)for(let u=0;u<3;u++){const x=(a>0?o.a+(o.voltas+k)*VAO:o.a-(k+1)*VAO)+u+((o.y+5-y)*.45|0);if(x>0&&x<W)mescla(y*W+x,230,140,80,.25+.45*(z-.1)*(z-.1))}
+    }
+    if(gesto()&&!dedos.size){   // quem já tentou bastante vê o gesto: um dedo que passa em serrinha por cima do prego
+      const q=CLAROS===1?(tk%360)/200:1,m=o.y+2.5,x0=o.x+9,L=26,on=(v)=>{const w=v*5%1;return[x0+v*L,m+(w<.5?1-w*4:w*4-3)*9]};if(q>1.35)continue;
+      for(let v=0;v<Math.min(1,q);v+=.012){const[x,y]=on(v);if((v*83|0)%3<2){const i=Math.round(y)*W+Math.round(x);mescla(i,255,214,150,.75);mescla(i+1,255,214,150,.45)}}
+      const[x,y]=on(Math.min(1,q));for(let b=-4;b<=4;b++)for(let a=-4;a<=4;a++){const d=Math.hypot(a,b);if(d<4.4)mescla(Math.round(y+b)*W+Math.round(x+a),255,244,226,d>3?.9:.35)}
+    }
   }
   if(J.predios){                          // a cidade: cada janela acende com a lâmpada da rua
     const l=comps.filter(c=>c&&c.k===LAMPADA);let q=0;
@@ -1203,7 +1256,7 @@ function pinta(){
   espalha(1);espalha(0);
   nevoa();const lume=LUME.comeca();
   // 2. células
-  const A=.66,teto=J?H-200:0,bebendo=plantas.some(p=>p.sobe);let i=0;
+  const A=.66,teto=J?H-200:0,bebendo=plantas.some(p=>p.sobe),enrolado=imas.some(o=>o.voltas);let i=0,volta=null;
   for(let y=0;y<H;y++){
     const fy=(y+.5)/C-.5,y0=Math.max(0,Math.floor(fy)),y1=Math.min(LH-1,y0+1),ty=Math.max(0,fy-y0),a0=y0*LW,a1=y1*LW;
     for(let lx=0;lx<LW;lx++){             // interpola a luz na vertical uma vez por linha
@@ -1274,6 +1327,11 @@ function pinta(){
             const t=d/150,v=.42+((x*3+y*5)%17===0?.25:0)+(up!==VIDRO?.25:0);
             r=br*(1-v)+r*v+t*230;g=bg*(1-v)+g*v+t*70;b=bb*(1-v)+b*v-t*60;e=t*.5;
           }else if(m===FLOR&&J&&J.def.sede){const t=1-J.vico;r+=(150-r)*t*.75;g+=(116-g)*t*.75;b+=(92-b)*t*.75}
+          else if(m===FIO&&enrolado&&(volta=bobina(x,y))){   // cada volta sobe inclinada pela frente do prego e some atrás dele
+            const v=y-volta.y,k=naVolta(volta,x,y),c=k%VAO,z=[1.04,1.2,1.12,1,.84,.62][v];
+            if(k<0||c===VAO-1){const a=[168,150,126,100][Math.max(0,Math.min(3,v-1))]*.62;r=a;g=a*1.04;b=a*1.16}
+            else{const h=z*[.86,1.16,.98][c];r=214*h;g=122*h;b=66*h;if(volta.vivo>0){const ph=(((k/VAO|0)*6+(5-v)-tk*.5)%18+18)%18;if(ph>12){const w=(ph-12)/6;r+=70*w;g+=120*w;b+=110*w;e=.5*w}}}
+          }
           else if((m===FIO||m===ENCAPADO)&&(luzFio(i,x,y)||flow[i])){
             const s=luzFio(i,x,y);r+=s*(m===FIO?44:26);g+=s*(m===FIO?34:28);b+=s*(m===FIO?24:36);
             if(flow[i]){
@@ -1424,7 +1482,7 @@ function ponto(cx,cy,m){
     if(J){if(!naZona(x,y)){if(!a&&!b)J.fora=16;continue}if(J.cota[ferr]<=0)continue}
     const i=y*W+x,o=mat[i],jato=J?.22:1;     // nas fases o material sai mais devagar
     if(J&&FERR[ferr].desfaz){              // tira só o fio que a pessoa pôs, e devolve o material
-      if((o===FIO||o===ENCAPADO)&&ordem[i]){poe(i,noPrego(x,y)?PREGO:VAZIO,noPrego(x,y)?60:0);ordem[i]=0;sujo=true;for(const o of imas)if(noPrego(x,y))o.passou=0;if(J.cota[F_FIO]!==undefined)J.cota[F_FIO]++}
+      if((o===FIO||o===ENCAPADO)&&ordem[i]){const o=bobina(x,y);if(o){desenrola(o);continue}poe(i,noPrego(x,y)?PREGO:VAZIO,noPrego(x,y)?60:0);ordem[i]=0;sujo=true;if(J.cota[F_FIO]!==undefined)J.cota[F_FIO]++}
       continue}
     if(J&&(m===VAZIO?o!==TERRA:o>=LENHA&&o!==PALHA))continue;
     const antes=o*256+dat[i];
@@ -1480,7 +1538,7 @@ function naBorda(x,y){                    // o ponto da moldura mais perto, e a 
   for(const z of[J.def.zona,J.def.zona2]){if(!z)continue;const X=Math.max(z[0],Math.min(z[2]-1,x)),h2=Math.max(z[1]+1,Math.min(z[3],h)),d=Math.hypot(X-x,h2-h);if(!b||d<b[2])b=[X,H-1-h2,d]}
   return b;
 }
-function crava(x,y,m){                    // bota um quadradinho da linha
+function crava(x,y,m,p){                    // bota um quadradinho da linha
   let pos=false;
   for(let v=0;v<2;v++)for(let u=0;u<2;u++){
     const X=x+u,Yy=y+v;if(X<0||X>=W||Yy<0||Yy>=H)continue;
@@ -1488,25 +1546,24 @@ function crava(x,y,m){                    // bota um quadradinho da linha
     if(J&&J.cota[ferr]<=0)continue;
     const i=Yy*W+X,o=mat[i];
     if(m===FIO?(o===COMP||o===FIO||o===ENCAPADO||o===LENHA||o===FLOR||o>FLOR&&o!==PREGO):!(gas(o)||o===AGUA))continue;
-    poe(i,m,ri(170));ordem[i]=nPasso;pos=true;if(J)J.cota[ferr]--;
+    p?.feitos.push([i,o,dat[i],ordem[i]]);poe(i,m,ri(170));ordem[i]=nPasso;pos=true;if(J)J.cota[ferr]--;
   }
   if(pos&&m===FIO)sujo=true;
 }
 function anda(p,x,y,m){                   // um passo da linha, já em células
   nPasso++;
   if(m===FIO){
-    if(imas.length)passada(p,x,y);
     const cauda=Math.max(p.ini-1,nPasso-7);
     if(p.junto){
       p.salto.push([x,y]);
       if(haFio(x,y,2,p.cauda)>=0)return;
       const o=haFio(x,y,6,p.cauda);p.junto=false;
-      if(p.salto.length<=13)for(const q of p.salto)crava(q[0],q[1],m);   // só cruzou: atravessa reto
+      if(p.salto.length<=13)for(const q of p.salto)crava(q[0],q[1],m,p);   // só cruzou: atravessa reto
       else if(o>=0){                       // andou junto e desgrudou: liga ao fio de onde saiu
-        const ox=o%W,oy=o/W|0,n=Math.max(Math.abs(ox-x),Math.abs(oy-y));for(let k=0;k<n;k++)crava(Math.round(ox+(x-ox)*k/n),Math.round(oy+(y-oy)*k/n),m)}
-    }else if(haFio(x,y,1,cauda)>=0){crava(x,y,m);p.junto=true;p.salto=[];p.cauda=cauda;return}
+        const ox=o%W,oy=o/W|0,n=Math.max(Math.abs(ox-x),Math.abs(oy-y));for(let k=0;k<n;k++)crava(Math.round(ox+(x-ox)*k/n),Math.round(oy+(y-oy)*k/n),m,p)}
+    }else if(haFio(x,y,1,cauda)>=0){crava(x,y,m,p);p.junto=true;p.salto=[];p.cauda=cauda;return}
   }else if(R()<.13){const l=R()<.5?-1:2,i=(y+ri(2))*W+x+l;if(x+l>0&&x+l<W&&i<N&&gas(mat[i])&&(!J||naZona(x+l,y)&&J.cota[ferr]>0)){poe(i,PLANTA,150);if(J)J.cota[ferr]--}}
-  crava(x,y,m);
+  crava(x,y,m,p);
 }
 function linha(p,X,Yy,m){                 // junta os pontos sem degraus dobrados
   const x=Math.round(X-.5),y=Math.round(Yy-.5),u=p.pend;
@@ -1557,7 +1614,7 @@ function encaixe(p){                      // procura um fio deitado por perto pa
   return[x,y0];
 }
 function aperta(id,x,y){
-  const f=FERR[ferr],p={x,y,ux:x,uy:y};
+  const f=FERR[ferr],p={x,y,ux:x,uy:y,dx:x,dy:y,feitos:[]};
   if(J&&(J.fim||ferr<0))return;
   if(J){if(!J.tocou){J.tocou=true;apresenta(J.def)}}else mexeu=true;
   if(f.semente){
@@ -1573,8 +1630,13 @@ function aperta(id,x,y){
   }
   dedos.set(id,p);if(p.peca===undefined)traco(p);
 }
-function arrasta(id,x,y){const p=dedos.get(id);if(!p)return;p.x=x;p.y=y;if(p.peca===undefined)traco(p)}
-function larga(id){const p=dedos.get(id);if(!p)return;dedos.delete(id);if(p.peca===undefined){if(CORDA[FERR[ferr].m]!==undefined)traco(p,true);return}
+function arrasta(id,x,y){
+  const p=dedos.get(id);if(!p)return;
+  if(p.peca===undefined&&imas.length&&FERR[ferr].m===FIO){   // perto do prego o caminho do dedo conta ponto a ponto: a linha vem atrás e corta a ponta dos dentes
+    const a=p.dx,b=p.dy,n=Math.max(1,Math.ceil(Math.hypot(x-a,y-b)/1.5));for(let k=1;k<=n;k++){const X=a+(x-a)*k/n,Z=b+(y-b)*k/n;volteia(p,X,Z);p.x=X;p.y=Z;traco(p)}p.dx=x;p.dy=y;return}
+  p.x=x;p.y=y;if(p.peca===undefined)traco(p);
+}
+function larga(id){const p=dedos.get(id);if(!p)return;dedos.delete(id);if(p.peca===undefined){if(CORDA[FERR[ferr].m]!==undefined)traco(p,true);if(J&&imas.length&&FERR[ferr].m===FIO)J.tentou=(J.tentou||0)+1;return}
   const[x,y]=encaixe(p),q=PECAS[p.peca];
   if(J){
     if(!naZona(x,y)||!naZona(x+q.w-1,y+q.h-1)||bate(p.peca,x,y))return;
@@ -2342,6 +2404,7 @@ let modo='menu',fimVisto='',capAtual=null,nivel=0;
 const numero=f=>f.cap.fases.indexOf(f)+1;
 const abertos=()=>CAPITULOS.filter(c=>c.fases.length);
 let pronto=false;                         // na abertura o foco fica onde o navegador pôs
+const limpaDiz=t=>{const b=$('limpar');b.lastChild.textContent=t;b.title=t;b.setAttribute('aria-label',t)};   // em pé é só o desenho: quatro botões escritos não cabem num celular de 320 pontos
 function fala(t){$('fala').textContent=t}  // só para leitor de tela
 const SEM_CENA=['capitulo','capitulos','bestiario','opcoes','creditos'],TITULO={menu:'topo',capitulos:'capst',capitulo:'capt',bestiario:'bestt',opcoes:'opt',creditos:'credt'};
 function vai(m,x,semRegistro){
@@ -2349,9 +2412,9 @@ function vai(m,x,semRegistro){
   if(!semRegistro)registra(m==='menu'?[]:cap?[{m:'capitulos'},{m:'capitulo',c:cap.id},...m==='fase'?[{m,c:cap.id,n:x.nome}]:[]]:m==='creditos'?[{m:'opcoes'},{m}]:[{m}]);
   modo=m;capAtual=cap;fala('');document.body.dataset.tela=m;$('fim').hidden=true;fimVisto='';clearTimeout(some);dica.className='some';
   $('voltar').textContent=$('sair').textContent=m==='fase'?'Fases':m==='capitulo'?'Capítulos':m==='creditos'?'Opções':'Início';
-  if(m==='fase'){$('alvo').textContent=numero(x)+'. '+x.alvo;$('limpar').textContent='Recomeçar';J={def:x};montaPaleta(Object.keys(x.cota).map(Number))}
+  if(m==='fase'){$('alvo').textContent=numero(x)+'. '+x.alvo;limpaDiz('Recomeçar');J={def:x};montaPaleta(Object.keys(x.cota).map(Number))}
   else{
-    J=null;$('alvo').textContent='Modo livre';$('limpar').textContent='Limpar';
+    J=null;$('alvo').textContent='Modo livre';limpaDiz('Limpar');
     if(m==='livre')montaPaleta(FERR.map((_,k)=>k).slice(0,12));else if(m==='menu')pintaMenu();else if(m==='capitulos')pintaCapitulos();else if(cap)pintaCapitulo(cap);else if(m==='bestiario')pintaBestiario();else{vistas=[];if(m==='opcoes')pintaOpcoes()}
   }
   if(pronto)$(TITULO[m]||'alvo').focus({preventScroll:true});   // quem usa leitor de tela ou teclado começa pelo título da tela nova
@@ -2849,7 +2912,7 @@ function pintaOpcoes(){
 }
 for(const k of['musica','efeitos'])$('v-'+k).oninput=e=>{som.muda({[k]:e.target.value/100,mudo:false});if(k==='efeitos')som.amostra();pintaOpcoes()};
 for(const b of document.querySelectorAll('.mudo'))b.onclick=()=>{const v=som.volumes(),zero=!v.musica&&!v.efeitos;som.muda(zero?{musica:.6,efeitos:.8,mudo:false}:{mudo:!v.mudo});if(modo==='opcoes')pintaOpcoes();else pintaMudo()};
-$('abreop').onclick=()=>vai('opcoes');$('abrecred').onclick=()=>vai('creditos');$('lista').innerHTML=CREDITOS;
+$('abreop').onclick=()=>vai('opcoes');pintaMudo();$('abrecred').onclick=()=>vai('creditos');$('lista').innerHTML=CREDITOS;
 let par=0,ult=0,sobra=0,qd=0,qt=0;
 function quadro(t){
   requestAnimationFrame(quadro);
@@ -2875,7 +2938,7 @@ hot?.snapshot?.(()=>modo==='livre'?{modo,h:H,m:b64(mat),d:b64(dat),o:b64(own),c:
 if(hot?.ready)hot.ready(inicia);else inicia(hot?.data);
 
 // para brincar no console: jogo.carimba(1, 40, 40), jogo.passo()…
-window.jogo={W,som,lume:LUME,BESTIARIO,get net(){return net},get nuvens(){return nuvens},vai,placar,CAPITULOS,acha,conta,get J(){return J},get H(){return H},get mat(){return mat},get dat(){return dat},get comps(){return comps},get plantas(){return plantas},get imas(){return imas},get pontas(){return pontas},get sementes(){return sementes},abertas,get np(){return np},logo(cv){const v=vista(cv,{id:'logo'},176,40);return{largura:v.w,altura:v.h,pontos:v.u}},get ondas(){return{agitada,altura:oH,quantas:oN,linha:oY}},empurra,get pm(){return pm},get buf(){return buf},get emCurto(){return emCurto},get tk(){return tk},get flow(){return flow},get raios(){return raios},FERR,poe,passo,pinta,limpa,cena,carimba,escolhe,mede};
+window.jogo={W,som,lume:LUME,BESTIARIO,get net(){return net},get nuvens(){return nuvens},vai,placar,CAPITULOS,acha,conta,get J(){return J},get H(){return H},get mat(){return mat},get dat(){return dat},get comps(){return comps},get plantas(){return plantas},get imas(){return imas},gesto,get pontas(){return pontas},get sementes(){return sementes},abertas,get np(){return np},logo(cv){const v=vista(cv,{id:'logo'},176,40);return{largura:v.w,altura:v.h,pontos:v.u}},get ondas(){return{agitada,altura:oH,quantas:oN,linha:oY}},empurra,get pm(){return pm},get buf(){return buf},get emCurto(){return emCurto},get tk(){return tk},get flow(){return flow},get raios(){return raios},FERR,poe,passo,pinta,limpa,cena,carimba,escolhe,mede};
 }
 </script>
 </body>

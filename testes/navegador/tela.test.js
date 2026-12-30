@@ -55,6 +55,33 @@ for (const [nome, tamanho] of Object.entries(TAMANHOS)) {
 
 const retrato = (p) => p.evaluate(() => ({ cota: Object.values(jogo.J?.cota || {}), pecas: jogo.comps.filter(Boolean).length, paredes: jogo.conta(1, 0, 0, jogo.W - 1, 199), alto: jogo.H > 200 ? jogo.mat.slice(0, (jogo.H - 200) * jogo.W).filter((m) => m).length : 0 }));
 
+// Celular com a tela ampliada fica com uns 319 px de largura. A letra grande do Android aumenta o texto e não mexe no resto.
+teste('nada sai pela borda, de 312 a 412 px de largura, com letra normal e grande', async () => {
+  const p = await abre([312, 640]), achados = {};
+  try {
+    const lista = (await telas(p)).filter(({ nome }) => !/^fase /.test(nome));
+    for (const c of await p.evaluate(() => jogo.CAPITULOS.filter((c) => c.fases.length).map((c) => { const f = c.fases.reduce((a, b) => (Object.keys(b.cota).length > Object.keys(a.cota).length ? b : a)); return [c.id, f.nome]; }))) lista.push({ nome: `fase ${c[1]}`, vai: () => p.evaluate(([c, n]) => jogo.vai('fase', jogo.acha(c, n)), c) });
+    for (const largura of [312, 320, 360, 412]) for (const letra of [1, 1.3, 1.5]) {
+      await p.gira([largura, 640]);
+      for (const { nome, vai } of lista) {
+        await vai(); await assenta(p);
+        const l = await p.evaluate((letra) => {
+          const todos = [...document.body.querySelectorAll('*')].filter((e) => !e.closest('svg,script'));
+          if (letra > 1) { const t = todos.map((e) => parseFloat(getComputedStyle(e).fontSize)); todos.forEach((e, k) => { e.style.fontSize = t[k] * letra + 'px'; }); }
+          const fora = todos.filter((e) => e.checkVisibility() && e.id !== 'fala' && e.parentElement.id !== 'limpar').filter((e) => {
+            const r = e.getBoundingClientRect(); if (r.width < 1 || r.height < 1) return false;
+            return r.left < -0.6 || r.right > innerWidth + 0.6 || e.tagName === 'BUTTON' && (e.scrollWidth > e.clientWidth + 1 || Math.min(r.width, r.height) < 40);
+          }).map((e) => `${e.tagName.toLowerCase()}${e.id && '#' + e.id} ${(e.getAttribute('aria-label') || e.textContent).trim().slice(0, 24)}`);
+          if (letra > 1) for (const e of todos) e.style.fontSize = '';
+          return fora;
+        }, letra);
+        for (const q of l) (achados[q] ??= []).push(`${nome} em ${largura}, letra ${letra * 100}%`);
+      }
+    }
+    assert.deepEqual(achados, {});
+  } finally { await p.fecha(); }
+});
+
 teste('a cena do início e as miniaturas aparecem inteiras', async () => {
   const p = await abre(EM_PE), achados = [];
   try {

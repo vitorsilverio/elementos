@@ -38,3 +38,10 @@ export function enrola(jeito, n, { de, ate, x0, x1, h }, r) {
   if (jeito === 'mola') for (let k = 0; k <= n * 12; k++) { const t = (k / 12) * 6.283; v.push([x0 + (k / 12) * d - Math.sin(t) * d * 0.75, h + ((alto + baixo) / 2) * -Math.cos(t)]); }
   return [...v, ate];
 }
+
+// dentes de serra por cima do prego: sobe `alto`, desce `baixo`, avança `passo` por dente; `incl` é a parte do avanço feita na descida
+export function serrinha({ alto, baixo, passo, x0, x1, h, incl }, r) {
+  const v = [];
+  for (let x = x0; x < x1;) { v.push([x, h - baixo * r.entre(0.8, 1.2)]); x += passo * (1 - incl); v.push([x, h + alto * r.entre(0.8, 1.2)]); x += passo * incl; }
+  return v;
+}
