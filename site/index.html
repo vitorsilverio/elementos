@@ -28,6 +28,7 @@ header span{flex:1}
 #jogar{min-height:62px;padding:8px 20px;border-radius:31px;background:var(--tinta);color:var(--claro);font-size:21px;line-height:1.15;font-weight:700}
 #jogar small{display:block;font-size:14px;font-weight:600;opacity:.8}
 #portas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#portas button{min-height:48px;padding:6px 12px;border-radius:24px;background:#ffb494;font-size:17px;line-height:1.15}
+#portas button:last-child:nth-child(odd){grid-column:1/-1}
 #cartoes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 #cartoes button{padding:0 0 10px;border-radius:20px;background:#ffb494;overflow:hidden;text-align:left}
 #cartoes canvas{width:100%;height:auto;aspect-ratio:88/40;image-rendering:pixelated;background:var(--noite)}
