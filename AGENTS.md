@@ -5,7 +5,7 @@ Escreva em português: código, comentários, commits e PRs.
 ## O jogo
 
 - **Capítulos por mecânica.** Cada capítulo explora um elemento, e cada fase é um problema a resolver com ele. O jogo não tem um objetivo único.
-- **Transformação escondida.** Todo capítulo esconde um material que vira outro, e esse outro vira ferramenta, sem ninguém explicar antes. No capítulo do Fogo, a areia vira vidro, e o vidro vira lupa. No da Água, a água vira gelo, que tapa furo e parte rocha trincada. No da Planta, a seiva do tronco cortado vira borracha, que tapa furo e encapa fio. Não conte isso no README, em PR nem em texto do jogo antes da fase.
+- **Transformação escondida.** Todo capítulo esconde um material que vira outro, e esse outro vira ferramenta, sem ninguém explicar antes. No capítulo do Fogo, a areia vira vidro, e o vidro vira lupa. No da Água, a água vira gelo, que tapa furo e parte rocha trincada. No da Planta, a seiva do tronco cortado vira borracha, que tapa furo e encapa fio. No do Vento, o mar que seca deixa sal, que derrete gelo. Não conte isso no README, em PR nem em texto do jogo antes da fase.
 - **Causa e efeito se veem.** Se é preciso explicar por que algo aconteceu, o desenho está errado.
 - **Capítulo do tamanho que precisar.** Cada capítulo tem as fases necessárias para apresentar, praticar e combinar os seus elementos. Não há número fixo, e não se enche com fase repetida.
 - **Use à vontade e anote para apresentar depois.** Todo material, ferramenta, componente e efeito está em `catalogo/elementos.json`, com o capítulo a que pertence e a fase que o apresenta: uma fase simples, em que ele é o centro. Usar antes da hora é permitido. `npm run catalogo` joga as fases e escreve `ELEMENTOS.md`, com a lista "Falta apresentar"; a mesma lista sai no resumo dos testes de cada PR e não reprova nada. Elemento novo entra no catálogo no mesmo PR. O que envolve transformação escondida leva o nome "Surpresa", e o detalhe fica em `catalogo/surpresas.json`.
@@ -36,13 +36,18 @@ Escreva em português: código, comentários, commits e PRs.
 - **Tronco não é terra:** material parecido se distingue pelo desenho, não só pela cor. Tronco tem veios ao longo do caule, luz em cima e sombra embaixo; terra é granulada e mais escura. O verde vira casca aos poucos, de baixo para cima: a idade e o lado do eixo vão em `vel`, que o caule não usa para mais nada.
 - **Semente:** cai, rola em rampa, boia em água funda e brota na terra. Flor bem regada solta uma. A fonte embaixo da jardineira é `NASCENTE` com `dat` 5: não pinga, só a raiz alcança.
 - **Nos capítulos da Água e da Planta** (`limo`): rocha molhada cria musgo, e parede de água se espalha mais depressa. Os outros capítulos ficam como estavam.
+- **Vento:** cada respiradouro solta raias, uma por célula da boca (`raia`). Elas andam reto, e cada uma sabe quantas vizinhas tem de cada lado: chega à rampa e vira a essa distância dela, e por isso o feixe dobra inteiro. Parede de frente divide ao meio; quina conta as vizinhas a partir dela. `longe` e `quem` guardam o sólido mais próximo de cada célula e só são refeitos quando algo sólido muda. O vento de cada célula fica em `ax` e `ay`; quem é leve lê dali (`leva`, `passoP`, `plana`, nuvens), e `roca` é o que ele faz na superfície em que raspa. Bocas diferentes se somam. Sem respiradouro nem sopro, nada disso roda.
+- **Pluma:** cai devagar, vai com qualquer vento e só brota na terra e no ar parado. O dente-de-leão solta outra sempre: pluma perdida não é derrota.
+- **Soprar:** o vento sai de trás do dedo, para levar também a pluma por cima da qual ele passa.
+- **Água do mar:** é `AGUA` com o bit 2 de `dat`. Quem cria ou move água preserva esse bit. A flor não a bebe, e só o vento a seca.
+- **No capítulo do Vento** a ferramenta Apagar tira também a parede da pessoa (`ordem`) e devolve o material. Com ela na mão, a fase não acaba por falta de material.
 - **Só no capítulo da Eletricidade:** a ponta solta do fio pisca (`pontas`), o motor arremessa para o lado em que gira, e a ferramenta Apagar tira só o fio da pessoa e devolve o material (`desfaz`, fora do gasto e da barra). O fio desenhado tem verniz: o pó de ferro não encosta nele.
 - **Pó de ferro (`LIMALHA`) e prego (`PREGO`):** o pó cai como areia e conduz como fio. O fio passa por cima do prego. Com `VOLTAS` passadas em cima e embaixo, e corrente nelas, o prego puxa o pó (`imas`, `magnetiza`, `puxao`).
 - **Fio:** linha de duas células que segue o dedo com uma folga, para tremor não engrossar. Encostou, conduz; com vão visível, não conduz.
 
 ## Fases
 
-- Cada capítulo tem a sua lista (`AGUA_FASES`, `PLANTA_FASES`, `FOGO_FASES`, `ELETRICA_FASES`), reunidas em `CAPITULOS`. A ordem do jogo é a ordem dessas listas: para reordenar, mude a posição e mais nada.
+- Cada capítulo tem a sua lista (`AGUA_FASES`, `PLANTA_FASES`, `FOGO_FASES`, `ELETRICA_FASES`, `VENTO_FASES`), reunidas em `CAPITULOS`. A ordem do jogo é a ordem dessas listas: para reordenar, mude a posição e mais nada.
 - O recorde fica em `elementos:<id do capítulo>`, pelo nome da fase. Reordenar ou inserir fases não mexe nele; mudar id ou nome apaga. Pelo mesmo motivo, os testes chamam a fase pelo nome, nunca pelo número.
 - As medidas contam a partir do chão, numa área de 200 células de altura; acima disso é rocha.
 - `zona` é a moldura onde o dedo alcança (`zona2`, se houver duas), e `cota` é o material disponível.

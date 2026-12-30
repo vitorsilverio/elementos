@@ -19,5 +19,13 @@
   {"id": "lampada-volta", "de": ["pilha", "fio", "lampada"], "texto": "Volta fechada, lâmpada acesa."},
   {"id": "agua-corrente", "de": ["agua", "pilha", "fio"], "texto": "A corrente atravessa a água, mas perde força."},
   {"id": "prego-fio", "de": ["prego", "fio", "pilha"], "texto": "Quatro voltas de fio com corrente, e o prego vira ímã.", "revela": "surpresa-eletricidade"},
-  {"id": "ima-ferro", "de": ["po-de-ferro", "surpresa-eletricidade"], "texto": "O ímã levanta o pó de ferro."}
+  {"id": "ima-ferro", "de": ["po-de-ferro", "surpresa-eletricidade"], "texto": "O ímã levanta o pó de ferro."},
+  {"id": "vento-catavento", "de": ["vento", "cata-vento"], "texto": "O vento passa, e o cata-vento gira."},
+  {"id": "vento-pluma", "de": ["vento", "pluma"], "texto": "A pluma vai com o vento."},
+  {"id": "pluma-terra", "de": ["pluma", "terra"], "texto": "Na calmaria, a pluma desce e brota."},
+  {"id": "vento-areia", "de": ["vento", "areia"], "texto": "O vento desmancha a duna grão por grão."},
+  {"id": "vento-vapor", "de": ["vento", "vapor"], "texto": "O vento carrega o vapor e empurra a nuvem."},
+  {"id": "vento-fogo", "de": ["vento", "fogo"], "texto": "A chama vira faísca, e o vento a leva longe."},
+  {"id": "vento-mar", "de": ["vento", "agua-do-mar"], "texto": "A água vai embora no ar, e o sal fica.", "revela": "surpresa-vento"},
+  {"id": "sal-gelo", "de": ["surpresa-vento", "surpresa-agua"], "texto": "O sal derrete o gelo."}
 ]
