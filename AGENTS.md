@@ -9,6 +9,8 @@ Escreva em português: código, comentários, commits e PRs.
 - **Causa e efeito se veem.** Se é preciso explicar por que algo aconteceu, o desenho está errado.
 - A fase ensina pela cena. O objetivo cabe numa frase curta, e a dica só aparece quando pedida.
 - **Tela inicial folgada.** Mostra Continuar, um cartão por capítulo que já existe e a caixa livre, discreta. Fases e recordes ficam na tela do capítulo. O movimento dos cartões (`VISTAS`) é um desenho à parte, doze vezes por segundo; capítulo novo precisa do seu.
+- **Logo:** desenhado pela página, uma letra por material (`LETRAS`, `VISTAS.logo`). Tudo nele é função do tempo, então nada se acumula. Não use vidro, lupa nem gelo: são as transformações escondidas. Mudou o logo, rode `node ferramentas/logo.mjs` para refazer a imagem do README.
+- **Fonte:** Comic Neue Bold embutida, cortada ao latim ocidental (`ferramentas/fonte.sh`). Tem licença própria, em `licencas/`. Caractere novo fora da faixa precisa de um corte novo.
 - **Voltar do aparelho** sobe um nível: cada nível é uma entrada no histórico (`registra`), e passar de fase não empilha.
 
 ## Limites
