@@ -283,13 +283,14 @@ function cai(i,x,y,m){                    // queda livre com aceleração
     const mb=mat[b];
     if(gas(mb)){j=b;continue}
     if(m!==AGUA&&mb===AGUA&&k===0&&R()<.7){
-      const s=y>0&&mat[i-W]===AGUA?-1:desloca(x,y);vel[i]=2;troca(i,b);
+      const s=y>0&&mat[i-W]===AGUA?-1:desloca(x,y);if(y&&mat[i-W]!==AGUA)empurra(x,y,-.5);vel[i]=2;troca(i,b);
       if(s>=0){poe(s,AGUA,ri(2));poe(i,VAZIO)}
       return true;
     }
     break;
   }
   if(j!==i){vel[i]=v;troca(i,j);return true}
+  if(v>5&&m===AGUA&&i+W<N&&mat[i+W]===AGUA)empurra(x,y,-.07*Math.min(v,12));
   if(v>9&&m===AGUA&&R()<.35){             // respingo
     vel[i]=0;
     if(solta(x,y-1,(R()-.5)*1.5,-.5-R()*.9,AGUA,ri(2))){poe(i,VAZIO);return true}
@@ -436,6 +437,7 @@ function carimba(tipo,x,y){
   for(let b=0;b<p.h;b++)for(let a=0;a<p.w;a++)if(p.f(a,b)){const o=own[(y+b)*W+x+a];if(o)retira(o-1)}
   let k=comps.findIndex(c=>!c);if(k<0)k=comps.length;if(k>250)return null;
   for(let b=0;b<p.h;b++)for(let a=0;a<p.w;a++){const f=p.f(a,b);if(f){const i=(y+b)*W+x+a;poe(i,COMP,f);own[i]=k+1}}
+  empurra(x+(p.w>>1),y+(p.h>>1),-1);
   sujo=true;return comps[k]={k:tipo,x,y,on:0,v:0,i:0,ang:0,hot:0,fixo:0};
 }
 function gira(c){
@@ -573,6 +575,44 @@ function correntes(pontos){               // marca por onde a corrente passa, pa
 }
 let paiDe;
 
+/* ───────── ondas: só no desenho. A água que conta para o jogo não sai do lugar ─────────
+   Cada trecho de superfície é uma mola ligada às vizinhas. Quem cai na água empurra; o resto é balanço até parar.
+   Só se ligam superfícies de colunas vizinhas e quase da mesma altura: parede e poça separada ficam de fora. */
+const FORMA=[1,.6,.25,-.3,-.35,-.25];const NS=3;                               // superfícies por coluna, de cima para baixo
+let toques=[],sN=new Uint8Array(W),sY=new Int16Array(W*NS),sH=new Float32Array(W*NS),sV=new Float32Array(W*NS),
+  oN=new Uint8Array(W),oY=new Int16Array(W*NS),oH=new Float32Array(W*NS),oV=new Float32Array(W*NS),agitada=false;
+const empurra=(x,y,f)=>{if(toques.length<240)toques.push(x,y,f)};
+const superficie=(x,y,d)=>{let b=-1;if(x>=0&&x<W)for(let k=x*NS;k<x*NS+sN[x];k++){const q=Math.abs(sY[k]-y);if(q<=d){d=q-1;b=k}}return b};
+function balanca(){                       // as superfícies deste quadro já estão em sY; herda o balanço do quadro anterior
+  if(!agitada&&!toques.length)return;
+  sH.fill(0);sV.fill(0);
+  if(agitada)for(let x=0;x<W;x++)for(let k=x*NS;k<x*NS+oN[x];k++){const q=superficie(x,oY[k],5);if(q>=0&&!sH[q]){sH[q]=oH[k];sV[q]=oV[k]}}
+  for(let t=0;t<toques.length;t+=3)for(let a=-5;a<=5;a++){const q=superficie(toques[t]+a,toques[t+1],9);if(q>=0)sV[q]+=toques[t+2]*FORMA[Math.abs(a)]}   // afunda no meio e levanta a borda
+  toques.length=0;agitada=false;
+  for(let v=0;v<2;v++){                   // duas voltas por quadro, para a onda andar
+    for(let x=0;x<W;x++)for(let k=x*NS;k<x*NS+sN[x];k++){
+      const e=superficie(x-1,sY[k],3),d=superficie(x+1,sY[k],3),h=sH[k],u=sV[k];
+      sV[k]=Math.max(-1.2,Math.min(1.2,(u+.2*((e<0?h:sH[e])+(d<0?h:sH[d])-2*h)+.12*((e<0?u:sV[e])+(d<0?u:sV[d])-2*u)-.006*h)*.985));   // o segundo termo alisa o serrilhado
+    }
+    for(let x=0;x<W;x++)for(let k=x*NS;k<x*NS+sN[x];k++){sH[k]=Math.max(-3.5,Math.min(3.5,sH[k]+sV[k]));if(Math.abs(sH[k])>.04||Math.abs(sV[k])>.02)agitada=true}
+  }
+}
+function pintaOndas(){
+  if(agitada)for(let x=0;x<W;x++)for(let k=x*NS;k<x*NS+sN[x];k++){
+    const h=sH[k],i=sY[k]*W+x;if(Math.abs(h)<.2)continue;
+    const crista=buf[i],corpo=i+W<N&&mat[i+W]===AGUA?buf[i+W]:crista,n=Math.floor(Math.abs(h)),f=Math.abs(h)-n;
+    if(h>0){
+      let q=0;while(q<n&&i-(q+1)*W>=0&&gas(mat[i-(q+1)*W])){buf[i-q*W]=corpo;q++}
+      buf[i-q*W]=crista;const j=i-(q+1)*W;if(q===n&&j>=0&&gas(mat[j]))mescla(j,crista&255,crista>>8&255,crista>>16&255,f);
+    }else{
+      const fundo=i>=W?buf[i-W]:crista;let q=0;while(q<n&&i+(q+1)*W<N&&mat[i+(q+1)*W]===AGUA){buf[i+q*W]=fundo;q++}
+      const j=i+q*W;buf[j]=crista;if(j+W<N&&mat[j+W]===AGUA){mescla(j,fundo&255,fundo>>8&255,fundo>>16&255,f);mescla(j+W,crista&255,crista>>8&255,crista>>16&255,f)}
+    }
+  }
+  let t=oN;oN=sN;sN=t;t=oY;oY=sY;sY=t;t=oH;oH=sH;sH=t;t=oV;oV=sV;sV=t;sN.fill(0);
+}
+const semOndas=()=>{toques.length=0;agitada=false;sN.fill(0);oN.fill(0);sH.fill(0);oH.fill(0);sV.fill(0);oV.fill(0)};
+
 /* ───────── luz ───────── */
 const C=4,LW=W/C;let LH,Lr,Lg,Lb,Er,Eg,Eb,T,Vn,Vs,Va;
 function alocaLuz(){LH=Math.ceil(H/C);const n=LW*LH;[Lr,Lg,Lb,Er,Eg,Eb,T,Vn,Vs,Va]=Array.from({length:10},()=>new Float32Array(n));T.fill(1);paiDe=new Int32Array(N)}
@@ -684,7 +724,7 @@ function pinta(){
           const up=y>0?mat[i-W]:PAREDE;
           if(m===AGUA){
             const s=Math.sin(x*.35+tk*.09)+Math.sin(y*.5-tk*.06+x*.12);r+=s*7;g+=s*11;b+=s*9;
-            if(gas(up)){r+=74;g+=66;b+=36}
+            if(gas(up)){r+=74;g+=66;b+=36;if(sN[x]<NS&&vel[i]<3&&(y<2||gas(mat[i-2*W]))&&(y===H-1||!gas(mat[i+W])))sY[x*NS+sN[x]++]=y}
             if(zap[i]){const z=zap[i]*CLAROS;r+=z*.8;g+=z;b+=z;e=z/420}
             r=r*.84+br*.16;g=g*.84+bg*.16;b=b*.84+bb*.16;
             if(vel[i]>5&&gas(up)){const k=vel[i]>10?4:3;for(let q=1;q<=k&&y-q>=0&&gas(mat[i-q*W]);q++)mescla(i-q*W,150,208,248,.62-q*.13)}
@@ -719,6 +759,7 @@ function pinta(){
       buf[i]=0xff000000|(b>255?255:b<0?0:b)<<16|(g>255?255:g<0?0:g)<<8|(r>255?255:r<0?0:r);
     }
   }
+  if(CLAROS===1){balanca();pintaOndas()}else{sN.fill(0);toques.length=0}
   pintaNevoa();for(const n of nuvens)pintaNuvem(n);
   // 3. por cima: pás, partículas, raios e a peça na ponta do dedo
   for(const c of comps)if(c&&c.k===MOTOR)pas(c.x+10,c.y+5,c.ang,Math.abs(c.on));
@@ -967,7 +1008,7 @@ function larga(id){const p=dedos.get(id);if(!p)return;dedos.delete(id);if(p.peca
 function bate(t,x,y){const q=PECAS[t];for(let b=0;b<q.h;b++)for(let a=0;a<q.w;a++)if(q.f(a,b)){const m=mat[(y+b)*W+x+a];if(m===COMP||m===PAREDE||m===LENHA||m===FLOR||m===PALHA||m===RACHA||m===TERRA||m===QUENTE)return true}return false}
 
 /* ───────── cena de abertura ───────── */
-function limpa(){mat.fill(0);dat.fill(0);vel.fill(0);own.fill(0);zap.fill(0);flow.fill(0);Lr.fill(0);Lg.fill(0);Lb.fill(0);comps=[];nuvens=[];np=0;raios=[];Va.fill(0);sujo=true;tk=tremor=0}
+function limpa(){mat.fill(0);dat.fill(0);vel.fill(0);own.fill(0);zap.fill(0);flow.fill(0);Lr.fill(0);Lg.fill(0);Lb.fill(0);comps=[];nuvens=[];np=0;raios=[];Va.fill(0);sujo=true;tk=tremor=0;semOndas()}
 const Y=h=>H-1-h,set=(x,h,m,d)=>{const y=Y(h);if(x>=0&&x<W&&y>=0&&y<H)poe(y*W+x,m,d===undefined?ri(256):d)};
 const ret=(x0,h0,x1,h1,m,d)=>{for(let h=h0;h<=h1;h++)for(let x=x0;x<=x1;x++)set(x,h,m,d)};
 const lin=(pts,m,e=1,d)=>{for(let k=1;k<pts.length;k++){const[a,b]=pts[k-1],[c,f]=pts[k],n=Math.max(Math.abs(c-a),Math.abs(f-b))||1;for(let q=0;q<=n;q++){const x=Math.round(a+(c-a)*q/n),h=Math.round(b+(f-b)*q/n);for(let v=0;v<=e;v++)for(let u=0;u<=e;u++)set(x+u,h+v,m,d)}}};
@@ -1354,7 +1395,7 @@ function mede(){
   for(let k=0;k<np;k++)py[k]=Math.max(0,py[k]+H-velho.H);
   for(const n of nuvens)n.y=Math.max(4,n.y+H-velho.H);
   if(J)for(let x=0;x<W;x++)if(!J.def.sol||x<J.def.sol[0]||x>J.def.sol[1])for(let h=200;h<H;h++)set(x,h,PAREDE);
-  sujo=true;raios=[];
+  sujo=true;raios=[];semOndas();
 }
 const pos=e=>{const r=tela.getBoundingClientRect();return[(e.clientX-r.left)/r.width*W,(e.clientY-r.top)/r.height*H]};
 let some=0;
@@ -1546,7 +1587,7 @@ hot?.snapshot?.(()=>modo==='livre'?{modo,h:H,m:b64(mat),d:b64(dat),o:b64(own),c:
 if(hot?.ready)hot.ready(inicia);else inicia(hot?.data);
 
 // para brincar no console: jogo.carimba(1, 40, 40), jogo.passo()…
-window.jogo={W,get net(){return net},get nuvens(){return nuvens},vai,placar,CAPITULOS,acha,conta,get J(){return J},get H(){return H},get mat(){return mat},get dat(){return dat},get comps(){return comps},get np(){return np},get pm(){return pm},get buf(){return buf},get emCurto(){return emCurto},get tk(){return tk},get flow(){return flow},get raios(){return raios},FERR,poe,passo,pinta,limpa,cena,carimba,escolhe,mede};
+window.jogo={W,get net(){return net},get nuvens(){return nuvens},vai,placar,CAPITULOS,acha,conta,get J(){return J},get H(){return H},get mat(){return mat},get dat(){return dat},get comps(){return comps},get np(){return np},get ondas(){return{agitada,altura:oH,quantas:oN,linha:oY}},empurra,get pm(){return pm},get buf(){return buf},get emCurto(){return emCurto},get tk(){return tk},get flow(){return flow},get raios(){return raios},FERR,poe,passo,pinta,limpa,cena,carimba,escolhe,mede};
 }
 </script>
 </body>
