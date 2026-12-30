@@ -15,7 +15,7 @@ function sorteio(semente) {
   };
 }
 
-export function abre({ largura = 400, altura = 570, semente = 1 } = {}) {
+export function abre({ largura = 400, altura = 570, semente = 1, parado = false } = {}) {
   const erros = [];
   const vc = new VirtualConsole();
   vc.on('jsdomError', (e) => erros.push(e.detail || e.message));
@@ -26,6 +26,7 @@ export function abre({ largura = 400, altura = 570, semente = 1 } = {}) {
     runScripts: 'dangerously', url: 'https://exemplo.test/', virtualConsole: vc,
     beforeParse(w) {
       w.Math.random = sorteio(semente);
+      if (parado) w.matchMedia = () => ({ matches: true });   // aparelho com movimento reduzido
       w.requestAnimationFrame = (f) => fila.push(f);
       w.ResizeObserver = class { observe() {} };
       w.HTMLCanvasElement.prototype.getContext = () => ({
