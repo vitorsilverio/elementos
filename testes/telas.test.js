@@ -44,6 +44,14 @@ test('mudar a altura da tela no meio da fase não a quebra', () => {
   assert.equal(SOLUCOES.fogo['Atrito'](p), 'ganhou');
 });
 
+test('fase refeita: continua resolvida, e o tempo antigo sai só quando ela é vencida de novo', () => {
+  const { jogo } = fase('planta', 'Tronco'), f = jogo.acha('planta', 'Tronco'), { placar } = jogo;
+  placar.dados.planta = { Tronco: { tempo: 4, material: 60 } };
+  assert.equal(placar.de(f).tempo, 4);
+  placar.grava(f, { tempo: 23, material: 90 }); assert.deepEqual([placar.de(f).tempo, placar.de(f).material], [23, 60]);
+  placar.grava(f, { tempo: 30, material: 90 }); assert.equal(placar.de(f).tempo, 23);
+});
+
 test('recordes salvos antes de o jogo se chamar Elementos continuam valendo', () => {
   const { w, jogo } = fase('fogo', 'Pavio');
   w.localStorage.removeItem('elementos:fogo');
