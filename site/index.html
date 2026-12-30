@@ -1403,9 +1403,9 @@ function escolhe(k){ferr=k;for(const b of pal.children)b.setAttribute('aria-pres
 let modo='menu',fimVisto='',capAtual=null,nivel=0;
 const numero=f=>f.cap.fases.indexOf(f)+1;
 const abertos=()=>CAPITULOS.filter(c=>c.fases.length);
-function vai(m,x,volta){
+function vai(m,x,semRegistro){
   const cap=m==='capitulo'?x:m==='fase'?x.cap:null;
-  if(!volta)registra(m==='menu'?[]:m==='livre'?[{m}]:m==='capitulo'?[{m,c:cap.id}]:[{m:'capitulo',c:cap.id},{m,c:cap.id,n:x.nome}]);
+  if(!semRegistro)registra(m==='menu'?[]:m==='livre'?[{m}]:m==='capitulo'?[{m,c:cap.id}]:[{m:'capitulo',c:cap.id},{m,c:cap.id,n:x.nome}]);
   modo=m;capAtual=cap;mostra=false;document.body.dataset.tela=m;$('fim').hidden=true;fimVisto='';clearTimeout(some);dica.className='some';
   $('voltar').textContent=m==='fase'?'Fases':'Início';
   if(m==='fase'){$('alvo').textContent=numero(x)+'. '+x.alvo;$('limpar').textContent='Recomeçar';J={def:x};montaPaleta(Object.keys(x.cota).map(Number))}
@@ -1419,9 +1419,12 @@ function vai(m,x,volta){
   if(m==='fase'){monta(x);if(x.aviso)diz(x.aviso,x.espera?0:7000)}
   else{cena();if(m==='livre')diz('Desenhe com o dedo',3200)}
 }
+let volta=0,depois=null;                  // o histórico volta com atraso: até lá, guarda só a última tela pedida e a registra quando ele chegar
+function chegou(){clearTimeout(volta);volta=0;const p=depois;depois=null;if(p)registra(p);return!!p}
 function registra(pilha){                 // deixa o histórico com uma entrada por nível; onde o navegador não deixa, o jogo segue sem ele
+  if(volta){depois=pilha;return}
   try{
-    if(pilha.length<nivel){const k=nivel-pilha.length;nivel=pilha.length;history.go(-k);return}
+    if(pilha.length<nivel){const k=nivel-pilha.length;history.go(-k);volta=setTimeout(()=>{nivel=Math.max(0,nivel-k);chegou()},1500);return}
     if(nivel)history.replaceState({nivel,...pilha[nivel-1]},'');
     while(nivel<pilha.length){nivel++;history.pushState({nivel,...pilha[nivel-1]},'')}
   }catch{nivel=0}
@@ -1432,6 +1435,7 @@ function abreTela(t){                     // mostra a tela que uma entrada do hi
   if(t?.m==='livre')vai('livre',null,true);else if(t?.m==='fase'&&f)vai('fase',f,true);else if(c)vai('capitulo',c,true);else{nivel=0;vai('menu',null,true)}
 }
 addEventListener('popstate',e=>{const t=e.state,m=t?.m||'menu';nivel=t?.nivel||0;
+  if(volta&&chegou())return;
   if(m===modo&&(m==='menu'||m==='livre'||t.c===capAtual?.id&&(m==='capitulo'||t.n===J?.def.nome)))return;   // já é a tela da vez: a volta veio do botão da página
   abreTela(t)});
 

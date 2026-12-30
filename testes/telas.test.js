@@ -117,25 +117,47 @@ test('a tela do capítulo mostra as fases com os recordes', () => {
   assert.equal(texto({ w }, 'fogo2'), '2Atalho');
 });
 
+// O histórico anda por conta própria: espera ele chegar ao nível da tela, em vez de um tempo fixo.
+const NIVEL = { menu: 0, livre: 1, capitulo: 1, fase: 2 };
+const ate = async (cond, oQue) => { for (let k = 0; k < 400; k++) { if (cond()) return; await new Promise((r) => setTimeout(r, 10)); } assert.fail(`não aconteceu em 4 s: ${oQue}`); };
+const assenta = (w) => (tela) => ate(() => { const m = w.document.body.dataset.tela; return (!tela || m === tela) && (w.history.state?.nivel || 0) === NIVEL[m]; }, `histórico na tela ${tela || 'atual'}`);
+
 test('o Voltar do aparelho sobe um nível, igual ao botão da página, e só sai do jogo no início', async () => {
-  const { w, jogo } = comSalvo(), d = w.document, tela = () => d.body.dataset.tela, espera = () => new Promise((r) => setTimeout(r, 30));
-  jogo.vai('menu'); await espera();
-  const inicio = w.history.state?.nivel || 0;
-  assert.equal(inicio, 0);
+  const { w, jogo } = comSalvo(), d = w.document, tela = () => d.body.dataset.tela, espera = assenta(w);
+  jogo.vai('menu'); await espera('menu');
   d.getElementById('jogar').click();          // Continuar pula direto para a fase, mas Voltar passa pelo capítulo
   assert.equal(tela(), 'fase');
-  w.history.back(); await espera(); assert.equal(tela(), 'capitulo');
-  w.history.back(); await espera(); assert.equal(tela(), 'menu');
-  w.history.forward(); await espera(); assert.equal(tela(), 'capitulo');
-  d.getElementById('agua2').click(); d.getElementById('voltar').click(); await espera();
-  assert.equal(tela(), 'capitulo'); assert.equal(w.history.state.nivel, 1);
-  d.getElementById('voltar').click(); await espera();
-  assert.equal(tela(), 'menu'); assert.equal(w.history.state?.nivel || 0, 0);
+  w.history.back(); await espera('capitulo');
+  w.history.back(); await espera('menu');
+  w.history.forward(); await espera('capitulo');
+  d.getElementById('agua2').click(); d.getElementById('voltar').click(); await espera('capitulo');
+  d.getElementById('voltar').click(); await espera('menu');
   d.getElementById('livre').click(); assert.equal(tela(), 'livre');
-  w.history.back(); await espera(); assert.equal(tela(), 'menu');
+  w.history.back(); await espera('menu');
   // passar de fase não empilha: um Voltar basta para chegar ao capítulo
   jogo.vai('fase', jogo.acha('agua', 1)); jogo.vai('fase', jogo.acha('agua', 2)); jogo.vai('fase', jogo.acha('agua', 3));
-  w.history.back(); await espera(); assert.equal(tela(), 'capitulo');
+  w.history.back(); await espera('capitulo');
+});
+
+test('tocar em Voltar e logo em outra fase: a volta atrasada não tira ninguém da fase', async () => {
+  const { w, jogo } = comSalvo(), d = w.document, tela = () => d.body.dataset.tela, espera = assenta(w), toca = (id) => d.getElementById(id).click();
+  jogo.vai('menu'); await espera('menu');
+  const go = w.history.go.bind(w.history); let chegou = 0;
+  w.history.go = (n) => setTimeout(() => go(n), 120);
+  w.addEventListener('popstate', () => chegou++);
+  toca('jogar'); assert.equal(jogo.J.def.nome, 'Rampa');
+  toca('voltar'); toca('agua3');              // antes de o histórico andar
+  assert.equal(jogo.J.def.nome, 'Poços');
+  await ate(() => chegou === 1, 'a volta atrasada'); await espera('fase');
+  assert.equal(jogo.J.def.nome, 'Poços');
+  assert.equal(w.history.state.n, 'Poços');
+  w.history.back(); await espera('capitulo');
+  // duas voltas seguidas e, no meio delas, outro capítulo
+  toca('agua2'); toca('voltar'); toca('voltar'); toca('cap-fogo');
+  await ate(() => chegou >= 3, 'a segunda volta atrasada'); await espera('capitulo');
+  assert.equal(d.getElementById('capt').textContent, 'Fogo');
+  assert.equal(w.history.state.c, 'fogo');
+  w.history.back(); await espera('menu');
 });
 
 test('sem histórico do navegador, os botões da página continuam funcionando', () => {
