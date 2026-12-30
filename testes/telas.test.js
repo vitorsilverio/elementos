@@ -173,3 +173,25 @@ test('toda fase do jogo tem uma solução nos testes', () => {
   assert.deepEqual([...jogo.CAPITULOS].flatMap((c) => [...c.fases].map((f) => `${c.id} ${f.nome}`)).sort(),
     Object.entries(SOLUCOES).flatMap(([c, l]) => Object.keys(l).map((n) => `${c} ${n}`)).sort());
 });
+
+test('tocar no objetivo não troca o texto dele', () => {
+  const { w, jogo } = fase('agua', 1), alvo = w.document.getElementById('alvo'), antes = alvo.textContent;
+  alvo.click(); jogo.mede(); assert.equal(alvo.textContent, antes);
+});
+
+test('leitor de tela: fim de fase, material e troca de tela são ditos', () => {
+  const p = fase('fogo', 7, { semente: 3 }), d = p.w.document, fala = d.getElementById('fala');
+  const lupa = d.querySelector('#paleta button');
+  p.quadros(2); assert.equal(lupa.getAttribute('aria-label'), 'Lupa, resta 100%');
+  assert.equal(SOLUCOES.fogo[7](p), 'ganhou'); assert.equal(lupa.getAttribute('aria-label'), 'Lupa, acabou');
+  p.quadros(120); assert.match(fala.textContent, /^Fase resolvida!\. .+Recorde/); assert.equal(d.activeElement.id, 'proxima');
+  d.getElementById('proxima').click(); assert.equal(fala.textContent, ''); assert.equal(d.activeElement.id, 'alvo');
+  d.getElementById('voltar').click(); assert.equal(d.activeElement.id, 'capt');
+  d.getElementById('voltar').click(); assert.equal(d.activeElement.id, 'topo');
+});
+
+test('o aviso de tela pequena tem saída', () => {
+  const p = fase('agua', 1, { largura: 320, altura: 120 }), d = p.w.document;
+  p.quadros(2); assert.ok(d.body.hasAttribute('data-apertado')); assert.equal(d.getElementById('sair').textContent, 'Fases');
+  d.getElementById('sair').click(); assert.equal(d.body.dataset.tela, 'capitulo'); assert.ok(!d.body.hasAttribute('data-apertado'));
+});

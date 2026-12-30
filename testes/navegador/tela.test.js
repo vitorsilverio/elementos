@@ -6,7 +6,6 @@ import { createRequire } from 'node:module';
 import { TAMANHOS, abre, assenta, desliga, fase, liga, mede, telas } from './pagina.js';
 
 const CONHECIDOS = {
-  'a página não proíbe ampliar': 'a página ainda proíbe o zoom',
   'o foco do teclado aparece em todos os botões': 'o contorno é escuro e some nos botões escuros',
 };
 const AXE = createRequire(import.meta.url).resolve('axe-core/axe.min.js');

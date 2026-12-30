@@ -14,6 +14,8 @@ Escreva em português: código, comentários, commits e PRs.
 - **Logo:** desenhado pela página, uma letra por material (`LETRAS`, `VISTAS.logo`). Tudo nele é função do tempo, então nada se acumula. Não use vidro, lupa nem gelo: são as transformações escondidas. Mudou o logo, rode `node ferramentas/logo.mjs` para refazer a imagem do README.
 - **Fonte:** Comic Neue Bold embutida, cortada ao latim ocidental (`ferramentas/fonte.sh`). Tem licença própria, em `licencas/`. Caractere novo fora da faixa precisa de um corte novo.
 - **Celular deitado:** abaixo de 560 pontos de altura, botões e objetivo ficam à esquerda, materiais à direita e a cena no meio com a altura toda. A cena nunca é cortada: encolhe. Abaixo de `MENOR` pontos por célula o jogo pausa e pede para virar. Girar não recomeça nada (`testes/girar.test.js`).
+- **Leitor de tela e teclado:** trocar de tela põe o foco no título novo; `fala()` diz o fim da fase e o material que acabou; o botão do material diz quanto resta. Mudou um aviso na tela, diga também por ali.
+- **Quadros por segundo:** abra com `?quadros` no endereço. Aparecem no lugar do objetivo.
 - **Voltar do aparelho** sobe um nível: cada nível é uma entrada no histórico (`registra`), e passar de fase não empilha.
 
 ## Limites
