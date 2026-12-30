@@ -1140,14 +1140,27 @@ function haFio(x,y,e,cauda){              // célula de fio antiga perto do quad
   }
   return b;
 }
-function ima(x,y,cauda){                  // ponta de fio perto de um terminal ou de outro fio gruda nele
-  let b=null,db=8.5;
-  for(let v=-8;v<=8;v++)for(let u=-8;u<=8;u++){
-    const X=Math.round(x)+u,Yy=Math.round(y)+v;if(X<0||X>=W||Yy<0||Yy>=H)continue;const i=Yy*W+X;
-    if(mat[i]!==COMP||dat[i]>2||comps[own[i]-1]?.k===LUPA)continue;
-    const d=Math.hypot(u,v);if(d<db){db=d;b=[X,Yy]}
+function pontaSolta(i){                  // ponta de fio que não continua: em volta dela o fio só aparece de um lado
+  const x=i%W,y=i/W|0,fio=(a,b)=>a>=0&&a<W&&b>=0&&b<H&&(mat[b*W+a]===FIO||mat[b*W+a]===ENCAPADO||mat[b*W+a]===COMP);
+  let k=0,antes=fio(x-3,y-2);
+  for(const[u,v]of ANEL){const q=fio(x+u,y+v);if(q&&!antes)k++;antes=q}
+  return k<2;
+}
+const ANEL=[];for(let q=-3;q<3;q++)ANEL.push([q,-3]);for(let q=-3;q<3;q++)ANEL.push([3,q]);for(let q=3;q>-3;q--)ANEL.push([q,3]);for(let q=3;q>-3;q--)ANEL.push([-3,q]);
+function ima(x,y,cauda,de,ini){               // o dedo cobre a ponta: perto de um terminal, de uma ponta solta ou de outro fio, a linha gruda
+  let b=null,db=99;const X0=Math.round(x),Y0=Math.round(y);
+  for(let v=-12;v<=12;v++)for(let u=-12;u<=12;u++){
+    const d=Math.hypot(u,v),X=X0+u,Yy=Y0+v;if(d>12.5||X<0||X>=W||Yy<0||Yy>=H)continue;const i=Yy*W+X,m=mat[i];
+    if(m===COMP){if(d<db&&dat[i]<=2&&comps[own[i]-1]?.k!==LUPA){db=d;b=[X,Yy]}}
+    else if((m===FIO||m===ENCAPADO)&&d+1<db&&ordem[i]<=cauda&&!(de&&Math.hypot(X-de[0],Yy-de[1])<9)&&pontaSolta(i)){db=d+1;b=[X,Yy]}
   }
-  if(!b){const i=haFio(Math.round(x),Math.round(y),3,cauda);if(i>=0)b=[i%W,i/W|0]}
+  if(!b){let i=haFio(X0,Y0,7,ini?ini-1:cauda);if(i<0&&ini)i=haFio(X0,Y0,3,cauda);if(i>=0)b=[i%W,i/W|0]}
+  return b;
+}
+const FOLGA=10;                           // o fio que passa da moldura corre pela borda, em vez de se partir
+function naBorda(x,y){                    // o ponto da moldura mais perto, e a que distância ele está
+  const h=H-1-y;let b=null;
+  for(const z of[J.def.zona,J.def.zona2]){if(!z)continue;const X=Math.max(z[0],Math.min(z[2]-1,x)),h2=Math.max(z[1]+1,Math.min(z[3],h)),d=Math.hypot(X-x,h2-h);if(!b||d<b[2])b=[X,H-1-h2,d]}
   return b;
 }
 function crava(x,y,m){                    // bota um quadradinho da linha
@@ -1191,8 +1204,14 @@ function traco(p,fim){
     p.rx=p.ux;p.ry=p.uy;p.ux=x;p.uy=y;return}
   const m=FERR[ferr].m,corda=CORDA[m];
   if(corda!==undefined){
-    if(p.bx===undefined){p.bx=p.ux;p.by=p.uy;p.ini=nPasso+1;const t=m===FIO&&ima(p.bx,p.by,nPasso);if(t)[p.bx,p.by]=t;if(m===FIO||m===PLANTA)linha(p,p.bx,p.by,m);else ponto(Math.round(p.bx),Math.round(p.by),m)}
-    const t=fim&&m===FIO&&ima(p.x,p.y,Math.max(p.ini-1,nPasso-12));if(t){traco(p);[p.x,p.y]=t}
+    let t=null;
+    if(m===FIO){
+      if(p.bx===undefined)t=ima(p.x,p.y,nPasso);
+      else if(fim)t=ima(p.x,p.y,Math.max(p.ini-1,nPasso-12),p.de,p.ini);
+      if(J&&!t){const b=naBorda(p.x,p.y);if(b[2]>3)J.fora=16;if(b[2]>FOLGA){if(!fim){p.ux=p.x;p.uy=p.y;return}}else{p.x=b[0];p.y=b[1]}}
+    }
+    if(p.bx===undefined){[p.bx,p.by]=t||(m===FIO?[p.x,p.y]:[p.ux,p.uy]);p.de=[p.bx,p.by];p.ini=nPasso+1;if(m===FIO||m===PLANTA)linha(p,p.bx,p.by,m);else ponto(Math.round(p.bx),Math.round(p.by),m)}
+    else if(fim&&t){traco(p);[p.x,p.y]=t}
     const dx=p.x-p.bx,dy=p.y-p.by,d=Math.hypot(dx,dy),q=fim?d:d-corda;
     if(q>0&&d>0){
       const n=Math.ceil(q*2),x0=p.bx,y0=p.by;
