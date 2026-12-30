@@ -4,6 +4,7 @@
   "type": "module",
   "description": "Jogo de quebra-cabeça em que os elementos reagem entre si",
   "homepage": "https://elementos.vitorsilverio.dev",
+  "license": "PolyForm-Noncommercial-1.0.0",
   "engines": {
     "node": ">=22"
   },
