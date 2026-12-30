@@ -1,4 +1,4 @@
-// Lê catalogo/elementos.json, joga todas as fases e escreve ELEMENTOS.md.
+// Lê catalogo/*.json, joga todas as fases, escreve ELEMENTOS.md e põe na página os dados do bestiário.
 // Com --resumo, só mostra a lista "Falta apresentar" e não grava nada. Nunca reprova: é um lembrete.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads';
@@ -59,6 +59,19 @@ export function pendencias(elementos, { lista, onde }) {
 
 const fases = (l) => Object.entries(Object.groupBy(l, (f) => CAPS[f.cap])).map(([c, f]) => `${c} (${f.map((x) => x.nome).join(', ')})`).join('; ');
 
+const VIVOS = ['agua', 'nascente', 'vapor', 'nuvem', 'sol', 'fogo', 'fumaca', 'faisca', 'planta', 'areia', 'brasa'];   // fichas que se mexem
+export function paraPagina(elementos, surpresas, reacoes, onde) {   // o que o bestiário precisa, e só dos elementos que já estão no jogo
+  const e = elementos.filter((x) => x.situacao === 'no jogo').map((x) => {
+    const [tipo, v] = x.figura.split(':'), s = surpresas.find((y) => y.id === x.id);
+    const em = x.surpresa ? [`${x.capitulo}:${x.apresentado}`] : onde[x.id].map((f) => `${f.cap}:${f.nome}`);
+    return { id: x.id, g: x.capitulo, nome: x.nome, faz: s?.faz ?? x.faz, fig: v ? [tipo, tipo === 'm' ? numeros[v] : v] : ['d', tipo], em, ...(s && { oculto: s.nome }), ...(VIVOS.includes(x.id) && { vivo: 1 }) };
+  });
+  return { e, r: reacoes };
+}
+export function embute(pagina, dados) {
+  return pagina.replace(/\/\*catálogo\*\/.*?\/\*fim do catálogo\*\//s, () => `/*catálogo*/${JSON.stringify(dados)}/*fim do catálogo*/`);
+}
+
 async function main() {
   const elementos = JSON.parse(ler('catalogo/elementos.json')), u = await usos(elementos), falta = pendencias(elementos, u);
   const lembrete = falta.length
@@ -69,6 +82,8 @@ async function main() {
     const depois = u.onde[e.id].filter((f) => f.nome !== e.apresentado || f.cap !== e.capitulo);
     return `| ${e.nome} | ${e.categoria} | ${e.apresentado ?? (e.situacao === 'no jogo' ? '**falta**' : '')} | ${fases(depois)} | ${e.situacao} |`;
   }).join('\n');
+  const pagina = ler('site/index.html');
+  writeFileSync(new URL('../site/index.html', import.meta.url), embute(pagina, paraPagina(elementos, JSON.parse(ler('catalogo/surpresas.json')).slice(1), JSON.parse(ler('catalogo/reacoes.json')), u.onde)));
   writeFileSync(new URL('../ELEMENTOS.md', import.meta.url), `# Elementos do jogo
 
 Todo material, ferramenta, componente e efeito, no capítulo a que pertence. "Surpresa" é o que o capítulo esconde: descubra jogando.
