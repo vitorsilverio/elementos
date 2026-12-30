@@ -663,7 +663,8 @@ function vivo(o){                         // a corrente passa pelo fio enrolado?
 }
 /* Enrolar. Cada vez que o dedo passa de um lado do prego para o outro, o fio se arruma numa volta justa em torno dele, e o que sobrou do traço
    entre uma passada e outra some e volta para o material. Assim não importa se o desenho é torto, apertado ou se encosta em si mesmo. */
-const VAO=4,BEIRA=2.2;                    // células por volta, e o quanto o dedo precisa passar do meio do prego
+const gesto=()=>!!J&&!J.fim&&imas.some(o=>o.voltas<VOLTAS)&&(J.tentou>=6||J.tentou>=3&&J.t>2400);   // mostrar o gesto é só para quem já tentou bastante
+const VAO=4,BEIRA=1.6;                    // células por volta, e o quanto o dedo precisa passar do meio do prego
 const cabem=o=>(o.w-11)/VAO|0;
 const bobina=(x,y)=>{for(const o of imas)if(o.voltas&&x>=o.a&&x<o.a+o.voltas*VAO+2&&y>=o.y&&y<o.y+o.h)return o;return null};
 const naVolta=(o,x,y)=>{const q=x-o.a-((o.y+5-y)*.45|0);return q<0||q>=o.voltas*VAO?-1:q};   // onde o ponto cai no fio enrolado: cada volta sobe inclinada
@@ -754,9 +755,9 @@ function pintaEletrica(){
   for(const o of imas)if(o.voltas<VOLTAS&&!J.fim){
     if(o.voltas&&o.vivo>0){               // já passa corrente, e ainda faltam voltas: o lugar delas pisca
       const a=o.a+o.voltas*VAO+(VOLTAS-o.voltas)*VAO>o.x+o.w-7?-1:1;
-      for(let k=0;k<VOLTAS-o.voltas;k++)for(let y=o.y;y<o.y+6;y++)for(let u=0;u<3;u++){const x=(a>0?o.a+(o.voltas+k)*VAO:o.a-(k+1)*VAO)+u+((o.y+5-y)*.45|0);if(x>0&&x<W)mescla(y*W+x,230,140,80,.18+.42*(z-.1)*(z-.1))}
+      for(let k=0;k<VOLTAS-o.voltas;k++)for(let y=o.y;y<o.y+6;y++)for(let u=0;u<3;u++){const x=(a>0?o.a+(o.voltas+k)*VAO:o.a-(k+1)*VAO)+u+((o.y+5-y)*.45|0);if(x>0&&x<W)mescla(y*W+x,230,140,80,.25+.45*(z-.1)*(z-.1))}
     }
-    if((J.tentou>=6||J.tentou>=3&&J.t>2400)&&!dedos.size){   // quem já tentou bastante vê o gesto: um dedo que passa em serrinha por cima do prego
+    if(gesto()&&!dedos.size){   // quem já tentou bastante vê o gesto: um dedo que passa em serrinha por cima do prego
       const q=CLAROS===1?(tk%360)/200:1,m=o.y+2.5,x0=o.x+9,L=26,on=(v)=>{const w=v*5%1;return[x0+v*L,m+(w<.5?1-w*4:w*4-3)*9]};if(q>1.35)continue;
       for(let v=0;v<Math.min(1,q);v+=.012){const[x,y]=on(v);if((v*83|0)%3<2){const i=Math.round(y)*W+Math.round(x);mescla(i,255,214,150,.75);mescla(i+1,255,214,150,.45)}}
       const[x,y]=on(Math.min(1,q));for(let b=-4;b<=4;b++)for(let a=-4;a<=4;a++){const d=Math.hypot(a,b);if(d<4.4)mescla(Math.round(y+b)*W+Math.round(x+a),255,244,226,d>3?.9:.35)}
@@ -2697,7 +2698,7 @@ hot?.snapshot?.(()=>modo==='livre'?{modo,h:H,m:b64(mat),d:b64(dat),o:b64(own),c:
 if(hot?.ready)hot.ready(inicia);else inicia(hot?.data);
 
 // para brincar no console: jogo.carimba(1, 40, 40), jogo.passo()…
-window.jogo={W,som,BESTIARIO,get net(){return net},get nuvens(){return nuvens},vai,placar,CAPITULOS,acha,conta,get J(){return J},get H(){return H},get mat(){return mat},get dat(){return dat},get comps(){return comps},get plantas(){return plantas},get imas(){return imas},get pontas(){return pontas},get sementes(){return sementes},abertas,get np(){return np},logo(cv){const v=vista(cv,{id:'logo'},176,40);return{largura:v.w,altura:v.h,pontos:v.u}},get ondas(){return{agitada,altura:oH,quantas:oN,linha:oY}},empurra,get pm(){return pm},get buf(){return buf},get emCurto(){return emCurto},get tk(){return tk},get flow(){return flow},get raios(){return raios},FERR,poe,passo,pinta,limpa,cena,carimba,escolhe,mede};
+window.jogo={W,som,BESTIARIO,get net(){return net},get nuvens(){return nuvens},vai,placar,CAPITULOS,acha,conta,get J(){return J},get H(){return H},get mat(){return mat},get dat(){return dat},get comps(){return comps},get plantas(){return plantas},get imas(){return imas},gesto,get pontas(){return pontas},get sementes(){return sementes},abertas,get np(){return np},logo(cv){const v=vista(cv,{id:'logo'},176,40);return{largura:v.w,altura:v.h,pontos:v.u}},get ondas(){return{agitada,altura:oH,quantas:oN,linha:oY}},empurra,get pm(){return pm},get buf(){return buf},get emCurto(){return emCurto},get tk(){return tk},get flow(){return flow},get raios(){return raios},FERR,poe,passo,pinta,limpa,cena,carimba,escolhe,mede};
 }
 </script>
 </body>
