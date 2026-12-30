@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { abre, fase, livre } from './pagina.js';
 import { SOLUCOES } from './solucoes.js';
 
-const EM_PE = [360, 418], DEITADO = [470, 360], COM_BARRA = [470, 250], BAIXO = [470, 200];
+const EM_PE = [360, 418], DEITADO = [470, 360], COM_BARRA = [470, 250], DUAS_BARRAS = [380, 226], QUASE = [380, 212], BAIXO = [470, 200];
 const gira = (p, [l, a]) => { p.area.largura = l; p.area.altura = a; p.jogo.mede(); p.quadros(2); };
 const pausado = (p) => p.w.document.body.hasAttribute('data-apertado');
 const tela = (p) => p.w.document.getElementById('tela').getBoundingClientRect();
@@ -15,7 +15,7 @@ test('deitar e levantar no meio da fase não recomeça nem apaga nada', () => {
   const p = fase('agua', 1, { largura: 360, altura: 418 });
   p.usa('Parede'); p.t([[60, 92], [90, 82]]); p.quadros(20);
   const { J } = p.jogo, antes = parado(p, 1), cota = J.cota[4], t = J.t;
-  for (const onde of [DEITADO, COM_BARRA, EM_PE, DEITADO, EM_PE]) {
+  for (const onde of [DEITADO, COM_BARRA, EM_PE, DUAS_BARRAS, QUASE, DEITADO, EM_PE]) {
     gira(p, onde);
     assert.equal(p.jogo.J, J); assert.ok(J.t >= t); assert.equal(J.cota[4], cota); assert.ok(!pausado(p));
     if (onde === EM_PE) assert.equal(parado(p, 1), antes);
@@ -28,16 +28,18 @@ test('deitar e levantar no meio da fase não recomeça nem apaga nada', () => {
 
 test('toda fase cabe inteira deitada e mostra as 200 linhas', () => {
   const p = fase('agua', 1);
-  for (const c of p.jogo.CAPITULOS) for (const f of c.fases) for (const onde of [DEITADO, COM_BARRA]) {
+  for (const c of p.jogo.CAPITULOS) for (const f of c.fases) for (const onde of [DEITADO, COM_BARRA, DUAS_BARRAS]) {
     p.jogo.vai('fase', f); gira(p, onde);
     const r = tela(p); assert.equal(p.jogo.H, 200); assert.ok(Math.abs(r.width / 176 - onde[1] / 200) < 0.02);
   }
 });
 
 test('uma solução dada com o celular deitado funciona', () => {
-  for (const onde of [DEITADO, COM_BARRA]) {
+  for (const onde of [DEITADO, COM_BARRA, DUAS_BARRAS]) {
     const p = fase('fogo', 7, { semente: 3 }); gira(p, onde);
     assert.equal(SOLUCOES.fogo[7](p), 'ganhou');
+    const q = fase('fogo', 5, { semente: 3 }); gira(q, onde);   // fio: o traço mais fino do jogo
+    assert.equal(SOLUCOES.fogo[5](q), 'ganhou');
   }
 });
 
