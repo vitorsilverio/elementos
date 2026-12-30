@@ -55,6 +55,71 @@ for (const [nome, tamanho] of Object.entries(TAMANHOS)) {
 
 const retrato = (p) => p.evaluate(() => ({ cota: Object.values(jogo.J?.cota || {}), pecas: jogo.comps.filter(Boolean).length, paredes: jogo.conta(1, 0, 0, jogo.W - 1, 199), alto: jogo.H > 200 ? jogo.mat.slice(0, (jogo.H - 200) * jogo.W).filter((m) => m).length : 0 }));
 
+// Celular com a tela ampliada fica com uns 319 px de largura. A letra grande do Android aumenta o texto e não mexe no resto.
+teste('nada sai pela borda, de 312 a 412 px de largura, com letra normal e grande', async () => {
+  const p = await abre([312, 640]), achados = {};
+  try {
+    const lista = (await telas(p)).filter(({ nome }) => !/^fase /.test(nome));
+    for (const c of await p.evaluate(() => jogo.CAPITULOS.filter((c) => c.fases.length).map((c) => { const f = c.fases.reduce((a, b) => (Object.keys(b.cota).length > Object.keys(a.cota).length ? b : a)); return [c.id, f.nome]; }))) lista.push({ nome: `fase ${c[1]}`, vai: () => p.evaluate(([c, n]) => jogo.vai('fase', jogo.acha(c, n)), c) });
+    for (const largura of [312, 320, 360, 412]) for (const letra of [1, 1.3, 1.5]) {
+      await p.gira([largura, 640]);
+      for (const { nome, vai } of lista) {
+        await vai(); await assenta(p);
+        const l = await p.evaluate((letra) => {
+          const todos = [...document.body.querySelectorAll('*')].filter((e) => !e.closest('svg,script'));
+          if (letra > 1) { const t = todos.map((e) => parseFloat(getComputedStyle(e).fontSize)); todos.forEach((e, k) => { e.style.fontSize = t[k] * letra + 'px'; }); }
+          const fora = todos.filter((e) => e.checkVisibility() && e.id !== 'fala' && e.parentElement.id !== 'limpar').filter((e) => {
+            const r = e.getBoundingClientRect(); if (r.width < 1 || r.height < 1) return false;
+            return r.left < -0.6 || r.right > innerWidth + 0.6 || e.tagName === 'BUTTON' && (e.scrollWidth > e.clientWidth + 1 || Math.min(r.width, r.height) < 40);
+          }).map((e) => `${e.tagName.toLowerCase()}${e.id && '#' + e.id} ${(e.getAttribute('aria-label') || e.textContent).trim().slice(0, 24)}`);
+          if (letra > 1) for (const e of todos) e.style.fontSize = '';
+          return fora;
+        }, letra);
+        for (const q of l) (achados[q] ??= []).push(`${nome} em ${largura}, letra ${letra * 100}%`);
+      }
+    }
+    assert.deepEqual(achados, {});
+  } finally { await p.fecha(); }
+});
+
+teste('a cena do início e as miniaturas aparecem inteiras', async () => {
+  const p = await abre(EM_PE), achados = [];
+  try {
+    for (const [nome, tamanho] of Object.entries(TAMANHOS)) {
+      await p.gira(tamanho); await p.evaluate(() => jogo.vai('menu')); await assenta(p);
+      const c = await p.evaluate(() => {
+        const r = (id) => document.getElementById(id).getBoundingClientRect(), t = r('tela'), q = r('palco'), l = r('logo'), b = r('jogar');
+        const i = jogo.mat.findIndex((m) => m), alto = t.top + (Math.floor(i / jogo.W) / jogo.H) * t.height;
+        return { sobra: Math.round(Math.min(alto - q.top, t.left - q.left, q.right - t.right, innerHeight - t.bottom)), celula: t.width / jogo.W, logo: l.bottom > alto && l.right > t.left && l.left < t.right, botao: b.top < t.bottom && b.left < t.right };
+      });
+      if (c.sobra < -1) achados.push(`${nome}: a cena passa ${-c.sobra} px da área dela`);
+      if (c.logo) achados.push(`${nome}: o logo tapa a cena`);
+      if (c.botao) achados.push(`${nome}: o botão tapa a cena`);
+      if (c.celula < 1) achados.push(`${nome}: cada célula da cena tem ${c.celula.toFixed(2)} px`);
+      for (const [tela, cv] of [['capitulos', '#cartoes canvas'], ['capitulo', '#faixa']]) {
+        await p.evaluate((t) => jogo.vai(t, t === 'capitulo' ? jogo.CAPITULOS[0] : undefined), tela); await assenta(p);
+        const tortas = await p.evaluate((cv) => [...document.querySelectorAll(cv)].filter((e) => e.checkVisibility()).map((e) => { const r = e.getBoundingClientRect(); return (r.width / r.height) / (e.width / e.height); }).filter((v) => Math.abs(v - 1) > 0.03), cv);
+        if (tortas.length) achados.push(`${nome}: miniatura fora de proporção em ${tela}: ${tortas.map((v) => v.toFixed(2))}`);
+      }
+    }
+    assert.deepEqual(achados, []);
+  } finally { await p.fecha(); }
+});
+
+teste('nenhum som baixa antes do primeiro toque, e depois dele a música toca', async () => {
+  const p = await abre(EM_PE), sons = [];
+  try {
+    p.on('response', (r) => { if (r.url().includes('/sons/')) sons.push([r.url().split('/').pop(), r.status()]); });
+    await p.evaluate(() => jogo.vai('fase', jogo.acha('fogo', 'Pavio'))); await p.waitForTimeout(500);
+    assert.deepEqual(sons, []);
+    await p.click('#ajuda');
+    await p.waitForFunction(() => jogo.som.ctx?.state === 'running' && jogo.som.faixa && jogo.som.tempo > 0.2, null, { timeout: 15000 });
+    assert.ok(sons.length && sons.every(([, s]) => s < 400), JSON.stringify(sons));
+    await p.click('header .mudo'); assert.equal(await p.getAttribute('header .mudo', 'aria-label'), 'Som desligado');
+    assert.deepEqual(p.erros, []);
+  } finally { await p.fecha(); }
+});
+
 teste('girar o celular no meio da fase não perde nada', async () => {
   const p = await abre(EM_PE);
   try {
@@ -73,7 +138,7 @@ teste('girar o celular no meio da fase não perde nada', async () => {
   } finally { await p.fecha(); }
 });
 
-teste('girar o celular na caixa livre não apaga o alto da cena', async () => {
+teste('girar o celular no modo livre não apaga o alto da cena', async () => {
   const p = await abre(EM_PE);
   try {
     await p.evaluate(() => { jogo.vai('livre'); jogo.limpa(); for (let k = 0; k < 40; k++) jogo.poe((jogo.H - 220) * jogo.W + 60 + k, 1, 0); });

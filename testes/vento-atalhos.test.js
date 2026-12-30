@@ -9,4 +9,6 @@ atalhos('vento', [
   ['Partilha', 'rampa que manda tudo para cima', risca([[64, 86], [92, 92], [112, 106], [124, 126], [128, 144]])],
   ['Geleira', 'vento que passa por cima do mar', risca([[28, 160], [60, 148], [104, 132]])],
   ['Temporal', 'vento no teto, longe do mar', risca([[30, 126], [60, 132], [96, 150]])],
+  ['Temporal', 'parede em pé na beira do túnel', risca([[90, 160], [90, 118]])],
+  ['Temporal', 'parede em pé em cima do mar', risca([[56, 160], [56, 118]])],
 ], [1, 2]);
