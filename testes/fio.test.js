@@ -23,7 +23,7 @@ test('repassar tremendo por cima não engrossa', () => {
 });
 
 test('repassar por cima não gasta material na fase', () => {
-  const p = fase(5); p.usa('Fio'); p.t(reta(30, 80, 100, 80), 2); const resta = p.jogo.J.cota[7];
+  const p = fase('fogo', 5); p.usa('Fio'); p.t(reta(30, 80, 100, 80), 2); const resta = p.jogo.J.cota[7];
   p.t(treme(reta(30, 80, 100, 80), 1.2), 2);
   assert.ok(resta - p.jogo.J.cota[7] < 12);
 });
