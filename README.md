@@ -32,9 +32,10 @@ Abra `site/index.html` no navegador. Para os testes, é preciso o Node 22 ou mai
 ```sh
 npm ci
 npm test
+npm run test:tela   # precisa do Google Chrome instalado
 ```
 
-Os testes jogam as fases num DOM simulado: conferem que cada uma tem solução, que nenhuma se resolve sozinha e que os atalhos óbvios não funcionam. `testes/solucoes.js` contém as respostas.
+Os testes jogam as fases num DOM simulado: conferem que cada uma tem solução, que nenhuma se resolve sozinha e que os atalhos óbvios não funcionam. `testes/solucoes.js` contém as respostas. Os de tela abrem o jogo no Chrome em dez tamanhos e conferem se tudo aparece, dá para tocar e sobrevive ao giro do celular.
 
 Cada merge no `main` publica o site no GitHub Pages.
 

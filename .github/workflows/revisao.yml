@@ -1,0 +1,26 @@
+# Fotografa e mede todas as telas do ramo escolhido. Só roda à mão: aba Actions, Revisão de tela, Run workflow.
+name: Revisão de tela
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  revisao:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: node ferramentas/revisao.mjs revisao
+      - uses: actions/upload-artifact@v7
+        with:
+          name: revisao
+          path: revisao
+          retention-days: 7
