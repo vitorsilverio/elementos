@@ -42,6 +42,11 @@ Escreva em português: código, comentários, commits e PRs.
 - Fase nova ou alterada precisa de uma solução em `testes/solucoes.js` e dos atalhos em `testes/<capítulo>-atalhos.test.js`.
 - A simulação sorteia: confira com várias sementes.
 
+## Tela
+
+- **Verificações no navegador:** `npm run test:tela` abre o jogo no Chrome da máquina, em dez tamanhos, e roda em todo PR. Defeito conhecido fica em `CONHECIDOS`, em `testes/navegador/tela.test.js`; quem corrige apaga a linha.
+- **Revisão completa:** os agentes `responsividade`, `acessibilidade` e `experiencia-de-jogo` (`.claude/agents`) olham, medem e relatam, sem mexer no jogo. Chame-os a cada capítulo ou tela nova. Sem Chrome na máquina, use o fluxo Revisão de tela, na aba Actions.
+
 ## Mudanças
 
 - PRs sempre com base em `main`, sem empilhar. O merge é do dono do repositório.
