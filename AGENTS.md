@@ -8,7 +8,8 @@ Escreva em português: código, comentários, commits e PRs.
 - **Transformação escondida.** Todo capítulo esconde um material que vira outro, e esse outro vira ferramenta, sem ninguém explicar antes. No capítulo do Fogo, a areia vira vidro, e o vidro vira lupa. No da Água, a água vira gelo, que tapa furo e parte rocha trincada. Não conte isso no README, em PR nem em texto do jogo antes da fase.
 - **Causa e efeito se veem.** Se é preciso explicar por que algo aconteceu, o desenho está errado.
 - A fase ensina pela cena. O objetivo cabe numa frase curta, e a dica só aparece quando pedida.
-- Capítulo que não existe aparece só como "em breve".
+- **Tela inicial folgada.** Mostra Continuar, um cartão por capítulo que já existe e a caixa livre, discreta. Fases e recordes ficam na tela do capítulo. O movimento dos cartões (`VISTAS`) é um desenho à parte, doze vezes por segundo; capítulo novo precisa do seu.
+- **Voltar do aparelho** sobe um nível: cada nível é uma entrada no histórico (`registra`), e passar de fase não empilha.
 
 ## Limites
 
