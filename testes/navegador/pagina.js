@@ -50,6 +50,7 @@ export async function telas(p) {
   const [cap] = fases[0];
   return [
     { nome: 'início', vai: () => p.evaluate(() => jogo.vai('menu')) },
+    { nome: 'capítulos', vai: () => p.evaluate(() => jogo.vai('capitulos')) },
     ...fases.map(([c]) => ({ nome: `capítulo ${c}`, vai: () => p.evaluate((c) => jogo.vai('capitulo', jogo.CAPITULOS.find((k) => k.id === c)), c) })),
     ...fases.flatMap(([c, n]) => Array.from({ length: n }, (_, k) => ({ nome: `fase ${c} ${k + 1}`, jogavel: true, vai: () => fase(p, c, k + 1) }))),
     { nome: 'modo livre', jogavel: true, vai: () => livre(p) },
