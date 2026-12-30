@@ -21,7 +21,9 @@ Escreva em português: código, comentários, commits e PRs.
 
 ## Limites
 
-- Sem custo, sem servidor, sem chave e sem dependência na página. Tudo cabe em `site/index.html`.
+- Sem custo, sem servidor, sem chave e sem dependência na página. Tudo cabe em `site/index.html`, menos as gravações, em `site/sons/`.
+- **Som** (`som`, `escuta`, `trilha`): nada baixa antes do primeiro toque, e o jogo é o mesmo sem som ou se um arquivo faltar. `escuta` só lê a cena. Todo som tem um desenho que diz o mesmo. Som novo precisa de uma linha em `site/sons/CREDITOS.md` e outra em `CREDITOS`, e a pessoa ouve antes de entrar. Fase que corre contra o relógio tem música agitada: `espera` ou `pressa: true`.
+- **Telas sem cena** estão em `SEM_CENA`. Opções abre Créditos, e os volumes ficam em `elementos:som`, fora do `placar`.
 - Progresso e recordes passam só pelo objeto `placar`, para trocar o armazenamento num lugar só. O nome da fase é a chave do recorde: renomear uma fase apaga o recorde dela.
 - Precisa ser fluido num celular comum. Nada de filtro ou mistura de camadas por CSS sobre a tela do jogo.
 

@@ -79,6 +79,20 @@ teste('a cena do início e as miniaturas aparecem inteiras', async () => {
   } finally { await p.fecha(); }
 });
 
+teste('nenhum som baixa antes do primeiro toque, e depois dele a música toca', async () => {
+  const p = await abre(EM_PE), sons = [];
+  try {
+    p.on('response', (r) => { if (r.url().includes('/sons/')) sons.push([r.url().split('/').pop(), r.status()]); });
+    await p.evaluate(() => jogo.vai('fase', jogo.acha('fogo', 'Pavio'))); await p.waitForTimeout(500);
+    assert.deepEqual(sons, []);
+    await p.click('#ajuda');
+    await p.waitForFunction(() => jogo.som.ctx?.state === 'running' && jogo.som.faixa && jogo.som.tempo > 0.2, null, { timeout: 15000 });
+    assert.ok(sons.length && sons.every(([, s]) => s < 400), JSON.stringify(sons));
+    await p.click('header .mudo'); assert.equal(await p.getAttribute('header .mudo', 'aria-label'), 'Som desligado');
+    assert.deepEqual(p.erros, []);
+  } finally { await p.fecha(); }
+});
+
 teste('girar o celular no meio da fase não perde nada', async () => {
   const p = await abre(EM_PE);
   try {
