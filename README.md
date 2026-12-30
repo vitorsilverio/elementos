@@ -33,3 +33,7 @@ npm test
 Os testes jogam as fases num DOM simulado: conferem que cada uma tem solução, que nenhuma se resolve sozinha e que os atalhos óbvios não funcionam. `testes/solucoes.js` contém as respostas.
 
 Cada merge no `main` publica o site no GitHub Pages.
+
+## Licença
+
+[PolyForm Noncommercial 1.0.0](LICENSE): você pode ver, jogar, modificar e compartilhar o código sem fins comerciais. Uso comercial só com autorização do autor.
