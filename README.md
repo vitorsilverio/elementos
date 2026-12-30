@@ -8,8 +8,10 @@ Um jogo de quebra-cabeça em que areia, água, fogo, planta e eletricidade reage
 
 Cada capítulo explora um elemento, e cada fase é um problema para resolver com ele, usando pouco material.
 
-1. **Fogo:** oito fases sobre o que o fogo faz com os outros materiais e sobre como criá-lo sem ter fogo.
-2. Água, planta e eletricidade: em breve.
+1. **Água:** oito fases para conduzir, juntar e transformar a água. Também ensinam a jogar.
+2. **Planta:** em breve.
+3. **Fogo:** oito fases sobre o que o fogo faz com os outros materiais e sobre como criá-lo sem ter fogo.
+4. **Eletricidade:** em breve.
 
 A **caixa livre** deixa todos os materiais à mão, sem objetivo.
 

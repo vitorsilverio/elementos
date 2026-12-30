@@ -36,7 +36,7 @@ test('sob teto baixo a nuvem fica embaixo dele', () => {
 });
 
 test('na fase da chuva, a nuvem sobe pela rampa antes de regar a flor', () => {
-  const p = fase(3, { semente: 2 });
+  const p = fase('fogo', 3, { semente: 2 });
   p.usa('Fogo'); p.segura(108, 69, 25); p.quadros(150);
   for (let k = 0; k < 4; k++) { p.t([[80, 25], [130, 25]], 2); p.quadros(60); }
   let choveu = false;
@@ -69,7 +69,7 @@ function observa(p, quadros) {
 
 for (const semente of [1, 2, 3, 4, 5, 6]) {
   test(`fase da chuva: no canto a nuvem para, e chove sem mais vapor (semente ${semente})`, () => {
-    const p = fase(3, { semente });
+    const p = fase('fogo', 3, { semente });
     p.usa('Fogo'); p.segura(108, 69, 25); p.quadros(150);
     p.t([[80, 25], [130, 25]], 2);          // uma passada só de fogo na água
     const { viradas, choveu, espera } = observa(p, 1500);
@@ -102,9 +102,9 @@ test('em cantos, bicos e tetos irregulares a nuvem não treme', () => {
 test('fase da chuva: uma boa fervura, sem insistir, basta para regar a flor', () => {
   let ganhas = 0;
   for (const semente of [1, 2, 3, 4, 5, 6]) {
-    const p = fase(3, { semente });
+    const p = fase('fogo', 3, { semente });
     p.usa('Fogo'); p.segura(108, 69, 25); p.quadros(150);
-    p.t([[80, 25], [130, 25]], 2);
+    p.t([[80, 25], [130, 25], [80, 25]], 2);   // ida e volta
     for (let k = 0; k < 40 && !p.jogo.J.fim; k++) p.quadros(60);
     if (p.jogo.J.fim === 'ganhou') ganhas++;
   }

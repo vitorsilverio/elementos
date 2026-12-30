@@ -6,14 +6,14 @@ import { SOLUCOES } from './solucoes.js';
 const texto = (p, id) => p.w.document.getElementById(id).textContent;
 
 test('perder, recomeçar, vencer, guardar recorde e seguir', () => {
-  const p = fase(7, { semente: 1 });
+  const p = fase('fogo', 7, { semente: 1 });
   p.usa('Lupa'); p.peca(76, 111);
   assert.equal(p.ate(1500), 'perdeu');
   p.quadros(60);
   assert.equal(texto(p, 'fimt'), 'A flor queimou');
   p.botao('denovo'); p.quadros(2);
   assert.equal(p.jogo.J.fim, '');
-  assert.equal(SOLUCOES[7](p), 'ganhou');
+  assert.equal(SOLUCOES.fogo[7](p), 'ganhou');
   p.quadros(130);
   assert.equal(texto(p, 'fimt'), 'Fase resolvida!');
   assert.ok(JSON.parse(p.w.localStorage.getItem('elementos:fogo')).Sol.tempo >= 0);
@@ -24,32 +24,86 @@ test('perder, recomeçar, vencer, guardar recorde e seguir', () => {
 });
 
 test('o recorde fica com o melhor de cada partida', () => {
-  const { jogo } = fase(1);
-  jogo.placar.grava(0, { tempo: 20, material: 50 });
-  jogo.placar.grava(0, { tempo: 30, material: 40 });
-  const { tempo, material } = jogo.placar.de(0);
+  const { jogo } = fase('fogo', 1);
+  jogo.placar.grava(jogo.acha('fogo', 1), { tempo: 20, material: 50 });
+  jogo.placar.grava(jogo.acha('fogo', 1), { tempo: 30, material: 40 });
+  const { tempo, material } = jogo.placar.de(jogo.acha('fogo', 1));
   assert.deepEqual([tempo, material], [20, 40]);
 });
 
 test('a lupa posta pode ser pega de volta', () => {
-  const p = fase(7, { semente: 3 });
+  const p = fase('fogo', 7, { semente: 3 });
   p.usa('Lupa'); p.peca(104, 130); p.quadros(60); p.peca(104, 80, [104, 130]);
   assert.equal(p.ate(2000), 'ganhou');
 });
 
 test('mudar a altura da tela no meio da fase não a quebra', () => {
-  const p = fase(6, { semente: 5 });
+  const p = fase('fogo', 6, { semente: 5 });
   p.quadros(30); p.area.altura = 480; p.jogo.mede(); p.quadros(30);
-  assert.equal(SOLUCOES[6](p), 'ganhou');
+  assert.equal(SOLUCOES.fogo[6](p), 'ganhou');
 });
 
 test('recordes salvos antes de o jogo se chamar Elementos continuam valendo', () => {
-  const { w, jogo } = fase(1);
+  const { w, jogo } = fase('fogo', 1);
   w.localStorage.removeItem('elementos:fogo');
   w.localStorage.setItem('caixa-viva:fogo', JSON.stringify({ Pavio: { tempo: 9, material: 88 } }));
   jogo.placar.ler();
-  assert.equal(jogo.placar.de(0).tempo, 9);
-  jogo.placar.grava(6, { tempo: 2, material: 100 });
+  assert.equal(jogo.placar.de(jogo.acha('fogo', 1)).tempo, 9);
+  jogo.placar.grava(jogo.acha('fogo', 7), { tempo: 2, material: 100 });
   jogo.placar.ler();
-  assert.equal(jogo.placar.de(0).tempo, 9);
+  assert.equal(jogo.placar.de(jogo.acha('fogo', 1)).tempo, 9);
+});
+
+// Quem jogou o site antes do capítulo da Água tem isto no aparelho.
+const SALVO = { Pavio: { tempo: 12, material: 40 }, Chuva: { tempo: 33, material: 51 }, 'Tudo junto': { tempo: 48, material: 77 } };
+const comSalvo = () => {
+  const { w, jogo } = fase('fogo', 1);
+  w.localStorage.setItem('elementos:fogo', JSON.stringify(SALVO)); jogo.placar.ler();
+  return { w, jogo, le: () => JSON.parse(w.localStorage.getItem('elementos:fogo')) };
+};
+
+test('o capítulo novo não mexe nos recordes do Fogo', () => {
+  const { jogo, le } = comSalvo(), { placar, acha } = jogo;
+  assert.deepEqual({ ...placar.de(acha('fogo', 3)) }, SALVO.Chuva);
+  assert.equal(placar.de(acha('agua', 1)), undefined);
+  placar.grava(acha('agua', 1), { tempo: 5, material: 9 });
+  assert.deepEqual(le(), SALVO);
+  placar.grava(acha('fogo', 2), { tempo: 7, material: 30 });
+  assert.deepEqual(le(), { ...SALVO, Atalho: { tempo: 7, material: 30 } });
+});
+
+test('trocar a ordem dos capítulos e das fases não mexe nos recordes', () => {
+  const { w, jogo, le } = comSalvo(), { placar, acha, CAPITULOS } = jogo;
+  placar.grava(acha('agua', 2), { tempo: 5, material: 9 });
+  const canal = acha('agua', 2), chuva = acha('fogo', 3);
+  CAPITULOS.reverse(); for (const c of CAPITULOS) c.fases.reverse();
+  placar.ler(); jogo.vai('menu');
+  assert.deepEqual(le(), SALVO);
+  assert.equal(placar.de(canal).tempo, 5);
+  assert.deepEqual({ ...placar.de(chuva) }, SALVO.Chuva);
+  assert.equal(w.document.querySelectorAll('#fases .ok').length, 4);
+  jogo.vai('fase', chuva);
+  assert.match(w.document.getElementById('alvo').textContent, /^6\. Faça chover/);
+});
+
+test('ids e nomes que guardam recordes não mudam', () => {
+  const { jogo } = fase('fogo', 1);
+  assert.deepEqual([...jogo.acha('fogo', 1).cap.fases].map((f) => f.nome).sort(),
+    ['Ampulheta', 'Atalho', 'Atrito', 'Chuva', 'Curto', 'Pavio', 'Sol', 'Tudo junto']);
+  for (const c of jogo.CAPITULOS) assert.equal(new Set(c.fases.map((f) => f.nome)).size, c.fases.length);
+});
+
+test('o menu segue a ordem dos capítulos e continua da primeira fase não resolvida', () => {
+  const { w, jogo } = comSalvo();
+  jogo.vai('menu');
+  assert.deepEqual([...w.document.querySelectorAll('#fases h2')].map((h) => h.textContent), ['1. Água', '2. Plantaem breve', '3. Fogo', '4. Eletricidadeem breve']);
+  assert.equal(w.document.getElementById('jogar').textContent, 'Continuar: Água 1');
+  w.document.getElementById('jogar').click();
+  assert.equal(jogo.J.def, jogo.acha('agua', 1));
+});
+
+test('toda fase do jogo tem uma solução nos testes', () => {
+  const { jogo } = fase('fogo', 1);
+  assert.deepEqual([...jogo.CAPITULOS].flatMap((c) => [...c.fases].map((_, k) => `${c.id} ${k + 1}`)).sort(),
+    Object.entries(SOLUCOES).flatMap(([c, l]) => Object.keys(l).map((n) => `${c} ${n}`)).sort());
 });

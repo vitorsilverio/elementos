@@ -1,0 +1,43 @@
+// Testes comuns a todo capítulo. Cada capítulo tem o seu arquivo de teste porque o node roda os arquivos em paralelo.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { fase } from './pagina.js';
+import { SOLUCOES } from './solucoes.js';
+
+export function resolve(cap) {
+  for (const [n, faz] of Object.entries(SOLUCOES[cap])) {
+    for (const semente of [1, 2, 3]) {
+      test(`${cap} ${n} tem solução (semente ${semente})`, () => {
+        const p = fase(cap, +n, { semente, altura: [570, 430, 720][semente - 1] });
+        assert.equal(faz(p), 'ganhou', p.jogo.J.motivo);
+        assert.deepEqual(p.erros, []);
+      });
+    }
+  }
+}
+
+// Mão tremida: cada ponto do traço erra até 3 células (uns 7 px no celular) para qualquer lado.
+export function maoTremida(cap) {
+  for (const [n, faz] of Object.entries(SOLUCOES[cap])) {
+    test(`${cap} ${n} aceita mão tremida`, () => {
+      const p = fase(cap, +n, { semente: 11 }), { t, segura, peca } = p;
+      let q = 77;
+      const erro = () => { q = (q * 1103515245 + 12345) & 0x7fffffff; return (q / 0x7fffffff) * 6 - 3; };
+      p.t = (pts, passo) => t(pts.map(([x, h]) => [x + erro(), h + erro()]), passo);
+      p.segura = (x, h, k) => segura(x + erro(), h + erro(), k);
+      p.peca = (x, h, de) => peca(x + erro(), h + erro(), de);
+      assert.equal(faz(p), 'ganhou', p.jogo.J.motivo);
+    });
+  }
+}
+
+export function atalhos(cap, lista) {
+  const naoVence = (n, nome, faz, quadros = 1800) => test(`${cap} ${n}: ${nome}`, () => {
+    const p = fase(cap, n, { semente: 7 });
+    p.segura(5, 190, 2);                    // um toque fora da moldura, para a fase começar a contar
+    faz(p);
+    assert.notEqual(p.ate(quadros), 'ganhou');
+  });
+  for (const n of Object.keys(SOLUCOES[cap])) naoVence(+n, 'não se resolve sozinha', () => {}, 2400);
+  for (const caso of lista) naoVence(...caso);
+}
