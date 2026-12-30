@@ -12,9 +12,14 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # Os arquivos de teste se dividem em quatro máquinas ao mesmo tempo. Arquivo novo entra sozinho numa delas.
   testes:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        parte: [1, 2, 3, 4]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -22,9 +27,9 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm test
+      - run: node --test --test-shard=${{ matrix.parte }}/4 testes/*.test.js
       - name: Falta apresentar (só um lembrete)
-        if: always()
+        if: always() && matrix.parte == 1
         continue-on-error: true
         run: node ferramentas/catalogo.mjs --resumo >> "$GITHUB_STEP_SUMMARY"
 
