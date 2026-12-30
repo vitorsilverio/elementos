@@ -44,7 +44,7 @@ header span{flex:1}
 #capitulo canvas{width:min(100%,82vh);height:auto;aspect-ratio:176/56;border-radius:20px;image-rendering:pixelated;background:var(--noite)}
 #capitulo p,#bestp{margin:-8px 0 0}
 #fichas{display:grid;gap:18px}#fichas h2{display:flex;justify-content:space-between;gap:12px;margin:0 0 8px;font-size:19px}#fichas h2 span{font-size:14px;align-self:end}
-#fichas section{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}#fichas h2,.sobre{grid-column:1/-1}
+#fichas section{display:grid;grid-template-columns:repeat(auto-fill,minmax(6em,1fr));gap:8px;font-size:15px}#fichas h2,.sobre{grid-column:1/-1}
 #fichas button{display:grid;justify-items:center;align-content:start;gap:4px;padding:8px 4px;border-radius:16px;background:var(--nicho);font-size:15px;line-height:1.15}
 #fichas canvas{width:66px;height:45px;border-radius:9px;image-rendering:pixelated;background:var(--noite)}#fichas small{font-size:12px;font-weight:700}
 #fichas .falta{background:none;border-style:dashed}
@@ -96,7 +96,7 @@ nav,[data-tela=livre] nav{display:flex;flex-wrap:wrap;justify-content:center;pad
 :is([data-tela=fase],[data-tela=livre]) #palco{position:absolute;left:var(--esq);right:var(--dir);top:0;bottom:0}
 nav,[data-tela=fase] nav{position:absolute;right:0;top:0;bottom:0;width:var(--dir);margin:0}
 [data-tela=livre] nav{grid-template-columns:repeat(3,minmax(0,1fr));align-content:center;gap:2px;padding:4px 8px}
-[data-tela=livre] nav button{padding:3px 0;font-size:12px;gap:2px}nav button b{padding:0 7px}[data-tela=livre] nav canvas{width:42px;height:27px}
+[data-tela=livre] nav button{padding:3px 0;font-size:12px;gap:2px}nav button b{padding:0 7px}[data-tela=livre] nav button b{padding:0}[data-tela=livre] nav canvas{width:42px;height:27px}
 [data-tela=fase] nav{flex-direction:column;align-items:center;padding:6px 10px;gap:6px}[data-tela=fase] nav button{padding:5px 0}
 #fim,#fim.alto{position:fixed;inset:0 calc(var(--dir) + 8px) 0 calc(var(--esq) + 8px);margin:auto;height:fit-content;max-height:calc(100% - 12px);overflow-y:auto;padding:14px}
 #fim div{margin-top:10px}#fim button{min-height:44px}

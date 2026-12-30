@@ -9,6 +9,7 @@ const cenas = {
   'água': (o) => { const p = fase('agua', 'Rampa', o); p.t([[60, 90], [140, 66]]); return p; },
   'planta': (o) => fase('planta', 'Janela', o),
   'fogo': (o) => fase('fogo', 'Pavio', o),
+  'vento': (o) => { const a = fase('vento', 'Brisa', o); return a; },
   'eletricidade': (o) => { const p = fase('eletricidade', 'Volta', o); p.t([[74, 60], [100, 90]]); return p; },
 };
 for (const [nome, f] of Object.entries(cenas)) test(`com e sem o Lume, o jogo é o mesmo: ${nome}`, () => {
