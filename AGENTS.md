@@ -16,6 +16,11 @@ Escreva em português: código, comentários, commits e PRs.
 - Progresso e recordes passam só pelo objeto `placar`, para trocar o armazenamento num lugar só. O nome da fase é a chave do recorde: renomear uma fase apaga o recorde dela.
 - Precisa ser fluido num celular comum. Nada de filtro ou mistura de camadas por CSS sobre a tela do jogo.
 
+## Materiais
+
+- **Vapor e nuvem:** o vapor é célula na simulação e névoa no desenho. Ao encontrar um teto, entra numa nuvem, que cresce, escurece e chove. Nas fases nenhuma água se perde; na caixa livre metade evapora, para um curto poder secar.
+- **Fio:** linha de duas células que segue o dedo com uma folga, para tremor não engrossar. Encostou, conduz; com vão visível, não conduz.
+
 ## Fases
 
 - Ficam em `FASES`. As medidas contam a partir do chão, numa área de 200 células de altura; acima disso é rocha.

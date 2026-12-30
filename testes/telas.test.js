@@ -42,3 +42,14 @@ test('mudar a altura da tela no meio da fase não a quebra', () => {
   p.quadros(30); p.area.altura = 480; p.jogo.mede(); p.quadros(30);
   assert.equal(SOLUCOES[6](p), 'ganhou');
 });
+
+test('recordes salvos antes de o jogo se chamar Elementos continuam valendo', () => {
+  const { w, jogo } = fase(1);
+  w.localStorage.removeItem('elementos:fogo');
+  w.localStorage.setItem('caixa-viva:fogo', JSON.stringify({ Pavio: { tempo: 9, material: 88 } }));
+  jogo.placar.ler();
+  assert.equal(jogo.placar.de(0).tempo, 9);
+  jogo.placar.grava(6, { tempo: 2, material: 100 });
+  jogo.placar.ler();
+  assert.equal(jogo.placar.de(0).tempo, 9);
+});
