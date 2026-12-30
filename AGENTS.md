@@ -26,6 +26,16 @@ Escreva em português: código, comentários, commits e PRs.
 - **Telas sem cena** estão em `SEM_CENA`. Opções abre Créditos, e os volumes ficam em `elementos:som`, fora do `placar`.
 - Progresso e recordes passam só pelo objeto `placar`, para trocar o armazenamento num lugar só. O nome da fase é a chave do recorde: renomear uma fase apaga o recorde dela.
 - Precisa ser fluido num celular comum. Nada de filtro ou mistura de camadas por CSS sobre a tela do jogo.
+- **Telas de menu** têm um canto vivo da caverna no pé (`cenario`), que roda a simulação de verdade e reage ao toque (`cutuca`). Ele fica abaixo do conteúdo, nunca embaixo de um botão, e não leva a lugar nenhum. Com pouca altura, some.
+
+## Pintura: o Lume
+
+- `pinta()` desenha as células, e o `LUME` as ilumina na placa de vídeo, no `<canvas id="lume">` atrás da página. Só aparência: nada volta para a simulação, e `testes/lume.test.js` cobra que o jogo seja o mesmo com e sem ele.
+- Sem WebGL, com `?simples` no endereço ou num aparelho que não acompanhe (`LUME.mede`), vale a pintura simples: as mesmas células direto no `#tela`. Toda mudança de desenho precisa ficar boa nas duas.
+- **Dar cor a um material novo:** a cor vem de `LUT` (`def(MATERIAL, d => [r, g, b])`, com `d` de `dat`; o tamanho de `LUT` é o número de materiais), e detalhes de forma vão no laço de `pinta()`, como hoje. Depois ponha o material em `CLASSE`, dentro do `LUME`, com o número do que ele é para a luz: pedra, água, grão, planta, fogo, brasa, fosco, fumaça, claro, nascente, peça, metal, vidro, cristal. Fora da lista ele é fosco, e já aparece.
+- **Desenho que não é célula** vai numa de três camadas, escolhida em `pinta()`: 0 são as células, 1 é o que fica por cima e recebe luz (folha, nuvem, pás), 2 é o que é luz ou aviso (faísca, sol, alvo). Use `cor`, `soma` e `mescla`, que valem em todas.
+- **Luz:** `emite()` antes de `espalha()` ilumina e também conta para a planta, que cresce para a luz. Luz que é só enfeite vai em `luzes()`, no `LUME`, e não mexe no jogo.
+- O alvo da fase é linha cheia com setas, e fica verde; até onde o dedo alcança são só quatro cantos.
 
 ## Materiais
 
