@@ -1399,7 +1399,7 @@ const AGUA_FASES=[
  ganha:()=>conta(AGUA,...J.tanque)+conta(GELO,...J.tanque)>J.cheio},
 
 {nome:'Trinca',cristais:[[3,150,1,1],[172,130,-1,0],[172,40,-1,1]],alvo:'Solte o lago em cima da flor',dica:'A rocha está rachada. Encha a trinca de água e veja o que o frio faz.',
- licao:'A água cresce quando congela, e parte até a rocha.',sede:90,
+ licao:'A água cresce quando congela, e parte até a rocha.',sede:280,         // mais do que a água que a pessoa tem: só o lago mata
  zona:[72,126,120,164],cota:{[F_AGUA]:260,[F_FRIA]:1},
  monta(){caverna();
   lousa(3,80,112,88);trinca(80,89,108,134);
@@ -1451,7 +1451,7 @@ const PLANTA_FASES=[
  ganha:()=>florNo(122,148)},
 
 {nome:'Tronco',cristais:[[172,150,-1,1],[172,90,-1,0],[70,6,1,0]],alvo:'Leve a água até a flor sedenta',dica:'O caule é firme, e a água escorre por cima dele. De onde ele teria que vir?',
- licao:'Tronco também é caminho.',sois:[[14,36]],ralo:[3,172],sede:40,
+ licao:'Tronco também é caminho.',sois:[[14,36]],ralo:[3,172],sede:430,         // mais sede do que a água que a pessoa tem: só a goteira mata
  zona:[10,32,132,110],cota:{[F_SEMENTE]:1,[F_AGUA]:420},
  monta(){caverna(null,this.sois);poco(44,62);poco(84,100);
   canteiro(14,34,30);ret(18,5,30,20,PAREDE);mina(50,51,150,3);ret(44,151,57,156,PAREDE);
