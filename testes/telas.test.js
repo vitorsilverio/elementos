@@ -106,7 +106,7 @@ const visiveis = (d, raiz) => [...d.querySelectorAll(`${raiz} button`)].map((b) 
 test('o início tem Iniciar ou Continuar e as portas das outras telas, sem os capítulos', () => {
   const nova = abre(), d = nova.w.document;
   nova.jogo.vai('menu');
-  assert.deepEqual(visiveis(d, '#menu'), ['IniciarÁgua, fase 1', 'Ver capítulos', 'Modo livre']);
+  assert.deepEqual(visiveis(d, '#menu'), ['IniciarÁgua, fase 1', '', 'Ver capítulos', 'Opções', 'Modo livre']);
   const salvo = comSalvo(); salvo.jogo.vai('menu'); assert.match(texto(salvo, 'jogar'), /^Continuar/);
   for (const b of d.querySelectorAll('#portas button')) { b.click(); assert.notEqual(d.body.dataset.tela, 'menu', b.textContent); nova.jogo.vai('menu'); }   // porta que não abre nada não entra
 });

@@ -14,13 +14,16 @@ Escreva em português: código, comentários, commits e PRs.
 - **Logo:** desenhado pela página, uma letra por material (`LETRAS`, `VISTAS.logo`). Tudo nele é função do tempo, então nada se acumula. Não use vidro, lupa nem gelo: são as transformações escondidas. Mudou o logo, rode `node ferramentas/logo.mjs` para refazer a imagem do README.
 - **Fonte:** Comic Neue Bold embutida, cortada ao latim ocidental (`ferramentas/fonte.sh`). Tem licença própria, em `licencas/`. Caractere novo fora da faixa precisa de um corte novo.
 - **Celular deitado:** abaixo de 560 pontos de altura, botões e objetivo ficam à esquerda, materiais à direita e a cena no meio com a altura toda. A cena nunca é cortada: encolhe. Abaixo de `MENOR` pontos por célula o jogo pausa e pede para virar. Girar não recomeça nada (`testes/girar.test.js`).
+- **Tela estreita é a principal:** celular com a tela ampliada fica com uns 319 pontos de largura, e é comum. Nada passa da borda de 312 a 412 pontos, nem com letra a 150%; o Chrome confere isso em todo PR. O que não cabe desce de linha. A página de teste não passa por essas verificações: rode-as antes de publicar nela.
 - **Leitor de tela e teclado:** trocar de tela põe o foco no título novo; `fala()` diz o fim da fase e o material que acabou; o botão do material diz quanto resta. Mudou um aviso na tela, diga também por ali.
 - **Quadros por segundo:** abra com `?quadros` no endereço. Aparecem no lugar do objetivo.
 - **Voltar do aparelho** sobe um nível: cada nível é uma entrada no histórico (`registra`), e passar de fase não empilha.
 
 ## Limites
 
-- Sem custo, sem servidor, sem chave e sem dependência na página. Tudo cabe em `site/index.html`.
+- Sem custo, sem servidor, sem chave e sem dependência na página. Tudo cabe em `site/index.html`, menos as gravações, em `site/sons/`.
+- **Som** (`som`, `escuta`, `trilha`): nada baixa antes do primeiro toque, e o jogo é o mesmo sem som ou se um arquivo faltar. `escuta` só lê a cena. Todo som tem um desenho que diz o mesmo. Som novo precisa de uma linha em `site/sons/CREDITOS.md` e outra em `CREDITOS`, e a pessoa ouve antes de entrar. Fase que corre contra o relógio tem música agitada: `espera` ou `pressa: true`.
+- **Telas sem cena** estão em `SEM_CENA`. Opções abre Créditos, e os volumes ficam em `elementos:som`, fora do `placar`.
 - Progresso e recordes passam só pelo objeto `placar`, para trocar o armazenamento num lugar só. O nome da fase é a chave do recorde: renomear uma fase apaga o recorde dela.
 - Precisa ser fluido num celular comum. Nada de filtro ou mistura de camadas por CSS sobre a tela do jogo.
 
