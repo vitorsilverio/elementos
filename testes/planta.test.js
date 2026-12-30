@@ -1,3 +1,3 @@
 import { resolve } from './capitulos.js';
 
-resolve('planta');
+resolve('planta', [1, 2]);

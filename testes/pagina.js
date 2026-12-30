@@ -76,7 +76,7 @@ export function livre(opcoes) {
   return p;
 }
 
-// Nas fases as medidas são contadas a partir do chão, como no código da página. A fase é o id do capítulo e o número.
+// Nas fases as medidas são contadas a partir do chão, como no código da página. A fase é o id do capítulo e o nome dela, que não muda quando a ordem muda.
 export function fase(cap, n, opcoes) {
   const p = abre(opcoes), { jogo } = p, Y = (h) => jogo.H - 1 - h;
   jogo.vai('fase', jogo.acha(cap, n)); p.quadros(1);

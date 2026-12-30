@@ -1,0 +1,92 @@
+// Lê catalogo/elementos.json, joga todas as fases e escreve ELEMENTOS.md.
+// Com --resumo, só mostra a lista "Falta apresentar" e não grava nada. Nunca reprova: é um lembrete.
+import { readFileSync, writeFileSync } from 'node:fs';
+import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads';
+import { fase } from '../testes/pagina.js';
+import { SOLUCOES } from '../testes/solucoes.js';
+
+const ler = (f) => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
+const CAPS = { agua: 'Água', planta: 'Planta', fogo: 'Fogo', eletricidade: 'Eletricidade', vento: 'Vento', luz: 'Luz', metal: 'Metal', lava: 'Lava' };
+const numeros = (() => {                    // os códigos dos materiais e das peças, tirados da própria página
+  const s = ler('site/index.html'), n = {};
+  for (const m of s.matchAll(/\b([A-Z]{3,})=(\d+)(?=[,;])/g)) n[m[1]] ??= +m[2];
+  return n;
+})();
+
+// O que uma fase tem agora: no cenário, na paleta ou em cena.
+function tem(p, codigo) {
+  const { jogo } = p, [tipo, nome] = codigo.includes(':') ? codigo.split(':') : ['', codigo], d = jogo.J.def;
+  const paleta = [...p.w.document.querySelectorAll('#paleta button')].map((b) => b.textContent);
+  if (tipo === 'ferr') return paleta.includes(nome);
+  if (tipo === 'peca') return jogo.comps.some((c) => c && c.k === numeros[nome]) || paleta.includes({ LUPA: 'Lupa', PILHA: 'Pilha', LAMPADA: 'Lâmpada', MOTOR: 'Motor' }[nome]);
+  if (nome === 'nuvens' || nome === 'plantas') return jogo[nome].length > 0;
+  if (nome === 'sementes') return jogo.sementes.length > 0 || paleta.includes('Semente');
+  if (nome === 'fogueira') return !!jogo.J.fog;            // a lenha sozinha também faz o vaso da flor
+  if (nome === 'sol') return !!(d.sois || d.sol);
+  return p.conta(numeros[nome]) > 0 || paleta.includes({ AREIA: 'Areia', AGUA: 'Água', PLANTA: 'Cipó', FOGO: 'Fogo', PAREDE: 'Parede', FIO: 'Fio' }[nome]);
+}
+
+function joga(cap, nome, elementos) {       // ids que a fase mostra no começo e enquanto é resolvida
+  const p = fase(cap, nome), vistos = new Set();
+  const olha = () => { for (const e of elementos) if (e.codigo && !vistos.has(e.id) && tem(p, e.codigo)) vistos.add(e.id); };
+  olha(); const { quadros } = p; let k = 0;
+  p.quadros = (n) => { while (n-- > 0) { quadros(1); if (++k % 25 === 0) olha(); } };
+  SOLUCOES[cap][nome]?.(p); olha();
+  if (!vistos.has('fogo') && !vistos.has('brasa')) vistos.delete('cinza');   // o entulho da rocha partida usa o mesmo material
+  return [...vistos];
+}
+
+export async function usos(elementos) {     // id do elemento → fases em que aparece, na ordem do jogo. Um capítulo por processador
+  const onde = Object.fromEntries(elementos.map((e) => [e.id, []])), { jogo } = fase('agua', 'Rampa');
+  const lista = jogo.CAPITULOS.flatMap((c) => c.fases.map((f) => [c.id, f.nome]));
+  const caps = [...new Set(lista.map(([c]) => c))].map((c) => lista.filter(([d]) => d === c));
+  const partes = await Promise.all(caps.map((fases) => new Promise((ok, falha) => {
+    new Worker(new URL(import.meta.url), { workerData: { fases, elementos } }).on('message', ok).on('error', falha);
+  })));
+  for (const [cap, nome, ids] of partes.flat()) for (const id of ids) onde[id].push({ cap, nome });
+  return { lista, onde };
+}
+
+export function pendencias(elementos, { lista, onde }) {
+  const ordem = (f) => lista.findIndex(([c, n]) => c === f.cap && n === f.nome);
+  return elementos.flatMap((e) => {
+    const u = onde[e.id]; if (!u.length) return [];
+    const nova = e.apresentado && lista.findIndex(([c, n]) => c === e.capitulo && n === e.apresentado);
+    const antes = e.apresentado ? u.filter((f) => ordem(f) < nova) : u;
+    return antes.length ? [{ e, antes }] : [];
+  });
+}
+
+const fases = (l) => Object.entries(Object.groupBy(l, (f) => CAPS[f.cap])).map(([c, f]) => `${c} (${f.map((x) => x.nome).join(', ')})`).join('; ');
+
+async function main() {
+  const elementos = JSON.parse(ler('catalogo/elementos.json')), u = await usos(elementos), falta = pendencias(elementos, u);
+  const lembrete = falta.length
+    ? falta.map(({ e, antes }) => `- **${e.nome}**, de ${CAPS[e.capitulo]}: ${e.apresentado ? `só é apresentado em ${e.apresentado}, mas já aparece em` : 'aparece em'} ${fases(antes)}.`).join('\n')
+    : 'Nada: todo elemento em uso tem a sua fase de apresentação.';
+  if (process.argv.includes('--resumo')) { console.log(`## Falta apresentar\n\n${lembrete}\n\nÉ só um lembrete: não impede nada.`); return; }
+  const linhas = (cap) => elementos.filter((e) => e.capitulo === cap).map((e) => {
+    const depois = u.onde[e.id].filter((f) => f.nome !== e.apresentado || f.cap !== e.capitulo);
+    return `| ${e.nome} | ${e.categoria} | ${e.apresentado ?? (e.situacao === 'no jogo' ? '**falta**' : '')} | ${fases(depois)} | ${e.situacao} |`;
+  }).join('\n');
+  writeFileSync(new URL('../ELEMENTOS.md', import.meta.url), `# Elementos do jogo
+
+Todo material, ferramenta, componente e efeito, no capítulo a que pertence. "Surpresa" é o que o capítulo esconde: descubra jogando.
+
+Esta página é escrita por \`npm run catalogo\`, que joga todas as fases. Para mudar algo, edite \`catalogo/elementos.json\`.
+
+## Falta apresentar
+
+Usar um elemento antes da hora é permitido. Esta lista só lembra de fazer a fase que o apresenta.
+
+${lembrete}
+${Object.entries(CAPS).filter(([c]) => elementos.some((e) => e.capitulo === c)).map(([c, n]) => `
+## ${n}
+
+| Elemento | Categoria | Apresentado em | Também aparece em | Situação |
+| --- | --- | --- | --- | --- |
+${linhas(c)}
+`).join('')}`);
+}
+if (isMainThread) await main();
+else parentPort.postMessage(workerData.fases.map(([c, n]) => [c, n, joga(c, n, workerData.elementos)]));

@@ -73,7 +73,7 @@ teste('girar o celular no meio da fase não perde nada', async () => {
   } finally { await p.fecha(); }
 });
 
-teste('girar o celular na caixa livre não apaga o alto da cena', async () => {
+teste('girar o celular no modo livre não apaga o alto da cena', async () => {
   const p = await abre(EM_PE);
   try {
     await p.evaluate(() => { jogo.vai('livre'); jogo.limpa(); for (let k = 0; k < 40; k++) jogo.poe((jogo.H - 220) * jogo.W + 60 + k, 1, 0); });
