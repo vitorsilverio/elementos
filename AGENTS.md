@@ -19,6 +19,7 @@ Escreva em português: código, comentários, commits e PRs.
 ## Materiais
 
 - **Vapor e nuvem:** o vapor é célula na simulação e névoa no desenho. Ao encontrar um teto, entra numa nuvem, que cresce, escurece e chove. Chove quando enche ou quando fica quieta por dois segundos e meio (`PARADA`). O movimento lateral é uma velocidade só, com inércia: dois empurrões independentes a fazem tremer nos cantos. Nas fases nenhuma água se perde; na caixa livre metade evapora, para um curto poder secar.
+- **Areia e entulho na água:** o grão toma o lugar da água, e a água deslocada vai para o ponto mais baixo da superfície em volta (`desloca`). Trocar os dois de lugar ergue uma coluna embaixo do jorro.
 - **Gelo:** a pedra fria congela a água que encosta nela, e o frio (`dat`) passa de célula em célula até acabar (`ALCANCE`, `FRIO`). O gelo continua sem a pedra. Se congela encostado em rocha trincada, espreme; com `FORCA` células espremidas, a rocha inteira se parte. Fogo, vapor e pedra em brasa derretem.
 - **Só no capítulo da Água** (`limo`): rocha molhada cria musgo, e parede de água se espalha mais depressa. Os outros capítulos ficam como estavam.
 - **Fio:** linha de duas células que segue o dedo com uma folga, para tremor não engrossar. Encostou, conduz; com vão visível, não conduz.

@@ -247,6 +247,24 @@ function esfria(c){                       // a pedra fria congela a água que en
 }
 
 /* ───────── um passo da simulação ───────── */
+/* O grão que entra na água toma o lugar dela, e a água deslocada vai para o ponto mais baixo da superfície em volta.
+   Trocar os dois de lugar, um grão por vez, erguia uma coluna de água bem embaixo do jorro. */
+const grao=m=>m===AREIA||m===CINZA;
+function desloca(x,y){                    // célula livre na superfície, para um lado ou para o outro; -1 se não há
+  let b=-1,by=-1;const s0=R()<.5?1:-1,n=6+ri(50);
+  for(const s of[s0,-s0]){
+    let cy=y;
+    for(let k=1;k<=n;k++){
+      const cx=x+s*k;if(cx<0||cx>=W)break;
+      let q=0;while(cy>0&&q<14&&(mat[cy*W+cx]===AGUA||grao(mat[cy*W+cx]))){cy--;q++}
+      if(!gas(mat[cy*W+cx]))break;
+      q=0;while(cy<H-1&&q<14&&gas(mat[(cy+1)*W+cx])){cy++;q++}
+      const c=cy<H-1?mat[(cy+1)*W+cx]:PAREDE;
+      if(c===AGUA){if(cy>by){by=cy;b=cy*W+cx}}else if(!grao(c))break;
+    }
+  }
+  return b;
+}
 function cai(i,x,y,m){                    // queda livre com aceleração
   let v=vel[i];if(v<16)v++;
   const q=1+(v>>2);let j=i,k=0;
@@ -254,7 +272,11 @@ function cai(i,x,y,m){                    // queda livre com aceleração
     const b=j+W;if(b>=N)break;
     const mb=mat[b];
     if(gas(mb)){j=b;continue}
-    if(m!==AGUA&&mb===AGUA&&k===0&&R()<.45){vel[i]=2;troca(i,b);return true}
+    if(m!==AGUA&&mb===AGUA&&k===0&&R()<.7){
+      const s=y>0&&mat[i-W]===AGUA?-1:desloca(x,y);vel[i]=2;troca(i,b);
+      if(s>=0){poe(s,AGUA,ri(2));poe(i,VAZIO)}
+      return true;
+    }
     break;
   }
   if(j!==i){vel[i]=v;troca(i,j);return true}
@@ -279,7 +301,7 @@ function passo(){                        // limo: no capítulo da Água, a rocha
         for(let k=0;k<2;k++){
           const a=k?-s:s,nx=x+a;if(nx<0||nx>=W)continue;
           const d=mat[i+W+a],l=mat[i+a];
-          if((gas(d)||d===AGUA&&R()<.3)&&(gas(l)||l===AGUA)){troca(i,i+W+a);break}
+          if((gas(d)||d===AGUA&&R()<.6)&&(gas(l)||l===AGUA)){troca(i,i+W+a);break}
         }
       }else if(m===AGUA){
         if(limo&&y<H-1&&mat[i+W]===PAREDE&&vel[i+W]<200&&R()<.05)vel[i+W]++;

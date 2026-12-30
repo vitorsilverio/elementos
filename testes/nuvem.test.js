@@ -104,7 +104,7 @@ test('fase da chuva: uma boa fervura, sem insistir, basta para regar a flor', ()
   for (const semente of [1, 2, 3, 4, 5, 6]) {
     const p = fase('fogo', 3, { semente });
     p.usa('Fogo'); p.segura(108, 69, 25); p.quadros(150);
-    p.t([[80, 25], [130, 25]], 2);
+    p.t([[80, 25], [130, 25], [80, 25]], 2);   // ida e volta
     for (let k = 0; k < 40 && !p.jogo.J.fim; k++) p.quadros(60);
     if (p.jogo.J.fim === 'ganhou') ganhas++;
   }
