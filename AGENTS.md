@@ -36,7 +36,7 @@ Escreva em português: código, comentários, commits e PRs.
 - **Tronco não é terra:** material parecido se distingue pelo desenho, não só pela cor. Tronco tem veios ao longo do caule, luz em cima e sombra embaixo; terra é granulada e mais escura. O verde vira casca aos poucos, de baixo para cima: a idade e o lado do eixo vão em `vel`, que o caule não usa para mais nada.
 - **Semente:** cai, rola em rampa, boia em água funda e brota na terra. Flor bem regada solta uma. A fonte embaixo da jardineira é `NASCENTE` com `dat` 5: não pinga, só a raiz alcança.
 - **Nos capítulos da Água e da Planta** (`limo`): rocha molhada cria musgo, e parede de água se espalha mais depressa. Os outros capítulos ficam como estavam.
-- **Fio:** linha de duas células que segue o dedo com uma folga, para tremor não engrossar. Encostou, conduz; com vão visível, não conduz.
+- **Fio:** linha de duas células que segue o dedo com uma folga, para tremor não engrossar. Encostou, conduz; com vão visível, não conduz. O dedo cobre a ponta: ao começar e ao soltar, a linha gruda no terminal ou na ponta solta a até 12 células, e em outro fio a até 7 (`ima`). Se o dedo passa da moldura, o fio corre pela borda em vez de se partir (`naBorda`). `testes/dedo.js` imita um dedo de verdade.
 
 ## Fases
 
