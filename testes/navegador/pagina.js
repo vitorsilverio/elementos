@@ -52,7 +52,7 @@ export async function telas(p) {
     { nome: 'início', vai: () => p.evaluate(() => jogo.vai('menu')) },
     ...fases.map(([c]) => ({ nome: `capítulo ${c}`, vai: () => p.evaluate((c) => jogo.vai('capitulo', jogo.CAPITULOS.find((k) => k.id === c)), c) })),
     ...fases.flatMap(([c, n]) => Array.from({ length: n }, (_, k) => ({ nome: `fase ${c} ${k + 1}`, jogavel: true, vai: () => fase(p, c, k + 1) }))),
-    { nome: 'caixa livre', jogavel: true, vai: () => livre(p) },
+    { nome: 'modo livre', jogavel: true, vai: () => livre(p) },
     { nome: 'dica', vai: async () => { await fase(p, cap, 1); await p.evaluate(() => document.getElementById('ajuda').click()); } },
     { nome: 'vitória', vai: () => fim(p, cap, 1, 'ganhou') },
     { nome: 'derrota', vai: () => fim(p, cap, 1, 'perdeu') },
