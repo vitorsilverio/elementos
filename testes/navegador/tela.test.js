@@ -66,11 +66,16 @@ teste('nada sai pela borda, de 312 a 412 px de largura, com letra normal e grand
       for (const { nome, vai } of lista) {
         await vai(); await assenta(p);
         const l = await p.evaluate((letra) => {
+          const partida = (b) => {            // palavra cortada no meio, metade em cada linha
+            const w = document.createTreeWalker(b, NodeFilter.SHOW_TEXT);
+            for (let n; (n = w.nextNode());) for (const m of n.data.matchAll(/\S+/g)) { const q = document.createRange(); q.setStart(n, m.index); q.setEnd(n, m.index + m[0].length); if (q.getClientRects().length > 1) return true; }
+            return false;
+          };
           const todos = [...document.body.querySelectorAll('*')].filter((e) => !e.closest('svg,script'));
           if (letra > 1) { const t = todos.map((e) => parseFloat(getComputedStyle(e).fontSize)); todos.forEach((e, k) => { e.style.fontSize = t[k] * letra + 'px'; }); }
           const fora = todos.filter((e) => e.checkVisibility() && e.id !== 'fala' && e.parentElement.id !== 'limpar').filter((e) => {
             const r = e.getBoundingClientRect(); if (r.width < 1 || r.height < 1) return false;
-            return r.left < -0.6 || r.right > innerWidth + 0.6 || e.tagName === 'BUTTON' && (e.scrollWidth > e.clientWidth + 1 || Math.min(r.width, r.height) < 40);
+            return r.left < -0.6 || r.right > innerWidth + 0.6 || e.tagName === 'BUTTON' && (e.scrollWidth > e.clientWidth + 1 || Math.min(r.width, r.height) < 40 || letra === 1 && partida(e));
           }).map((e) => `${e.tagName.toLowerCase()}${e.id && '#' + e.id} ${(e.getAttribute('aria-label') || e.textContent).trim().slice(0, 24)}`);
           if (letra > 1) for (const e of todos) e.style.fontSize = '';
           return fora;
