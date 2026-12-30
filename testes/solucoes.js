@@ -117,7 +117,7 @@ const vento = {
     return p.ate(1000);
   },
   Temporal: (p) => {                           // primeiro o vento no mar; aberto o túnel, apaga a rampa e mira nele
-    const r = [[26, 158], [42, 152], [52, 140], [60, 124], [70, 108]];
+    const r = [[24, 158], [42, 150], [54, 138], [66, 122]];
     rampas(p, r); for (let k = 0; k < 4000 && (p.jogo.J.bebeu < 40 || p.conta(21) > 20); k++) p.quadros(1);
     p.usa('Apagar'); for (const e of [-2, 0, 2]) p.t(r.map(([x, h]) => [x + e, h + e]), 2);
     rampas(p, [[26, 158], [50, 150], [72, 138], [90, 124]]); return p.ate(4000);
