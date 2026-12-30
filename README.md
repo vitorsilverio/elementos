@@ -17,7 +17,7 @@ Cada capítulo explora um elemento, e cada fase é um problema para resolver com
 
 O que cada capítulo apresenta está em [`ELEMENTOS.md`](ELEMENTOS.md), sem estragar as surpresas.
 
-A **caixa livre** deixa todos os materiais à mão, sem objetivo.
+A **modo livre** deixa todos os materiais à mão, sem objetivo.
 
 ## Como funciona
 

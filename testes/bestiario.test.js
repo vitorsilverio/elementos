@@ -50,7 +50,7 @@ test('a reação vista na partida entra na ficha e revela a surpresa', () => {
   ficha(p, 'areia').click(); assert.equal(p.w.document.querySelector('.sobre'), null);
 });
 
-test('as cenas de enfeite não contam; na caixa livre conta depois de Limpar', () => {
+test('as cenas de enfeite não contam; no modo livre conta depois de Limpar', () => {
   const p = abre(); p.quadros(900); assert.deepEqual(salvo(p).r, []);
   p.jogo.vai('livre'); p.traco([[20, 40], [30, 40]]); p.quadros(900); assert.deepEqual(salvo(p).r, []);
   const q = livre(), Y = q.jogo.H - 10;

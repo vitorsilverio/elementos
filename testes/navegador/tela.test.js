@@ -55,6 +55,30 @@ for (const [nome, tamanho] of Object.entries(TAMANHOS)) {
 
 const retrato = (p) => p.evaluate(() => ({ cota: Object.values(jogo.J?.cota || {}), pecas: jogo.comps.filter(Boolean).length, paredes: jogo.conta(1, 0, 0, jogo.W - 1, 199), alto: jogo.H > 200 ? jogo.mat.slice(0, (jogo.H - 200) * jogo.W).filter((m) => m).length : 0 }));
 
+teste('a cena do início e as miniaturas aparecem inteiras', async () => {
+  const p = await abre(EM_PE), achados = [];
+  try {
+    for (const [nome, tamanho] of Object.entries(TAMANHOS)) {
+      await p.gira(tamanho); await p.evaluate(() => jogo.vai('menu')); await assenta(p);
+      const c = await p.evaluate(() => {
+        const r = (id) => document.getElementById(id).getBoundingClientRect(), t = r('tela'), q = r('palco'), l = r('logo'), b = r('jogar');
+        const i = jogo.mat.findIndex((m) => m), alto = t.top + (Math.floor(i / jogo.W) / jogo.H) * t.height;
+        return { sobra: Math.round(Math.min(alto - q.top, t.left - q.left, q.right - t.right, innerHeight - t.bottom)), celula: t.width / jogo.W, logo: l.bottom > alto && l.right > t.left && l.left < t.right, botao: b.top < t.bottom && b.left < t.right };
+      });
+      if (c.sobra < -1) achados.push(`${nome}: a cena passa ${-c.sobra} px da área dela`);
+      if (c.logo) achados.push(`${nome}: o logo tapa a cena`);
+      if (c.botao) achados.push(`${nome}: o botão tapa a cena`);
+      if (c.celula < 1) achados.push(`${nome}: cada célula da cena tem ${c.celula.toFixed(2)} px`);
+      for (const [tela, cv] of [['capitulos', '#cartoes canvas'], ['capitulo', '#faixa']]) {
+        await p.evaluate((t) => jogo.vai(t, t === 'capitulo' ? jogo.CAPITULOS[0] : undefined), tela); await assenta(p);
+        const tortas = await p.evaluate((cv) => [...document.querySelectorAll(cv)].filter((e) => e.checkVisibility()).map((e) => { const r = e.getBoundingClientRect(); return (r.width / r.height) / (e.width / e.height); }).filter((v) => Math.abs(v - 1) > 0.03), cv);
+        if (tortas.length) achados.push(`${nome}: miniatura fora de proporção em ${tela}: ${tortas.map((v) => v.toFixed(2))}`);
+      }
+    }
+    assert.deepEqual(achados, []);
+  } finally { await p.fecha(); }
+});
+
 teste('girar o celular no meio da fase não perde nada', async () => {
   const p = await abre(EM_PE);
   try {
@@ -73,7 +97,7 @@ teste('girar o celular no meio da fase não perde nada', async () => {
   } finally { await p.fecha(); }
 });
 
-teste('girar o celular na caixa livre não apaga o alto da cena', async () => {
+teste('girar o celular no modo livre não apaga o alto da cena', async () => {
   const p = await abre(EM_PE);
   try {
     await p.evaluate(() => { jogo.vai('livre'); jogo.limpa(); for (let k = 0; k < 40; k++) jogo.poe((jogo.H - 220) * jogo.W + 60 + k, 1, 0); });
