@@ -62,7 +62,7 @@ body:not([data-tela=capitulos]) #capitulos,body:not([data-tela=bestiario]) #best
 nav i{display:block;width:44px;height:6px;border-radius:3px;background:#0a0512;overflow:hidden}nav i:after{content:"";display:block;height:100%;width:calc(var(--q,1)*100%);background:var(--luz)}
 nav button.fim{opacity:.55}
 [data-tela=fase] nav{display:flex;justify-content:center;gap:10px}[data-tela=fase] nav button{width:92px;white-space:nowrap;font-size:15px;padding:7px 0}[data-tela=fase] nav canvas{width:60px;height:41px}[data-tela=fase] nav button{position:relative}[data-tela=fase] nav i{position:absolute;top:7px;left:50%;width:60px;height:41px;margin-left:-30px;border-radius:9px;background:none}[data-tela=fase] nav i:after{width:auto;height:calc((1 - var(--q,1))*100%);background:#150a22d8;box-shadow:0 2px 0 var(--luz)}
-button{overflow-wrap:anywhere;font:inherit;color:inherit;border:2px solid var(--borda);background:var(--nicho);cursor:pointer;touch-action:manipulation}
+button{overflow-wrap:break-word;font:inherit;color:inherit;border:2px solid var(--borda);background:var(--nicho);cursor:pointer;touch-action:manipulation}
 header button{flex:none;height:44px;padding:0 clamp(10px,4vw,16px);border-radius:22px}
 header button:active{transform:scale(.95)}
 main{flex:1;min-height:0;position:relative;background:linear-gradient(#22133a,#401b48 50%,#6c2c4c);display:flex;justify-content:center;align-items:flex-end;overflow:hidden}
