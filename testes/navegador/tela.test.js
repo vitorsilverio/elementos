@@ -66,9 +66,9 @@ teste('nada sai pela borda, de 312 a 412 px de largura, com letra normal e grand
       for (const { nome, vai } of lista) {
         await vai(); await assenta(p);
         const l = await p.evaluate((letra) => {
-          const partida = (b) => {            // palavra cortada no meio, metade em cada linha
+          const partida = (b) => {            // palavra cortada no meio, metade em cada linha; o nome escondido do Recomeçar não conta
             const w = document.createTreeWalker(b, NodeFilter.SHOW_TEXT);
-            for (let n; (n = w.nextNode());) for (const m of n.data.matchAll(/\S+/g)) { const q = document.createRange(); q.setStart(n, m.index); q.setEnd(n, m.index + m[0].length); if (q.getClientRects().length > 1) return true; }
+            for (let n; (n = w.nextNode());) if (n.parentElement.clientWidth !== 1) for (const m of n.data.matchAll(/\S+/g)) { const q = document.createRange(); q.setStart(n, m.index); q.setEnd(n, m.index + m[0].length); if (q.getClientRects().length > 1) return true; }
             return false;
           };
           const todos = [...document.body.querySelectorAll('*')].filter((e) => !e.closest('svg,script'));
