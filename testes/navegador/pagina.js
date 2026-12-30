@@ -57,6 +57,8 @@ export async function telas(p) {
     ...fases.map(([c]) => ({ nome: `capítulo ${c}`, vai: () => p.evaluate((c) => jogo.vai('capitulo', jogo.CAPITULOS.find((k) => k.id === c)), c) })),
     ...fases.flatMap(([c, n]) => Array.from({ length: n }, (_, k) => ({ nome: `fase ${c} ${k + 1}`, jogavel: true, vai: () => fase(p, c, k + 1) }))),
     { nome: 'modo livre', jogavel: true, vai: () => livre(p) },
+    { nome: 'bestiário', vai: () => p.evaluate(() => jogo.vai('bestiario')) },
+    { nome: 'bestiário, ficha aberta', vai: () => p.evaluate(() => { jogo.placar.anota('e', ['agua']); jogo.vai('bestiario'); document.getElementById('b-agua').click(); }) },
     { nome: 'dica', vai: async () => { await fase(p, cap, 1); await p.evaluate(() => document.getElementById('ajuda').click()); } },
     { nome: 'vitória', vai: () => fim(p, cap, 1, 'ganhou') },
     { nome: 'derrota', vai: () => fim(p, cap, 1, 'perdeu') },
