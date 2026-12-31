@@ -32,7 +32,7 @@ export function semPressa(cap, parte = [1, 1]) {
 }
 
 // Mão tremida: cada ponto do traço erra até 3 células (uns 7 px no celular) para qualquer lado.
-function treme(p, q) {
+export function treme(p, q) {
   const { t, segura, peca } = p, erro = () => { q = (q * 1103515245 + 12345) & 0x7fffffff; return (q / 0x7fffffff) * 6 - 3; };
   p.t = (pts, passo) => t(pts.map(([x, h]) => [x + erro(), h + erro()]), passo);
   p.segura = (x, h, k) => segura(x + erro(), h + erro(), k);

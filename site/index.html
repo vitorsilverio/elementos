@@ -3553,6 +3553,82 @@ const LAVA_FASES=[
  ganha:()=>J.acesa}
 ];
 
+/* ── fases que entraram depois, para apresentar ou praticar o que aparecia pouco. `depois` é o nome da fase que vem antes dela ── */
+const NOVAS={
+agua:[
+{nome:'Barragem',depois:'Canal',cristais:[[3,40,1,0],[172,60,-1,1],[172,150,-1,0]],alvo:'Baixe o lago até a linha',dica:'A água só sai até a altura da saída. Cave por baixo da laje, não por cima.',
+ licao:'O lago desce até o furo, e para ali.',ralo:[112,168],
+ zona:[44,58,118,142],cota:{[F_CAVAR]:950},
+ monta(){caverna();poco(114,166);
+  ret(3,5,52,66,PAREDE);ret(53,5,108,54,PAREDE);lousa(72,92,108,99);enche(3,67,52,124);terra(53,55,108,140);J.pocos=[[3,86,51]]},
+ ganha:()=>J.pocos.every(baixo)},
+
+{nome:'Duas águas',depois:'Nuvem',cristais:[[3,60,1,1],[172,150,-1,0],[172,40,-1,1]],alvo:'Regue a flor',dica:'Esta água é do mar, e a flor não bebe dela. E se ela virasse chuva?',
+ licao:'O mar sobe em nuvem e desce em água doce.',aviso:'Cave a terra com o dedo',sede:36,ralo:[146,170],
+ zona:[44,21,110,132],cota:{[F_CAVAR]:950},
+ monta(){caverna();poco(146,170);
+  lousa(3,84,52,91);mar(3,92,52,124);ret(3,5,103,18,PAREDE);terra(53,19,102,134);
+  brasas(104,5,136,12);ret(137,5,141,24,PAREDE);
+  lousa(103,66,142,72);ret(139,73,142,76,PAREDE);flor(120,73);
+  lin([[104,186],[172,158]],PAREDE,3);ret(100,140,104,194,PAREDE)},
+ ganha:bebida},
+
+{nome:'Passarela',depois:'Dois furos',cristais:[[3,60,1,0],[172,40,-1,1],[172,150,-1,0]],alvo:'Leve a água até a flor',dica:'A água cai nos vãos. O que ela viraria se passasse pela pedra fria no meio da queda?',
+ licao:'O gelo não desmancha quando o frio vai embora. Dá para andar em cima dele.',sede:60,ralo:[3,172],
+ calma:1,zona:[46,70,140,128],cota:{[F_FRIA]:1},
+ monta(){caverna();poco(5,171);
+  lousa(3,126,18,133);mina(10,13,125,3);lin([[3,104],[52,98]],PAREDE,5);lin([[75,94],[106,89]],PAREDE,5);lousa(127,76,172,83);flor(152,84)},
+ ganha:bebida}
+],
+eletricidade:[
+{nome:'Bomba',depois:'Lago',cristais:[[172,150,-1,1],[3,30,1,0],[88,6,1,0]],alvo:'Jogue água na flor lá do alto',dica:'O motor joga longe o que cai nele, e água também serve. Para que lado ele precisa girar?',
+ licao:'Motor dentro da água vira bomba.',sede:50,ralo:[3,172],
+ zona:[44,14,132,64],cota:{[F_FIO]:620,[F_DESFAZ]:1},
+ monta(){caverna();poco(5,171);lousa(68,22,108,28);fixa(PILHA,76,37);
+  ret(62,68,114,71,PAREDE);fixa(MOTOR,78,91);ret(66,72,77,78,PAREDE);ret(99,72,110,78,PAREDE);ret(62,72,66,90,PAREDE);ret(110,72,114,90,PAREDE);
+  lin([[78,74],[74,74],[74,58]],FIO,1);lin([[98,74],[101,74],[101,58]],FIO,1);
+  lin([[74,32],[62,32],[62,44]],FIO,1);lin([[101,32],[113,32],[113,44]],FIO,1);
+  enche(67,79,109,88);lousa(109,150,172,157);mina(105,108,152,3);ret(105,153,108,157,PAREDE);
+  lousa(3,104,46,111);ret(43,111,46,114,PAREDE);flor(24,112)},
+ ganha:bebida},
+
+{nome:'Varal',depois:'Brilho',cristais:[[3,40,1,0],[172,40,-1,1],[88,192,1,0]],alvo:'Acenda as três lâmpadas com pouco fio',dica:'Não precisa voltar até a pilha. Um fio novo pode sair de qualquer ponto de um fio que já existe.',
+ licao:'Dois fios compridos servem a rua inteira.',
+ zona:[8,60,168,146],cota:{[F_FIO]:420,[F_DESFAZ]:1},
+ monta(){caverna();lousa(8,22,56,28);fixa(PILHA,20,37);
+  for(const x of[24,78,132]){lousa(x-4,84,x+24,90);fixa(LAMPADA,x,112)}
+  lin([[18,32],[10,32],[10,136],[166,136]],FIO,1);lin([[45,32],[60,32],[60,66],[166,66]],FIO,1);lin([[16,136],[16,92],[23,92]],FIO,1);lin([[60,66],[60,92],[45,92]],FIO,1)},
+ ganha:()=>luz(0,1,2)},
+
+{nome:'Contramão',depois:'Dobro',cristais:[[3,40,1,1],[172,60,-1,0],[88,6,1,0]],alvo:'Acenda as duas lâmpadas com força',dica:'Falta um pedaço embaixo e outro em cima. A pilha nova precisa empurrar para o mesmo lado que a outra.',
+ licao:'Pilhas de frente uma para a outra não empurram nada.',
+ zona:[50,14,126,160],cota:{[F_PILHA]:1,[F_FIO]:130,[F_DESFAZ]:1},
+ monta(){caverna();lousa(14,22,50,28);fixa(PILHA,22,37);lousa(12,84,42,90);fixa(LAMPADA,16,112);lousa(134,84,164,90);fixa(LAMPADA,138,112);
+  lousa(74,131,104,137);
+  lin([[20,32],[8,32],[8,94],[14,94]],FIO,1);lin([[37,94],[48,94],[48,144],[80,144]],FIO,1);lin([[98,144],[128,144],[128,94],[136,94]],FIO,1);
+  lin([[159,94],[168,94],[168,32],[84,32]],FIO,1);lin([[47,32],[66,32]],FIO,1)},
+ ganha:()=>luz(0,1)},
+
+{nome:'Chaleira',depois:'Mergulho',cristais:[[3,60,1,0],[172,60,-1,1],[172,170,-1,0]],alvo:'Regue a flor lá do alto',dica:'Aqui a corrente pode passar pela água. O que acontece com a água quando ela esquenta?',
+ licao:'Corrente dentro da água faz ela ferver.',sede:36,
+ zona:[60,24,128,92],cota:{[F_FIO]:360,[F_DESFAZ]:1},
+ monta(){caverna();lousa(8,70,50,76);fixa(PILHA,16,85);
+  ret(56,5,60,46,PAREDE);ret(118,5,122,46,PAREDE);ret(61,5,117,12,PAREDE);enche(61,13,117,40);
+  lin([[14,80],[8,80],[8,8],[104,8],[104,26]],FIO,1);lin([[41,80],[64,80]],FIO,1);
+  lousa(136,96,172,103);ret(136,104,138,106,PAREDE);flor(152,104);lin([[3,140],[172,188]],PAREDE,3)},
+ ganha:bebida},
+
+{nome:'Ladrão',depois:'Pó de ferro',cristais:[[3,60,1,1],[172,150,-1,0],[88,6,1,0]],alvo:'Acenda a lâmpada',dica:'O pó de ferro encosta nos dois fios, e a corrente volta por ele. O que não deixa a corrente passar?',
+ licao:'Fio encapado não dá carona.',
+ zona:[56,40,120,104],cota:{[F_BORRACHA]:420},
+ monta(){caverna();lousa(8,62,46,68);fixa(PILHA,14,77);lousa(134,62,166,68);fixa(LAMPADA,140,90);
+  ret(62,40,114,45,PAREDE);ret(62,46,65,54,PAREDE);ret(111,46,114,54,PAREDE);
+  lin([[12,72],[5,72],[5,52],[170,52]],FIO,1);lin([[170,52],[170,70],[161,70]],FIO,1);lin([[39,72],[138,72]],FIO,1);
+  for(let h=46;h<=86;h++)for(let x=66;x<=110;x++)if(mat[Y(h)*W+x]===VAZIO&&h<56+Math.min(x-62,114-x)*1.1)set(x,h,LIMALHA,ri(256))},
+ ganha:()=>luz(0)}
+]
+};
+
 /* A ordem do jogo é a ordem desta lista, e a das fases é a ordem dentro de cada capítulo: dá para trocar à vontade.
    O recorde é guardado pelo id do capítulo e pelo nome da fase, então mudar a ordem não mexe nele. Mudar id ou nome, sim. */
 const CAPITULOS=[
@@ -3565,6 +3641,7 @@ const CAPITULOS=[
   {id:'metal',nome:'Metal',fases:METAL_FASES,ceu:CEU_METAL},
   {id:'lava',nome:'Lava',fases:LAVA_FASES,ceu:CEU_LAVA}
 ];
+for(const cap of CAPITULOS)for(const f of NOVAS[cap.id]||[])cap.fases.splice(cap.fases.findIndex(o=>o.nome===f.depois)+1,0,f);
 for(const cap of CAPITULOS)cap.fases.forEach(f=>{f.cap=cap});
 const acha=(cap,n)=>CAPITULOS.find(c=>c.id===cap)?.fases.find((f,k)=>f.nome===n||k===n-1);   // pelo nome, que não muda com a ordem, ou pelo número
 
@@ -3624,9 +3701,9 @@ function regras(){                        // chamada no fim de cada passo
     if(g===undefined||J.cota[g]>8||dedos.size||corolas.some(o=>o.lit||o.a>.5&&o.a<1))J.parado=0;else if(++J.parado>(fachos[0].ciclo?30:130)&&(!fachos[0].ciclo||J.claro>45))acaba('perdeu','Acabou o material');   // no eclipse, só depois de o pó ter tido um dia inteiro para se acender
     if(fachos[0].ciclo)J.claro=J.cota[g]>8?0:(J.claro||0)+(fachos[0].a>.9?1:0);
     return}
-  if((d.cap.id==='vento'||d.cap.id==='metal'||d.cap.id==='lava')&&d.cota[F_DESFAZ])return;   // dá para apagar e tentar de novo: o vento, o metal e a lava nunca acabam
+  if((d.cap.id==='vento'||d.cap.id==='metal'||d.cap.id==='lava')&&d.cota[F_DESFAZ]||d.calma)return;   // calma: a peça volta para a mão. dá para apagar e tentar de novo: o vento, o metal e a lava nunca acabam
   if(d.cap.id==='agua'||d.cap.id==='planta'||d.cap.id==='vento'||d.morna){   // aqui a água corre sem parar: conta como parado quando nada avança
-    const a=J.bebeu+(J.tanque?conta(AGUA,...J.tanque):0)+conta(GELO)+conta(RACHA)+conta(PLANTA)+cresceu(),quieto=!dedos.size&&Object.entries(J.cota).every(([k,v])=>v<(FERR[k].semente||FERR[k].corta?1:9));
+    const a=J.bebeu+(J.tanque?conta(AGUA,...J.tanque):0)-(J.pocos||[]).reduce((n,p)=>n+conta(AGUA,p[0],p[1],p[2],H-1),0)+conta(GELO)+conta(RACHA)+conta(PLANTA)+cresceu(),quieto=!dedos.size&&Object.entries(J.cota).every(([k,v])=>v<(FERR[k].semente||FERR[k].corta?1:9));
     if(!quieto||Math.abs(a-J.avanco)>3||sementes.some(s=>s.t<900)||nuvens.length||conta(VAPOR)){J.avanco=a;J.parado=0}
     else if(++J.parado>130)acaba('perdeu','Acabou o material');
     return;

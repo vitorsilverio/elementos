@@ -194,4 +194,18 @@ const lava = {
   Ilha: (p) => { for (let k = 0; k < 4 && !p.jogo.J.fim; k++) { anda(p, [[45, 54], [45, 86]], 1); anda(p, [[75, 54], [76, 80]], 1); p.ate(900); } return p.ate(100); },
 };
 
+// as fases de NOVAS, que entraram depois
+Object.assign(agua, {
+  Barragem: (p) => { p.usa('Cavar'); p.t([[46, 70], [112, 66]], 3); p.t([[46, 77], [112, 74]], 3); return p.ate(5000); },
+  'Duas águas': (p) => { p.usa('Cavar'); p.t([[46, 98], [58, 92], [78, 58], [106, 26]], 3); return p.ate(6000); },
+  Passarela: (p) => { p.usa('Pedra fria'); p.peca(65, 94); p.quadros(900); p.peca(117, 85, [65, 94]); return p.ate(5000); },
+});
+Object.assign(eletricidade, {
+  Bomba: (p) => { p.usa('Fio'); p.t([[62, 44], [68, 50], [101, 50], [101, 58]]); p.t([[113, 44], [122, 40], [122, 14], [53, 14], [53, 56], [74, 58]]); return p.ate(5000); },
+  Varal: (p) => { p.usa('Fio'); p.t([[70, 136], [70, 92], [76, 92]]); p.t([[101, 92], [112, 92], [112, 66]]); p.t([[124, 136], [124, 92], [130, 92]]); p.t([[155, 92], [162, 92], [162, 66]]); return p.ate(2000); },
+  'Contramão': (p) => { p.usa('Pilha'); p.peca(76, 33); p.usa('Fio'); p.t([[81, 144], [98, 144]]); return p.ate(2000); },
+  Chaleira: (p) => { p.usa('Fio'); p.t([[64, 80], [74, 70], [74, 30]]); return p.ate(5000); },
+  'Ladrão': (p) => { p.usa('Borracha'); p.t([[58, 72], [118, 72]]); return p.ate(2000); },
+});
+
 export const SOLUCOES = { agua, planta, eletricidade, fogo, vento, luz, metal, lava };
