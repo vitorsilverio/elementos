@@ -87,7 +87,7 @@ button:focus-visible{outline:3px solid #fff6e4;outline-offset:2px;box-shadow:0 0
 [data-cordel] nav button{border:0}[data-cordel] nav canvas{border-radius:3px 6px 4px 5px}[data-cordel] #fim{border-color:#f8c52e;border-radius:8px 14px 7px 12px;background:#1b1013f7}[data-cordel] #dica{border-radius:6px 10px 5px 9px;background:#1b1013f2}
 [data-cordel] :is(#alvo,h1,#capp,#bestp,#calado,.volume,#fichas h2){text-shadow:1px 2px 0 #1b1013}[data-cordel] #logo{image-rendering:auto}[data-cordel] .volume input::-webkit-slider-thumb{border-radius:6px 10px 5px 9px}[data-cordel] .volume input::-moz-range-thumb{border-radius:6px 10px 5px 9px}
 #prateleira{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px 6px;max-width:420px;width:100%;align-self:center;margin:18px 0 6px;padding-bottom:7px;border-bottom:5px solid #6b4a58}#prateleira button{min-width:0;min-height:52px;padding:3px 0 0;border:0!important;border-radius:10px;background:none}#prateleira canvas{display:block;width:100%;max-width:88px;height:auto;aspect-ratio:44/30;margin:auto;image-rendering:pixelated;opacity:.8}
-#abrecred{position:relative;overflow:hidden}#abrecred i{position:absolute;right:14px;top:50%;width:46px;margin-top:-15px;opacity:.15;transform:rotate(-13deg);pointer-events:none}#abrecred i svg{display:block}#apoio p,#pix h2{margin:0}#apoio p{font-size:16px}#pix{display:grid;gap:12px}#pix h2{font-size:22px;font-weight:800}#qrpix{width:min(100%,300px);height:auto;aspect-ratio:1;margin:0 auto;border-radius:10px;image-rendering:pixelated;background:#fff}#pixe{width:100%;min-height:48px;padding:8px 12px;border-radius:14px;border:2px solid var(--borda);background:var(--noite);color:var(--claro);font:inherit;font-size:16px}#sponsors{color:inherit;text-decoration:none;border:2px solid var(--borda)}:is(#pix,#sponsors,#abreapoio,#apoiar,#pixe)[hidden]{display:none}.porta.leve{align-self:center;padding:6px 18px;border-color:#0000;background:none;font-size:16px}#visuais{display:grid;grid-template-columns:1fr 1fr;gap:8px}#visuais[hidden]{display:none}#visuais button{min-height:54px;font-size:17px}#visuais [aria-pressed=true]{background:var(--claro);color:var(--tinta)}
+#abrecred{position:relative;overflow:hidden}#abrecred i{position:absolute;right:14px;top:50%;width:46px;margin-top:-15px;opacity:.15;transform:rotate(-13deg);pointer-events:none}#abrecred i svg{display:block}#apoio p,#pix h2,#gh h2{margin:0}#apoio p{font-size:16px}#pix,#gh{display:grid;gap:12px}#pix h2,#gh h2{font-size:22px;font-weight:800}#qrpix{width:min(100%,300px);height:auto;aspect-ratio:1;margin:0 auto;border-radius:10px;image-rendering:pixelated;background:#fff}#pixe{width:100%;min-height:48px;padding:8px 12px;border-radius:14px;border:2px solid var(--borda);background:var(--noite);color:var(--claro);font:inherit;font-size:16px}#sponsors{color:inherit;text-decoration:none;border:2px solid var(--borda)}:is(#pix,#gh,#abreapoio,#apoiar,#pixe)[hidden]{display:none}.porta.leve{align-self:center;padding:6px 18px;border-color:#0000;background:none;font-size:16px}#visuais{display:grid;grid-template-columns:1fr 1fr;gap:8px}#visuais[hidden]{display:none}#visuais button{min-height:54px;font-size:17px}#visuais [aria-pressed=true]{background:var(--claro);color:var(--tinta)}
 /* as surpresas da caverna: nada aqui recebe toque */
 #ceu,#sono,#solto{position:fixed;inset:0;pointer-events:none}#ceu,#sono{z-index:-1;width:100%;height:100%}#ceu svg{position:absolute;inset:0;width:100%;height:100%;transition:opacity 1.1s}#solto{inset:0 auto auto 0;z-index:4;display:none;image-rendering:pixelated}
 #ceu circle{fill:#fff;opacity:.45}#ceu .acesa{opacity:1;r:3.2px;filter:drop-shadow(0 0 5px currentColor)}#ceu line{stroke:currentColor;stroke-width:1.6;stroke-linecap:round;opacity:.9;stroke-dasharray:1;animation:liga .45s ease-out both}#ceu polygon{fill:currentColor;opacity:.16}#ceu .pronta line{stroke-width:2.6;filter:drop-shadow(0 0 6px currentColor)}
@@ -180,7 +180,7 @@ body:not([data-tela=livre]) #compartilhar{display:none}#compartilhar{flex:0 1 au
 <section id="creditos"><h1 id="credt" tabindex="-1">Créditos</h1><button id="apoiar" class="porta" data-i="coracao">Apoie o jogo</button><dl id="lista"></dl><div id="prateleira" role="group" aria-label="Prateleira"></div></section>
 <section id="apoio"><h1 id="apt" tabindex="-1">Apoie o jogo</h1><p>O Elementos é de graça, com todas as fases abertas para todo mundo. Quem quiser ajudar pode mandar qualquer valor.</p>
 <div id="pix"><h2>Pix</h2><p id="pixp"></p><button id="copiapix" class="porta" data-i="copia">Copiar código Pix</button><canvas id="qrpix" role="img" aria-label="QR code do Pix, com o mesmo código do botão"></canvas><button id="copiachave" class="porta" data-i="copia">Copiar só a chave</button><input id="pixe" aria-label="Código para copiar" readonly hidden></div>
-<a id="sponsors" class="porta" target="_blank" rel="noopener" hidden>GitHub Sponsors</a></section>
+<div id="gh" hidden><h2>GitHub Sponsors</h2><p>Para quem tem conta no GitHub. Abre fora do jogo.</p><a id="sponsors" class="porta" data-i="coracao" target="_blank" rel="noopener">Apoiar no GitHub</a></div></section>
 <div id="nanquim" aria-hidden="true"></div><canvas id="solto" aria-hidden="true"></canvas>
 <section id="capitulos"><h1 id="capst" tabindex="-1">Capítulos</h1><div id="cartoes"></div></section>
 <section id="bestiario"><h1 id="bestt" tabindex="-1">Bestiário</h1><p id="bestp"></p><div id="fichas"></div></section>
@@ -6125,7 +6125,7 @@ function trilha(){                        // chamar no fim de vai()
    Tudo o que identifica quem recebe mora aqui, e só aqui. Vazio, o botão some do jogo.
    A chave Pix tem de ser a aleatória: CPF, telefone e e-mail são dados pessoais, e chaveBoa() recusa os três.
    O código segue o Manual do BR Code, do Banco Central: campo = identificador, tamanho e valor, e no fim um CRC de tudo. */
-const APOIO={chave:'c005862d-c1e5-41f3-b484-2fcf5d35c4ec',nome:'Vítor Silvério Rodrigues',cidade:'BRASIL',sponsors:'',
+const APOIO={chave:'c005862d-c1e5-41f3-b484-2fcf5d35c4ec',nome:'Vítor Silvério Rodrigues',cidade:'BRASIL',sponsors:'https://github.com/sponsors/vitorsilverio',
   chaveBoa:c=>/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(c),
   get temPix(){return this.chaveBoa(this.chave)},get temSponsors(){return/^https:\/\/github\.com\/sponsors\/[\w-]+$/.test(this.sponsors)},get vale(){return this.temPix||this.temSponsors}};
 function crc16(t){let c=65535;for(const l of t){c^=l.charCodeAt(0)<<8;for(let k=0;k<8;k++)c=(c&32768?c<<1^4129:c<<1)&65535}return c.toString(16).toUpperCase().padStart(4,'0')}
@@ -6135,7 +6135,7 @@ function codigoPix({chave,nome,cidade}){  // sem valor: quem paga escolhe
   return t+crc16(t);
 }
 function pintaApoio(){
-  for(const id of['abreapoio','apoiar'])$(id).hidden=!APOIO.vale;$('pix').hidden=!APOIO.temPix;$('sponsors').hidden=!APOIO.temSponsors;
+  for(const id of['abreapoio','apoiar'])$(id).hidden=!APOIO.vale;$('pix').hidden=!APOIO.temPix;$('gh').hidden=!APOIO.temSponsors;
   $('abreapoio').onclick=$('apoiar').onclick=()=>{vai('apoio');$('apoio').scrollTop=0};
   if(APOIO.temSponsors)$('sponsors').href=APOIO.sponsors;
   if(!APOIO.temPix)return;
