@@ -38,6 +38,7 @@ Escreva em português: código, comentários, commits e PRs.
 - **Desenho que não é célula** vai numa de três camadas, escolhida em `pinta()`: 0 são as células, 1 é o que fica por cima e recebe luz (folha, nuvem, pás), 2 é o que é luz ou aviso (faísca, sol, alvo). Use `cor`, `soma` e `mescla`, que valem em todas.
 - **Luz:** `emite()` antes de `espalha()` ilumina e também conta para a planta, que cresce para a luz. Luz que é só enfeite vai em `luzes()`, no `LUME`, e não mexe no jogo.
 - O alvo da fase é linha cheia com setas, e fica verde; até onde o dedo alcança são só quatro cantos.
+- **O outro visual:** `catalogo/surpresas.json` diz qual é e como se acha. É só pintura também: `CORDEL_` é o programa da placa de vídeo, `xilo()` é a versão sem ela, `logoCordel` desenha as mesmas `LETRAS`, e o CSS troca as cores em `[data-cordel]`. Material novo sai certo pela `CLASSE` e pela `LUT`; capítulo novo precisa da cor do papel em `PAPEL`. Título, descrição de PR e texto do jogo não contam que ele existe antes de a pessoa achar.
 
 ## Materiais
 

@@ -14,6 +14,9 @@ const teste = (nome, f) => test(nome, { todo: CONHECIDOS[nome] }, f);
 before(liga);
 after(desliga);
 
+const OUTRO = () => localStorage.setItem('elementos:visual', '{"achado":true,"cordel":true}');   // já abre no outro visual do jogo
+const VISUAIS = { '': null, ', no outro visual': OUTRO };
+
 function problemas({ transborda, pausada, desenho, moldura, botoes }) {
   if (pausada) return ['o jogo para e pede para virar o aparelho'];
   const l = [];
@@ -55,12 +58,13 @@ for (const [nome, tamanho] of Object.entries(TAMANHOS)) {
 const retrato = (p) => p.evaluate(() => ({ cota: Object.values(jogo.J?.cota || {}), pecas: jogo.comps.filter(Boolean).length, paredes: jogo.conta(1, 0, 0, jogo.W - 1, 199), alto: jogo.H > 200 ? jogo.mat.slice(0, (jogo.H - 200) * jogo.W).filter((m) => m).length : 0 }));
 
 // Celular com a tela ampliada fica com uns 319 px de largura. A letra grande do Android aumenta o texto e não mexe no resto.
-teste('nada sai pela borda, de 312 a 412 px de largura, com letra normal e grande', async () => {
-  const p = await abre([312, 640]), achados = {};
+for (const [sufixo, preparo] of Object.entries(VISUAIS)) teste('nada sai pela borda, de 312 a 412 px de largura, com letra normal e grande' + sufixo, async () => {
+  const p = await abre([312, 640], { preparo }), achados = {};
   try {
     const lista = (await telas(p)).filter(({ nome }) => !/^fase /.test(nome));
+    assert.equal(await p.evaluate(() => jogo.cordel), !!preparo);
     for (const c of await p.evaluate(() => jogo.CAPITULOS.filter((c) => c.fases.length).map((c) => { const f = c.fases.reduce((a, b) => (Object.keys(b.cota).length > Object.keys(a.cota).length ? b : a)); return [c.id, f.nome]; }))) lista.push({ nome: `fase ${c[1]}`, vai: () => p.evaluate(([c, n]) => jogo.vai('fase', jogo.acha(c, n)), c) });
-    for (const largura of [312, 320, 360, 412]) for (const letra of [1, 1.3, 1.5]) {
+    for (const largura of preparo ? [312, 412] : [312, 320, 360, 412]) for (const letra of preparo ? [1, 1.5] : [1, 1.3, 1.5]) {
       await p.gira([largura, 640]);
       for (const { nome, vai } of lista) {
         await vai(); await assenta(p);
@@ -183,6 +187,29 @@ teste('girar o celular no modo livre não apaga o alto da cena', async () => {
   } finally { await p.fecha(); }
 });
 
+// A cena em poucas tintas: o preto ocupa bastante, e o papel é uma cor só. Vale para a placa de vídeo e para a pintura simples.
+teste('o outro visual pinta a fase, volta por Opções e fica guardado', async () => {
+  const p = await abre([319, 612], { deviceScaleFactor: 3.39, isMobile: true, firme: true, reducedMotion: 'reduce' });
+  const menus = async (...l) => { await p.evaluate(() => jogo.vai('menu')); await p.waitForFunction(() => !history.state?.nivel); for (const m of l) { await p.evaluate((m) => jogo.vai(m), m); await assenta(p); } };   // pelo início, como o jogador: o histórico precisa acompanhar
+  const olha = () => p.evaluate(() => new Promise((ok) => requestAnimationFrame(() => {
+    const L = document.body.hasAttribute('data-lume'), e = document.getElementById(L ? 'lume' : 'tela'), c = document.createElement('canvas'); c.width = 80; c.height = 140; if (L) jogo.lume.desenha(0, 0);
+    const g = c.getContext('2d'); g.imageSmoothingEnabled = false; g.drawImage(e, 0, 0, 80, 140); const d = g.getImageData(0, 0, 80, 140).data, n = {}; let preto = 0;
+    for (let k = 0; k < d.length; k += 4) { preto += d[k] + d[k + 1] + d[k + 2] < 110; const v = `${d[k] >> 5},${d[k + 1] >> 5},${d[k + 2] >> 5}`; n[v] = (n[v] || 0) + 1; }
+    ok({ L, preto: preto / 11200, ...(([v, q]) => ({ papel: q / 11200, cor: v.split(',').reduce((a, b) => a + +b, 0) }))(Object.entries(n).filter(([v]) => v !== '0,0,0').sort((a, b) => b[1] - a[1])[0]), codigo: jogo.lume.codigo });
+  })));
+  try {
+    await p.evaluate(() => jogo.vai('fase', jogo.acha('agua', 'Rampa'))); await p.waitForTimeout(300); const antes = await olha();
+    await menus('opcoes', 'creditos'); await p.locator('#bloco').scrollIntoViewIfNeeded(); await p.tap('#bloco'); await assenta(p);
+    assert.ok(await p.evaluate(() => jogo.cordel));
+    await p.evaluate(() => jogo.vai('fase', jogo.acha('agua', 'Rampa'))); await p.waitForTimeout(300); const depois = await olha();
+    assert.ok(depois.L, `o Lume saiu: ${depois.codigo}`); assert.ok(depois.papel > 0.2 && depois.cor > antes.cor + 2 && depois.preto > antes.preto + 0.1, JSON.stringify([antes, depois]));   // o papel é claro, e a tinta é preta
+    await p.evaluate(() => jogo.lume.desiste()); await p.waitForTimeout(200); const simples = await olha(); assert.ok(!simples.L && simples.papel > 0.2 && simples.cor > antes.cor + 2, JSON.stringify(simples));
+    await p.reload(); await assenta(p); assert.ok(await p.evaluate(() => jogo.cordel), 'não ficou guardado');
+    await menus('opcoes'); await p.tap('#trocavis'); await assenta(p); assert.ok(!(await p.evaluate(() => jogo.cordel)));
+    assert.deepEqual(p.erros, []);
+  } finally { await p.fecha(); }
+});
+
 teste('o Lume liga no Chrome e pinta a cena, e a pintura simples também', async () => {
   const p = await abre(EM_PE);
   const cores = () => p.evaluate(() => new Promise((ok) => {   // lê o que está na tela logo depois de um quadro
@@ -235,8 +262,8 @@ teste('a página não proíbe ampliar', async () => {
   } finally { await p.fecha(); }
 });
 
-teste('o foco do teclado aparece em todos os botões', async () => {
-  const p = await abre(EM_PE), somem = new Set();
+for (const [sufixo, preparo] of Object.entries(VISUAIS)) teste('o foco do teclado aparece em todos os botões' + sufixo, async () => {
+  const p = await abre(EM_PE, { preparo }), somem = new Set();
   try {
     await p.evaluate(() => jogo.placar.grava(jogo.CAPITULOS[0].fases[0], { tempo: 9, material: 9 }));   // para haver uma fase resolvida
     for (const { nome, vai } of await telas(p)) {
@@ -260,8 +287,8 @@ teste('o foco do teclado aparece em todos os botões', async () => {
   } finally { await p.fecha(); }
 });
 
-teste('axe não encontra violações da WCAG 2.2 A e AA', async () => {
-  const p = await abre(EM_PE), achados = new Set();
+for (const [sufixo, preparo] of Object.entries(VISUAIS)) teste('axe não encontra violações da WCAG 2.2 A e AA' + sufixo, async () => {
+  const p = await abre(EM_PE, { preparo }), achados = new Set();
   try {
     await p.addScriptTag({ path: AXE });
     for (const { nome, vai } of await telas(p)) {

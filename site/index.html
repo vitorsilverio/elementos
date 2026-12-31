@@ -80,6 +80,15 @@ button:focus-visible{outline:3px solid #fff6e4;outline-offset:2px;box-shadow:0 0
 #codigo{position:fixed;left:8px;bottom:4px;z-index:3;margin:0;padding:3px 8px;border-radius:8px;background:var(--nicho);color:var(--claro);font-size:12px;pointer-events:none}#codigo[hidden]{display:none}
 #lume{position:fixed;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none;display:none}[data-lume] #lume{display:block}[data-lume] #tela{opacity:0}[data-lume] main{background:none}[data-lume] #topo{background:none!important}
 #alvo,h1,#capp,#bestp,#calado,.volume,#fichas h2{text-shadow:0 1px 3px #150a22,0 0 10px #150a22}
+/* o outro visual: tinta, papel e o corte da madeira */
+[data-cordel]{--pedra:#1b1013;--claro:#fff0c9;--tinta:#1b1013;--nicho:#1b1013;--borda:#f8c52e;--luz:#f8c52e;--brasa:#f8c52e;--noite:#1b1013}
+[data-cordel] button{border-width:3px;border-radius:5px 9px 4px 8px/8px 4px 9px 5px!important}[data-cordel] #jogar{border:3px solid var(--tinta);box-shadow:0 0 0 3px #f8c52e}
+[data-cordel]:not([data-lume]) :is(#topo,main){background:#1c63ae!important}[data-cordel]:is([data-tela=fase],[data-tela=livre]) main{background:none!important}
+[data-cordel] nav button{border:0}[data-cordel] nav canvas{border-radius:3px 6px 4px 5px}[data-cordel] #fim{border-color:#f8c52e;border-radius:8px 14px 7px 12px;background:#1b1013f7}[data-cordel] #dica{border-radius:6px 10px 5px 9px;background:#1b1013f2}
+[data-cordel] :is(#alvo,h1,#capp,#bestp,#calado,.volume,#fichas h2){text-shadow:1px 2px 0 #1b1013}[data-cordel] #logo{image-rendering:auto}[data-cordel] .volume input::-webkit-slider-thumb{border-radius:6px 10px 5px 9px}[data-cordel] .volume input::-moz-range-thumb{border-radius:6px 10px 5px 9px}
+#bloco{align-self:center;min-width:72px;margin:18px 0 6px;padding:6px;border:0!important;border-radius:8px;background:none}#bloco svg{display:block;width:84px;margin:auto}#bloco:not(:focus-visible,:active,[aria-pressed=true]) svg{filter:brightness(.55) saturate(.7)}
+#abrecred{position:relative;overflow:hidden}#abrecred i{position:absolute;right:14px;top:50%;width:46px;margin-top:-15px;opacity:.2;transform:rotate(-13deg);pointer-events:none}#abrecred i svg{display:block}#trocavis[hidden]{display:none}
+#nanquim{position:fixed;inset:0;z-index:5;display:none;background:#1b1013;pointer-events:none}
 @media(max-width:340px){#fim button{padding:4px}header{gap:3px;padding:4px}header button{padding:2px;min-width:46px}}
 @media(max-width:479px){#fases{display:flex;flex-wrap:wrap}#fases button{flex:1 1 calc(50% - 5px);min-width:min-content}#fases:after{content:"";flex:1 1 calc(50% - 5px)}
 nav,[data-tela=livre] nav{display:flex;flex-wrap:wrap;justify-content:center;padding:8px}nav button{flex:1 1 40px;min-width:min-content}[data-tela=fase] nav button{flex:0 1 92px;min-width:min-content;white-space:normal}}
@@ -133,9 +142,10 @@ nav,[data-tela=fase] nav{position:absolute;right:0;top:0;bottom:0;width:var(--di
 <div class="volume"><label for="v-musica">Música</label><output id="t-musica" for="v-musica" aria-hidden="true"></output><input id="v-musica" type="range" min="0" max="100" step="5"></div>
 <div class="volume"><label for="v-efeitos">Efeitos</label><output id="t-efeitos" for="v-efeitos" aria-hidden="true"></output><input id="v-efeitos" type="range" min="0" max="100" step="5"></div>
 <p id="calado" hidden>O som está desligado. Mexa em um dos volumes ou toque no alto-falante para ligar.</p>
-<button id="abrecred" class="porta" data-i="estrela">Créditos</button></section>
+<button id="trocavis" class="porta" data-i="quadro" hidden>Visual</button><button id="abrecred" class="porta" data-i="estrela">Créditos</button></section>
 <p id="codigo" hidden></p>
-<section id="creditos"><h1 id="credt" tabindex="-1">Créditos</h1><dl id="lista"></dl></section>
+<section id="creditos"><h1 id="credt" tabindex="-1">Créditos</h1><dl id="lista"></dl><button id="bloco" aria-label="Bloco de madeira entalhado" aria-pressed="false"></button></section>
+<div id="nanquim" aria-hidden="true"></div>
 <section id="capitulos"><h1 id="capst" tabindex="-1">Capítulos</h1><div id="cartoes"></div></section>
 <section id="bestiario"><h1 id="bestt" tabindex="-1">Bestiário</h1><p id="bestp"></p><div id="fichas"></div></section>
 <section id="capitulo"><h1 id="capt" tabindex="-1"></h1><canvas id="faixa" aria-hidden="true"></canvas><p id="capp"></p><div id="fases"></div></section>
@@ -1428,6 +1438,8 @@ const CEU=[[44,24,74],[82,34,92],[138,56,98]],CEU_AGUA=[[28,32,92],[30,62,116],[
 let ceuR,ceuG,ceuB;
 function alocaCeu(){const CEU_=J&&J.def.cap.ceu||CEU;ceuR=new Float32Array(H);ceuG=new Float32Array(H);ceuB=new Float32Array(H);for(let y=0;y<H;y++){const c=rampa(CEU_,y/H);ceuR[y]=c[0];ceuG[y]=c[1];ceuB[y]=c[2]}}
 
+let cordel=false;                         // o outro visual do jogo; quem liga é poeVisual
+const PAPEL={agua:[.972,.765,.18],planta:[.98,.66,.58],fogo:[.60,.84,.64],eletricidade:[.55,.77,.90],vento:[.99,.90,.72],luz:[.10,.17,.36],menu:[.11,.39,.68]},papel=()=>PAPEL[J?J.def.cap.id:'menu']||PAPEL.agua;   // a cor do folheto de cada capítulo
 /* ───────── Lume: a mesma cena com luz de verdade ─────────
    Só aparência. pinta() desenha as células com luz chapada, em três camadas: as células, o que fica por cima delas e recebe luz, e o que é luz ou aviso.
    Um programa da placa de vídeo junta as três e ilumina. Nada daqui volta para a simulação.
@@ -1516,6 +1528,76 @@ void main(){
   r=r*1.02/(1.+max(r-.72,0.)*.55);r+=(h21(gl_FragCoord.xy+fract(uT))-.5)*.014;
   gl_FragColor=vec4(pow(max(r,0.),vec3(.88)),1);
 }`;
+  // Cordel: a mesma cena em xilogravura, com papel de cor, tinta preta e o corte da goiva. O programa só é montado quando alguém liga o modo
+  const CORDEL_=`uniform vec3 uPapel,uSol;uniform float uBoil;
+vec4 cl(vec2 c){return(c.x<0.||c.y<0.||c.x>=uWH.x||c.y>=uWH.y)?vec4(uLugar<.5||c.y>=uWH.y?1.:0.,0,0,0):texture2D(tM,(floor(c)+.5)/uWH)*255.;}
+float cheio(float q){return step(.5,q)*(1.-step(7.5,q)*step(q,8.5));}
+float faixa(float v,float a,float e){return smoothstep(a-e,a+e,v);}
+vec3 chapa(vec3 a){float m=max(a.r,max(a.g,a.b)),l=dot(a,vec3(.33));vec3 s=l+(a-l)*1.5;return clamp(floor(s*(1.+.35*(1.-m))*4.+.5)/4.,0.,1.);}   // cor de tinta: poucos tons, sem meio termo
+vec4 folha(sampler2D t,vec2 c){return texture2D(t,(clamp(floor(c),vec2(0),uWH-1.)+.5)/uWH);}
+void main(){
+  vec2 p=vec2(gl_FragCoord.x,uTam.y-gl_FragCoord.y)/uDpr,o=(p-uCena.xy)/uCena.z,c=o;
+  float px=1./(uCena.z*uDpr),e=.012+px*.11;
+  c+=(vec2(ru(o*.55+uBoil*7.3),ru(o*.55+40.+uBoil*5.1))-.5)*.9+(vec2(ru(o*.12),ru(o*.12+9.))-.5)*1.2;   // a mão que corta a madeira
+  vec2 d=o+(vec2(ru(o*.8+uBoil*3.7),ru(o*.8+17.+uBoil*2.3))-.5)*.7;                                    // e que treme menos nas coisas miúdas
+  vec2 k=clamp(o,vec2(0),uWH);float longe=length(o-k);bool fora=longe>.01,bloco=fora&&(uLugar<.5||o.y>uWH.y-5.);
+  vec4 g1=texture2D(tB,uv(c)),g2=texture2D(tG,uv(c));if(fora){g1=vec4(0);g2=vec4(0);}
+  vec3 T=vec3(.105,.062,.075),B=vec3(1.,.955,.85);
+  float veio=ru(vec2(p.x*.9,p.y*.045)),falha=step(.79,ru(p*1.15))*step(.45,veio);                      // tinta que falhou nos veios
+  vec3 papel=uPapel*(.965+.05*ru(p*.7)+.03*ru(p*vec2(.12,2.)));
+  float escuro=1.-step(.45,dot(uPapel,vec3(.33)));
+  // raios cortados no papel: no fundo dos menus sempre, na fase quando ela é vencida
+  vec2 df=o-uSol.xy;float an=atan(df.y,df.x),rf=length(df),raio=step(.5,fract(an*2.8648+uT*.02))*step(uSol.z+2.*ru(vec2(an*6.,1.)),rf);
+  vec3 r=mix(papel,uLugar>.5?papel*.84:mix(B,uPapel*1.7,escuro),raio*step(rf+5.*ru(vec2(an*9.,2.)),max(uFesta,uLugar)*420.));
+  float rb=step(.76,ru(vec2(c.x*.9+c.y*.35,c.y*.12-c.x*.05)*1.25))*faixa(g2.r,.10,.05)*(1.-faixa(g2.r,.36,.05))*step(.55,ru(c*.16+5.));   // rebarba da goiva
+  r=mix(r,T,rb);
+  // vapor e fumaça: papel branco com voltas de tinta
+  float va=fora?0.:texture2D(tL,uv(c)).a,vf=va*(.55+.75*ru(vec2(c.x*.16,c.y*.13+uT*1.6)));
+  r=mix(r,B,faixa(vf,.30,.04));r=mix(r,T,faixa(vf,.30,.05)*(1.-faixa(vf,.40,.05))*step(.35,ru(c*.3+uT)));
+  float fu=g1.a*(.7+.6*ru(vec2(c.x*.2,c.y*.16+uT*2.)));r=mix(r,T,faixa(fu,.22,.03)*step(.45,sin((c.x+c.y*.6+2.*ru(c*.2+uT))*1.4)*.5+.5));
+  // água: azul chapado com ondas cortadas a goiva, que correm
+  vec4 m=cl(d);float ag=g1.g,mar=m.r>1.5&&m.r<2.5?m.g/255.:0.;r=mix(r,mix(vec3(.055,.335,.62),vec3(.02,.42,.46),mar),faixa(ag,.30,e*1.3));
+  float on=c.y+1.5*sin(c.x*.19+uT*1.1)+.7*sin(c.x*.43-uT*1.7),fi=fract(on/5.2),li=floor(on/5.2);
+  r=mix(r,B,smoothstep(.30,.36,fi)*(1.-smoothstep(.50,.62,fi))*step(.36,ru(vec2(c.x*.13+li*7.7-uT*.5,li*3.1)))*faixa(ag,.62,.08));
+  r=mix(r,T,faixa(ag,.24,e*1.6)*(1.-faixa(ag,.48,e*1.6)));
+  // coisas miúdas: a cor da célula em tinta chapada, com contorno
+  float id=floor(m.r+.5);vec2 f=fract(d)-.5;
+  if(!fora){
+    float viz=max(max(cheio(cl(d+vec2(1.05,0)).r),cheio(cl(d-vec2(1.05,0)).r)),max(cheio(cl(d+vec2(0,1.05)).r),cheio(cl(d-vec2(0,1.05)).r))),aqui=cheio(id);
+    if(id<.5||id>7.5&&id<8.5)r=mix(r,T,viz*(1.-faixa(g1.r,.35,.1))*(1.-faixa(ag,.2,.06))*(1.-faixa(g1.b,.12,.05)));
+    else if(id>1.5&&id<2.5)r=mix(r,vec3(.055,.335,.62),1.-faixa(ag,.2,.08));                          // gota sozinha
+    else if(id>2.5&&id<4.5||id>5.5){
+      vec3 a=folha(tA,d).rgb;r=chapa(a);
+      if(id<3.5)r=mix(a.r>a.b+.12?vec3(.93,.42,.16):r,T,step(.72,fract(h21(floor(d))*7.3))*step(length(f),.42));                // grão
+      else if(id<4.5){r=a.g>a.r&&a.g>a.b?vec3(.10,.50,.27):r;r=mix(r,vec3(.045,.17,.11),step(.62,h21(floor(d)+3.))*step(max(abs(f.x),abs(f.y)),.42));}
+      else if(id<6.5){float v=1.-smoothstep(.10,.20,abs(sin(d.x*.3+1.6*sin(d.y*.45+d.x*.08)))*.6);r=mix(mix(T,vec3(.88,.15,.11),max(v,step(.45,a.r-a.b*.5))),vec3(1.,.78,.16),v*step(.5,ru(d*.4+uT*.8)));}
+      else if(id<7.5){r=chapa(a*1.15);r=mix(r,T,step(.68,sin(d.y*1.7+d.x*.35+2.*ru(d*.15))*.5+.5)*.85);}                                // madeira e terra: veios
+      else if(id>11.5&&id<12.5)r=mix(r,B,m.g/255.*.8);
+    }
+  }
+  // fogo: vermelho e amarelo dentro de um contorno preto
+  float fo=g1.b*(.86+.28*ru(vec2(c.x*.5,c.y*.35+uT*5.)));if(id<5.5||id>8.5||id<.5){r=mix(r,T,faixa(fo,.12,.03));r=mix(r,vec3(.88,.15,.11),faixa(fo,.19,.03));r=mix(r,vec3(1.,.80,.18),faixa(fo,.42,.04));}
+  // pedra: o bloco de madeira. Preto cheio, com sulcos que acompanham a borda
+  float bl=bloco?1.:faixa(g1.r,.46,e*1.5);
+  vec2 gr=vec2(texture2D(tG,uv(c+vec2(3,0))).r-texture2D(tG,uv(c-vec2(3,0))).r,texture2D(tG,uv(c+vec2(0,3))).r-texture2D(tG,uv(c-vec2(0,3))).r);
+  float ao=abs(gr.y)>abs(gr.x)?c.x:c.y,fg=bloco?1.:g2.r,
+    tic=smoothstep(.52,.60,sin(ao*1.75+2.*ru(c*.2))*.5+.5)*faixa(fg,.50,.04)*(1.-faixa(fg,.50+.34*ru(vec2(ao*.45,3.)),.03))*smoothstep(-.02,.05,gr.y+gr.x*.45);
+  if(bloco)tic=0.;vec2 h=vec2(o.x*.055+o.y*.02,o.y*.42);
+  float solto=step(.80,ru(h+20.))*step(.62,ru(vec2(o.x*.04,floor(o.y*.42)*3.3)))*faixa(fg,.965,.01);
+  r=mix(r,T,bl);r=mix(r,papel,bl*max(tic,solto*(bloco?.16:.7)));
+  if(!fora&&id>.5&&id<1.5&&m.a>127.)r=mix(r,papel,bl*step(.60,max(sin((d.x+d.y)*1.25),sin((d.x-d.y)*1.25)))*.9);                        // rocha trincada: toda riscada
+  // o que fica por cima das células, e o que é luz ou aviso: tinta chapada com contorno
+  if(!fora){
+    vec4 a=folha(tO,d);float v=max(max(folha(tO,d+vec2(1.05,0)).a,folha(tO,d-vec2(1.05,0)).a),max(folha(tO,d+vec2(0,1.05)).a,folha(tO,d-vec2(0,1.05)).a));
+    r=mix(r,T,step(.45,v)*step(a.a,.45));if(a.a>.45){vec3 q=a.rgb/a.a;float cz=max(q.r,max(q.g,q.b))-min(q.r,min(q.g,q.b));r=cz<.2&&q.g>.42?mix(B,T,step(.80,sin((d.x+d.y)*1.5))*step(q.g,.62)):chapa(q);}else r=mix(r,chapa(a.rgb/max(a.a,.01)),a.a);
+    a=folha(tK,d);v=max(max(folha(tK,d+vec2(1.05,0)).a,folha(tK,d-vec2(1.05,0)).a),max(folha(tK,d+vec2(0,1.05)).a,folha(tK,d-vec2(0,1.05)).a));
+    r=mix(r,T,step(.6,v)*step(a.a,.6));float mx=max(a.r,max(a.g,a.b)),al=max(a.a,min(1.,mx*1.7));if(al>.02)r=mix(r,a.a>.6?a.rgb/a.a:a.rgb/max(mx,.01),al);
+  }
+  r=mix(r,papel*.94,falha*(bloco?.10:.26)*step(r.r+r.g+r.b,.6));
+  if(uAcao>.01&&(o.x<uZona.x||o.x>uZona.z||o.y<uZona.y||o.y>uZona.w))r*=1.-.22*uAcao;
+  gl_FragColor=vec4(r,1);
+}`;
+  let semCordel=false;
   const TX=['tM','tA','tO','tK','tL','tN','tB','tG','tU'],tela=document.getElementById('lume');
   let gl=null,progs,tex,fbos,codigo='',escala=1.5,feito=0,dentro=false,visto='',conta=0,perdas=0,muitoLento=0,pede=null,pesado=false,ritmo=0,inicio=0,travado=false;const lido=new Uint8Array(4);
   // memória das camadas, do tamanho da cena
@@ -1588,7 +1670,7 @@ void main(){
       for(let i=0;i<N;i++){
         const o=mat[i];if(!o){m[i]=0;k[i]=0;continue}
         let q=CLASSE[o],a=0,b=0,f=0,z=0;const d=dat[i];if(o===CONCHA&&d>7||o===VIDRO&&vel[i])q=16;   // pó aceso e vitral têm luz própria
-        if(q===1)z=255;else if(q===2){z=0xff00;a=d&2?255:0}   // o mar é mais verde
+        if(q===1){z=255;if(o===RACHA)f=255}else if(q===2){z=0xff00;a=d&2?255:0}   // o mar é mais verde
         else if(q===5)z=0xff0000;else if(q===6)z=o===BRASA||d<70?0x8c0000:255;else if(q===8)z=Math.min(158,d*2.3|0)<<24;
         else if(o===COMP){const p=comps[own[i]-1];q=PECA[d]||11;if(p&&q>12){const u=i%W-p.x,v=(i/W|0)-p.y,on=Math.max(0,Math.min(1,p.on||0));
           if(q===15){a=d===9?255:0;b=on*255|0;if(u>5&&u<8&&v>2&&v<5)f=255}else if(d===8&&on<.05)q=11;else if(d>17)f=d===18?120:d===19?34:14;else if(q===13){a=0;if(u-v*.8>4&&u-v*.8<7)f=255}}}
@@ -1615,7 +1697,9 @@ void main(){
       borra('k0','tB',W,H,4.4);borra('tB','tG',W>>1,H>>1,5);
       const vista=c.width>0,s=vista?c.width/W:Math.max(w/W,h/200),z=J&&J.def.zona,menu=modo==='menu',X0=vista?c.left:0,Y0=vista?c.top:h-(H-46)*s;   // sem lugar para a cena, só a caverna aparece
       guarda.festa=(guarda.festa||0)+((J&&J.fim==='ganhou'?1:0)-(guarda.festa||0))*.03;guarda.acao=(guarda.acao||0)+((z&&!J.def.zona2&&dedos.size?1:0)-(guarda.acao||0))*.15;
-      passe('cena',{uDpr:A/w,uCena:[X0+tremeX*s,Y0+tremeY*s,s],uT:CLAROS===1?tk/60%600:3,uFesta:guarda.festa,uAcao:guarda.acao,uLugar:J||modo==='livre'?0:1,uCeu:menu?H-150:-1e3,uZona:z?[z[0],H-1-z[3],z[2]+1,H-z[1]]:[0,0,0,0]},null,A,B);
+      if(cordel&&!progs.cordel&&!semCordel)try{prog('cordel',CORDEL_)}catch(e){semCordel=true;console.warn('Cordel',e.message)}
+      const xilo=cordel&&!semCordel,f=J&&J.flor;
+      passe(xilo?'cordel':'cena',{uPapel:papel(),uBoil:CLAROS===1?Math.floor(tk/10)%5:0,uSol:f&&f.length?[(f[0]+f[2])/2,H-1-f[3],12]:[88,J?H-100:H-60,J?12:22],uDpr:A/w,uCena:[X0+tremeX*s,Y0+tremeY*s,s],uT:CLAROS===1?tk/60%600:3,uFesta:guarda.festa,uAcao:guarda.acao,uLugar:J||modo==='livre'?0:1,uCeu:menu?H-150:-1e3,uZona:z?[z[0],H-1-z[3],z[2]+1,H-z[1]]:[0,0,0,0]},null,A,B);
       if(antes){[base,obj,capa].forEach((u,q)=>u.set(antes[q]));prova(marcas,A/w)}
     },
     abre(){
@@ -1648,7 +1732,7 @@ void main(){
     if(q?.message)console.warn(codigo,q.message);marca();if(letra!=='D')avisaLume();
   }
   // Ao entrar numa tela, e a cada mudança de tamanho, pinta antes um quadro de prova, que ninguém vê: as cores conhecidas têm que sair onde estão na cena
-  function nova(){const agora=modo+(J?J.def.nome:'')+H+'|'+innerWidth+'x'+innerHeight+'|'+escala;if(agora===visto)return false;visto=agora;conta=0;return true}
+  function nova(){const agora=modo+(cordel?'x':'')+(J?J.def.nome:'')+H+'|'+innerWidth+'x'+innerHeight+'|'+escala;if(agora===visto)return false;visto=agora;conta=0;return true}
   function examina(marcas,z){
     let ruins=0;for(const[x,y,cima]of marcas){pede=cima?[229,0,229,255]:[0,229,0,255];gl.readPixels(x*z|0,tela.height-1-(y*z|0),1,1,gl.RGBA,gl.UNSIGNED_BYTE,lido);const[r,g,b]=lido;if(cima?!(r>140&&b>140&&g<100):!(g>110&&g>r+40&&g>b+40))ruins++}
     pede=null;if(marcas.length>3&&ruins>marcas.length/3)falha('C',ruins*100+marcas.length);
@@ -1797,6 +1881,7 @@ function pinta(){
       buf[i]=0xff000000|(b>255?255:b<0?0:b)<<16|(g>255?255:g<0?0:g)<<8|(r>255?255:r<0?0:r);
     }
   }
+  if(cordel&&!lume)xilo();
   if(lume)LUME.camada(1);pintaCipo();if(lume)LUME.camada(0);
   if(CLAROS===1){balanca();pintaOndas()}else{sN.fill(0);toques.length=0}
   if(lume)LUME.camada(1);
@@ -1882,6 +1967,17 @@ const ehFio=i=>mat[i]===FIO||mat[i]===ENCAPADO||mat[i]===COMP;
 function luzFio(i,x,y){return(y>0&&!ehFio(i-W)?1:0)+(x>0&&!ehFio(i-1)?.6:0)-(y<H-1&&!ehFio(i+W)?1:0)-(x<W-1&&!ehFio(i+1)?.6:0)}   // claro em cima, escuro embaixo: um cilindro
 const lr=new Float32Array(LW),lg=new Float32Array(LW),lb=new Float32Array(LW);
 const cl=v=>v>255?255:v<0?0:v|0;
+function xilo(){                          // o Cordel sem placa de vídeo: papel, tinta chapada e contorno, célula por célula
+  const p=papel().map(v=>v*255),K=0xff13101b,C=LUME.CLASSE,q=v=>Math.round(v/64)*64,vazio=m=>m===VAZIO||m===VAPOR||m===FUMACA;
+  for(let y=0,i=0;y<H;y++)for(let x=0;x<W;x++,i++){
+    const m=mat[i],k=C[m];
+    if(vazio(m)){const e=x>0?mat[i-1]:0,d=x<W-1?mat[i+1]:0,a=y>0?mat[i-W]:0,b=y<H-1?mat[i+W]:0,v=m===FUMACA&&(x+y)%3===0||[e,d,a,b].some(n=>!vazio(n)&&n!==PAREDE&&n!==FOGO&&n!==AGUA),z=(x*7+y*13)%17===0?.95:1;if(v)buf[i]=K;else cor(i,p[0]*z,p[1]*z,p[2]*z)}
+    else if(k===1){const r=m===RACHA?(x+y)%5===0||(x-y+500)%5===0:(x*3+y*11)%61<2&&y%3===0;if(r)cor(i,...p);else buf[i]=K}
+    else if(k===2){const o=((y+1.5*Math.sin(x*.19+tk*.02*CLAROS)+99)%6|0)===2&&(x+(y/6|0)*5)%13<8;if(o)cor(i,255,244,217);else if(y>0&&vazio(mat[i-W]))buf[i]=K;else cor(i,14,dat[i]&2?107:86,dat[i]&2?118:158)}
+    else if(k===5)cor(i,...(dat[i]>14?[255,204,46]:[224,38,28]));
+    else{const c=buf[i],r=c&255,g=c>>8&255,b=c>>16&255,l=(r+g+b)/3,s=v=>q(Math.max(0,Math.min(255,l+(v-l)*1.6+20)));if((k===3||k===4)&&(x*5+y*3)%7===0||k===7&&(y*2+(x>>2))%5===0)buf[i]=K;else cor(i,s(r),s(g),s(b))}
+  }
+}
 const cor=(i,r,g,b)=>{buf[i]=0xff000000|cl(b)<<16|cl(g)<<8|cl(r)};
 const soma=(i,r,g,b)=>{const c=buf[i];buf[i]=c&0xff000000|cl((c>>16&255)+b)<<16|cl((c>>8&255)+g)<<8|cl((c&255)+r)};   // não tapa o que está embaixo: numa camada vazia, é só luz
 const mescla=(i,r,g,b,o)=>{const c=buf[i],q=1-o;buf[i]=cl((c>>>24)*q+255*o+.5)<<24|cl((c>>16&255)*q+b*o)<<16|cl((c>>8&255)*q+g*o)<<8|cl((c&255)*q+r*o)};
@@ -2944,7 +3040,7 @@ function pintaFase(){
   }
   if(J.brilho){J.brilho--;const z=J.brilho/60*150;for(const l of comps)if(l&&l.k===LUPA)for(let y=l.y;y<l.y+9;y++)for(let x=l.x;x<l.x+25;x++)soma(y*W+x,z,z,z)}
   // o que a fase pede: linha cheia com setas nas pontas, que fica verde conforme se chega lá
-  const VAI=[255,233,200],VAI2=[130,255,170],pt=(x,y,c,o=.92)=>{if(x>=0&&x<W&&y>=0&&y<H)mescla(y*W+x,c[0],c[1],c[2],o)};
+  const claro=cordel&&!LUME.vale&&papel()[0]>.4,VAI=claro?[27,16,19]:[255,233,200],VAI2=claro?[8,104,58]:[130,255,170],pt=(x,y,c,o=.92)=>{if(x>=0&&x<W&&y>=0&&y<H)mescla(y*W+x,c[0],c[1],c[2],o)};
   const alvo=(a,b,y,q)=>{const k=a+(b-a)*Math.min(1,q);for(let x=a;x<=b;x++)pt(x,y,q>0&&x<=k?VAI2:VAI);for(const[u,e]of[[a,1],[b,-1]])for(let v=0;v<4;v++)for(let z=v-3;z<=3-v;z++)if(v||z)pt(u+e*v,y+z,q>=1?VAI2:VAI)};
   if(J.pocos)for(const p of J.pocos)alvo(p[0],p[2],Y(p[1]),baixo(p)?1:0);
   if(J.tanque){const[x0,,x1,h1]=J.tanque;alvo(x0,x1,Y(h1),conta(J.mede||AGUA,...J.tanque)/(J.cheio+1))}
@@ -3121,7 +3217,7 @@ function pintaMenu(){
   const r=rotula(b,!prox?'Jogar de novo':comecou?'Continuar':'Iniciar','toca');
   if(prox){const l=document.createElement('small');l.textContent=`${prox.cap.nome}, fase ${numero(prox)}`;r.append(l)}
   b.onclick=()=>vai('fase',prox||todas[0]);
-  vistas=[vista($('logo'),{id:'logo'},176,40)];
+  if(cordel){vistas=[];logoCordel($('logo'),.6,true)}else vistas=[vista($('logo'),{id:'logo'},176,40)];
 }
 function pintaCapitulos(){
   $('cartoes').textContent='';
@@ -3212,7 +3308,10 @@ function pintaCapitulo(c){
 let vistas=[];
 function vista(cv,c,w,h){
   cv.width=w;cv.height=h;const g=cv.getContext('2d'),im=g.createImageData(w,h),v={g,im,u:new Uint32Array(im.data.buffer),w,h,f:VISTAS[c.id]||VISTAS.nada,ceu:c.ceu||CEU,t:c.id==='logo'?96:ri(400)};
-  v.f(v);g.putImageData(im,0,0);return v;
+  v.f(v);if(cordel)gravura(v);g.putImageData(im,0,0);return v;
+}
+function gravura(v){                       // no Cordel, as miniaturas saem em poucas tintas, e o escuro vira preto
+  const u=v.u,q=c=>Math.min(255,Math.round(c/72)*72+10);for(let i=0;i<u.length;i++){const c=u[i],r=c&255,g=c>>8&255,b=c>>16&255;u[i]=r*.4+g*.5+b*.2<78?0xff13101b:tinta32(q(r*1.1),q(g*1.08),q(b))}
 }
 const tinta32=(r,g,b)=>0xff000000|cl(b)<<16|cl(g)<<8|cl(r);
 const VISTAS={
@@ -3345,10 +3444,73 @@ VISTAS.logo=v=>{
   for(let k=0;k<3;k++){const c=(t*.5+k*9)%26;bota(xc+2+k*4+Math.sin(c*.4+k)*1.5,16-c*.6,255,196,120,1-c/26)}
   for(let k=0;k<4;k++){const c=(t*.8+k*7)%28;if(c<9)for(let q=0;q<2;q++)bota(xn+1+k*2.6,36+c*.5-q,130,196,246,.95-c/11)}
 };
+/* O logo no traço do Cordel: as mesmas LETRAS, com o mesmo pincel, desenhadas como num desenho animado antigo */
+const logoCordel=(()=>{
+  const T='#1b1013',B='#fff4d9';           // base, sombra e luz de cada letra
+  const CORES=[['#a99fb0','#7b7088','#d3cbd6'],['#6f9c5a','#4a7440','#a9c78a'],['#5f93b8','#3d6b90','#a3c8da'],['#dd9a58','#b26a3c','#f3cf95'],['#cf5a3e','#9c3a2c','#f0a05a'],['#c08254','#8e5937','#e6b489'],['#9a7550','#6e5036','#c9a67c'],['#e6c05c','#b98d34','#f8e6a8'],['#efe6d2','#c2b69f','#fffaf0']];
+  let X=(176-LETRAS.reduce((a,l)=>a+l[1],0)-7.5*(LETRAS.length-1))/2,folha=null;
+  const FORMAS=LETRAS.map(([m,larg,dy,...tr])=>{
+    const x0=X;X+=larg+7.5;const R=m===ONDA||m===CHAMA?2.15:m===NUVEM?2.6:2.9,tracos=tr.map(t=>t.map(([x,y])=>[x0+x,11+dy+y])),am=[];   // am: pontos ao longo do traço, com a direção
+    tracos.forEach((t,q)=>{let s=0;for(let k=1;k<t.length;k++){const[a,b]=t[k-1],[c,d]=t[k],L=Math.hypot(c-a,d-b)||1;for(let u=0;u<L;u+=.25)am.push({x:a+(c-a)*u/L,y:b+(d-b)*u/L,tx:(c-a)/L,ty:(d-b)/L,s:s+u,q});s+=L}});
+    return{m,x0,larg,R,tracos,am,cx:x0+larg/2,pe:33+dy+R}});
+  const azar=n=>{const v=Math.sin(n*127.1+311.7)*43758.5453;return v-Math.floor(v)};
+  const linhas=(c,f,u=0,v=0)=>{c.beginPath();for(const w of f.tracos)w.forEach(([x,y],k)=>k?c.lineTo(x+u,y+v):c.moveTo(x+u,y+v));c.stroke()};
+  const pincel=(c,f,l)=>{c.lineCap=c.lineJoin='round';c.lineWidth=l*2;linhas(c,f)};
+  const talho=(c,x0,y0,x1,y1,g)=>{const a=Math.atan2(y1-y0,x1-x0)+1.5708,u=Math.cos(a)*g/2,v=Math.sin(a)*g/2,mx=x0+(x1-x0)*.35,my=y0+(y1-y0)*.35;c.beginPath();c.moveTo(x0,y0);c.quadraticCurveTo(mx+u*2,my+v*2,x1,y1);c.quadraticCurveTo(mx-u*2,my-v*2,x0,y0);c.fill()};
+  function textura(c,f,t){                 // o corte de cada material, dentro da letra
+    const{am,R,m}=f,[b,s,l]=CORES[m],g=.62,cada=(d,fn)=>{let u=-9,q=-1;for(const a of am){if(a.q!==q){q=a.q;u=-9}if(a.s-u>=d){u=a.s;fn(a,Math.round(a.s/d)+a.q*31)}}};
+    c.strokeStyle=s;c.lineCap='round';c.lineWidth=R*1.05;linhas(c,f,R*.62,R*.7);c.fillStyle=c.strokeStyle=T;
+    if(m===PEDRA)for(const[x,y,r]of[[0,7,.5],[0,17,1.1],[6,.6,.2],[5,10.8,2.7],[8,22,.4]]){const X=f.x0+x,Y=11+y;c.lineWidth=.42;c.beginPath();c.moveTo(X-1.7*Math.cos(r),Y-1.7*Math.sin(r));c.lineTo(X-.3,Y+.5);c.lineTo(X+.4,Y-.4);c.lineTo(X+1.7*Math.cos(r),Y+1.5*Math.sin(r+.5));c.stroke()}
+    else if(m===VERDE)cada(1.7,a=>{for(const e of[-1,1])talho(c,a.x+.05*e,a.y,a.x-a.ty*R*.92*e-a.tx*1.3,a.y+a.tx*R*.92*e-a.ty*1.3,.5)});
+    else if(m===ONDA)for(const[o,k]of[[-.52,0],[.02,1],[.55,2]])cada(.5,a=>{const v=(a.s*.92+k*2.1-t*3.2)%5.2;if((v+5.2)%5.2>.5)return;const w=o*R+.28*Math.sin(a.s*1.1+k),z=am.find(z=>z.q===a.q&&z.s>=a.s+3)||a;c.fillStyle=k===1?B:T;talho(c,a.x-a.ty*w,a.y+a.tx*w,z.x-z.ty*w,z.y+z.tx*w,.62)});
+    else if(m===GRAO){
+      const Y=(x,z)=>14.2+z*4.6+1.1*Math.sin(x*.42+z*1.9+t*.5);
+      ['#8d7296','#c0716f','#dd9a58','#ecc98a'].forEach((q,z)=>{c.fillStyle=q;c.beginPath();c.moveTo(f.x0-5,40);for(let x=-5;x<=f.larg+5;x++)c.lineTo(f.x0+x,z?Y(x,z):0);c.lineTo(f.x0+f.larg+5,40);c.fill();if(z){c.lineWidth=.36;c.beginPath();for(let x=-5;x<=f.larg+5;x++)c[x===-5?'moveTo':'lineTo'](f.x0+x,Y(x,z));c.stroke()}});
+      for(let n=0;n<150;n++){c.fillStyle=n%5===0?B:T;c.beginPath();c.arc(f.x0-3+azar(n*2.3)*(f.larg+6),8+(azar(n*5.1+2)*30+t*1.6*(.6+azar(n)*.8))%30,(.24+.22*azar(n*7))*.85,0,7);c.fill()}
+    }else if(m===CHAMA){c.save();c.strokeStyle=l;c.lineWidth=R*.95;linhas(c,f,0,.35);c.restore();cada(1.35,(a,n)=>{const v=Math.sin(t*5+n*1.7)*.5;talho(c,a.x-a.ty*R*.95,a.y+a.tx*R*.95,a.x-a.ty*R*.25+v,a.y+a.tx*R*.25-1.1,.48)})}
+    else if(m===COBRE)cada(1.55,(a,n)=>{const p=((n*1.55-t*4)%12+12)%12<2.4;c.fillStyle=p?B:T;talho(c,a.x-a.ty*R-a.tx*.7,a.y+a.tx*R-a.ty*.7,a.x+a.ty*R*.8+a.tx*.7,a.y-a.tx*R*.8+a.ty*.7,p?1.15:.5)});
+    else if(m===TRONCO){for(const o of[-.62,-.2,.24,.66])cada(4.4,(a,n)=>{const w=(o+.1*Math.sin(n*2.1))*R,q=am.find(z=>z.q===a.q&&z.s>=a.s+3.6);if(q)talho(c,a.x-a.ty*w,a.y+a.tx*w,q.x-q.ty*w,q.y+q.tx*w,.46)});c.lineWidth=.38;c.beginPath();c.ellipse(f.x0+4.2,24.5,.85,1.35,.2,0,7);c.stroke()}
+    else if(m===LUZ)for(let n=0;n<26;n++){const a=n/26*6.2832+t*.12,e=n%2,x=f.x0+6.4,C=Math.cos(a),S=Math.sin(a),r0=e?4.1:8.9,r1=e?6.4:6.9;talho(c,x+C*r0,27+S*r0,x+C*r1,27+S*r1,.55)}
+    else{c.lineWidth=.46;cada(3,a=>{const e=a.ty*.6-a.tx>0?-1:1;c.beginPath();c.arc(a.x-a.ty*R*.18*e,a.y+a.tx*R*.18*e,1.25,.35,2.5);c.stroke()})}
+    c.strokeStyle=c.fillStyle=l;c.lineWidth=.9;                                                          // brilho de esmalte, do lado da luz
+    f.tracos.forEach((w,q)=>{const p=am.filter(a=>a.q===q),n=p.length;if(n<24)return;const[i0,i1,i2]=(m===LUZ||m===ONDA||m===CHAMA?[.5,.7,.76]:[.12,.44,.55]).map(z=>n*z|0),u=-.4*R,v=-.46*R;
+      c.beginPath();for(let k=i0;k<=i1;k+=3)c[k===i0?'moveTo':'lineTo'](p[k].x+u,p[k].y+v);c.stroke();c.beginPath();c.arc(p[i2].x+u,p[i2].y+v,.48,0,7);c.fill()});
+  }
+  function enfeites(c,f,t,atras){          // o que sai das letras, igual ao outro logo: folhas, flor, labaredas, gotas, grãos, raios e chuva
+    const{m,x0}=f,[b,s,l]=CORES[m],forma=(fn,cor)=>{c.lineJoin=c.lineCap='round';c.beginPath();fn();c.closePath();c.strokeStyle=T;c.lineWidth=2.1;c.stroke();c.fillStyle=cor;c.fill()};
+    if(m===LUZ&&atras){c.fillStyle=T;for(let k=0;k<16;k++){const a=k/16*6.2832+t*.12,q=11.1+(1.6+1.5*(.5+.5*Math.sin(t*2.4+k*2.2)))*(k%2?1:.72);talho(c,x0+6.4+Math.cos(a)*11.1,27+Math.sin(a)*11.1,x0+6.4+Math.cos(a)*q,27+Math.sin(a)*q,1)}}
+    if(m===CHAMA&&atras)for(const[e,cr]of[[1,b],[.55,l]])for(const[x,y,h]of[[-1.2,17.5,3.4],[2.2,16.2,5.4],[6.4,15.6,7.6],[10.4,16.6,5.6],[13.2,19,3.2]]){
+      const v=Math.sin(t*4.2+x)*.9,H=h*e*(.86+.2*Math.sin(t*5.1+x*1.7)),w=2.5*e+.3,X=x0+x,fn=()=>{c.moveTo(X-w,y+1.6);c.bezierCurveTo(X-w*1.1,y-H*.4,X-w*.2+v*.4,y-H*.6,X+v,y-H);c.bezierCurveTo(X+w*.6+v*.4,y-H*.5,X+w*1.1,y-H*.3,X+w,y+1.6)};
+      if(e===1)forma(fn,cr);else{c.beginPath();fn();c.fillStyle=cr;c.fill()}}
+    if(m===VERDE&&!atras){
+      for(const[Y,l2,q]of[[24,1,0],[19,-1,1]]){const X=x0+1+l2*2.4,v=Math.sin(t*1.6+q*2)*.5;forma(()=>{c.moveTo(X,Y+.3);c.bezierCurveTo(X+l2*1.4,Y-3.2+v,X+l2*4.4,Y-3.4+v,X+l2*6,Y-1.9+v);c.bezierCurveTo(X+l2*4.4,Y+.9+v*.5,X+l2*2,Y+1.3,X,Y+.3)},b);c.fillStyle=s;talho(c,X+l2*.5,Y,X+l2*5.2,Y-1.8+v,.5)}
+      const X=x0+1+Math.sin(t)*.35;for(const z of[1.05,0])for(let k=0;k<5;k++){const a=k*1.2566-1.5708+Math.sin(t*.8)*.12;c.beginPath();c.ellipse(X+Math.cos(a)*2.05,6+Math.sin(a)*2.05,1.75+z,1.35+z,a,0,7);c.fillStyle=z?T:'#d98a96';c.fill()}
+      for(const[r,q]of[[1.35,T],[.95,CORES[LUZ][0]]]){c.beginPath();c.arc(X,6,r,0,7);c.fillStyle=q;c.fill()}
+    }
+    if(m===ONDA&&atras)for(let k=0;k<2;k++){const u=(t*.42+k*.5)%1;if(u<.12)continue;const x=x0+4+k*6,y=35.6+u*u*4.2,r=1.02*Math.min(1,u*3);forma(()=>{c.moveTo(x,y-r*1.9);c.bezierCurveTo(x+r*.5,y-r*.9,x+r,y-r*.4,x+r,y+r*.1);c.arc(x,y+r*.1,r,0,Math.PI);c.bezierCurveTo(x-r,y-r*.4,x-r*.5,y-r*.9,x,y-r*1.9)},b)}
+    if(m===GRAO&&atras)for(let k=0;k<5;k++){const u=(t*.5+k*.23)%1;for(const[r,q]of[[.82,T],[.48,b]]){c.beginPath();c.arc(x0+[0,9,18,1,17][k],35+u*u*5,r*(1-u*.4),0,7);c.fillStyle=q;c.fill()}}
+    if(m===NUVEM&&atras){c.fillStyle='#3d6b90';for(let k=0;k<4;k++){const u=(t*.7+k*.31)%1;if(u<=.85)talho(c,x0+1.4+k*2.6,34.2+u*4.2,x0+.7+k*2.6,37+u*4.2,.95)}}
+  }
+  return(cv,t,parado)=>{                   // t em segundos; a tela do logo tem 4 pontos por unidade
+    const k=4,c=cv.getContext('2d');if(cv.width!==176*k){cv.width=176*k;cv.height=40*k}
+    folha??=document.createElement('canvas');folha.width=34*k;folha.height=40*k;const d=folha.getContext('2d');
+    c.setTransform(k,0,0,k,0,0);c.clearRect(0,0,176,40);
+    for(const f of FORMAS){
+      c.save();
+      if(!parado){const u=t*Math.PI*1.9-f.cx*.03,q=Math.sin(u),p=q*.075;c.translate(f.cx,f.pe);c.transform(1,0,Math.sin(u*.5)*.07,1,0,0);c.scale(1-p*.62,1+p);c.translate(-f.cx,-f.pe)}   // borracha: estica e amassa no compasso, presa pelo pé
+      c.save();c.translate(1.5,1.7);c.strokeStyle='#1b101355';pincel(c,f,f.R+1.2);c.restore();
+      enfeites(c,f,t,true);c.strokeStyle=T;pincel(c,f,f.R+1.25);c.save();c.translate(.42,.5);pincel(c,f,f.R+1.25);c.restore();
+      d.setTransform(1,0,0,1,0,0);d.globalCompositeOperation='source-over';d.clearRect(0,0,folha.width,folha.height);d.setTransform(k,0,0,k,-(f.x0-6)*k,0);   // o miolo vai numa folha à parte: a textura só pega onde há letra
+      d.strokeStyle=CORES[f.m][0];pincel(d,f,f.R);d.globalCompositeOperation='source-atop';textura(d,f,t);
+      c.drawImage(folha,f.x0-6,0,34,40);enfeites(c,f,t,false);c.restore();
+    }
+  };
+})();
 let passoVista=0;
 function moveVistas(){                    // doze vezes por segundo basta; com movimento reduzido, fica a imagem parada
   if(CLAROS<1||++passoVista%5)return;
-  for(const v of vistas){v.f(v);v.g.putImageData(v.im,0,0)}
+  if(cordel&&modo==='menu')logoCordel($('logo'),performance.now()/1000);
+  for(const v of vistas){v.f(v);if(cordel)gravura(v);v.g.putImageData(v.im,0,0)}
   if(modo==='bestiario'&&CLAROS===1){bestT+=5;for(const[e,v]of fotos)if(e.vivo)retrato(e,v,true)}
 }
 const relogio=s=>(s/60|0)+':'+String(s%60).padStart(2,'0');
@@ -3686,6 +3848,30 @@ function pintaOpcoes(){
 }
 for(const k of['musica','efeitos'])$('v-'+k).oninput=e=>{som.muda({[k]:e.target.value/100,mudo:false});if(k==='efeitos')som.amostra();pintaOpcoes()};
 for(const b of document.querySelectorAll('.mudo'))b.onclick=()=>{const v=som.volumes(),zero=!v.musica&&!v.efeitos;som.muda(zero?{musica:.6,efeitos:.8,mudo:false}:{mudo:!v.mudo});if(modo==='opcoes')pintaOpcoes();else pintaMudo()};
+/* O outro visual. Fica escondido num bloco de madeira no fundo dos créditos, e a dica é a marca que ele deixou no botão que leva até lá.
+   Depois de achado, Opções ganha um botão para trocar. Só a pintura muda. */
+const VISUAL='elementos:visual';let achado=false;
+try{const p=JSON.parse(localStorage.getItem(VISUAL)||'{}');achado=p.achado===true;cordel=achado&&p.cordel===true}catch{}
+function entalhe(w,h,madeira){            // a flor cortada na madeira: no bloco, com as sobras de tinta; na marca, só a tinta
+  const cx=w/2-.5,cy=h/2-.5,l={};for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+    const a=x-cx,b=y-cy,d=Math.hypot(a,b),z=Math.atan2(b,a),flor=d<1.7||Math.abs(d-4.9-1.7*Math.cos(z*5+1.57))<.8,raio=d>8.2&&Math.cos(z*10)>.55&&x>2&&x<w-3&&y>1&&y<h-3,quina=(x===0||x===w-1)&&(y===0||y===h-1);if(quina)continue;
+    const c=madeira?x===0||y===0||x===w-1||y===h-1?'#1b1013':y>h-3?'#4a2d22':flor||raio?'#2a1719':(x*3+y*7)%11===0?'#7d5236':'#956441':flor||raio?'currentColor':null;if(c)l[c]=(l[c]||'')+`M${x} ${y}h1v1h-1z`}
+  return`<svg viewBox="0 0 ${w} ${h}" aria-hidden="true" shape-rendering="crispEdges">${Object.entries(l).map(([c,d])=>`<path fill="${c}" d="${d}"/>`).join('')}</svg>`;
+}
+$('bloco').innerHTML=entalhe(28,18,true);$('abrecred').insertAdjacentHTML('beforeend',`<i class="marca">${entalhe(28,18)}</i>`);
+function poeVisual(v){
+  cordel=v;document.body.toggleAttribute('data-cordel',v);document.querySelector('meta[name=theme-color]').content=v?'#1b1013':'#2c184a';$('bloco').setAttribute('aria-pressed',v);
+  $('trocavis').hidden=!achado;rotula($('trocavis'),v?'Voltar ao visual Lume':'Usar o visual Cordel');if(modo==='menu')pintaMenu();
+}
+function trocaVisual(x,y){                // a tinta se espalha a partir do toque, e o jogo volta impresso
+  achado=true;const v=!cordel,n=$('nanquim');try{localStorage.setItem(VISUAL,JSON.stringify({achado,cordel:v}))}catch{}
+  fala(v?'O jogo agora está em cordel':'O jogo voltou ao visual Lume');
+  if(CLAROS<1||!n.animate){poeVisual(v);return}
+  const p=`${x}px ${y}px`,r=Math.hypot(innerWidth,innerHeight);n.style.display='block';
+  n.animate([{clipPath:`circle(0px at ${p})`},{clipPath:`circle(${r}px at ${p})`}],{duration:420,easing:'ease-in',fill:'forwards'}).onfinish=()=>{poeVisual(v);n.animate([{opacity:1},{opacity:0}],{duration:380,delay:120,fill:'both'}).onfinish=()=>{n.style.display='';for(const a of n.getAnimations())a.cancel()}};
+}
+for(const id of['bloco','trocavis'])$(id).onclick=()=>{const r=$(id).getBoundingClientRect();if(id==='bloco'&&CLAROS===1)$('bloco').animate?.([{transform:'translateY(0)'},{transform:'translateY(5px) scale(1.04,.88)',offset:.35},{transform:'translateY(0)'}],{duration:260});trocaVisual(r.left+r.width/2,r.top+r.height/2)};
+poeVisual(cordel);
 $('abreop').onclick=()=>vai('opcoes');pintaMudo();$('abrecred').onclick=()=>vai('creditos');$('lista').innerHTML=CREDITOS;
 let par=0,ult=0,sobra=0,qd=0,qt=0;
 function mostraCena(tx,ty){
@@ -3721,7 +3907,7 @@ hot?.snapshot?.(()=>modo==='livre'?{modo,h:H,m:b64(mat),d:b64(dat),o:b64(own),c:
 if(hot?.ready)hot.ready(inicia);else inicia(hot?.data);
 
 // para brincar no console: jogo.carimba(1, 40, 40), jogo.passo()…
-window.jogo={W,som,lume:LUME,BESTIARIO,get net(){return net},get nuvens(){return nuvens},vai,placar,CAPITULOS,acha,conta,get J(){return J},get H(){return H},get mat(){return mat},get dat(){return dat},get comps(){return comps},get plantas(){return plantas},get imas(){return imas},gesto,get pontas(){return pontas},get sementes(){return sementes},abertas,get np(){return np},get vel(){return vel},get luz(){return{fachos,espelhos,corolas,jorros,get cores(){return luzM},get pontos(){return nL}}},get vento(){return{ax,ay,respiros,cataventos,dentes,plumas,brotos,sopros}},logo(cv){const v=vista(cv,{id:'logo'},176,40);return{largura:v.w,altura:v.h,pontos:v.u}},get ondas(){return{agitada,altura:oH,quantas:oN,linha:oY}},empurra,get pm(){return pm},get buf(){return buf},get emCurto(){return emCurto},get tk(){return tk},get flow(){return flow},get raios(){return raios},FERR,poe,passo,pinta,limpa,cena,carimba,escolhe,mede};
+window.jogo={W,som,get cordel(){return cordel},poeVisual,lume:LUME,BESTIARIO,get net(){return net},get nuvens(){return nuvens},vai,placar,CAPITULOS,acha,conta,get J(){return J},get H(){return H},get mat(){return mat},get dat(){return dat},get comps(){return comps},get plantas(){return plantas},get imas(){return imas},gesto,get pontas(){return pontas},get sementes(){return sementes},abertas,get np(){return np},get vel(){return vel},get luz(){return{fachos,espelhos,corolas,jorros,get cores(){return luzM},get pontos(){return nL}}},get vento(){return{ax,ay,respiros,cataventos,dentes,plumas,brotos,sopros}},logo(cv){const v=vista(cv,{id:'logo'},176,40);return{largura:v.w,altura:v.h,pontos:v.u}},get ondas(){return{agitada,altura:oH,quantas:oN,linha:oY}},empurra,get pm(){return pm},get buf(){return buf},get emCurto(){return emCurto},get tk(){return tk},get flow(){return flow},get raios(){return raios},FERR,poe,passo,pinta,limpa,cena,carimba,escolhe,mede};
 }
 </script>
 </body>

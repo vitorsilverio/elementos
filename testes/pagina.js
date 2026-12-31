@@ -15,7 +15,7 @@ function sorteio(semente) {
   };
 }
 
-export function abre({ largura = 400, altura = 570, semente = 1, parado = false, lume = false, placa = {} } = {}) {
+export function abre({ largura = 400, altura = 570, semente = 1, parado = false, lume = false, placa = {}, guardado = {} } = {}) {
   const erros = [];
   const vc = new VirtualConsole();
   vc.on('jsdomError', (e) => erros.push(e.detail || e.message));
@@ -26,15 +26,16 @@ export function abre({ largura = 400, altura = 570, semente = 1, parado = false,
     runScripts: 'dangerously', url: 'https://exemplo.test/', virtualConsole: vc,
     beforeParse(w) {
       w.Math.random = sorteio(semente);
+      for (const [k, v] of Object.entries(guardado)) w.localStorage.setItem(k, JSON.stringify(v));   // o que o aparelho já tinha salvo
       if (parado) w.matchMedia = () => ({ matches: true });   // aparelho com movimento reduzido
       w.requestAnimationFrame = (f) => fila.push(f);
       w.ResizeObserver = class { observe() {} };
       // placa de vídeo de mentira: aceita tudo e não desenha nada. `placa` troca uma função, para imitar defeito
       const boa = { getAttribLocation: () => 0, isContextLost: () => false, FRAMEBUFFER_COMPLETE: 1, checkFramebufferStatus: () => 1, getError: () => 0, readPixels: (x, y, l, a, f, t, d) => w.jogo?.lume.pede ? d.set(w.jogo.lume.pede) : d.fill(40 + (cor += 37) % 200) };
       const gl = new Proxy({}, { get: (o, k) => placa[k] ?? boa[k] ?? (() => ({})) });
-      w.HTMLCanvasElement.prototype.getContext = (tipo) => (tipo === 'webgl' ? (lume ? gl : null) : {
+      w.HTMLCanvasElement.prototype.getContext = (tipo) => (tipo === 'webgl' ? (lume ? gl : null) : new Proxy({
         createImageData: (a, b) => ({ data: new w.Uint8ClampedArray(a * b * 4) }), putImageData() { simples++; },
-      });
+      }, { get: (o, k) => o[k] ?? (() => {}) }));
       w.HTMLElement.prototype.getBoundingClientRect = function () {
         if (this.id === 'palco') return { left: 0, top: 56, width: area.largura, height: area.altura };
         const l = parseFloat(this.style.width) || area.largura;
