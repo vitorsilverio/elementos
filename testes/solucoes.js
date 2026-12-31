@@ -290,6 +290,15 @@ const quase = {
     parede(p, [[36, 122], [86, 88]]); return p.ate(3000);
   },
 };
+const grande = {
+  Trio: (p) => { p.usa('Cipó'); p.t([[96, 46], [96, 90], [94, 120]]); p.quadros(2500); p.t([[43, 70], [28, 64], [14, 60]]); return p.ate(2500); },
+  Quarteto: (p) => { rampas(p, [[28, 66], [48, 50]]); p.usa('Fio'); p.t([[29, 115], [34, 120], [34, 146], [26, 149]]); return p.ate(6000); },
+  Quinteto: (p) => { reflete(p, [96, 176], [1, 0], [96, 149], 14, passa(86, 164, 106, 164)); reflete(p, [96, 149], [0, -1], [150, 149], 14, passa(120, 142, 120, 156)); rampas(p, [[54, 88], [34, 72]]); p.usa('Semente'); p.segura(27, 56, 2); return p.ate(8000); },
+  'Tudo reage': (p) => {
+    rampas(p, [[159, 61], [139, 50]]); p.quadros(300); espelho(p, [103, 175], [-1, 0], [103, 60], 12, passa(97, 75, 109, 75));
+    lapida(p, [[26, 154], [56, 134]]); return p.ate(3000);
+  },
+};
 const cadeia = {
   Partida: cadeiaDe((p) => rampas(p, [[42, 148], [64, 124]], [[166, 96], [142, 78]]), 900),
   'Três sinos': cadeiaDe((p) => rampas(p, [[42, 146], [74, 134]], [[92, 100], [56, 86]], [[42, 58], [118, 38]]), 1500),
@@ -303,4 +312,4 @@ const cadeia = {
   'Um empurrão': cadeiaDe((p) => rampas(p, [[42, 144], [68, 126]], [[40, 62], [55, 46]], [[146, 108], [119, 84]]), 1500),
 };
 
-export const SOLUCOES = { agua, planta, eletricidade, fogo, vento, luz, metal, lava, terra, forca, duplas, cadeia, quase };
+export const SOLUCOES = { agua, planta, eletricidade, fogo, vento, luz, metal, lava, terra, forca, duplas, cadeia, quase, grande };

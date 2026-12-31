@@ -381,7 +381,7 @@ function rumoDaLuz(i){                    // para que lado a luz anda numa célu
   const n=Math.hypot(a,b);return n<1?null:[a/n,b/n]}
 function fachoPerto(x,y){
   const c=[];for(let k=0;k<nL;k+=5){const i=luzL[k];if(luzM[i]!==7)continue;c.push([Math.hypot(i%W-x,(i/W|0)-y),i])}c.sort((a,b)=>a[0]-b[0]);
-  for(let k=0;k<c.length&&k<24;k+=2){const i=c[k][1],X=i%W,Z=i/W|0;if(enxerga(x,y,X,Z))return[c[k][0],X,Z]}return null}
+  for(let k=0;k<c.length&&(k<24||J.def.longe);k+=k<24?2:Math.ceil(c.length/50)){const i=c[k][1],X=i%W,Z=i/W|0;if(enxerga(x,y,X,Z))return[c[k][0],X,Z]}return null}
 const ramo=(x,y,a,pai,no)=>({p:[[x,y]],a,pai,no,viva:true,luz:-1,sol:0,flor:null,talho:null,dorme:0,base:pai?pai.base+no:0,s:R()*6,cor:0});
 function planta(x,y){                     // y é a linha logo acima da terra
   const p={x,y,agua:0,bebeu:0,ramos:[],folhas:[],vez:0,sobe:0,cor:ri(3)};
@@ -2225,7 +2225,7 @@ let ceuR,ceuG,ceuB;
 function alocaCeu(){const CEU_=J&&J.def.cap.ceu||CEU;ceuR=new Float32Array(H);ceuG=new Float32Array(H);ceuB=new Float32Array(H);for(let y=0;y<H;y++){const c=rampa(CEU_,y/H);ceuR[y]=c[0];ceuG[y]=c[1];ceuB[y]=c[2]}}
 
 let cordel=false;                         // o outro visual do jogo; quem liga é poeVisual
-const PAPEL={agua:[.972,.765,.18],planta:[.98,.66,.58],fogo:[.60,.84,.64],eletricidade:[.55,.77,.90],vento:[.99,.90,.72],luz:[.10,.17,.36],metal:[.77,.69,.92],lava:[.49,.80,.77],cadeia:[.80,.90,.62],quase:[.93,.71,.74],forca:[.96,.84,.52],duplas:[.62,.86,.80],terra:[.94,.80,.52],menu:[.11,.39,.68]},papel=()=>PAPEL[J?J.def.cap.id:'menu']||PAPEL.agua;   // a cor do folheto de cada capítulo
+const PAPEL={agua:[.972,.765,.18],planta:[.98,.66,.58],fogo:[.60,.84,.64],eletricidade:[.55,.77,.90],vento:[.99,.90,.72],luz:[.10,.17,.36],metal:[.77,.69,.92],lava:[.49,.80,.77],cadeia:[.80,.90,.62],quase:[.93,.71,.74],grande:[.96,.84,.52],forca:[.96,.84,.52],duplas:[.62,.86,.80],terra:[.94,.80,.52],menu:[.11,.39,.68]},papel=()=>PAPEL[J?J.def.cap.id:'menu']||PAPEL.agua;   // a cor do folheto de cada capítulo
 /* ───────── Lume: a mesma cena com luz de verdade ─────────
    Só aparência. pinta() desenha as células com luz chapada, em três camadas: as células, o que fica por cima delas e recebe luz, e o que é luz ou aviso.
    Um programa da placa de vídeo junta as três e ilumina. Nada daqui volta para a simulação.
@@ -2425,7 +2425,7 @@ void main(){
     for(let y=0,i=0;y<LH;y++)for(let x=0;x<LW;x++,i++){let v=.12;for(const[a,h,f]of[[40,150,.8],[128,118,1],[66,66,.8],[140,36,.6]]){const d=(x*C-a)**2+(H-y*C-h)**2;v+=f*Math.exp(-d/3400)}for(let q=0;q<3;q++)amb[q][i]=v*c[q]*.42}
   }
   // luzes que só o desenho tem: a cor do capítulo no ar, os cristais, e um clarão no que a fase pede
-  const AR={agua:[.16,.26,.42],planta:[.30,.34,.16],fogo:[.44,.22,.13],eletricidade:[.24,.22,.44],vento:[.20,.32,.40],luz:[.20,.17,.36],metal:[.40,.27,.22],lava:[.42,.20,.18],terra:[.40,.31,.26],forca:[.30,.25,.36],cadeia:[.18,.30,.32],quase:[.26,.24,.40],duplas:[.22,.28,.36]};
+  const AR={agua:[.16,.26,.42],planta:[.30,.34,.16],fogo:[.44,.22,.13],eletricidade:[.24,.22,.44],vento:[.20,.32,.40],luz:[.20,.17,.36],metal:[.40,.27,.22],lava:[.42,.20,.18],terra:[.40,.31,.26],forca:[.30,.25,.36],cadeia:[.18,.30,.32],quase:[.26,.24,.40],grande:[.30,.25,.36],duplas:[.22,.28,.36]};
   function luzes(){
     const p=(x,h,f,c)=>{const y=Y(h)|0,X=Math.max(1,Math.min(W-2,x|0));if(y>=0&&y<H)emite(X,y,c[0]*f,c[1]*f,c[2]*f)},Q=[1,.80,.48];
     for(let y=2;y<H;y+=6)for(let x=(y*5)%8;x<W;x+=8)if(mat[y*W+x]===AGUA)emite(x,y,.004,.022,.045);
@@ -4413,6 +4413,47 @@ const QUASE_FASES=[
  ganha:bebida}
 ];
 
+/* ── capítulo Grande final: a cada fase entra mais um elemento, até todos reagirem juntos ── */
+const CEU_GRANDE=[[24,20,60],[52,40,104],[120,72,120]];
+const GRANDE_FASES=[
+{nome:'Trio',cristais:[[3,40,1,0],[172,150,-1,1],[3,180,1,0]],alvo:'Acenda a fogueira',dica:'Corda molhada não queima. O que o cipó faz quando encosta na água? E quando encosta no fogo?',
+ licao:'O mesmo cipó bebeu o lago e levou o fogo.',sois:[[84,108]],
+ zona:[14,46,132,132],cota:{[F_PLANTA]:420},
+ monta(){caverna(null,this.sois);lousa(3,42,24,48);tocha(12,49);ret(56,5,61,66,PAREDE);ret(131,5,136,66,PAREDE);ret(62,5,130,38,PAREDE);
+  corda([[40,69],[62,69],[70,50],[122,50],[130,69],[142,69],[148,64]]);ret(38,64,44,68,PAREDE);enche(62,39,130,60);lousa(138,54,172,60);fogueira(158,61)},
+ ganha:()=>J.acesa},
+
+{nome:'Quarteto',cristais:[[3,40,1,0],[172,60,-1,1],[172,170,-1,0]],alvo:'Acenda a lâmpada',dica:'A água não chega à roda por baixo. E se ela for pelo ar?',
+ licao:'Calor, nuvem, vento e chuva: a água deu a volta por cima.',ralo:[3,39],
+ zona:[26,24,74,66],zona2:[20,112,60,152],cota:{[F_PEDRA]:260,[F_FIO]:150,[F_DESFAZ]:1},
+ monta(){caverna();lousa(3,78,28,84);mina(29,31,79,4);ret(29,80,32,84,PAREDE);brasas(44,5,70,14);ret(40,5,43,20,PAREDE);ret(71,5,74,20,PAREDE);ret(78,5,82,150,PAREDE);
+  lousa(3,140,24,146);ventila(4,166);lousa(3,104,32,110);fixa(PILHA,4,120);cabo([2,115],[2,149]);
+  lin([[84,120],[112,104]],PAREDE,3);lin([[170,120],[128,104]],PAREDE,3);ret(100,5,124,50,PAREDE);fixa(GERADOR,102,74);lousa(144,60,172,66);fixa(LAMPADA,148,88);
+  cabo([101,53],[99,53],[99,49],[103,49],[103,2],[170,2],[170,69],[169,69]);cabo([123,53],[125,53],[125,49],[121,49],[121,9],[136,9],[136,69],[147,69])},
+ ganha:acesas},
+
+{nome:'Quinteto',cristais:[[3,170,1,0],[172,40,-1,1],[88,192,1,0]],solo:1,doAlto:27,longe:1,ralo:[41,101],bueiro:[2,45,4,48],alvo:'Leve o tatu até a toca',dica:'O tatu precisa de ponte, a ponte precisa de água e de luz, e a luz precisa de corrente.',
+ licao:'Luz, corrente, água, planta e terra, para um tatu dormir em casa.',sois:[],espera:true,
+ zona:[62,138,136,188],zona2:[12,48,62,96],cota:{[F_ESPELHO]:66,[F_PEDRA]:190,[F_SEMENTE]:1,[F_DESFAZ]:1},
+ monta(){caverna(null,this.sois);lousa(3,100,46,106);ret(3,107,50,194,PAREDE);mina(47,49,101,3);ret(47,102,50,106,PAREDE);facho(52,176,0,11);ret(51,130,172,134,PAREDE);
+  ret(3,5,40,35,PAREDE);poco(42,100);canteiro(18,34,44);ret(3,36,14,44,PAREDE);ret(38,36,40,44,PAREDE);tatu(9,45);ret(102,5,172,76,PAREDE);abriga(116,77);
+  ret(140,158,172,162,PAREDE);fixa(PAINEL,148,152);holofote(138,97,90);cabo([147,139],[144,139],[144,132],[163,132],[163,80],[159,80]);cabo([169,139],[171,139],[171,73],[134,73],[134,80],[137,80])},
+ ganha:emCasa},
+
+{nome:'Tudo reage',fecho:[[76,40,120,90],[118,0,175,84],[94,140,175,200]],mira:[[103,60]],bueiro:[149,11,163,13],berco:[80,46,122,96],cristais:[[3,60,1,0],[3,100,1,1],[172,150,-1,0]],alvo:'Acorde a caverna: abra as três tulipas',dica:'A água acende o holofote. A lava faz a pedra. O espelho junta as duas pontas.',
+ licao:'Água, planta, fogo, corrente, vento, luz, metal e lava: tudo reage.',ralo:[3,172],
+ zona:[24,112,136,188],zona2:[130,42,162,64],cota:{[F_PEDRA]:160,[F_ESPELHO]:40,[F_ESFRIA]:900,[F_DESFAZ]:1},
+ monta(){caverna();poco(30,42);poco(60,74);poco(92,112);lousa(3,44,19,50);lousa(3,92,15,98);lousa(37,66,53,72);ret(147,5,172,15,PAREDE);ret(149,11,163,15,VAZIO,0);lousa(0,150,26,156);goteira(8,11,188);
+  const alto=x=>Math.round(134-(x-44)*.45);for(let x=44;x<=84;x++)if(x<66||x>72)ret(x,alto(x)-5,x,alto(x),PAREDE);ret(42,128,45,142,PAREDE);ninho(46,124,62,139);
+  for(let x=78;x<=116;x++)if(x!==103&&x!==104){const h=Math.round(52+(x-103)**2*(x<103?.03:.08));ret(x,h-5,x,h,PAREDE)}sino(127,132);
+  lousa(155,66,172,72);mina(151,154,69,4);ret(118,5,146,15,PAREDE);fixa(GERADOR,120,39);
+  lousa(142,155,172,161);holofote(148,181,180);cabo([141,18],[147,18],[147,8],[168,8],[168,158],[145,158],[145,164],[147,164]);cabo([119,18],[116,18],[116,2],[171,2],[171,164],[169,164]);
+  lousa(152,80,166,86);corola(159,87,4);lousa(151,112,166,118);corola(159,119,1);lousa(72,73,83,79);corola(77,80,2);
+  lousa(64,144,87,150);fixa(PAINEL,68,166);lousa(35,158,60,164);ventila(38,184).vira=-1;cata(80,179,22);J.festa=[104,60];
+  cabo([67,153],[63,153],[63,167],[59,167]);cabo([89,153],[92,153],[92,191],[34,191],[34,167],[37,167])},
+ ganha:comLuz}
+];
+
 /* A ordem do jogo é a ordem desta lista, e a das fases é a ordem dentro de cada capítulo: dá para trocar à vontade.
    O recorde é guardado pelo id do capítulo e pelo nome da fase, então mudar a ordem não mexe nele. Mudar id ou nome, sim. */
 const CAPITULOS=[
@@ -4428,7 +4469,8 @@ const CAPITULOS=[
   {id:'forca',nome:'Força',desafio:true,fases:FORCA_FASES,ceu:CEU_FORCA},
   {id:'duplas',nome:'Duplas',desafio:true,fases:DUPLAS_FASES,ceu:CEU_DUPLAS},
   {id:'cadeia',nome:'Reação em cadeia',desafio:true,fases:CADEIA_FASES,ceu:CEU_CADEIA},
-  {id:'quase',nome:'Quase nada',desafio:true,fases:QUASE_FASES,ceu:CEU_QUASE}
+  {id:'quase',nome:'Quase nada',desafio:true,fases:QUASE_FASES,ceu:CEU_QUASE},
+  {id:'grande',nome:'Grande final',desafio:true,fases:GRANDE_FASES,ceu:CEU_GRANDE}
 ];
 for(const cap of CAPITULOS)cap.fases.forEach(f=>{f.cap=cap});
 const acha=(cap,n)=>CAPITULOS.find(c=>c.id===cap)?.fases.find((f,k)=>f.nome===n||k===n-1);   // pelo nome, que não muda com a ordem, ou pelo número
@@ -4491,6 +4533,17 @@ function lente(x,y,quente){               // raios convergem a FOCO células da 
   if(quente&&certo)for(let b=-1;b<=1;b++)for(let a=-1;a<=1;a++){const i=(alvo.y+b)*W+alvo.x+a;if(i>=0&&i<N&&R()<.05){if(queima(mat[i])){reage('sol-lupa');acende(i)}else if(mat[i]===AREIA){reage('fogo-areia');poe(i,VIDRO,150)}}}
   return{cx,yb,raiosL,alvo,certo};
 }
+/* O fecho do jogo: vencida a última fase, os sinos tocam sozinhos e a caverna inteira brota e floresce antes do cartão. */
+const FECHO=420;
+function espetaculo(t){
+  if(t%70===12&&t<230)for(const s of sinos){s.tocou++;s.pausa=30;s.va+=.05;s.onda=1}
+  if(t<250&&t%5===0&&plantas.length<26)for(let k=0;k<30;k++){                  // uma muda nova em qualquer pedra com espaço em cima e longe da lava
+    const x=6+ri(W-12);let y=2+ri(H-8);while(y<H-2&&gas(mat[y*W+x]))y++;if(mat[y*W+x]!==PAREDE||J.def.fecho.some(([a,b,c,e])=>x>=a&&x<=c&&H-1-y>=b&&H-1-y<=e)||corolas.some(o=>Math.abs(o.x-x)<11&&Math.abs(o.y-y)<20)||plantas.some(p=>Math.abs(p.x-x)<7&&Math.abs(p.y-y)<24))continue;
+    let livre=true;for(let v=1;v<24&&livre;v++)for(let u=-2;u<=2;u++)if(y-v<4||!gas(mat[(y-v)*W+x+u]))livre=false;
+    for(let v=-22;v<4&&livre;v+=2)for(let u=-10;u<=10;u+=2){const X=x+u,Z=y+v;if(X>=0&&X<W&&Z>=0&&Z<H&&mat[Z*W+X]===LAVA)livre=false}
+    if(!livre)continue;const p=planta(x,y-1);p.agua=10+ri(18);p.fecho=t;fagulhas(x,y-2,4,.8);break}
+  for(const p of plantas)if(p.fecho){const r=p.ramos[0];if(r.viva&&p.agua>0&&t%2===0){if(avanca(p,r))p.agua--;else if(r.viva)p.agua=0}if(r.viva&&p.agua<1&&!r.flor)floresce(p,r)}
+}
 function regras(){                        // chamada no fim de cada passo
   const d=J.def;
   if(J.tocou&&!J.fim)J.t++;
@@ -4512,7 +4565,7 @@ function regras(){                        // chamada no fim de cada passo
   if(d.bueiro){const[a,b,c,e]=d.bueiro;for(let h=b;h<=e;h++)for(let x=a;x<=c;x++){const i=Y(h)*W+x;if(mat[i]===AGUA||mat[i]===LAVA||mat[i]===POMES)poe(i,VAZIO)}}   // ralo que não fica no chão
   if(d.lago)for(let x=d.lago[0];x<=d.lago[1];x+=1+ri(6)){const i=Y(d.lago[2])*W+x;if(gas(mat[i])&&!gas(mat[i+W]))poe(i,AGUA,ri(2))}   // o lago não seca: a pessoa pode tentar de novo
   if(J.fora)J.fora--;
-  if(J.fim){J.depois++;if(J.fim==='ganhou'&&J.depois<70&&J.depois%5===1){const l=abertas(),[x,h]=(toca&&[toca.x,H-1-toca.y+4])||J.festa||J.fog||(corolas.length?(o=>[o.x|0,H-1-o.y+HASTE])(corolas[ri(corolas.length)]):0)||(l.length?(f=>[f.x|0,H-5-f.y|0])(l[ri(l.length)].flor):J.flor?[(J.flor[0]+J.flor[2])/2|0,J.flor[3]]:J.tanque?[(J.tanque[0]+J.tanque[2])/2|0,J.tanque[3]]:J.janela?[(J.janela[0]+J.janela[1])/2|0,100]:comps.length?(c=>[c.x+10,H-1-c.y+4])(comps[ri(comps.length)]):[W>>1,100]);fagulhas(x-12+ri(25),Y(h+4),5,1.3)}return}
+  if(J.fim){J.depois++;if(d.fecho&&J.fim==='ganhou')espetaculo(J.depois);if(J.fim==='ganhou'&&J.depois<70&&J.depois%5===1){const l=abertas(),[x,h]=(toca&&[toca.x,H-1-toca.y+4])||J.festa||J.fog||(corolas.length?(o=>[o.x|0,H-1-o.y+HASTE])(corolas[ri(corolas.length)]):0)||(l.length?(f=>[f.x|0,H-5-f.y|0])(l[ri(l.length)].flor):J.flor?[(J.flor[0]+J.flor[2])/2|0,J.flor[3]]:J.tanque?[(J.tanque[0]+J.tanque[2])/2|0,J.tanque[3]]:J.janela?[(J.janela[0]+J.janela[1])/2|0,100]:comps.length?(c=>[c.x+10,H-1-c.y+4])(comps[ri(comps.length)]):[W>>1,100]);fagulhas(x-12+ri(25),Y(h+4),5,1.3)}return}
   if(tk%6)return;
   const mal=d.perde&&d.perde();
   if(mal){acaba('perdeu',mal);return}
@@ -5015,6 +5068,12 @@ const VISTAS={
       for(let y=-22;y<=22;y++)for(let x=-22;x<=22;x++){const d=Math.hypot(x,y);if(d<7.5)bota(lx+x,ly+y,255,244-d*4,200-d*10);else if(d<22)bota(lx+x,ly+y,255,206,120,(1-d/22)*.55*brilho)}
       for(let y=7;y<11;y++)for(let x=-4;x<=4;x++)bota(lx+x,ly+y,y%2?120:150,y%2?110:138,y%2?124:150)}
   },
+  grande(v){                                // as vistas dos outros capítulos em faixas que andam: cada uma vira a seguinte numa risca de luz
+    const{w,h,u}=v,t=++v.t,F=Math.max(20,w/4.4),l=v.partes??=['agua','planta','fogo','eletricidade','vento','luz','metal','lava','terra'].map((id,k)=>({id,w,h,t:v.t+k*37,ceu:CAPITULOS.find(c=>c.id===id).ceu||CEU,u:new Uint32Array(w*h)}));
+    const desl=t*.35;if(!v.feitas)v.feitas=l.map(o=>VISTAS[o.id](o));else for(let k=0;k<l.length;k++){const x=((k*F-desl)%(9*F)+9*F)%(9*F);if(x<w+4||x>8*F-4)VISTAS[l[k].id](l[k])}   // só redesenha as que estão à vista
+    for(let y=0;y<h;y++)for(let x=0;x<w;x++){const X=x+desl+(y-h/2)*.32+1.7*Math.sin(y*.24+t*.08),k=Math.floor(X/F),z=X-k*F,i=y*w+x,c=l[k%9].u[i],b=z<1.2?1:z<3?.35:0;
+      u[i]=b?tinta32((c&255)*(1-b)+255*b,(c>>8&255)*(1-b)+232*b,(c>>16&255)*(1-b)+190*b):c}
+  },
   quase(v){                               // uma gota só cai no vale escuro, e a cor se espalha dela
     const{w,h,u}=v,t=++v.t;VISTAS.nada(v);const chao=x=>h*.7+2.4*Math.sin(x*.05+.6)+1.2*Math.sin(x*.13),FLOR=[[246,112,128],[252,206,92],[132,176,255],[214,140,240],[255,158,96]];
     const bota=(x,y,r,g,b,o=1)=>{x=Math.round(x);y=Math.round(y);if(x<0||x>=w||y<0||y>=h)return;const i=y*w+x,c=u[i];u[i]=tinta32((c&255)*(1-o)+r*o,(c>>8&255)*(1-o)+g*o,(c>>16&255)*(1-o)+b*o)};
@@ -5201,21 +5260,23 @@ function foco(){                          // altura do que a fase pedia, contada
 function mostraFase(){                    // barras de material e cartão do fim
   for(const b of pal.children){if(b.id==='soltar')continue;const k=+b.id.slice(1);if(FERR[k].desfaz)continue;const q=Math.max(0,J.cota[k]/J.def.cota[k]);b.lastChild.style.setProperty('--q',q);b.className=q?'':'fim';
     const n=FERR[k].n+(q?`, resta ${Math.max(1,Math.ceil(q*10))*10}%`:', acabou');if(b.getAttribute('aria-label')!==n){b.setAttribute('aria-label',n);if(!q&&!J.fim)fala(n)}}
-  if(!J.fim||J.fim===fimVisto||J.depois<(J.fim==='ganhou'?95:35))return;
+  if(!J.fim||J.fim===fimVisto||J.depois<(J.fim==='ganhou'?J.def.fecho?FECHO:95:35))return;
   fimVisto=J.fim;const f=J.def,ultima=numero(f)===f.cap.fases.length,g=J.fim==='ganhou',m=g&&placar.de(f);
-  $('fimt').textContent=g?(ultima?`Capítulo ${f.cap.nome} completo!`:'Fase resolvida!'):J.motivo;
+  $('fimt').textContent=g?f.fecho?'Tudo reagiu!':(ultima?`Capítulo ${f.cap.nome} completo!`:'Fase resolvida!'):J.motivo;
   $('fiml').textContent=g?J.def.licao:'';
   $('fimr').textContent=g?`${relogio(Math.round(J.t/60))} e ${gasto()}% do material. Recorde: ${relogio(m.tempo)} e ${m.material}%`+(J.novo?', agora':''):'';
-  rotula($('denovo'),g?'De novo':'Recomeçar');$('proxima').hidden=!g;rotula($('proxima'),ultima?'Ver as fases':'Próxima fase');
+  rotula($('denovo'),g?'De novo':'Recomeçar');$('proxima').hidden=!g;rotula($('proxima'),f.fecho?acabou()?'Créditos':'Ver capítulos':ultima?'Ver as fases':'Próxima fase');
+  if(g&&f.fecho){const n=faltam();$('fiml').textContent=f.licao+(n?` ${n===1?'Falta 1 fase':`Faltam ${n} fases`} para completar o jogo.`:' Você completou o jogo inteiro. Obrigado por jogar!')}
   dica.className='some';$('fim').className=foco()<100?'alto':'';$('fim').hidden=false;   // o cartão fica na metade em que o alvo não está
   fala(['fimt','fiml','fimr'].map(k=>$(k).textContent).filter(Boolean).join('. '));$(g?'proxima':'denovo').focus({preventScroll:true});
 }
+const faltam=()=>CAPITULOS.flatMap(c=>c.fases).filter(f=>!placar.de(f)).length,acabou=()=>!faltam();   // quantas fases do jogo inteiro ainda não têm recorde
 $('voltar').onclick=()=>modo==='fase'?vai('capitulo',J.def.cap):vai(modo==='capitulo'?'capitulos':modo==='creditos'?'opcoes':'menu');
 $('vercap').onclick=()=>vai('capitulos');$('abrebest').onclick=()=>vai('bestiario');
 $('livre').onclick=()=>vai('livre');
 $('ajuda').onclick=()=>diz(J.def.dica,9000);
 $('denovo').onclick=()=>vai('fase',J.def);
-$('proxima').onclick=()=>{const c=J.def.cap,f=c.fases[numero(J.def)];f?vai('fase',f):vai('capitulo',c)};
+$('proxima').onclick=()=>{const c=J.def.cap,f=c.fases[numero(J.def)];f?vai('fase',f):J.def.fecho?vai(acabou()?'creditos':'capitulos'):vai('capitulo',c)};
 $('limpar').onclick=()=>{if(J)vai('fase',J.def);else{limpa();mexeu=enfeite=false;diz(FERR[ferr].d,3200)}};
 $('cena').onclick=()=>{cena();enfeite=true;diz('Desenhe com o dedo',3200)};
 $('sair').onclick=()=>$('voltar').click();
