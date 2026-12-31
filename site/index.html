@@ -5,6 +5,8 @@
 <title>Elementos</title>
 <meta name="description" content="Elementos é um jogo de quebra-cabeça em que areia, água, fogo, planta, eletricidade, vento e luz reagem entre si. Cada capítulo explora um elemento, e cada fase é um problema para resolver com ele.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' rx='3' fill='%232c184a'/%3E%3Crect x='3' y='3' width='3' height='11' fill='%238a7a9c'/%3E%3Crect x='3' y='3' width='1' height='11' fill='%23b0a2c0'/%3E%3Crect x='4' y='6' width='1' height='1' fill='%236c5e80'/%3E%3Crect x='5' y='9' width='1' height='1' fill='%236c5e80'/%3E%3Crect x='6' y='3' width='7' height='2' fill='%23f8743a'/%3E%3Crect x='6' y='4' width='6' height='1' fill='%23ffc85e'/%3E%3Crect x='7' y='2' width='1' height='1' fill='%23f8743a'/%3E%3Crect x='9' y='1' width='1' height='2' fill='%23e2463e'/%3E%3Crect x='11' y='2' width='1' height='1' fill='%23f8743a'/%3E%3Crect x='6' y='8' width='5' height='2' fill='%2342a44e'/%3E%3Crect x='6' y='8' width='5' height='1' fill='%2380cc58'/%3E%3Crect x='11' y='7' width='2' height='2' fill='%23ff7aa8'/%3E%3Crect x='11' y='7' width='1' height='1' fill='%23ffe26e'/%3E%3Crect x='6' y='12' width='7' height='2' fill='%233492dc'/%3E%3Crect x='6' y='12' width='7' height='1' fill='%238ed0f8'/%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icones/apple.png">
 <meta name="theme-color" content="#21142f">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
@@ -42,7 +44,7 @@ header span{flex:1}
 #cartoes b{display:block;padding:9px 14px 0;font-size:19px;font-weight:800}#cartoes span{display:block;padding:2px 14px 0;font-size:14px}
 #capitulo,#capitulos,#bestiario,#opcoes,#creditos,#apoio{flex:1;min-height:0;gap:14px;padding:8px 16px 18px}
 #cenario{width:min(100%,82vh);padding:0;border:0!important;border-radius:20px;overflow:hidden;background:var(--noite)}#cenario canvas{display:block;width:100%;height:auto;aspect-ratio:176/56;image-rendering:pixelated}
-#capitulo p,#bestp{margin:-8px 0 0}
+#capitulo p,#bestp{margin:-8px 0 0}#tudo{margin:-4px 0 0;padding:10px 14px;border:2px solid var(--luz);border-radius:16px;text-wrap:balance}
 #fichas{display:grid;gap:18px}#fichas h2{display:flex;justify-content:space-between;gap:12px;margin:0 0 8px;font-size:19px}#fichas h2 span{font-size:14px;align-self:end}
 #fichas section{display:grid;grid-template-columns:repeat(auto-fill,minmax(6em,1fr));gap:8px;font-size:15px}#fichas h2,.sobre{grid-column:1/-1}
 #fichas button{display:grid;justify-items:center;align-content:start;gap:4px;padding:8px 4px;border-radius:16px;background:var(--nicho);font-size:15px;line-height:1.15}
@@ -183,7 +185,7 @@ body:not([data-tela=livre]) #compartilhar{display:none}#compartilhar{flex:0 1 au
 <div id="pix"><h2>Pix</h2><p id="pixp"></p><button id="copiapix" class="porta" data-i="copia">Copiar código Pix</button><canvas id="qrpix" role="img" aria-label="QR code do Pix, com o mesmo código do botão"></canvas><button id="copiachave" class="porta" data-i="copia">Copiar só a chave</button><input id="pixe" aria-label="Código para copiar" readonly hidden></div>
 <div id="gh" hidden><h2>GitHub Sponsors</h2><p>Para quem tem conta no GitHub. Abre fora do jogo.</p><a id="sponsors" class="porta" data-i="coracao" target="_blank" rel="noopener">Apoiar no GitHub</a></div></section>
 <div id="nanquim" aria-hidden="true"></div><canvas id="solto" aria-hidden="true"></canvas>
-<section id="capitulos"><h1 id="capst" tabindex="-1">Capítulos</h1><div id="cartoes"></div></section>
+<section id="capitulos"><h1 id="capst" tabindex="-1">Capítulos</h1><p id="tudo" hidden></p><div id="cartoes"></div></section>
 <section id="bestiario"><h1 id="bestt" tabindex="-1">Bestiário</h1><p id="bestp"></p><div id="fichas"></div></section>
 <section id="capitulo"><h1 id="capt" tabindex="-1"></h1><button id="cenario"><canvas id="faixa" aria-hidden="true"></canvas></button><p id="capp"></p><div id="fases"></div></section>
 
@@ -5344,7 +5346,8 @@ function regras(){                        // chamada no fim de cada passo
   if(d.bueiro){const[a,b,c,e]=d.bueiro;for(let h=b;h<=e;h++)for(let x=a;x<=c;x++){const i=Y(h)*W+x;if(mat[i]===AGUA||mat[i]===LAVA||mat[i]===POMES)poe(i,VAZIO)}}   // ralo que não fica no chão
   if(d.lago)for(let x=d.lago[0];x<=d.lago[1];x+=1+ri(6)){const i=Y(d.lago[2])*W+x;if(gas(mat[i])&&!gas(mat[i+W]))poe(i,AGUA,ri(2))}   // o lago não seca: a pessoa pode tentar de novo
   if(J.fora)J.fora--;
-  if(J.fim){J.depois++;if(d.fecho&&J.fim==='ganhou')espetaculo(J.depois);if(J.fim==='ganhou'&&J.depois<70&&J.depois%5===1){const l=abertas(),[x,h]=(toca&&[toca.x,H-1-toca.y+4])||J.festa||J.fog||(corolas.length?(o=>[o.x|0,H-1-o.y+HASTE])(corolas[ri(corolas.length)]):0)||(l.length?(f=>[f.x|0,H-5-f.y|0])(l[ri(l.length)].flor):J.flor?[(J.flor[0]+J.flor[2])/2|0,J.flor[3]]:J.tanque?[(J.tanque[0]+J.tanque[2])/2|0,J.tanque[3]]:J.janela?[(J.janela[0]+J.janela[1])/2|0,100]:comps.length?(c=>[c.x+10,H-1-c.y+4])(comps[ri(comps.length)]):[W>>1,100]);fagulhas(x-12+ri(25),Y(h+4),5,1.3)}return}
+  if(J.fim){J.depois++;if(d.fecho&&J.fim==='ganhou')espetaculo(J.depois);if(J.tudo&&J.depois<600&&J.depois%8===1)fagulhas(14+ri(W-28),Y(H*(.45+R()*.5)|0),9,1.5);   // a última que faltava: a caverna inteira comemora
+    if(J.fim==='ganhou'&&J.depois<70&&J.depois%5===1){const l=abertas(),[x,h]=(toca&&[toca.x,H-1-toca.y+4])||J.festa||J.fog||(corolas.length?(o=>[o.x|0,H-1-o.y+HASTE])(corolas[ri(corolas.length)]):0)||(l.length?(f=>[f.x|0,H-5-f.y|0])(l[ri(l.length)].flor):J.flor?[(J.flor[0]+J.flor[2])/2|0,J.flor[3]]:J.tanque?[(J.tanque[0]+J.tanque[2])/2|0,J.tanque[3]]:J.janela?[(J.janela[0]+J.janela[1])/2|0,100]:comps.length?(c=>[c.x+10,H-1-c.y+4])(comps[ri(comps.length)]):[W>>1,100]);fagulhas(x-12+ri(25),Y(h+4),5,1.3)}return}
   if(tk%6)return;
   const mal=d.perde&&d.perde();
   if(mal){acaba('perdeu',mal);return}
@@ -5380,7 +5383,7 @@ function gasto(){const l=Object.keys(J.def.cota).filter(k=>!FERR[k].desfaz);retu
 function acaba(r,motivo=''){
   J.fim=r;J.motivo=motivo;J.depois=0;
   for(const id of[...dedos.keys()])dedos.delete(id);
-  if(r==='ganhou')J.novo=placar.grava(J.def,{tempo:Math.round(J.t/60),material:gasto()});
+  if(r==='ganhou'){const faltava=!placar.de(J.def);J.novo=placar.grava(J.def,{tempo:Math.round(J.t/60),material:gasto()});J.tudo=faltava&&acabou()}
 }
 
 /* ───────── bestiário: o que a pessoa já conheceu e as reações que já viu ─────────
@@ -5652,6 +5655,7 @@ function pintaMenu(){
 }
 function pintaCapitulos(){
   $('cartoes').textContent='';
+  $('tudo').hidden=!acabou();$('tudo').textContent=acabou()?completou():'';
   let serie=false;
   for(const c of abertos()){
     if(c.desafio&&!serie){serie=true;const h=document.createElement('h2'),p=document.createElement('p');h.id='serie';h.textContent='Desafios';p.textContent='Aqui os elementos se juntam, e a cabeça trabalha mais. Venha quando quiser.';$('cartoes').append(h,p)}
@@ -6049,21 +6053,22 @@ function mostraFase(){                    // barras de material e cartão do fim
     const n=FERR[k].n+(q?`, resta ${Math.max(1,Math.ceil(q*10))*10}%`:', acabou');if(b.getAttribute('aria-label')!==n){b.setAttribute('aria-label',n);if(!q&&!J.fim)fala(n)}}
   if(!J.fim||J.fim===fimVisto||J.depois<(J.fim==='ganhou'?J.def.fecho?FECHO:95:35))return;
   fimVisto=J.fim;const f=J.def,ultima=numero(f)===f.cap.fases.length,g=J.fim==='ganhou',m=g&&placar.de(f);
-  $('fimt').textContent=g?f.fecho?'Tudo reagiu!':(ultima?`Capítulo ${f.cap.nome} completo!`:'Fase resolvida!'):J.motivo;
-  $('fiml').textContent=g?J.def.licao:'';
+  $('fimt').textContent=g?J.tudo?'Você completou tudo!':f.fecho?'Tudo reagiu!':(ultima?`Capítulo ${f.cap.nome} completo!`:'Fase resolvida!'):J.motivo;
+  $('fiml').textContent=g?J.tudo?`Parabéns! ${completou()}`:f.licao:'';
   $('fimr').textContent=g?`${relogio(Math.round(J.t/60))} e ${gasto()}% do material. Recorde: ${relogio(m.tempo)} e ${m.material}%`+(J.novo?', agora':''):'';
-  rotula($('denovo'),g?'De novo':'Recomeçar');$('proxima').hidden=!g;rotula($('proxima'),f.fecho?acabou()?'Créditos':'Ver capítulos':ultima?'Ver as fases':'Próxima fase');
-  if(g&&f.fecho){const n=faltam();$('fiml').textContent=f.licao+(n?` ${n===1?'Falta 1 fase':`Faltam ${n} fases`} para completar o jogo.`:' Você completou o jogo inteiro. Obrigado por jogar!')}
+  rotula($('denovo'),g?'De novo':'Recomeçar');$('proxima').hidden=!g;rotula($('proxima'),f.fecho&&acabou()?'Créditos':f.fecho||J.tudo?'Ver capítulos':ultima?'Ver as fases':'Próxima fase');
+  if(g&&f.fecho&&!J.tudo){const n=faltam();$('fiml').textContent=f.licao+(n?` ${n===1?'Falta 1 fase':`Faltam ${n} fases`} para completar o jogo.`:' '+completou())}
   dica.className='some';$('fim').className=foco()<100?'alto':'';$('fim').hidden=false;   // o cartão fica na metade em que o alvo não está
   fala(['fimt','fiml','fimr'].map(k=>$(k).textContent).filter(Boolean).join('. '));$(g?'proxima':'denovo').focus({preventScroll:true});
 }
 const faltam=()=>CAPITULOS.flatMap(c=>c.fases).filter(f=>!placar.de(f)).length,acabou=()=>!faltam();   // quantas fases do jogo inteiro ainda não têm recorde
+const completou=()=>`Você venceu todas as ${CAPITULOS.flatMap(c=>c.fases).length} fases. Aguarde: vêm fases novas por aí.`;
 $('voltar').onclick=()=>modo==='fase'?vai('capitulo',J.def.cap):vai(modo==='capitulo'?'capitulos':modo==='creditos'?'opcoes':modo==='apoio'?'creditos':'menu');
 $('vercap').onclick=()=>vai('capitulos');$('abrebest').onclick=()=>vai('bestiario');
 $('livre').onclick=()=>vai('livre');
 $('ajuda').onclick=()=>diz(J.def.dica,9000);
 $('denovo').onclick=()=>vai('fase',J.def);
-$('proxima').onclick=()=>{const c=J.def.cap,f=c.fases[numero(J.def)];f?vai('fase',f):J.def.fecho?vai(acabou()?'creditos':'capitulos'):vai('capitulo',c)};
+$('proxima').onclick=()=>{const c=J.def.cap,f=c.fases[numero(J.def)];J.def.fecho&&acabou()?vai('creditos'):J.def.fecho||J.tudo?vai('capitulos'):f?vai('fase',f):vai('capitulo',c)};
 $('limpar').onclick=()=>{if(J)vai('fase',J.def);else{limpa();mexeu=enfeite=criada=minha=false;diz(FERR[ferr].d||'',3200)}};
 $('cena').onclick=()=>{fechaFolha();cena();enfeite=true;mexeu=criada=minha=false;diz('Desenhe com o dedo',3200)};
 $('sair').onclick=()=>$('voltar').click();
@@ -6148,7 +6153,7 @@ const som=(()=>{
   const CHAVE='elementos:som',R=Math.random,dB=v=>v*v;     // o ouvido percebe o quadrado como metade do caminho
   const pref={musica:.6,efeitos:.8,mudo:false};
   try{const p=JSON.parse(localStorage.getItem(CHAVE)||'{}');for(const k of['musica','efeitos'])if(Number.isFinite(p[k])&&p[k]>=0&&p[k]<=1)pref[k]=p[k];pref.mudo=p.mudo===true}catch{}
-  let pasta='sons/',ctx=null,saida,gE,gM,branco,vozes=0,lista=[],vez=0,faixa=null,espera=0,pausa=[25,45],quieta=0;
+  let pasta='sons/',ctx=null,saida,gE,gM,branco,vozes=0,lista=[],vez=0,faixa=null,espera=0,pausa=[1,3],quieta=0,falhas=0,olhada=0;
   const bufs={},lacos={},ultimo={};
   const LACO={agua:12,chuva:12,fogo:18,mata:26,corrente:8,mar:20};           // segundos de cada laço; o arquivo tem 0,2 s de sobra nas pontas
   const GANHO={agua:.6,chuva:.75,fogo:.85,mata:.75,vapor:.10,areia:.17,motor:.2,corrente:.42,limalha:.5,vento:.31,sopro:.42,catavento:.3,mar:.6,concha:.45,taca:.07,fundido:.42,rola:.4,corda:.75,lava:.6,pressao:.2,roda:.9,helice:.4,terra:.6,lama:.5,lufada:.6,pavio:.3};
@@ -6316,7 +6321,7 @@ const som=(()=>{
     const s=ctx.createBufferSource(),g=ctx.createGain();s.buffer=b;s.playbackRate.value=tom;g.gain.value=v;s.connect(g).connect(gE);vozes++;s.onended=()=>vozes--;s.start();
     if(n==='vitoria'&&faixa){const q=faixa.g.gain;q.cancelScheduledValues(t);q.setTargetAtTime(.25,t,.15);q.setTargetAtTime(1,t+2.4,.8)}   // a música abre espaço
   }
-  /* música: uma por vez, com um respiro sem música entre elas, para não cansar */
+  /* música: uma por vez, com um respiro curto entre elas. Quase todo arquivo já termina com 2 ou 3 segundos de silêncio */
   function musica(nomes,respiro){
     if(respiro)pausa=respiro;if(nomes.join()===lista.join())return;
     lista=nomes.slice();vez=0;if(faixa&&lista.includes(faixa.n)){vez=lista.indexOf(faixa.n)+1;return}   // a que já toca também serve aqui: segue sem corte
@@ -6327,20 +6332,31 @@ const som=(()=>{
     espera=0;if(!lista.length||!ctx||pref.mudo||!pref.musica||oculto())return;
     const n=lista[vez++%lista.length],el=new Audio(pasta+n+'.mp3'),g=ctx.createGain();el.preload='auto';
     ctx.createMediaElementSource(el).connect(g).connect(gM);g.gain.setValueAtTime(0,ctx.currentTime);g.gain.setTargetAtTime(1,ctx.currentTime,.5);
-    faixa={el,g,n};const fim=s=>{faixa=null;g.disconnect();clearTimeout(espera);espera=setTimeout(proxima,1000*s)};
-    el.onended=()=>fim(pausa[0]+R()*(pausa[1]-pausa[0]));el.onerror=()=>fim(120);el.play().catch(()=>{});
+    faixa={el,g,n,em:-1,desde:performance.now()};const fim=s=>{faixa=null;g.disconnect();descansa(s)};
+    el.onended=()=>fim(pausa[0]+R()*(pausa[1]-pausa[0]));el.onerror=()=>fim(recua());el.play().catch(()=>{});   // recusada: a vigia tenta de novo
+  }
+  const descansa=s=>{clearTimeout(espera);espera=setTimeout(proxima,1000*s)},recua=()=>Math.min(30,2**++falhas);   // cada falha seguida espera um pouco mais: 2, 4, 8 segundos
+  /* vigia: o celular pausa a música sozinho (ligação, aviso, outro aplicativo) e não avisa quando acaba, e a rede pode travar no meio de uma. Chamar sempre que der: ela olha uma vez por segundo */
+  function vigia(){
+    const t=performance.now();if(!ctx||!lista.length||pref.mudo||!pref.musica||oculto()||t<olhada)return;olhada=t+1000;
+    if(ctx.state!=='running'){ctx.resume().catch(()=>{});if(faixa)faixa.desde=t;return}
+    if(!faixa){if(!espera)proxima();return}
+    const{el}=faixa;if(el.currentTime!==faixa.em){faixa.em=el.currentTime;faixa.desde=t;if(faixa.em>5)falhas=0}
+    if(el.paused&&!el.ended)el.play().catch(()=>{});
+    if(t-faixa.desde>12000){para();descansa(recua())}   // não anda há 12 segundos: tenta a próxima
   }
   if(typeof document!=='undefined'){
     document.addEventListener('visibilitychange',()=>{if(!ctx)return;
       if(oculto()){faixa?.el.pause();ctx.suspend().catch(()=>{})}else{ctx.resume().catch(()=>{});ajusta();if(!faixa&&!espera&&lista.length)proxima()}});
   }
-  return{acorda,toca,nivel,cala,musica,muda,volumes,amostra,get faixa(){return faixa?.n||''},get ctx(){return ctx},get lista(){return lista},get tempo(){return faixa?.el.currentTime||0},usaPasta(p){pasta=p},FEITO,FOLGA,nota,sopro,tecla,desliza,bufs};
+  return{acorda,toca,nivel,cala,musica,vigia,muda,volumes,amostra,get faixa(){return faixa?.n||''},get ctx(){return ctx},get lista(){return lista},get tempo(){return faixa?.el.currentTime||0},usaPasta(p){pasta=p},FEITO,FOLGA,nota,sopro,tecla,desliza,bufs};
 })();
 /* ───────── escuta: olha a cena dez vezes por segundo e diz ao som o que está acontecendo ─────────
    Só lê. Não sorteia nem mexe em mat: com ou sem som, o jogo é o mesmo. */
 let ouvido=null,passoSom=0,frescor=0,cantando=0;
 function escuta(){
   if(!som.ctx||++passoSom%6)return;
+  som.vigia();
   const joga=(modo==='fase'||modo==='livre')&&!apertado;
   if(!joga){som.cala();ouvido=null;return}
   const novo=new Uint16Array(MATS),tem=new Uint32Array(MATS),a=ouvido&&ouvido.J===J&&ouvido.m.length===N?ouvido:null;
@@ -6477,7 +6493,7 @@ function daFase(){
 }
 function trilha(){                        // chamar no fim de vai()
   const pressa=modo==='fase'&&!!(J.def.pressa||J.def.espera&&!capAtual?.desafio);   // nos desafios, `espera` só segura o primeiro toque: ali ninguém corre, e a música é a do capítulo
-  som.musica(pressa?TRILHA.pressa:modo!=='livre'&&capAtual?.desafio?daFase():modo==='fase'&&TRILHA_FASE[capAtual.id]?.[J.def.nome]||TRILHA[modo==='livre'?'livre':capAtual?capAtual.id:'inicio']||TRILHA.livre,pressa?[0,0]:[25,45]);
+  som.musica(pressa?TRILHA.pressa:modo!=='livre'&&capAtual?.desafio?daFase():modo==='fase'&&TRILHA_FASE[capAtual.id]?.[J.def.nome]||TRILHA[modo==='livre'?'livre':capAtual?capAtual.id:'inicio']||TRILHA.livre,pressa?[0,0]:[1,3]);
 }
 /* ───────── Apoie: Pix e GitHub Sponsors ─────────
    Tudo o que identifica quem recebe mora aqui, e só aqui. Vazio, o botão some do jogo.
@@ -6579,8 +6595,8 @@ function poeVisual(v){
   $('visuais').hidden=!achado;$('vis-classico').setAttribute('aria-pressed',!v);$('vis-cartoon').setAttribute('aria-pressed',v);if(modo==='menu')pintaMenu();
 }
 function trocaVisual(v,x,y){              // a tinta se espalha a partir do toque, e o jogo volta impresso
-  achado=true;const n=$('nanquim');try{localStorage.setItem(VISUAL,JSON.stringify({achado,cordel:v}))}catch{}
-  fala(v?'O jogo agora está no visual Cartoon':'O jogo voltou ao visual Clássico');
+  const novo=!achado;achado=true;const n=$('nanquim');try{localStorage.setItem(VISUAL,JSON.stringify({achado,cordel:v}))}catch{}
+  if(novo)avisa('Você liberou o visual Cartoon! Dá para ligar e desligar quando quiser, em Opções.');else fala(v?'O jogo agora está no visual Cartoon':'O jogo voltou ao visual Clássico');
   if(CLAROS<1||!n.animate){poeVisual(v);return}
   const p=`${x}px ${y}px`,r=Math.hypot(innerWidth,innerHeight);n.style.display='block';
   n.animate([{clipPath:`circle(0px at ${p})`},{clipPath:`circle(${r}px at ${p})`}],{duration:420,easing:'ease-in',fill:'forwards'}).onfinish=()=>{poeVisual(v);n.animate([{opacity:1},{opacity:0}],{duration:380,delay:120,fill:'both'}).onfinish=()=>{n.style.display='';for(const a of n.getAnimations())a.cancel()}};
@@ -6970,6 +6986,8 @@ $('cenario').onclick=e=>{const r=$('faixa').getBoundingClientRect();if(e.detail&
 
 window.jogo={apoio:APOIO,codigoPix,crc16,qrcode,livre:{get objs(){return objs},get sois(){return soisL},acoes,gruposL,montaLivre,poeObj,tiraObj,OBJ,TETO,retrata,serializa,desserializa,poeCena,texto,digitos,deTexto,deDigitos,leElo,CODIGO,FICHAS,SEM_CODIGO,LEITORES,VERSAO,SITE,ELO_MAX,QR_VERSAO,MATS,PECAS,ladoIcone,qrcode,guardaLivre,compartilha,get elo(){return elo},get meu(){return meu},get dedos(){return dedos},get ferr(){return ferr}},W,som,surpresas:{soltaLogo,tocaCeu,lugarDoCeu,get queda(){return queda},get ceu(){return astro},get sono(){return sono},adormece(ms=SONO){parado_=performance.now()-ms-1},get imagem(){return vistas[0]},cutuca:cutucaImagem},get cordel(){return cordel},poeVisual,lume:LUME,BESTIARIO,get net(){return net},get nuvens(){return nuvens},vai,placar,CAPITULOS,acha,conta,get J(){return J},get H(){return H},get mat(){return mat},get dat(){return dat},get comps(){return comps},get plantas(){return plantas},get imas(){return imas},gesto,get pontas(){return pontas},get sementes(){return sementes},abertas,get np(){return np},get vel(){return vel},get luz(){return{fachos,espelhos,corolas,jorros,get cores(){return luzM},get pontos(){return nL}}},get terra(){return{tatus,escoras,get toca(){return toca},get apoio(){return apoio}}},get lava(){return{bocas,get geada(){return geada},get quanta(){return nLava},get pomes(){return nPomes}}},get metal(){return{pecas,formas,sinos,pratos,corpo,forja,tiraPeca}},get vento(){return{ax,ay,respiros,cataventos,dentes,plumas,brotos,sopros}},logo(cv){const v=vista(cv,{id:'logo'},176,40);return{largura:v.w,altura:v.h,pontos:v.u}},get ondas(){return{agitada,altura:oH,quantas:oN,linha:oY}},empurra,get pm(){return pm},get buf(){return buf},get emCurto(){return emCurto},get tk(){return tk},get flow(){return flow},get raios(){return raios},FERR,poe,passo,pinta,limpa,cena,carimba,escolhe,mede};
 }
+// Guarda o jogo no aparelho, para abrir sem internet (sw.js). Se não der, joga-se igual, só que com a rede.
+if('serviceWorker' in navigator&&document.querySelector('link[rel=manifest]'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}));
 </script>
 </body>
 </html>

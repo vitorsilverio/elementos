@@ -23,8 +23,10 @@ Escreva em português: código, comentários, commits e PRs.
 
 ## Limites
 
-- Sem custo, sem servidor, sem chave e sem dependência na página. Tudo cabe em `site/index.html`, menos as gravações, em `site/sons/`.
-- **Som** (`som`, `escuta`, `trilha`): nada baixa antes do primeiro toque, e o jogo é o mesmo sem som ou se um arquivo faltar. `escuta` só lê a cena. Todo som tem um desenho que diz o mesmo. Som novo precisa de uma linha em `site/sons/CREDITOS.md` e outra em `CREDITOS`, e a pessoa ouve antes de entrar. Fase que corre contra o relógio tem música agitada: `espera` ou `pressa: true`.
+- Sem custo, sem servidor, sem chave e sem dependência na página. Tudo cabe em `site/index.html`, menos as gravações, em `site/sons/`, e o que deixa instalar o jogo: `site/manifest.webmanifest`, `site/sw.js` e `site/icones/`, gravados por `node ferramentas/icones.mjs` a partir do ícone da página.
+- **Sem internet** (`site/sw.js`): a rede vem sempre primeiro, e o guardado só vale quando ela falta ou não anda. Cada som é guardado depois que toca uma vez: nunca ponha `site/sons/` na lista `BASE`, que baixa sozinha. Se mudar o que é guardado, mude o número de `CAIXA`. O teste é `testes/navegador/instalar.test.js`.
+- **Som** (`som`, `escuta`, `trilha`): nada baixa antes do primeiro toque, e o jogo é o mesmo sem som ou se um arquivo faltar. `escuta` só lê a cena. Todo som tem um desenho que diz o mesmo. Som novo precisa de uma linha em `site/sons/CREDITOS.md` e outra em `CREDITOS`, e a pessoa ouve antes de entrar. Fase que corre contra o relógio tem música agitada: `espera` ou `pressa: true`. Entre duas músicas o silêncio é de poucos segundos, e `som.vigia()` retoma a música que o aparelho pausou ou que travou.
+- **Completou tudo:** a vitória que fecha a última fase sem recorde (`J.tudo`), seja qual for, dá os parabéns e avisa que vêm fases novas; a tela de capítulos repete o aviso enquanto não faltar nenhuma. O Apoie não entra nesse cartão.
 - **Telas sem cena** estão em `SEM_CENA`. Opções abre Créditos, e os volumes ficam em `elementos:som`, fora do `placar`.
 - Progresso e recordes passam só pelo objeto `placar`, para trocar o armazenamento num lugar só. O nome da fase é a chave do recorde: renomear uma fase apaga o recorde dela.
 - Precisa ser fluido num celular comum. Nada de filtro ou mistura de camadas por CSS sobre a tela do jogo.

@@ -36,6 +36,8 @@ O **modo livre** deixa todos os materiais à mão, sem objetivo. O que você cri
 
 Tudo está em [`site/index.html`](site/index.html): uma página só, sem dependências, sem servidor e sem etapa de build. Só as gravações ficam ao lado, em [`site/sons/`](site/sons), e nada delas baixa antes do primeiro toque.
 
+O jogo pode ser instalado no celular ou no computador pelo menu do navegador, e depois abre em tela cheia, também sem internet. Cada som fica guardado depois que toca uma vez.
+
 - Os materiais vivem numa grade de 176 colunas, atualizada 60 vezes por segundo.
 - O circuito é calculado de verdade, por análise nodal, com série, paralelo e a resistência interna da pilha.
 - O progresso e os recordes ficam no aparelho de quem joga.

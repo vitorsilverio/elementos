@@ -24,7 +24,7 @@ test('grande final: o fecho: a caverna floresce, o sino toca, e o cartão diz qu
 
 test('grande final: com o jogo inteiro resolvido, o fecho leva aos créditos', () => {
   const p = fase('grande', 'Tudo reage'), $ = (id) => p.w.document.getElementById(id); p.jogo.placar.de = () => ({ tempo: 10, material: 10 });
-  SOLUCOES.grande['Tudo reage'](p); p.quadros(500); assert.match($('fiml').textContent, /completou o jogo inteiro/); assert.equal($('proxima').textContent, 'Créditos');
+  SOLUCOES.grande['Tudo reage'](p); p.quadros(500); assert.match($('fiml').textContent, /venceu todas as \d+ fases.*fases novas/); assert.equal($('proxima').textContent, 'Créditos');
   $('proxima').click(); assert.equal(p.w.document.body.dataset.tela, 'creditos'); assert.deepEqual(p.erros, []);
 });
 
