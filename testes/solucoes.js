@@ -213,4 +213,17 @@ const forca = {
   Gruta: (p) => { rampas(p, [[84, 66], [93, 57], [105, 57], [115, 65]]); p.quadros(200); lapida(p, [[28, 144], [60, 122]]); return p.ate(3500); },
 };
 
-export const SOLUCOES = { agua, planta, eletricidade, fogo, vento, luz, metal, lava, forca };
+const duplas = {
+  Trepadeira: (p) => { espelho(p, [24, 170], [-1, 0], [24, 110], 11, passa(14, 125, 34, 125)); espelho(p, [24, 110], [0, -1], [150, 110], 11, passa(120, 100, 120, 120)); espelho(p, [150, 110], [1, 0], [150, 68], 11, passa(140, 80, 160, 80)); espelho(p, [150, 68], [0, -1], [40, 68], 11, passa(60, 58, 60, 78)); return p.ate(5000); },
+  'Arco-íris': (p) => { rampas(p, [[52, 166], [118, 142]]); return p.ate(2500); },
+  Guindaste: (p) => { voltas(p, 74, 102, 114, 4, [[56, 136], [64, 128]], [[110, 126], [121, 136]]); return p.ate(2500); },
+  Soprano: (p) => { for (let k = 0; k < 8 && !p.jogo.metal.sinos[0].tocou; k++) { frio(p, 40, 130, 240); p.quadros(300); } return p.ate(2000); },
+  Dique: (p) => { rampas(p, [[116, 148], [142, 178]]); return p.ate(4000); },
+  'Fundição': (p) => { p.quadros(200); anda(p, [[24, 138], [72, 103]], 1); return p.ate(4000); },
+  Salmoura: (p) => { rampas(p, [[62, 150], [112, 116]]); return p.ate(4000); },
+  Barca: (p) => { rampas(p, [[6, 80], [22, 97], [50, 99]]); return p.ate(3000); },
+  'Porta de gelo': (p) => { espelho(p, [30, 168], [-1, 0], [30, 84], 11, passa(20, 110, 40, 110)); espelho(p, [30, 84], [0, -1], [154, 83], 11, passa(90, 74, 90, 92)); return p.ate(4000); },
+  Primavera: (p) => { espelho(p, [159, 112], [1, 0], [159, 172], 11, passa(149, 140, 169, 140)); espelho(p, [159, 172], [0, 1], [120, 172], 11, passa(142, 160, 142, 184)); return p.ate(4000); },
+};
+
+export const SOLUCOES = { agua, planta, eletricidade, fogo, vento, luz, metal, lava, forca, duplas };
