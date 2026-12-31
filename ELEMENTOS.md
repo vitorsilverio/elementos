@@ -9,7 +9,6 @@ Esta página é escrita por `npm run catalogo`, que joga todas as fases. Para mu
 Usar um elemento antes da hora é permitido. Esta lista só lembra de fazer a fase que o apresenta.
 
 - **Fumaça**, de Fogo: só é apresentado em Pavio, mas já aparece em Planta (Capa, Estufa).
-- **Surpresa da Lava**, de Lava: só é apresentado em Jangada, mas já aparece em Lava (Comporta).
 
 ## Água
 
@@ -48,7 +47,7 @@ Usar um elemento antes da hora é permitido. Esta lista só lembra de fazer a fa
 | Fogueira | material | Pavio | Fogo (Curto, Atrito, Sol, Vidraça, Tudo junto); Vento (Fagulha); Lava (Língua, Represa, Tampa, Cratera, Chaminés, Jangada, Ilha) | no jogo |
 | Palha | material | Pavio | Fogo (Atalho, Chuva, Curto, Atrito, Sol, Vidraça, Tudo junto); Vento (Fagulha) | no jogo |
 | Brasa | efeito | Pavio | Fogo (Atalho, Chuva, Curto, Atrito, Sol, Vidraça, Tudo junto); Vento (Fagulha) | no jogo |
-| Fumaça | efeito | Pavio | Planta (Capa, Estufa); Fogo (Atalho, Chuva, Ampulheta, Curto, Atrito, Sol, Vidraça, Tudo junto); Eletricidade (Mergulho); Vento (Fagulha); Lava (Língua, Represa, Tampa, Cratera) | no jogo |
+| Fumaça | efeito | Pavio | Planta (Capa, Estufa); Fogo (Atalho, Chuva, Ampulheta, Curto, Atrito, Sol, Vidraça, Tudo junto); Eletricidade (Mergulho); Vento (Fagulha); Lava (Represa, Tampa, Cratera, Jangada, Ilha) | no jogo |
 | Cinza | material | Pavio | Fogo (Atalho, Chuva, Curto, Atrito, Sol, Vidraça, Tudo junto); Vento (Fagulha) | no jogo |
 | Surpresa do Fogo | material | Ampulheta | Fogo (Vidraça, Tudo junto); Luz (Vitral) | no jogo |
 | Faísca | efeito | Atrito |  | no jogo |
@@ -115,4 +114,4 @@ Usar um elemento antes da hora é permitido. Esta lista só lembra de fazer a fa
 | Fenda | material | Língua | Lava (Represa, Pedregulho, Tampa, Cratera, Comporta, Chaminés, Canhão, Jangada, Bica, Ilha) | no jogo |
 | Pedregulho | material | Pedregulho | Lava (Tampa, Comporta, Canhão) | no jogo |
 | Pressão | efeito | Canhão |  | no jogo |
-| Surpresa da Lava | material | Jangada | Lava (Comporta, Bica, Ilha) | no jogo |
+| Surpresa da Lava | material | Jangada | Lava (Bica, Ilha) | no jogo |
