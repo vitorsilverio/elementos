@@ -32,9 +32,10 @@ export async function liga() {
 }
 export async function desliga() { await navegador?.close(); servidor?.close(); }
 
-export async function abre([width, height], opcoes = {}) {
+export async function abre([width, height], { preparo, ...opcoes } = {}) {   // preparo: roda na página antes do jogo
   const contexto = await navegador.newContext({ viewport: { width, height }, hasTouch: width < 1200, locale: 'pt-BR', ...opcoes });
   const p = await contexto.newPage(), erros = [];
+  if (preparo) await p.addInitScript(preparo);
   p.on('pageerror', (e) => erros.push(e.message));
   await p.goto(`http://127.0.0.1:${servidor.address().port}/`);
   await p.evaluate(() => document.fonts.ready);

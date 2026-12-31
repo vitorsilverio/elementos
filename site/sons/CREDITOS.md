@@ -11,14 +11,17 @@
 | pingo.mp3 | water drop 1.aif, beskhu | https://freesound.org/people/beskhu/sounds/273870/ | CC0 1.0 | cortado, filtrado, volume |
 | faisca.mp3 | Spark, elliott.klein (raquete elétrica) | https://freesound.org/people/elliott.klein/sounds/189630/ | CC0 1.0 | só o estalo, com os agudos, repetido 13 vezes em ritmo irregular |
 | corrente.mp3 | Foley_Mechanism_Light_Buzz_Short_Loop_Mono_DR05.wav, Nox_Sound (lâmpada zumbindo) | https://freesound.org/people/Nox_Sound/sounds/553075/ | CC0 1.0 | laço de 8 s, filtrado, volume |
+| mar.mp3 | alkaibeach.aif, jasinski (ondas na praia de Alki, Seattle) | https://freesound.org/people/jasinski/sounds/18363/ | CC0 1.0 | quatro ondas, alongadas e postas em laço de 20 s, mono, filtrado, volume |
 | toque.mp3, peca.mp3 | Interface Sounds 1.0 (drop_002 e drop_004), Kenney | https://kenney.nl/assets/interface-sounds | CC0 1.0 | cortado, filtrado, volume |
 | m-caixinha.mp3 | Music Box (musicbox.ogg), Stian Grenborgen | https://www.freecol.org/ (FreeCol 1.1.0, data/default/resources/music/default) | CC BY 4.0, no README.md da pasta das músicas | convertida para MP3 |
 | m-chuvoso.mp3 | Rainy Day (rainy-day.ogg), Alexander Zhelanov | https://www.freecol.org/ (FreeCol 1.1.0, mesma pasta) | CC BY 4.0, no mesmo README.md | cortada no começo e no fim, volume, MP3 |
+| m-tailwind.mp3 | Tailwind (tailwind.ogg), Alexander Zhelanov | https://www.freecol.org/ (FreeCol 1.1.0, mesma pasta) | CC BY 4.0, no mesmo README.md | volume nivelado, MP3 |
+| m-settlers.mp3 | Settlers' Routine (settlers-routine.ogg), Alexander Zhelanov | https://www.freecol.org/ (FreeCol 1.1.0, mesma pasta) | CC BY 4.0, no mesmo README.md | volume nivelado, MP3 |
 | m-corrida.mp3 | First Step, Andrzej "Akimaze" Kilijański | https://akimaze.com (arquivo distribuído com o Castle Game Engine) | CC BY 4.0, no license.txt que acompanha a música | sem os primeiros 12,9 s, volume, MP3 |
-| m-manha.mp3, m-orvalho.mp3, vitoria.mp3, tenta.mp3, recorde.mp3 | Música original do jogo, composta por Claude, da Anthropic | feitas para o Elementos | a do jogo | instrumentos gravados: VSCO 2 Community Edition, Versilian Studios, CC0 1.0, https://versilian-studios.com/vsco-community/; kalimba sintetizada |
+| m-manha.mp3, m-orvalho.mp3, m-catavento.mp3, vitoria.mp3, tenta.mp3, recorde.mp3 | Música original do jogo, composta por Claude, da Anthropic | feitas para o Elementos | a do jogo | instrumentos gravados: VSCO 2 Community Edition, Versilian Studios, CC0 1.0, https://versilian-studios.com/vsco-community/; kalimba sintetizada |
 
 CC BY 4.0: https://creativecommons.org/licenses/by/4.0/deed.pt-br. CC0 1.0: https://creativecommons.org/publicdomain/zero/1.0/deed.pt-br.
 
-Os demais efeitos, entre eles motor girando, lâmpada acendendo e peça fora da moldura, são sintetizados pelo próprio jogo e seguem a licença do código.
+Os demais efeitos, entre eles motor, lâmpada, ímã, vento e cata-vento, são sintetizados pelo próprio jogo e seguem a licença do código.
 
-Como os arquivos chegaram: as gravações do Freesound vieram da prévia em alta qualidade de cada som, que o Freesound entrega sem conta e que tem a mesma licença. Foram obtidas por pacotes públicos que apontam o endereço de cada som; a licença foi conferida na página de cada um. As músicas do FreeCol e a First Step vieram dos pacotes oficiais do Ubuntu, e a licença foi lida no arquivo que os autores puseram ao lado delas.
+Como os arquivos chegaram: as gravações do Freesound vieram da prévia em alta qualidade de cada som, que o Freesound entrega sem conta e que tem a mesma licença. Foram obtidas por pacotes públicos que apontam o endereço de cada som; a licença foi conferida na página de cada um. O mar veio da coleção “Beach Ocean Waves”, do OpenGameArt, que recortou a gravação do Freesound com a mesma licença. As músicas do FreeCol e a First Step vieram dos pacotes oficiais do Ubuntu, e a licença foi lida no arquivo que os autores puseram ao lado delas.
