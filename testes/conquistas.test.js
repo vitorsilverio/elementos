@@ -13,11 +13,11 @@ const cheio = (caps) => Object.fromEntries(caps.map((c) => ['elementos:' + c.id,
 
 test('as comuns têm nome desde o começo; o segredo é só uma interrogação, sem nome, lugar nem ordem', () => {
   const p = abre(); p.$('abreconq').click(); assert.equal(p.w.document.body.dataset.tela, 'conquistas'); assert.equal(p.w.document.activeElement.id, 'conqt');
-  const t = p.$('ganhos').textContent; assert.match(t, /Todas as fases/); for (const c of p.jogo.CAPITULOS) assert.ok(t.includes(c.nome), c.nome);
+  const t = p.$('ganhos').textContent; for (const n of ['Todas as fases', 'Bestiário completo', 'Mão leve', 'Todos os segredos', 'Criador']) assert.ok(t.includes(n), n); assert.doesNotMatch(t, /sem dica/i); for (const c of p.jogo.CAPITULOS) assert.ok(t.includes(c.nome), c.nome);
   const l = [...p.$('ganhos').querySelectorAll('.falta')], n = p.s.segredos().length; assert.equal(l.length, n); assert.ok(n >= 8);
   assert.equal(new Set(l.map((e) => e.outerHTML)).size, 1, 'as interrogações são iguais'); assert.equal(l[0].textContent, '');
   for (const [, nome] of p.s.SEGREDOS) assert.ok(!p.$('conquistas').innerHTML.includes(nome), nome);
-  assert.match(p.$('conqp').textContent, new RegExp(`^Você tem 0 de ${n + p.jogo.CAPITULOS.length + 1}\\.$`)); p.$('voltar').click(); assert.equal(p.w.document.body.dataset.tela, 'menu'); assert.deepEqual(p.erros, []);
+  assert.match(p.$('conqp').textContent, new RegExp(`^Você tem 0 de ${n + p.jogo.CAPITULOS.length + 5}\\.$`)); p.$('voltar').click(); assert.equal(p.w.document.body.dataset.tela, 'menu'); assert.deepEqual(p.erros, []);
 });
 
 test('toda surpresa dos menus que está no catálogo tem a sua conquista, e nenhuma sobra', () => {
@@ -27,10 +27,10 @@ test('toda surpresa dos menus que está no catálogo tem a sua conquista, e nenh
 
 test('o progresso de antes já conta, e a última que faltava avisa no cartão', () => {
   const caps = abre().jogo.CAPITULOS, p = abre({ guardado: cheio([caps[0]]) });
-  assert.deepEqual(p.salvo().c, [caps[0].id]); p.tela(); const li = p.$('q-' + caps[0].id); assert.ok(li.classList.contains('tem')); assert.match(li.textContent, /Completo/); assert.ok(li.querySelector('.ic'));
+  assert.deepEqual(p.salvo().c, [caps[0].id, 'leve']); p.tela(); const li = p.$('q-' + caps[0].id); assert.ok(li.classList.contains('tem')); assert.match(li.textContent, /Completo/); assert.ok(li.querySelector('.ic'));
   assert.ok(!p.$('q-' + caps[1].id).classList.contains('tem'));
   const q = com(fase('agua', 'Rampa')); for (const f of caps[0].fases) if (f.nome !== 'Rampa') q.jogo.placar.grava(f, { tempo: 5, material: 5 });
-  assert.equal(SOLUCOES.agua.Rampa(q), 'ganhou'); q.quadros(150); assert.equal(q.$('fimt').textContent, 'Capítulo Água completo!'); assert.match(q.$('fimr').textContent, /Nova conquista!/); assert.deepEqual(q.salvo().c, ['agua']);
+  assert.equal(SOLUCOES.agua.Rampa(q), 'ganhou'); q.quadros(150); assert.equal(q.$('fimt').textContent, 'Capítulo Água completo!'); assert.match(q.$('fimr').textContent, /Novas? conquistas?: Capítulo Água/); assert.ok(q.salvo().c.includes('agua'));
   q.jogo.vai('fase', q.jogo.acha('agua', 'Rampa')); q.quadros(24); SOLUCOES.agua.Rampa(q); q.quadros(150); assert.doesNotMatch(q.$('fimr').textContent, /conquista/); assert.deepEqual(q.erros, []);
 });
 
@@ -66,4 +66,25 @@ test('o que se esconde nas imagens dos capítulos vira conquista quando aparece,
     for (let k = 0; k < 60 && !p.s.ganhas.s.includes(id); k++) { p.s.cutuca(); p.quadros(25); if (!tem && k > 12) break; } assert.equal(p.s.ganhas.s.includes(id), tem, id);
   }
   assert.deepEqual(p.erros, []);
+});
+
+test('Mão leve: o recorde guardado com metade do material já conta, e com mais não conta', () => {
+  const com_ = (material) => abre({ guardado: { 'elementos:agua': { Rampa: { tempo: 5, material: 80 }, Canal: { tempo: 5, material } } } });
+  const p = com_(50); p.tela(); assert.ok(p.$('q-leve').classList.contains('tem')); assert.match(p.$('q-leve').textContent, /Canal, com 50%/);
+  const q = com_(51); q.tela(); assert.ok(!q.$('q-leve').classList.contains('tem')); assert.match(q.$('q-leve').textContent, /metade do material/); assert.deepEqual([...p.erros, ...q.erros], []);
+});
+
+test('Bestiário completo e Todos os segredos: contam o que já está guardado, dizem quantos faltam e ficam ganhas', () => {
+  const p = abre(); p.tela(); const n = p.s.segredos().length; assert.match(p.$('q-segredos').textContent, new RegExp(`0 de ${n} achados`)); assert.match(p.$('q-bestiario').textContent, /\d+ de \d+ conhecidos/);
+  const { e, r } = p.jogo.BESTIARIO, livro = { e: e.map((o) => o.id), r: r.map((o) => o.id) }, s = [...p.s.segredos()].map((k) => k[0]);
+  const q = abre({ guardado: { 'elementos:bestiario': livro, [ID]: { s, c: [] }, 'elementos:visual': { achado: true } } }); assert.deepEqual(q.salvo().c, ['bestiario', 'segredos']); q.tela(); for (const id of ['bestiario', 'segredos']) assert.ok(q.$('q-' + id).classList.contains('tem'), id);
+  const v = abre({ guardado: { [ID]: { s: s.slice(2), c: ['segredos'] } } }); v.tela(); assert.ok(v.$('q-segredos').classList.contains('tem')); assert.match(v.$('q-segredos').textContent, /Faltam 2 que chegaram depois/);   // como se dois tivessem chegado depois
+  assert.deepEqual([...p.erros, ...q.erros, ...v.erros], []);
+});
+
+test('Criador: só uma criação da própria pessoa conta, e uma vez', () => {
+  const p = abre(); p.jogo.vai('livre'); p.quadros(5); p.jogo.livre.compartilha(); assert.ok(!(p.salvo().c || []).includes('criador'), 'a cena de abertura não é dela'); p.w.document.querySelector('#envio .fecha').click();
+  p.botao('limpar'); p.jogo.livre.poeObj({ t: 'sino', x: 60, y: 80 }); p.jogo.livre.compartilha(); assert.ok(!(p.salvo().c || []).includes('criador')); p.w.document.querySelector('#envio .fecha').click();
+  p.traco([[40, 100], [90, 100]]); p.quadros(3); p.jogo.livre.compartilha(); assert.ok(p.salvo().c.includes('criador')); assert.match(p.$('aviso').textContent, /Criador/);
+  p.tela(); assert.ok(p.$('q-criador').classList.contains('tem')); assert.deepEqual(p.erros, []);
 });
