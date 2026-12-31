@@ -15,6 +15,7 @@ Escreva em português: código, comentários, commits e PRs.
 - **Fonte:** Comic Neue Bold embutida, cortada ao latim ocidental (`ferramentas/fonte.sh`). Tem licença própria, em `licencas/`. Caractere novo fora da faixa precisa de um corte novo.
 - **Celular deitado:** abaixo de 560 pontos de altura, botões e objetivo ficam à esquerda, materiais à direita e a cena no meio com a altura toda. A cena nunca é cortada: encolhe. Abaixo de `MENOR` pontos por célula o jogo pausa e pede para virar. Girar não recomeça nada (`testes/girar.test.js`).
 - **Tela estreita é a principal:** celular com a tela ampliada fica com uns 319 pontos de largura, e é comum. Nada passa da borda de 312 a 412 pontos, nem com letra a 150%; o Chrome confere isso em todo PR. O que não cabe desce de linha. A página de teste não passa por essas verificações: rode-as antes de publicar nela.
+- **Botões com ícone e nome:** `rotula` põe os dois. O desenho sai de `ICONES`, doze pontos por linha, e fica escondido do leitor de tela; o nome fica sempre à vista, em `rem`, com 12 px ou mais. Na barra o ícone vai em cima do nome. Dica é um balão, porque lâmpada aqui é material.
 - **Leitor de tela e teclado:** trocar de tela põe o foco no título novo; `fala()` diz o fim da fase e o material que acabou; o botão do material diz quanto resta. Mudou um aviso na tela, diga também por ali.
 - **Quadros por segundo:** abra com `?quadros` no endereço. Aparecem no lugar do objetivo.
 - **Voltar do aparelho** sobe um nível: cada nível é uma entrada no histórico (`registra`), e passar de fase não empilha.
