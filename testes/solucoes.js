@@ -9,8 +9,10 @@ const fogo = {
   },
   Ampulheta: (p) => { p.usa('Fogo'); for (let k = 0; k < 9 && !p.jogo.J.fim; k++) { p.segura(67, 124, 14); p.segura(109, 124, 14); } return p.ate(2500); },
   Curto: (p) => { p.usa('Fio'); p.t([[52, 39], [62, 39], [70, 52], [98, 52], [98, 62], [20, 62], [20, 39], [25, 39]]); return p.ate(3000); },
+  Motor: (p) => { p.usa('Motor'); p.peca(75, 68); return p.ate(5000); },
   Atrito: (p) => { p.usa('Motor'); p.peca(75, 68); p.quadros(120); p.usa('Parede'); p.t([[67, 85], [84, 85]]); return p.ate(4000); },
   Sol: (p) => { p.usa('Lupa'); p.peca(104, 80); return p.ate(3000); },
+  'Vidraça': (p) => { p.usa('Fogo'); p.t([[78, 136], [104, 136], [78, 136], [104, 136]], 3); return p.ate(4000); },
   'Tudo junto': (p) => {
     p.usa('Cipó'); p.t([[77, 61], [78, 89]]);
     p.usa('Fio'); p.t([[42, 35], [58, 35], [72, 41], [72, 50], [11, 50], [11, 35], [15, 35]]);
@@ -22,6 +24,7 @@ const agua = {
   Rampa: (p) => { p.usa('Parede'); p.t([[60, 92], [130, 68]]); return p.ate(3000); },
   Canal: (p) => { p.usa('Cavar'); p.t([[126, 60], [122, 74], [100, 86], [56, 100], [54, 136]], 3); return p.ate(4000); },
   Poços: (p) => { p.usa('Areia'); for (let k = 0; k < 12 && !p.jogo.J.fim; k++) { p.segura(116, 112, 30); p.quadros(60); } return p.ate(3000); },
+  Duna: (p) => { p.usa('Areia'); for (let k = 0; k < 8 && !p.jogo.J.fim; k++) { p.segura(56, 118, 30); p.quadros(60); } return p.ate(4000); },
   Vapor: (p) => { p.usa('Parede'); p.t([[22, 62], [88, 32]]); return p.ate(5000); },
   Nuvem: (p) => { p.usa('Parede'); p.t([[107, 150], [107, 118]]); return p.ate(5000); },
   'Dois furos': (p) => {
@@ -53,6 +56,8 @@ const planta = {
   },
   Viagem: (p) => { p.usa('Parede'); p.t([[52, 60], [104, 38]]); return p.ate(5000); },
   Vazamento: (p) => { p.usa('Cortar'); p.t([[94, 82], [94, 136]], 3); return p.ate(5000); },
+  'Lâmpada': (p) => { p.usa('Fio'); p.t([[30, 48], [52, 56], [52, 78], [30, 86]]); return p.ate(5000); },
+  Capa: (p) => { p.usa('Cortar'); p.t([[42, 86], [42, 126]], 3); return p.ate(6000); },
   Estufa: (p) => {
     p.usa('Semente'); p.segura(20, 110, 2); p.segura(135, 60, 2); p.quadros(1100);
     p.usa('Cortar'); p.t([[42, 86], [42, 126]], 3); return p.ate(5000);
