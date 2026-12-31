@@ -1,6 +1,6 @@
 // O que não pode vencer: ficar parado e os atalhos que matariam a ideia da fase.
 import { atalhos } from './capitulos.js';
-import { cava, chama, joga } from './solucoes.js';
+import { acompanha, cava, chama, joga } from './solucoes.js';
 
 atalhos('terra', [
   ['Escora', 'túnel comprido sem escora nenhuma', (p) => cava(p, [[40, 49], [136, 49]])],
