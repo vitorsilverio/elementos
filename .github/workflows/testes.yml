@@ -6,11 +6,7 @@ permissions:
 jobs:
   sonda:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
-    strategy:
-      fail-fast: false
-      matrix:
-        api: [34, 30]
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -18,21 +14,4 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - name: Emulador com WebView
-        run: |
-          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
-          sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
-          SDK=$ANDROID_HOME/cmdline-tools/latest/bin; IMG="system-images;android-${{ matrix.api }};default;x86_64"
-          yes | $SDK/sdkmanager --install "$IMG" emulator platform-tools > /dev/null
-          export ANDROID_AVD_HOME=$HOME/avd; mkdir -p $ANDROID_AVD_HOME
-          echo no | $SDK/avdmanager create avd -n t -k "$IMG" -d pixel_4 > /dev/null
-          nohup $ANDROID_HOME/emulator/emulator -avd t -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect > /tmp/emu.log 2>&1 &
-          sleep 5; tail -3 /tmp/emu.log
-          timeout 200 $ANDROID_HOME/platform-tools/adb wait-for-device
-          for k in $(seq 1 120); do [ "$($ANDROID_HOME/platform-tools/adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ] && break; sleep 3; done
-          $ANDROID_HOME/platform-tools/adb shell wm density 542
-          $ANDROID_HOME/platform-tools/adb shell pm list packages | grep -i webview
-          $ANDROID_HOME/platform-tools/adb shell dumpsys webviewupdate | head -5
-      - run: node testes/navegador/android.mjs
-      - if: always()
-        run: tail -5 /tmp/emu.log
+      - run: node testes/navegador/diag.mjs
