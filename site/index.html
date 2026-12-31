@@ -1767,7 +1767,7 @@ function poeEscora(p){
   J.cota[F_ESCORA]--;firmaEscora(o);
 }
 /* tatu-bola: anda, sobe rampa, vira na parede e, na queda ou no susto, vira bola. Terra solta não o machuca: ele cava para cima */
-const tatu=(x,h,d=1)=>{const y=Y(h);tatus.push({x,y,z:y,de:y,d,vy:0,bola:0,passo:0,ang:0,vira:0,casa:0,ang2:0})};
+const tatu=(x,h,d=1)=>{const y=Y(h);tatus.push({x,y,z:y,de:y,d,vy:0,bola:0,passo:0,ang:0,vira:0,foge:0,casa:0,ang2:0})};
 const FUNDO_T=27;                         // degrau que ele ainda desce
 const vazaT=(x,y)=>{if(x<1||x>=W-1||y>=H)return false;if(y<0)return true;const m=mat[y*W+x];return gas(m)||m===AGUA||m===ESCORA};
 const cabeT=(x,y)=>{for(let k=0;k<5;k++)if(!vazaT(x,y-k))return false;return true};
@@ -1787,7 +1787,10 @@ function andaT(t){
   if(toca&&Math.abs(t.x-toca.x)<3&&(Math.abs(t.y-toca.y)<7||J?.def.doAlto&&toca.y-t.y<J.def.doAlto&&t.y<toca.y)){t.casa=1;t.y=toca.y;reage('tatu-toca');return}
   if(t.vira){t.vira--;return}
   if(t.bola){t.bola--;t.ang+=t.d*.05;return}
-  if(!teme(x,t.y)&&(teme(x+t.d*5,t.y)||teme(x+t.d*8,t.y))){t.medo=12;return}   // não entra debaixo de teto rachado: espera a escora, ou o teto cair
+  if(!teme(x,t.y)&&(teme(x+t.d*5,t.y)||teme(x+t.d*8,t.y))){   // não entra debaixo de teto rachado: leva um susto, dá meia-volta, passeia uns passos e volta para olhar, até a escora chegar ou o teto cair
+    if(!t.medo){t.medo=90;t.d=-t.d;t.vira=26;t.foge=60}else if(t.medo<60&&!teme(x-t.d*5,t.y)&&!teme(x-t.d*8,t.y)){t.medo=90;t.d=-t.d;t.vira=26;t.foge=60}   // com racha dos dois lados, fica onde está
+    else t.medo=Math.max(t.medo,59);return}
+  if(t.foge&&!--t.foge){t.d=-t.d;t.vira=26;return}
   t.passo+=.3;t.x+=t.d*.3;const X=Math.round(t.x);if(X===x)return;
   let q=null;for(let k=0;k<=10;k++)if(cabeT(X,t.y-k)){q=t.y-k;if(k>3)t.vira=k;break}   // num degrau mais alto que o focinho, ele se ajeita e sobe
   if(q!==null){let ok=false;for(let k=-2;k<12&&!ok;k++)ok=cabeT(X+t.d*2,q-k);if(!ok)q=null}   // o focinho bate antes
@@ -1823,11 +1826,12 @@ function pintaTatu(t,bota,lz){
     for(let b=-6;b<=6;b++)for(let a=-6;a<=6;a++){const d=Math.hypot(a,b*(1+re*.12));if(d>r)continue;const z=Math.atan2(b,a)-g,f=Math.sin(z*5)>.55&&d>1.4;bota(ox+a,oy+b,...(d>r-1?c(104,72,64):f?c(136,98,82):b<-1.5?c(226,184,146):c(196,150,118)),1,false)}
     if(dorme&&CLAROS===1){const q=tk%150;if(q<100)for(const[a,b]of[[0,0],[1,0],[2,0],[1,1],[0,2],[1,2],[2,2]])bota(ox+5+q*.05+a,oy-6-q*.09+b,...c(236,226,255),1-q/110)}
     return}
-  const d=t.vira>13?-t.d:t.d,x=t.x+(t.medo&&CLAROS===1?Math.sin(tk*1.1)*.6:0),y=t.z,p=t.vira?0:t.passo;
+  const d=t.vira>13?-t.d:t.d,x=t.x+(t.medo>72&&CLAROS===1?Math.sin(tk*1.1)*.6:0),y=t.z,p=t.vira?0:t.passo;
   for(const[u,f]of[[-3,0],[-1,2.1],[2,1.1],[4,3.2]]){const s=Math.sin(p*1.5+f),v=Math.max(0,Math.cos(p*1.5+f));bota(x+d*(u+s),y-v*.8,...c(120,84,74));bota(x+d*(u+s*.6),y-1-v*.8,...c(140,100,86))}
   for(let k=0;k<5;k++)bota(x-d*(6+k),y-2.2+k*.45+Math.sin(tk*.1+k*.7)*.4*CLAROS,...c(150,110,92));   // rabo
   for(let b=0;b<=6;b++)for(let a=-6;a<=5;a++){const q=Math.hypot((a+.3)/6.2,b/6.2);if(q>1)continue;const cinta=a>-3&&a<3&&(a+9)%2===0;bota(x+d*a,y-1.4-b,...(q>.86?c(112,78,68):cinta?c(142,102,84):b>3.4?c(230,188,148):c(200,152,118)))}   // carapaça com as cintas
   for(let b=-1;b<=2;b++)for(let a=0;a<=4-Math.abs(b-.3);a++)bota(x+d*(5+a),y-2.4-b,...c(214,168,138));   // cabeça e focinho
+  if(t.medo)for(const h of[13,14,15,16,17,19,20])bota(x+d*3,y-32+h,255,226,150);   // o susto: um ponto de exclamação em cima dele
   bota(x+d*6,y-5.2,...c(172,120,104));bota(x+d*6,y-6,...c(172,120,104));bota(x+d*7,y-3.6,30,20,30);bota(x+d*9,y-2.4,...c(70,46,50));
 }
 
@@ -4710,7 +4714,7 @@ const TERRA_FASES=[
  licao:'Areia escorre por qualquer furo, e leva junto quem está em cima.',
  zona:[66,58,110,86],cota:{[F_CAVAR]:320},
  monta(){caverna();chao(3,172,16);
-  for(let h=70;h<=136;h++){const e=Math.max(0,Math.round((92-h)*.9));ret(60,h,67+e,h,PAREDE);ret(109-e,h,116,h,PAREDE)}ret(3,62,83,71,PAREDE);ret(93,62,172,71,PAREDE);terra(84,62,92,75);
+  for(let h=70;h<=136;h++){const e=Math.max(0,Math.min(16,Math.round((92-h)*.9)));ret(60,h,67+e,h,PAREDE);ret(109-e,h,116,h,PAREDE)}ret(3,62,83,71,PAREDE);ret(93,62,172,71,PAREDE);terra(84,62,92,75);ret(122,17,172,61,PAREDE);
   for(let h=72;h<=122;h++)for(let x=66;x<=110;x++)if(mat[Y(h)*W+x]===VAZIO)set(x,h,AREIA,(x*2+h*9)&255);
   tatu(80,123);abriga(28,17)},
  ganha:emCasa},
