@@ -267,6 +267,26 @@ const cadeiaDe = (monta, max) => (p) => {
   }
   return p.jogo.J.fim || 'segue';
 };
+const parede = (p, ...l) => { p.usa('Parede'); for (const pts of l) p.t(pts, 6); };
+const nada = {
+  'Um palmo': (p) => { parede(p, [[48, 118], [36, 110]]); return p.ate(2500); },
+  'Dois copos': (p) => { parede(p, [[93, 112], [60, 98]]); p.quadros(1500); p.usa('Apagar'); for (let h = 94; h < 118; h += 3) p.t([[56, h], [98, h]], 12); parede(p, [[83, 112], [116, 98]]); return p.ate(2500); },
+  'Uma tábua': (p) => {
+    const t = () => p.jogo.terra.tatus[0].x, ate = (a, b) => { for (let k = 0; k < 6000 && !(t() > a && t() < b); k++) p.quadros(1); }; let antes = null;
+    for (const [a, b] of [[34, 56], [76, 98], [118, 140]]) { if (antes) { ate(antes[1] + 6, a - 1); p.usa('Apagar'); p.t([[antes[0] - 3, 60], [antes[1] + 3, 60]], 8); } parede(p, [[a - 1, 59], [b + 1, 59]]); antes = [a, b]; }
+    return p.ate(4000);
+  },
+  'Um espelho': (p) => { p.usa('Espelho'); p.t([[86, 94], [98, 106]]); return p.ate(1500); },
+  'Fósforo': (p) => { p.usa('Fogo'); p.t([[60, 102], [62, 102]]); return p.ate(4000); },
+  'Duas trincas': (p) => { p.usa('Pedra fria'); p.peca(83, 160); p.quadros(1800); p.t([[83, 160], [100, 130], [137, 98]]); return p.ate(4000); },
+  'Luz emprestada': (p) => { p.usa('Fio'); p.t([[58, 50], [40, 38]]); p.quadros(2500); p.usa('Apagar'); p.t([[56, 49], [42, 40]], 20); p.usa('Fio'); p.t([[58, 50], [84, 62]]); return p.ate(1500); },
+  'Dois palmos': (p) => { p.usa('Cavar'); p.t([[67, 152], [54, 152]], 10); p.t([[50, 126], [63, 126]], 10); return p.ate(6000); },
+  'Uma semente': (p) => { p.usa('Semente'); p.segura(27, 58, 2); return p.ate(6000); },
+  'Mãos vazias': (p) => {
+    p.usa('Apagar'); p.t([[69, 136], [69, 95]], 20); p.t([[66, 95], [66, 136]], 20); p.t([[20, 111], [50, 127]], 20); p.t([[50, 129], [20, 115]], 20); 
+    parede(p, [[36, 122], [86, 88]]); return p.ate(3000);
+  },
+};
 const cadeia = {
   Partida: cadeiaDe((p) => rampas(p, [[42, 148], [64, 124]], [[166, 96], [142, 78]]), 900),
   'Três sinos': cadeiaDe((p) => rampas(p, [[42, 146], [74, 134]], [[92, 100], [56, 86]], [[42, 58], [118, 38]]), 1500),
@@ -280,4 +300,4 @@ const cadeia = {
   'Um empurrão': cadeiaDe((p) => rampas(p, [[42, 144], [68, 126]], [[40, 62], [55, 46]], [[146, 108], [119, 84]]), 1500),
 };
 
-export const SOLUCOES = { agua, planta, eletricidade, fogo, vento, luz, metal, lava, terra, forca, duplas, cadeia };
+export const SOLUCOES = { agua, planta, eletricidade, fogo, vento, luz, metal, lava, terra, forca, duplas, cadeia, nada };
