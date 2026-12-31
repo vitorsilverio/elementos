@@ -4478,12 +4478,12 @@ const GRANDE_FASES=[
   cabo([101,57],[97,57],[97,48],[72,48],[72,44],[70,44],[70,23],[71,23]);cabo([123,57],[125,57],[125,139],[132,139]);cabo([164,139],[173,139],[173,2],[96,2],[96,23],[93,23])},
  ganha:comLuz},
 
-{nome:'Tudo reage',fecho:[[76,40,120,90],[118,0,175,84],[94,140,175,200]],mira:[[103,60]],bueiro:[149,11,163,13],berco:[80,46,122,96],cristais:[[3,60,1,0],[3,100,1,1],[172,150,-1,0]],alvo:'Acorde a caverna: abra as três tulipas',dica:'A água acende o holofote. A lava faz a pedra. O espelho junta as duas pontas.',
- licao:'Água, planta, fogo, corrente, vento, luz, metal e lava: tudo reage.',ralo:[3,172],
- zona:[24,112,136,188],zona2:[130,42,162,64],cota:{[F_PEDRA]:160,[F_ESPELHO]:40,[F_ESFRIA]:900,[F_DESFAZ]:1},
+{nome:'Tudo reage',fecho:[[76,40,120,90],[118,0,175,84],[94,140,175,200]],mira:[[103,60]],bueiro:[149,11,163,13],berco:[80,46,122,96],cristais:[[3,60,1,0],[3,100,1,1],[172,150,-1,0]],alvo:'Acorde a caverna: abra as três tulipas',dica:'A terra esconde o berço. A água acende o holofote. A lava faz a pedra. O espelho junta tudo.',
+ licao:'Terra, água, planta, fogo, corrente, vento, luz, metal e lava: tudo reage.',ralo:[3,172],
+ zona:[24,112,136,188],zona2:[130,42,162,64],zonaDe:{[F_CAVAR]:[76,42,118,76]},cota:{[F_CAVAR]:900,[F_PEDRA]:160,[F_ESPELHO]:40,[F_ESFRIA]:900,[F_DESFAZ]:1},
  monta(){caverna();poco(30,42);poco(60,74);poco(92,112);lousa(3,44,19,50);lousa(3,92,15,98);lousa(37,66,53,72);ret(147,5,172,15,PAREDE);ret(149,11,163,15,VAZIO,0);lousa(0,150,26,156);goteira(8,11,188);
   const alto=x=>Math.round(134-(x-44)*.45);for(let x=44;x<=84;x++)if(x<66||x>72)ret(x,alto(x)-5,x,alto(x),PAREDE);ret(42,128,45,142,PAREDE);ninho(46,124,62,139);
-  for(let x=78;x<=116;x++)if(x!==103&&x!==104){const h=Math.round(52+(x-103)**2*(x<103?.03:.08));ret(x,h-5,x,h,PAREDE)}sino(127,132);
+  for(let x=78;x<=116;x++)if(x!==103&&x!==104){const h=Math.round(52+(x-103)**2*(x<103?.03:.08));ret(x,h-5,x,h,PAREDE);terra(x,h+1,x,Math.round(72-(x-97)**2*.03))}capim(28);sino(127,132);
   lousa(155,66,172,72);mina(151,154,69,4);ret(118,5,146,15,PAREDE);fixa(GERADOR,120,39);
   lousa(142,155,172,161);holofote(148,181,180);cabo([141,18],[147,18],[147,8],[168,8],[168,158],[145,158],[145,164],[147,164]);cabo([119,18],[116,18],[116,2],[171,2],[171,164],[169,164]);
   lousa(152,80,166,86);corola(159,87,4);lousa(151,112,166,118);corola(159,119,1);lousa(72,73,83,79);corola(77,80,2);
