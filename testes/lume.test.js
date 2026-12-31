@@ -2,6 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { abre, fase } from './pagina.js';
+import { bloco, despeja, entalha } from './solucoes.js';
 
 const estado = ({ jogo }) => [jogo.mat, jogo.dat].map((v) => Buffer.from(v).toString('base64')).join() + jogo.np;
 const cenas = {
@@ -10,6 +11,7 @@ const cenas = {
   'planta': (o) => fase('planta', 'Janela', o),
   'fogo': (o) => fase('fogo', 'Pavio', o),
   'luz': (o) => { const p = fase('luz', 'Vitral', o); p.usa('Espelho'); p.t([[30, 80], [50, 98]]); return p; },
+  'metal': (o) => { const p = fase('metal', 'Contrapeso', o); entalha(p, bloco(32, 112, 76, 134)); despeja(p, 54, 130); return p; },
   'vento': (o) => { const a = fase('vento', 'Brisa', o); return a; },
   'eletricidade': (o) => { const p = fase('eletricidade', 'Volta', o); p.t([[74, 60], [100, 90]]); return p; },
 };
