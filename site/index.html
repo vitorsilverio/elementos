@@ -160,7 +160,7 @@ nav,[data-tela=fase] nav{position:absolute;right:0;top:0;bottom:0;width:var(--di
 {
 'use strict';
 /* ───────── materiais ───────── */
-const VAZIO=0,PAREDE=1,AREIA=2,AGUA=3,PLANTA=4,FOGO=5,BRASA=6,FUMACA=7,VAPOR=8,FIO=9,ENCAPADO=10,BORRACHA=11,COMP=12,NASCENTE=13,RAIZ=14,CINZA=15,VIDRO=16,LENHA=17,PALHA=18,FLOR=19,GELO=21,QUENTE=22,RACHA=23,TERRA=24,SEIVA=25,CAULE=26,LIMALHA=27,PREGO=28,SAL=29,ESPELHO=30,CONCHA=31,METAL=32,FUNDIDO=33,MOLDE=34,ACO=35,SINO=36,PRATO=37,LAVA=38,BASALTO=39,POMES=40,FENDA=41;
+const VAZIO=0,PAREDE=1,AREIA=2,AGUA=3,PLANTA=4,FOGO=5,BRASA=6,FUMACA=7,VAPOR=8,FIO=9,ENCAPADO=10,BORRACHA=11,COMP=12,NASCENTE=13,RAIZ=14,CINZA=15,VIDRO=16,LENHA=17,PALHA=18,FLOR=19,GELO=21,QUENTE=22,RACHA=23,TERRA=24,SEIVA=25,CAULE=26,LIMALHA=27,PREGO=28,SAL=29,ESPELHO=30,CONCHA=31,METAL=32,FUNDIDO=33,MOLDE=34,ACO=35,SINO=36,PRATO=37,LAVA=38,BASALTO=39,POMES=40,FENDA=41,SOLTA=44,LAMA=45,TIJOLO=46,ESCORA=47,ROCHA=48;
 const MATS=64;                          // tamanho de toda lista por material: código novo cabe até 63
 const FAGULHA=20;                       // só existe como partícula solta
 const PILHA=0,LAMPADA=1,MOTOR=2,LUPA=3,FRIA=4,PRISMA=5; // tipos de componente
@@ -172,17 +172,17 @@ let tk=0,comps=[],sujo=true,nAgua=0;
 
 const R=Math.random, ri=n=>Math.random()*n|0;
 const gas=m=>m===VAZIO||m===FUMACA||m===VAPOR||m===FOGO;
-const queima=m=>m===PLANTA||m===BORRACHA||m===PALHA||m===FLOR||m===LENHA;
-const solto=m=>m===AREIA||m===AGUA||m===CINZA||m===FOGO||m===FUMACA||m===VAPOR||m===SEIVA||m===LIMALHA||m===SAL||m===CONCHA||m===FUNDIDO||m===LAVA||m===POMES;
+const queima=m=>m===PLANTA||m===BORRACHA||m===PALHA||m===FLOR||m===LENHA||m===ESCORA;
+const solto=m=>m===AREIA||m===AGUA||m===CINZA||m===FOGO||m===FUMACA||m===VAPOR||m===SEIVA||m===LIMALHA||m===SAL||m===CONCHA||m===FUNDIDO||m===LAVA||m===POMES||m===SOLTA||m===LAMA;
 const parado=m=>m===PAREDE||m===FIO||m===ENCAPADO||m===BORRACHA||m===COMP||m===NASCENTE||m>=VIDRO&&!solto(m);
 const QUIETO=new Uint8Array(MATS);         // materiais que não fazem nada por conta própria
-for(const m of[VAZIO,PAREDE,FIO,COMP,ENCAPADO,BORRACHA,LENHA,PALHA,FLOR,RACHA,TERRA,CAULE,PREGO,ESPELHO,METAL,MOLDE,ACO,SINO,PRATO,FENDA])QUIETO[m]=1;
+for(const m of[VAZIO,PAREDE,FIO,COMP,ENCAPADO,BORRACHA,LENHA,PALHA,FLOR,RACHA,TERRA,CAULE,PREGO,ESPELHO,METAL,MOLDE,ACO,SINO,PRATO,FENDA,ESCORA,ROCHA])QUIETO[m]=1;
 
 function aloca(h){
   H=h;N=W*H;
   mat=new Uint8Array(N);dat=new Uint8Array(N);vel=new Uint8Array(N);st=new Uint8Array(N);own=new Uint8Array(N);
   net=new Uint16Array(N);zap=new Uint8Array(N);dist=new Uint16Array(N);flow=new Uint8Array(N);lbl=new Int32Array(N);ordem=new Uint32Array(N);
-  ax=new Float32Array(N);ay=new Float32Array(N);deQuem=new Uint8Array(N);longe=new Float32Array(N);quem=new Int32Array(N);cheias=0;corpo=new Uint8Array(N);luzM=new Uint8Array(N);luzF=new Float32Array(N);luzS=new Uint16Array(N);luzL=new Int32Array(N);nL=0;rastro??=new Uint16Array(RAIAS*ALCANCE_V);
+  ax=new Float32Array(N);ay=new Float32Array(N);deQuem=new Uint8Array(N);longe=new Float32Array(N);quem=new Int32Array(N);cheias=0;corpo=new Uint8Array(N);luzM=new Uint8Array(N);luzF=new Float32Array(N);luzS=new Uint16Array(N);luzL=new Int32Array(N);nL=0;apoio=new Float32Array(N);rastro??=new Uint16Array(RAIAS*ALCANCE_V);
 }
 function poe(i,m,d=0){mat[i]=m;dat[i]=d;vel[i]=0;own[i]=0}
 function troca(a,b){
@@ -232,6 +232,7 @@ function acende(i){
   else if(m===ENCAPADO){mat[i]=FIO;dat[i]=ri(40)}
   else if(queima(m)&&!molhado(i)){
     if(m===LENHA){if(dat[i]<128&&J)J.acesa=true}
+    else if(m===ESCORA){poe(i,BRASA,60+ri(60));mexeuTerra=true}
     else if(m===PALHA){reage('fogo-palha');poe(i,BRASA,26+ri(30));vel[i]=1}
     else{if(m===PLANTA)reage('fogo-cipo');poe(i,BRASA,45+ri(70))}
   }
@@ -526,7 +527,7 @@ function pintaPlantas(){
 /* ───────── um passo da simulação ───────── */
 /* O grão que entra na água toma o lugar dela, e a água deslocada vai para o ponto mais baixo da superfície em volta.
    Trocar os dois de lugar, um grão por vez, erguia uma coluna de água bem embaixo do jorro. */
-const grao=m=>m===AREIA||m===CINZA||m===LIMALHA||m===SAL||m===CONCHA;
+const grao=m=>m===AREIA||m===SOLTA||m===CINZA||m===LIMALHA||m===SAL||m===CONCHA;
 function desloca(x,y){                    // célula livre na superfície, para um lado ou para o outro; -1 se não há
   let b=-1,by=-1;const s0=R()<.5?1:-1,n=6+ri(50);
   for(const s of[s0,-s0]){
@@ -565,7 +566,7 @@ function cai(i,x,y,m){                    // queda livre com aceleração
   vel[i]=0;return false;
 }
 function passo(){                        // limo: no capítulo da Água, a rocha molhada cria musgo, e a água corre mais solta
-  tk++;venta();temConcha=false;nLava=nPomes=0;const limo=J!==null&&(J.def.cap.id==='agua'||J.def.cap.id==='planta'||J.def.cap.id==='vento'),corre=limo||J!==null&&(J.def.cap.id==='metal'||J.def.cap.id==='lava');const t8=tk&255;
+  tk++;venta();temConcha=false;nLava=nPomes=0;const limo=J!==null&&(J.def.cap.id==='agua'||J.def.cap.id==='planta'||J.def.cap.id==='vento'),corre=limo||J!==null&&(J.def.cap.id==='metal'||J.def.cap.id==='lava');barrenta=solo();const t8=tk&255;
   for(let y=H-1;y>=0;y--){
     const ltr=(tk+y)&1;
     for(let q=0;q<W;q++){
@@ -574,7 +575,7 @@ function passo(){                        // limo: no capítulo da Água, a rocha
       if(ventando&&(ax[i]||ay[i])&&solto(m)&&leva(i,x,y,m))continue;
       if(m===SAL&&salga(i,x))continue;
       if(m===CONCHA){temConcha=true;if(dat[i]>7&&R()<.011){dat[i]-=8;if(dat[i]<8)dat[i]=0}}   // a luz guardada se gasta aos poucos
-      if(m===AREIA||m===CINZA||m===SAL||m===CONCHA){
+      if(m===AREIA||m===CINZA||m===SAL||m===CONCHA||m===SOLTA){
         if(cai(i,x,y,m))continue;
         if(m===CINZA&&R()<.004){poe(i,VAZIO);continue}
         if(y===H-1)continue;
@@ -585,6 +586,7 @@ function passo(){                        // limo: no capítulo da Água, a rocha
           if((gas(d)||d===AGUA&&R()<.6)&&(gas(l)||l===AGUA)){troca(i,i+W+a);break}
         }
       }else if(m===AGUA){
+        if(barrenta&&R()<.07&&encharca(i,x))continue;
         if(limo&&y<H-1&&mat[i+W]===PAREDE&&vel[i+W]<200&&R()<.05)vel[i+W]++;
         if(corre&&!vel[i]&&y>0&&mat[i-W]===AGUA){   // com água em cima, a parede de água se espalha em vez de ficar em pé
           const a=x>0&&gas(mat[i-1])?-1:x<W-1&&gas(mat[i+1])?1:0;
@@ -608,6 +610,7 @@ function passo(){                        // limo: no capítulo da Água, a rocha
         else if(mj===BORRACHA){if(R()<.1)acende(j)}
         else if(mj===ENCAPADO){if(R()<.02)acende(j)}
         else if(mj===AREIA&&R()<.3){reage('fogo-areia');poe(j,VIDRO,150)}      // areia derrete
+        else if(barrenta&&v<2&&(mj===TERRA||mj===LAMA||mj===SOLTA)&&R()<.3)coze(j,QUENTE_T,v)
         else if(mj===GELO&&R()<.3)poe(j,AGUA,ri(2));
         if(dat[i]===0||--dat[i]===0){
           if(m===BRASA){
@@ -663,6 +666,8 @@ function passo(){                        // limo: no capítulo da Água, a rocha
         if(R()<.5){const j=vizinho(i,x);if(j>=0){if(mat[j]===AGUA){reage('agua-calor');poe(j,VAPOR,190+ri(60))}else if(mat[j]===GELO)poe(j,AGUA,ri(2))}}
       }else if(m===SEIVA)escorre(i,x,y);
       else if(m===LIMALHA)limalha(i,x,y);
+      else if(m===LAMA)lama(i,x,y);
+      else if(m===TIJOLO){if(dat[i]&&!corpo[i])assa(i,x)}
       else if(m===LAVA)correL(i,x,y);
       else if(m===POMES)boiaL(i,x,y);
       else if(m===BASALTO){if(dat[i]&&!corpo[i]&&R()<.5)dat[i]--}
@@ -686,6 +691,7 @@ function passo(){                        // limo: no capítulo da Água, a rocha
   if(bocas.length||nLava||mexeuPedra||bafo.length||geada.length)vulcanismo();
   if(pecas.length||formas.length||temFundido||pratos.length||sinos.length||poFino.length)metalurgia();
   for(const c of comps)if(c){if(c.k===MOTOR)gira(c);else if(c.k===FRIA)esfria(c)}
+  if(barrenta)terreno();
   if(J)regras();
 }
 
@@ -1080,10 +1086,11 @@ function tiraEspelho(e){const k=espelhos.indexOf(e);if(k<0)return;desestampa(e);
    Peso, choque e apoio saem de quem encosta em quem: nada aqui é feito para uma fase só. */
 const G_PECA=.055,ATRITO=.8,MIUDO=14,PONTO=95,PRENDE=130;   // queda por passo; atrito; menos que isso não vira peça; calor em que endurece; passos até soltar o molde
 const demora=()=>J&&J.def.cota[F_AGUA]?2.6:1,prende=()=>PRENDE*demora();   // com água na mão, o metal esfria mais devagar: dá tempo de trocar de ferramenta
+const FORTE=1.3;                          // velocidade com que a pedra precisa chegar para partir rocha rachada: uma queda de umas 16 células
 const RASGO=2.8;                          // raio do dedo que entalha
 let pecas=[],formas=[],sinos=[],pratos=[],corpo=new Uint8Array(0),temFundido=false,poFino=[];
 const semMetal=()=>{pecas=[];formas=[];sinos=[];pratos=[];poFino=[];temFundido=false;corpo.fill(0)};
-const DURO=new Uint8Array(MATS).fill(1);for(let m=0;m<MATS;m++)if(gas(m)||solto(m))DURO[m]=0;DURO[AREIA]=DURO[LIMALHA]=DURO[POMES]=2;
+const DURO=new Uint8Array(MATS).fill(1);for(let m=0;m<MATS;m++)if(gas(m)||solto(m))DURO[m]=0;DURO[AREIA]=DURO[LIMALHA]=DURO[POMES]=DURO[SOLTA]=2;
 const duro=(x,y,id)=>{if(x<0||x>=W||y>=H)return true;if(y<0)return false;const i=y*W+x;if(corpo[i])return corpo[i]!==id;const d=DURO[mat[i]];return d===1||d===2&&vel[i]<3};   // grão no ar não segura ninguém
 function forja(cels,o={}){                // células do mundo viram uma peça
   let x0=W,y0=H,x1=0,y1=0,sx=0,sy=0;for(const i of cels){const x=i%W,y=i/W|0;x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);sx+=x+.5;sy+=y+.5}
@@ -1163,7 +1170,8 @@ function aplica(p,c,jx,jy){
 function bateu(p,c){                      // o que o choque faz em quem levou
   const f=-c.v0,m=c.i<0?0:mat[c.i];
   if(c.o&&c.o.dorme&&f>.08){c.o.dorme=false;c.o.quieta=0}
-  if(m===SINO&&f>.15){const x=c.i%W,y=c.i/W|0,s=sinos.reduce((a,b)=>!a||Math.hypot(b.x-x,b.y-y)<Math.hypot(a.x-x,a.y-y)?b:a,null);if(s&&s.pausa<=0){s.tocou++;s.pausa=30;s.va+=(x<s.x?1:-1)*Math.min(.06,.02+f*.02);s.onda=1;reage(p.pedra?'lava-sino':'metal-sino')}}
+  if(m===SINO&&f>.15){const x=c.i%W,y=c.i/W|0,s=sinos.reduce((a,b)=>!a||Math.hypot(b.x-x,b.y-y)<Math.hypot(a.x-x,a.y-y)?b:a,null);if(s&&s.pausa<=0){s.tocou++;s.pausa=30;s.va+=(x<s.x?1:-1)*Math.min(.06,.02+f*.02);s.onda=1;reage(p.rocha?'pedra-sino':p.pedra?'lava-sino':'metal-sino')}}
+  if(m===RACHA&&p.rocha&&f>FORTE){estilhaca(c.i,'pedra-rocha');p.vx=p.antes[0]*.8;p.vy=p.antes[1]*.6;p.w=p.antes[2]*.8}
   if(m===RACHA&&p.aco&&f>.3){estilhaca(c.i,'aco-rocha');p.vx=p.antes[0]*.85;p.vy=p.antes[1]*.7;p.w=p.antes[2]*.85}
   if(f>1&&!p.tine){p.tine=12;for(let k=0;k<3;k++)poFino.push({x:p.x+c.rx,y:p.y+c.ry,vx:(R()-.5)*1.2-c.ny*(k-1)*.5,vy:-R()*.7,t:0,c:0})}
 }
@@ -1202,7 +1210,7 @@ function move(p){
     p.x+=p.vx/n;p.y+=p.vy/n;p.a+=p.w/n;const l=contatos(p);if(!l.length)continue;
     encosta=true;if(l.some(c=>c.ny<-.3))chao=true;const v=[p.vx,p.vy,p.w];resolve(p,l);p.antes=v;for(const c of l)if(c.v0<-.08)bateu(p,c);if(!pecas.includes(p))return;
   }
-  if(encosta){p.w*=.996;if(p.noPrato){p.w*=.9;p.vx*=.8}if(Math.hypot(p.vx,p.vy)+Math.abs(p.w)*p.r<.05){p.vx*=.8;p.vy*=.8;p.w*=.8}}
+  if(encosta){p.w*=.996;if(p.noPrato){p.w*=.9;p.vx*=.8}if(Math.hypot(p.vx,p.vy)+Math.abs(p.w)*p.r<(p.rocha?.012:.05)){p.vx*=.8;p.vy*=.8;p.w*=.8}}
   const andou=Math.hypot(p.x-ax0,p.y-ay0)+Math.abs(p.a-aa)*p.r;
   if(andou>.004||Math.hypot(p.x-(p.ix??-9),p.y-(p.iy??-9))+Math.abs(p.a-(p.ia??0))*p.r>.12){p.ix=p.x;p.iy=p.y;p.ia=p.a;imprime(p)}
   p.quieta=(encosta||agua)&&Math.hypot(p.x-(p.qx??-9),p.y-(p.qy??-9))+Math.abs(p.a-(p.qa??0))*p.r<.6?p.quieta+1:0;if(!p.quieta){p.qx=p.x;p.qy=p.y;p.qa=p.a}
@@ -1214,7 +1222,8 @@ const pecaPerto=(x,y)=>{x=Math.floor(x);y=Math.floor(y);for(let r=0;r<=6;r++)for
 const agarrada=p=>p.c.some(i=>[i-1,i+1,i-W,i+W].some(j=>j>=0&&j<N&&mat[j]===MOLDE));
 /* calor que anda dentro da peça. q vai de 0 a 1 em cada célula dela: brilha acima de um terço, e derrete gelo, ferve água e acende palha onde encosta */
 function esquenta(p){
-  if(p.pedra){if((tk+p.id)%6===0&&p.media!==0){let m=0;for(let k=0;k<p.q.length;k++){p.q[k]*=.95;if(p.q[k]>m)m=p.q[k]}p.media=m<.02?0:m;for(let n=0;n<p.c.length;n++)dat[p.c[n]]=p.q[p.k[n]]*255}return}   // pedregulho só perde o brilho
+  if(p.rocha)return;
+  if(p.pedra||p.tijolo){if((tk+p.id)%6===0&&p.media!==0){let m=0;for(let k=0;k<p.q.length;k++){p.q[k]*=.95;if(p.q[k]>m)m=p.q[k]}p.media=m<.02?0:m;for(let n=0;n<p.c.length;n++)dat[p.c[n]]=p.q[p.k[n]]*255}return}   // pedregulho só perde o brilho
   if(!p.quente&&(tk+p.id)%8)return;
   const{q,bits,lw,lh}=p;let soma=0,max=0;
   for(let n=0;n<p.c.length;n++){
@@ -1296,7 +1305,7 @@ function pesa(o){
   const s=alvo>o.d?1:-1,y=o.y+o.d;
   if(s>0){for(let x=o.x0;x<=o.x1;x++)if(!gas(mat[(y+3)*W+x])&&mat[(y+3)*W+x]!==AGUA)return;for(let x=o.x0;x<=o.x1;x++){poe(y*W+x,VAZIO);poe((y+3)*W+x,PRATO,ri(256))}}
   else{for(let x=o.x0;x<=o.x1;x++)if(!gas(mat[(y-1)*W+x])&&!corpo[(y-1)*W+x])return;if(ids.size)return;for(let x=o.x0;x<=o.x1;x++){poe((y-1)*W+x,PRATO,ri(256));poe((y+2)*W+x,VAZIO)}}
-  o.d+=s;if(o.d>=o.curso)reage(pecas.some(p=>p.pedra&&ids.has(p.id))?'lava-prato':'metal-prato');
+  o.d+=s;if(o.d>=o.curso)reage(pecas.some(p=>p.rocha&&ids.has(p.id))?'pedra-prato':pecas.some(p=>p.pedra&&ids.has(p.id))?'lava-prato':'metal-prato');
   if(o.porta){const[a,b,c,e]=o.porta,q=o.d;for(let v=b;v<=e;v++)for(let x=a;x<=c;x++){const i=v*W+x,sobe=v>e-q;if(sobe&&mat[i]===PRATO)poe(i,VAZIO);else if(!sobe&&(gas(mat[i])||mat[i]===AGUA))poe(i,PRATO,ri(256))}}
 }
 function metalurgia(){
@@ -1339,7 +1348,7 @@ function pintaMetal(camada){              // no Lume, sino, cordas e polias rece
       if(c)bota(s.x+u*C-(q+3)*S,s.y-3+u*S+(q+3)*C,c[0]*l,c[1]*l,c[2]*l)}
     if(s.onda){camada(2);for(let k=0;k<3;k++){const r=s.onda*.8-k*7+6;if(r<8||r>46)continue;for(let q=0;q<90;q++){const t=q/90*6.283,x=s.x+Math.cos(t)*r,y=s.y+7+Math.sin(t)*r;if(x>=0&&x<W&&y>=0&&y<H&&gas(mat[(y|0)*W+(x|0)]))bota(x,y,255,226,140,(1-s.onda/61)*.8)}}camada(1)}
   }
-  for(const o of poFino){const l=lz(o.x,o.y),c=o.c===2?[120,104,124]:o.c?[206,160,128]:[255,240,210];bota(o.x,o.y,c[0]*l,c[1]*l,c[2]*l,1-o.t/52)}
+  for(const o of poFino){const l=lz(o.x,o.y),c=o.c===3?[176,126,98]:o.c===2?[120,104,124]:o.c?[206,160,128]:[255,240,210];bota(o.x,o.y,c[0]*l,c[1]*l,c[2]*l,1-o.t/52)}
 }
 
 /* ───────── lava: nunca para de sair, corre grossa e não esfria sozinha. Quem decide onde ela vira pedra é o dedo ─────────
@@ -1349,7 +1358,7 @@ const FRIO0=3.2,FRIO1=8.6,CHEIA_L=.13,PRESSAO=46,MIUDA=10,GROSSA=8,ERGUE=3;   //
 const GELADO=34,DURA=900;               // quanta lava cada ponto do risco de frio endurece, e por quantos passos ele espera
 let geada=[],bocas=[],bafo=[],nLava=0,nPomes=0,maxPomes=700,mexeuPedra=false;
 const semLava=()=>{geada=[];bocas=[];bafo=[];nLava=nPomes=0;mexeuPedra=false};
-const matDe=p=>p.pedra?BASALTO:p.aco?ACO:METAL;
+const matDe=p=>p.rocha?ROCHA:p.tijolo?TIJOLO:p.pedra?BASALTO:p.aco?ACO:METAL;
 const chia=(x,y,n=1)=>{for(let k=0;k<n&&bafo.length<240;k++)bafo.push({x:x+R()*2-1,y,vx:(R()-.5)*.35,vy:-.25-R()*.4,t:0})};
 const seguraFrio=()=>FERR[ferr]?.esfria&&dedos.size>0;
 function correL(i,x,y){
@@ -1503,6 +1512,175 @@ function pintaLava(camada){               // no Lume, o bafo recebe luz; o dedo 
 const corLava=(x,y,up)=>{                 // placas escuras que se movem por cima do amarelo, e a borda de cima mais clara
   const s=Math.sin(x*.31+tk*.035+Math.sin(y*.23-tk*.02)*1.6)+Math.sin(y*.42-tk*.05+x*.13)+.5*Math.sin((x-y)*.71+tk*.03);
   const c=s>1.15?[206,58,30]:s>.35?[240,98,34]:s>-.7?[255,146,48]:[255,200,92];return gas(up)?[Math.min(255,c[0]+30),c[1]+52,c[2]+46]:c};
+
+/* ───────── terra: firme enquanto tem em que se apoiar. O peso decide o resto ─────────
+   Cada célula de terra firme sabe a que distância está o apoio dela (apoio): 0 se há algo firme embaixo, e mais um a cada passo para o lado.
+   Uma linha acima alivia um: por isso teto reto e largo cai, e o que sobra é um arco, com lados de 45 graus. Peso em cima encurta o alcance.
+   O que passa de ALCE racha por um instante (AVISO), se solta e cai como terra solta, que se amontoa e volta a servir de apoio.
+   Vale no capítulo da Terra, e em qualquer fase com solo:1. */
+const ALCE=13,AVISO=6,PA=4.6,PESO=40,QUENTE_T=110;   // passos para o lado que a terra aguenta; avaliações com a racha à vista antes de cair; raio do dedo que cava; peso que dobra o custo de cada passo; calor de quem encostou no fogo
+const solo=()=>J!==null&&(J.def.cap.id==='terra'||!!J.def.solo);
+let apoio=new Float32Array(0),mexeuTerra=false,barrenta=false,escoras=[],tatus=[],toca=null,poeiraT=0;
+const semTerra=()=>{escoras=[];tatus=[];toca=null;mexeuTerra=true;poeiraT=0};
+const firmeT=i=>{const m=mat[i];if(corpo[i])return 1;if(m===TERRA||m===TIJOLO)return 0;const d=DURO[m];return d===1?2:d===2&&vel[i]<3?1:0};   // 2: rocha e madeira, que também seguram de lado; 1: o que só segura por baixo
+function terreno(){
+  if(tatus.length)for(const t of tatus)andaT(t);
+  if(poeiraT)poeiraT--;
+  if(tk%6)return;
+  for(const e of escoras.slice())if(e.c.some(i=>mat[i]!==ESCORA)||!pisaE(e))tiraEscora(e);
+  if(!mexeuTerra&&tk%30)return;
+  mexeuTerra=false;const arcos=tijolos();let muda=pesaTerra();
+  for(let k=0;arcos.length&&k<4;k++){   // o tijolo é firme se está preso à rocha ou a uma terra que já se aguenta
+    let mais=false;for(const a of arcos)if(!a.firme&&a.c.some(i=>{const x=i%W;return[i-W,i+W,x>0?i-1:-1,x<W-1?i+1:-1].some(j=>j>=0&&j<N&&mat[j]===TERRA&&apoio[j]<=ALCE)})){a.firme=mais=true;for(const i of a.c)apoio[i]=-1}
+    if(!mais)break;muda=pesaTerra();
+  }
+  for(const a of arcos)if(!a.firme){mexeuTerra=true;if(a.c.length<14)for(const i of a.c)poe(i,SOLTA,ri(256));else forja(a.c,{tijolo:true,pago:0})}
+  if(!muda)return;
+  mexeuTerra=true;let n=0,x0=W,x1=0;
+  for(let i=0;i<N;i++)if(mat[i]===TERRA){
+    if(apoio[i]<=ALCE){vel[i]=0;continue}
+    if(++vel[i]<=AVISO){if(vel[i]===2)reage('terra-vao');if(R()<.05&&i+W<N&&gas(mat[i+W])&&poFino.length<200)poFino.push({x:i%W,y:(i/W|0)+1,vx:(R()-.5)*.2,vy:.1,t:ri(20),c:3});continue}
+    poe(i,SOLTA,ri(256));n++;const x=i%W;if(x<x0)x0=x;if(x>x1)x1=x;
+  }
+  if(n>50){tremor=Math.max(tremor,Math.min(18,5+n/50|0));poeiraT=90}
+}
+function tijolos(){                       // cada pedaço de tijolo ligado; já firme se encosta na rocha ou na madeira
+  const l=[],g=++ger;
+  for(let i=0;i<N;i++)if(mat[i]===TIJOLO&&!corpo[i]&&lbl[i]!==g){
+    const c=[i];lbl[i]=g;let firme=false;
+    for(let a=0;a<c.length;a++){const j=c[a],x=j%W;if(j+W>=N)firme=true;for(const n of[j-W,j+W,x>0?j-1:-1,x<W-1?j+1:-1])if(n>=0&&n<N){if(mat[n]===TIJOLO&&!corpo[n]){if(lbl[n]!==g){lbl[n]=g;c.push(n)}}else if(firmeT(n)===2||n===j+W&&firmeT(n)===1)firme=true}}
+    for(const j of c)apoio[j]=firme?-1:99;l.push({c,firme});
+  }
+  return l;
+}
+const cargaT=new Float32Array(W),peT=new Float32Array(W);
+function pesaTerra(){                     // devolve se alguma terra ficou sem apoio
+  const apoia=[];for(const p of pecas)if(!p.fixo&&(p.dorme||p.quieta>4)){let a=W,b=-1;for(const i of p.c)if(i+W<N&&mat[i+W]===TERRA||i+2*W<N&&mat[i+2*W]===TERRA){const x=i%W;if(x<a)a=x;if(x>b)b=x}if(b>=a)apoia.push([a-4,b+4,p.y,p.m/(b-a+9)])}
+  // de cima para baixo: quanto pesa sobre cada célula. Fica guardado em apoio até a volta
+  cargaT.fill(0);
+  for(let y=0,i=0;y<H;y++)for(let x=0;x<W;x++,i++){
+    const m=mat[i];if(m===TERRA){let c=cargaT[x];if(y>0&&mat[i-W]!==TERRA)for(const o of apoia)if(x>=o[0]&&x<=o[1]&&y>o[2])c+=o[3];cargaT[x]=c;apoio[i]=c}
+    else if(corpo[i])cargaT[x]=0;else if((m===AREIA||m===SOLTA||m===LAMA)&&vel[i]<3)cargaT[x]+=1;else if(m===AGUA)cargaT[x]+=.5;else cargaT[x]=0;
+  }
+  let falta=false;
+  for(let y=H-1;y>=0;y--){                // de baixo para cima: o apoio
+    const l=y*W;
+    for(let x=0;x<W;x++){const i=l+x;if(mat[i]!==TERRA)continue;
+      const c=apoio[i];peT[x]=1+c/PESO;let d=99;
+      if(y===H-1)d=0;else{const j=i+W,m=mat[j];if(m===TERRA)d=Math.max(0,apoio[j]-Math.max(0,1-c/60));else if(m===TIJOLO&&!corpo[j]){if(apoio[j]<0)d=0}else if(firmeT(j))d=0}
+      if(d>2)for(const j of[x>0?i-1:-1,x<W-1?i+1:-1,i-W])if(j>=0&&(firmeT(j)===2||mat[j]===TIJOLO&&!corpo[j]&&apoio[j]<0))d=Math.min(d,j===i-W?6+c/3:2+c/3);   // a terra também gruda na rocha ao lado e, menos, na de cima
+      apoio[i]=d;}
+    for(let x=1;x<W;x++){const i=l+x;if(mat[i]===TERRA&&mat[i-1]===TERRA&&apoio[i-1]+peT[x]<apoio[i])apoio[i]=apoio[i-1]+peT[x]}
+    for(let x=W-2;x>=0;x--){const i=l+x;if(mat[i]!==TERRA)continue;if(mat[i+1]===TERRA&&apoio[i+1]+peT[x]<apoio[i])apoio[i]=apoio[i+1]+peT[x];}
+    for(let x=0;x<W;x++)if(mat[l+x]===TERRA&&apoio[l+x]>ALCE){falta=true;break}
+  }
+  return falta;
+}
+/* água na terra vira lama, que escorre quase plana e não segura nada; fogo na terra coze */
+function encharca(i,x){                   // a água passa pela lama e segue molhando a terra de trás
+  const v=ri(3),d=v===0?W:v===1?1:-1;let j=i+d;
+  for(let k=0;k<26&&j<N;k++,j+=d){if(d!==W&&(j/W|0)!==(i/W|0))return false;const m=mat[j];if(m===LAMA)continue;if(m!==TERRA&&m!==SOLTA)return false;
+    poe(j,LAMA,ri(256));reage('terra-agua');mexeuTerra=true;if(R()<.4){poe(i,VAZIO);return true}return false}
+  return false;
+}
+function lama(i,x,y){
+  if(R()<.35)return;
+  if(cai(i,x,y,LAMA))return;if(y===H-1)return;
+  const passa=j=>gas(mat[j])||mat[j]===AGUA,s=R()<.5?1:-1;
+  for(const a of[s,-s])for(let k=1;k<=4;k++){const X=x+a*k;if(X<0||X>=W||!passa(i+a*k))break;if(passa(i+W+a*k)){troca(i,i+W+a*k);return}}
+}
+function coze(i,q,l){reage('terra-fogo');poe(i,TIJOLO,q);vel[i]=l;mexeuTerra=true}   // l: 0 é teto, 1 é chão
+function assa(i,x){                       // o calor entra algumas células na terra: para cima no teto, para baixo no chão, e pouco para os lados. A parede da frente não coze, para o dedo seguir cavando
+  if(R()<.4)dat[i]--;if(dat[i]<46||R()>.3)return;const l=vel[i],v=ri(8),j=v>1?i+(l?W:-W):v?x<W-1?i+1:-1:x>0?i-1:-1;if(j<0||j>=N)return;const m=mat[j];
+  if(m===TERRA||m===LAMA||m===SOLTA&&vel[j]<3)coze(j,Math.max(1,dat[i]-13),l);else if(m===AGUA&&R()<.3){poe(j,VAPOR,190+ri(60));dat[i]=dat[i]>>1}
+}
+/* escora: um poste com uma viga em cima, que se ajusta ao vão. Tocar numa a pega de volta, e o que ela segurava fica por conta própria */
+const vazaE=i=>gas(mat[i])||mat[i]===AGUA;
+function cabeE(x,y){                      // o vão que contém o ponto: do chão ao teto, com a viga e os calços
+  x=Math.round(Math.max(9,Math.min(W-10,x)));y=Math.round(y);if(y<1||y>=H-1)return null;
+  if(!vazaE(y*W+x)){let ok=false;for(let k=1;k<=7&&!ok;k++)for(const v of[-k,k])if(y+v>0&&y+v<H-1&&vazaE((y+v)*W+x)){y+=v;ok=true;break}if(!ok)return null}
+  let t=y,b=y;while(t>0&&vazaE((t-1)*W+x))t--;while(b<H-1&&vazaE((b+1)*W+x))b++;
+  if(t<1||b>=H-1||b-t<7||b-t>64)return null;const cel=[],teto=[];
+  for(let u=-7;u<=7;u++){let q=t;if(vazaE(t*W+x+u)){while(q>t-8&&q>0&&vazaE((q-1)*W+x+u))q--}else while(q<t+8&&q<b-5&&!vazaE(q*W+x+u))q++;teto.push(q)}
+  const viga=Math.min(b-5,Math.max(...teto));   // a viga fica reta, rente ao ponto mais baixo do teto
+  for(let u=-7;u<=7;u++)for(let q=teto[u+7];q<=viga+1;q++)if(vazaE(q*W+x+u)&&(q>=viga||viga-teto[u+7]<9))cel.push(q*W+x+u);
+  for(let q=viga+2;q<=b;q++)for(let u=-1;u<=1;u++)if(vazaE(q*W+x+u))cel.push(q*W+x+u);
+  for(const s of[-1,1])for(let k=1;k<=4;k++){const j=(viga+1+k)*W+x+s*(6-k);if(vazaE(j))cel.push(j)}   // mãos-francesas
+  return{x,y0:viga,y1:b,c:cel};
+}
+const pisaE=e=>[-1,0,1].some(u=>{const j=(e.y1+1)*W+e.x+u;return j>=N||firmeT(j)||mat[j]===TERRA||mat[j]===TIJOLO||mat[j]===LAMA});
+function tiraEscora(e,fica){const k=escoras.indexOf(e);if(k<0)return;escoras.splice(k,1);for(const i of e.c)if(mat[i]===ESCORA)poe(i,VAZIO);mexeuTerra=true;if(!fica&&J&&J.cota[F_ESCORA]!==undefined&&!e.fixo)J.cota[F_ESCORA]=Math.min(J.def.cota[F_ESCORA],J.cota[F_ESCORA]+1)}
+function firmaEscora(o,fixo){for(const i of o.c)poe(i,ESCORA,ri(256));o.fixo=fixo;escoras.push(o);mexeuTerra=true;reage('escora-teto')}
+function pegaEscora(p){
+  let m=null;for(const e of escoras){if(e.fixo)continue;const d=Math.abs(p.x-e.x)+Math.max(0,e.y0-3-p.y,p.y-e.y1-3)*2;if(d<9&&(!m||d<m[1]))m=[e,d]}
+  if(m)tiraEscora(m[0]);else if(!naZona(Math.round(p.x),Math.round(p.y)))J.fora=16;
+  if(J.cota[F_ESCORA]<=0)return false;p.escora=true;return true;
+}
+function poeEscora(p){
+  if(!naZona(Math.round(p.x),Math.round(p.y))){J.fora=16;return}
+  const o=cabeE(p.x,p.y);if(!o||escoras.some(e=>Math.abs(e.x-o.x)<9&&e.y0<=o.y1&&o.y0<=e.y1)){som.toca('nao');return}
+  J.cota[F_ESCORA]--;firmaEscora(o);
+}
+/* tatu-bola: anda, sobe rampa, vira na parede e, na queda ou no susto, vira bola. Terra solta não o machuca: ele cava para cima */
+const tatu=(x,h,d=1)=>{const y=Y(h);tatus.push({x,y,z:y,de:y,d,vy:0,bola:0,passo:0,ang:0,vira:0,casa:0,ang2:0})};
+const FUNDO_T=27;                         // degrau que ele ainda desce
+const vazaT=(x,y)=>{if(x<1||x>=W-1||y>=H)return false;if(y<0)return true;const m=mat[y*W+x];return gas(m)||m===AGUA||m===ESCORA};
+const cabeT=(x,y)=>{for(let k=0;k<5;k++)if(!vazaT(x,y-k))return false;return true};
+const frouxo=(x,y)=>{if(y<0||y>=H||x<0||x>=W)return false;const m=mat[y*W+x];return grao(m)||m===LAMA};
+function andaT(t){
+  const x=Math.round(t.x);t.z+=(t.y-t.z)*.35;if(t.casa){t.casa++;return}
+  if(J&&!J.tocou&&!t.acorda)return;       // dorme até o primeiro toque
+  if(!vazaT(x,t.y)||!vazaT(x,t.y-2)){      // soterrado: enrolado, abre caminho até o vão mais perto, de preferência para cima
+    t.bola=30;t.vy=0;if(tk%2)return;let m=null;for(let v=-26;v<=8;v++)for(let u=-20;u<=20;u++){const X=x+u,Z=t.y+v;if(Z<3||!vazaT(X,Z)||!vazaT(X,Z-2)||!vazaT(X,Z-4))continue;const d=Math.abs(u)*1.6+(v<0?-v:v*4);if(!m||d<m[0])m=[d,u,v]}
+    if(m){t.x+=Math.sign(m[1]);t.y+=Math.sign(m[2])}else if(t.y>6)t.y--;return}
+  if(vazaT(x,t.y+1)){                      // cai
+    t.vy=Math.min(2.6,t.vy+.07);for(let k=0;k<Math.ceil(t.vy)&&vazaT(x,t.y+1);k++)t.y++;if(t.y-t.de>7)t.bola=Math.max(t.bola,46);t.ang+=t.d*.12;return}
+  if(t.vy>1.6){for(let k=0;k<4;k++)if(poFino.length<200)poFino.push({x:t.x,y:t.y,vx:(k-1.5)*.4,vy:-.3,t:10,c:3})}
+  t.vy=0;t.de=t.y;
+  if(toca&&Math.abs(t.x-toca.x)<3&&Math.abs(t.y-toca.y)<7){t.casa=1;reage('tatu-toca');return}
+  if(t.vira){t.vira--;return}
+  if(t.bola){t.bola--;t.ang+=t.d*.05;return}
+  t.passo+=.3;t.x+=t.d*.3;const X=Math.round(t.x);if(X===x)return;
+  let q=null;for(let k=0;k<=3;k++)if(cabeT(X,t.y-k)){q=t.y-k;break}
+  if(q!==null){let ok=false;for(let k=-2;k<6&&!ok;k++)ok=cabeT(X+t.d*2,q-k);if(!ok)q=null}   // o focinho bate antes
+  if(q!==null){let f=0;while(f<=FUNDO_T&&vazaT(X+t.d*3,q+f))f++;if(f>FUNDO_T)q=null}   // na beira de um buraco fundo, volta
+  if(q===null){t.x-=t.d*.6;t.d=-t.d;t.vira=26;return}
+  t.y=q;for(let k=0;k<2&&vazaT(X,t.y+1)&&!vazaT(X,t.y+3);k++)if(vazaT(X,t.y+1))t.y++;
+}
+const emCasa=()=>tatus.length>0&&tatus.every(t=>t.casa>30);
+const matacao=(x,h,r)=>{const l=[],c=Y(h);for(let b=-r;b<=r;b++)for(let a=-r;a<=r;a++)if(Math.hypot(a,b)<=r+.3&&gas(mat[(c+b)*W+x+a]))l.push((c+b)*W+x+a);
+  const p=forja(l,{rocha:true,pago:0,dorme:true});for(let v=0;v<p.lh;v++)for(let u=0;u<p.lw;u++){const a=u-p.cx,b=v-p.cy,z=a*.8+b*.5+2.4*Math.sin(b*.45+1),w=a*.45-b*.85+1.6*Math.sin(a*.6);p.q[v*p.lw+u]=Math.abs(z-r*.15)<.6&&w<r*.6||Math.abs(w+r*.2)<.5&&z>0||Math.hypot(a+r*.4,b-r*.3)<1.4?.08:(u*7+v*13+(u*v>>2))%17===0?.92:.2+((u*37+v*61)%50)/90}p.marca=null;p.dorme=false;imprime(p);return p};   // a textura vai no calor, que a pedra não usa: assim ela gira junto
+function pintaTerra(camada){
+  camada(1);
+  const lz=(x,y)=>.7+Math.min(.5,luzEm(Math.max(0,Math.min(W-1,x|0)),Math.max(0,Math.min(H-1,y|0)))),bota=(x,y,r,g,b,o=1,so=true)=>{x=Math.round(x);y=Math.round(y);if(x<0||x>=W||y<0||y>=H)return;const i=y*W+x;if(so&&!gas(mat[i])&&mat[i]!==ESCORA&&mat[i]!==AGUA)return;mescla(i,r,g,b,o)};
+  // capim no chão de fora
+  for(let x=1;x<W-1;x++)for(let y=2;y<H-1;y++){const i=y*W+x;if(mat[i]!==TERRA||ordem[i]!==7||!gas(mat[i-W]))continue;const k=1+(x*7+3)%4+(x%5===0?1:0),v=Math.sin(tk*.03+x*.35)*.7*CLAROS,l=lz(x,y);for(let q=1;q<=k;q++)bota(x+v*q/k,y-q,(70+q*18)*l,(136+q*16)*l,70*l);mescla(i,82*l,128*l,66*l,.8)}
+  if(toca){                               // a toca: um buraco escuro com beira de pedra e uma cama de palha
+    const{x,y}=toca,l=lz(x,y-6),aberta=tatus.some(t=>t.casa);
+    for(let b=0;b<=14;b++)for(let a=-10;a<=10;a++){const d=Math.hypot(a/9.6,b/13.6);if(d>1)continue;const q=d>.8;bota(x+a,y-b,...(q?[(150+(a*7+b*5&15))*l,(128+(a*7+b*5&15))*l,(140+(a*7+b*5&15))*l]:[34,20,30]),1);}
+    for(let a=-7;a<=7;a++){const h=1+((a*5+30)%3);for(let b=0;b<h;b++)bota(x+a,y-b,222*l,182*l,100*l)}
+    if(!aberta){camada(2);const z=.55+.35*Math.sin(tk*.06);for(let k=0;k<4;k++)for(let a=-k;a<=k;a++)bota(x+a,y-19-k+2*Math.sin(tk*.06)*CLAROS,255,226,150,z);camada(1)}
+  }
+  for(const t of tatus)pintaTatu(t,bota,lz);
+  camada(2);
+  if(J&&!J.fim)for(const p of dedos.values())if(p.escora){   // onde a escora vai ficar
+    const o=naZona(Math.round(p.x),Math.round(p.y))&&cabeE(p.x,p.y);if(o)for(const i of o.c)mescla(i,255,214,150,.75);else for(let b=-8;b<=8;b++)for(let a=-1;a<=1;a++)bota(p.x+a,p.y+b,255,130,90,.6,false)}
+  camada(1);
+}
+function pintaTatu(t,bota,lz){
+  const l=lz(t.x,t.y-4),c=(r,g,b)=>[r*l,g*l,b*l],dorme=t.casa||J&&!J.tocou&&!t.acorda;
+  if(t.casa>1||t.bola||dorme){             // enrolado: a bola, com as cintas girando
+    const r=t.casa?4.4:4.8,ox=t.casa&&toca?t.x+(toca.x-t.x)*Math.min(1,t.casa/20):t.x,oy=t.z-r+1,g=dorme?.6:t.ang,re=dorme?Math.sin(tk*.05)*.25*CLAROS:0;
+    for(let b=-6;b<=6;b++)for(let a=-6;a<=6;a++){const d=Math.hypot(a,b*(1+re*.12));if(d>r)continue;const z=Math.atan2(b,a)-g,f=Math.sin(z*5)>.55&&d>1.4;bota(ox+a,oy+b,...(d>r-1?c(104,72,64):f?c(136,98,82):b<-1.5?c(226,184,146):c(196,150,118)),1,false)}
+    if(dorme&&CLAROS===1){const q=tk%150;if(q<100)for(const[a,b]of[[0,0],[1,0],[2,0],[1,1],[0,2],[1,2],[2,2]])bota(ox+5+q*.05+a,oy-6-q*.09+b,...c(236,226,255),1-q/110)}
+    return}
+  const d=t.vira>13?-t.d:t.d,x=t.x,y=t.z,p=t.vira?0:t.passo;
+  for(const[u,f]of[[-3,0],[-1,2.1],[2,1.1],[4,3.2]]){const s=Math.sin(p*1.5+f),v=Math.max(0,Math.cos(p*1.5+f));bota(x+d*(u+s),y-v*.8,...c(120,84,74));bota(x+d*(u+s*.6),y-1-v*.8,...c(140,100,86))}
+  for(let k=0;k<5;k++)bota(x-d*(6+k),y-2.2+k*.45+Math.sin(tk*.1+k*.7)*.4*CLAROS,...c(150,110,92));   // rabo
+  for(let b=0;b<=6;b++)for(let a=-6;a<=5;a++){const q=Math.hypot((a+.3)/6.2,b/6.2);if(q>1)continue;const cinta=a>-3&&a<3&&(a+9)%2===0;bota(x+d*a,y-1.4-b,...(q>.86?c(112,78,68):cinta?c(142,102,84):b>3.4?c(230,188,148):c(200,152,118)))}   // carapaça com as cintas
+  for(let b=-1;b<=2;b++)for(let a=0;a<=4-Math.abs(b-.3);a++)bota(x+d*(5+a),y-2.4-b,...c(214,168,138));   // cabeça e focinho
+  bota(x+d*6,y-5.2,...c(172,120,104));bota(x+d*6,y-6,...c(172,120,104));bota(x+d*7,y-3.6,30,20,30);bota(x+d*9,y-2.4,...c(70,46,50));
+}
 
 /* ───────── eletricidade à vista: ponta solta que pisca, limalha que conduz e prego que vira ímã ───────── */
 let imas=[],pontas=[],limou=false;
@@ -1882,16 +2060,17 @@ const rampa=(cs,t)=>{t=Math.max(0,Math.min(.9999,t))*(cs.length-1);return mist(c
   def(METAL,d=>{const c=calor(d),f=1-Math.min(1,d/190);return[140*f+c[0],146*f+c[1],160*f+c[2]]});def(ACO,d=>{const c=calor(d),f=1-Math.min(1,d/190);return[104*f+c[0],146*f+c[1],206*f+c[2]]});
   def(FUNDIDO,d=>rampa([[214,58,28],[255,126,40],[255,196,84],[255,240,170]],d/255));def(MOLDE,g([196,146,112],26));def(SINO,()=>[214,166,76]);def(PRATO,g([150,112,84],26));
   def(LAVA,()=>[255,140,48]);def(BASALTO,d=>{const f=d/255,c=g([74,66,86],26)(d*11);return[c[0]+190*f,c[1]+62*f*f,c[2]-40*f]});def(POMES,g([196,184,186],44));def(FENDA,g([86,60,74],24));
+  def(SOLTA,d=>d%7===0?[176,124,92]:g([146,100,76],34)(d));def(LAMA,g([92,62,54],14));def(TIJOLO,()=>[186,92,64]);def(ESCORA,g([190,136,84],20));def(ROCHA,d=>d<40?[88,82,104]:d>214?[176,170,190]:g([140,134,156],26)(d));
   def(SEIVA,d=>rampa([[64,64,84],[150,136,140],[250,240,214],[255,250,232]],d/255));def(CAULE,d=>g([74,150,74],20)(d&127));
   def(PLANTA,d=>d>=250?[255,226,110]:d>=230?[255,246,236]:d>=220?[198,136,255]:d>=210?[255,196,92]:d>=200?[255,122,168]:rampa([[36,122,72],[66,164,78],[128,204,88]],d/170));
 }
 const CORP=[0,[214,218,228],[242,190,120],[58,46,84],[240,96,74],[255,236,214],[70,58,96],[150,164,190],[255,214,150],[196,208,226],[146,146,168],[250,200,96],[96,62,60],[190,236,240],[236,250,252],[86,150,226],[128,200,248],[214,244,255],[232,240,255],[186,206,240],[150,170,226]];
-const CEU=[[44,24,74],[82,34,92],[138,56,98]],CEU_AGUA=[[28,32,92],[30,62,116],[44,100,130]],CEU_PLANTA=[[30,30,70],[34,66,84],[78,112,92]],CEU_NOITE=[[18,18,48],[34,30,82],[74,52,116]],CEU_VENTO=[[38,44,96],[64,82,136],[136,128,150]],CEU_LUZ=[[16,12,40],[34,20,62],[62,34,78]],CEU_METAL=[[30,26,44],[58,38,54],[108,58,56]],CEU_LAVA=[[22,14,40],[54,22,50],[112,40,46]];
+const CEU=[[44,24,74],[82,34,92],[138,56,98]],CEU_AGUA=[[28,32,92],[30,62,116],[44,100,130]],CEU_PLANTA=[[30,30,70],[34,66,84],[78,112,92]],CEU_NOITE=[[18,18,48],[34,30,82],[74,52,116]],CEU_VENTO=[[38,44,96],[64,82,136],[136,128,150]],CEU_LUZ=[[16,12,40],[34,20,62],[62,34,78]],CEU_METAL=[[30,26,44],[58,38,54],[108,58,56]],CEU_LAVA=[[22,14,40],[54,22,50],[112,40,46]],CEU_TERRA=[[34,32,62],[74,60,86],[142,104,96]];
 let ceuR,ceuG,ceuB;
 function alocaCeu(){const CEU_=J&&J.def.cap.ceu||CEU;ceuR=new Float32Array(H);ceuG=new Float32Array(H);ceuB=new Float32Array(H);for(let y=0;y<H;y++){const c=rampa(CEU_,y/H);ceuR[y]=c[0];ceuG[y]=c[1];ceuB[y]=c[2]}}
 
 let cordel=false;                         // o outro visual do jogo; quem liga é poeVisual
-const PAPEL={agua:[.972,.765,.18],planta:[.98,.66,.58],fogo:[.60,.84,.64],eletricidade:[.55,.77,.90],vento:[.99,.90,.72],luz:[.10,.17,.36],metal:[.77,.69,.92],lava:[.49,.80,.77],menu:[.11,.39,.68]},papel=()=>PAPEL[J?J.def.cap.id:'menu']||PAPEL.agua;   // a cor do folheto de cada capítulo
+const PAPEL={agua:[.972,.765,.18],planta:[.98,.66,.58],fogo:[.60,.84,.64],eletricidade:[.55,.77,.90],vento:[.99,.90,.72],luz:[.10,.17,.36],metal:[.77,.69,.92],lava:[.49,.80,.77],terra:[.94,.80,.52],menu:[.11,.39,.68]},papel=()=>PAPEL[J?J.def.cap.id:'menu']||PAPEL.agua;   // a cor do folheto de cada capítulo
 /* ───────── Lume: a mesma cena com luz de verdade ─────────
    Só aparência. pinta() desenha as células com luz chapada, em três camadas: as células, o que fica por cima delas e recebe luz, e o que é luz ou aviso.
    Um programa da placa de vídeo junta as três e ilumina. Nada daqui volta para a simulação.
@@ -1899,7 +2078,7 @@ const PAPEL={agua:[.972,.765,.18],planta:[.98,.66,.58],fogo:[.60,.84,.64],eletri
 const LUME=(()=>{
   // o que cada material é para a luz: 1 pedra 2 água 3 grão 4 planta 5 fogo 6 brasa 7 fosco 8 fumaça 9 claro 10 nascente 11 peça 12 metal 13 vidro 14 cristal 15 bulbo 16 aceso
   const CLASSE=new Uint8Array(256).fill(7);CLASSE[VAZIO]=CLASSE[VAPOR]=0;   // material que não está na lista é fosco
-  for(const[m,c]of[[PAREDE,1],[RACHA,1],[AGUA,2],[AREIA,3],[CINZA,3],[SAL,3],[CONCHA,3],[ESPELHO,7],[PLANTA,4],[CAULE,4],[FOGO,5],[BRASA,6],[QUENTE,6],[TERRA,7],[RAIZ,7],[LENHA,7],[PALHA,7],[BORRACHA,7],[ENCAPADO,7],[FUMACA,8],[FLOR,9],[SEIVA,9],[NASCENTE,10],[COMP,11],[FIO,12],[PREGO,12],[LIMALHA,12],[VIDRO,13],[GELO,14],[METAL,12],[ACO,12],[FUNDIDO,5],[MOLDE,7],[SINO,0],[PRATO,11],[LAVA,5],[BASALTO,7],[POMES,7],[FENDA,7]])CLASSE[m]=c;
+  for(const[m,c]of[[PAREDE,1],[RACHA,1],[AGUA,2],[AREIA,3],[CINZA,3],[SAL,3],[CONCHA,3],[ESPELHO,7],[PLANTA,4],[CAULE,4],[FOGO,5],[BRASA,6],[QUENTE,6],[TERRA,7],[RAIZ,7],[LENHA,7],[PALHA,7],[BORRACHA,7],[ENCAPADO,7],[FUMACA,8],[FLOR,9],[SEIVA,9],[NASCENTE,10],[COMP,11],[FIO,12],[PREGO,12],[LIMALHA,12],[VIDRO,13],[GELO,14],[METAL,12],[ACO,12],[FUNDIDO,5],[MOLDE,7],[SINO,0],[PRATO,11],[LAVA,5],[BASALTO,7],[POMES,7],[FENDA,7],[SOLTA,3],[LAMA,2],[TIJOLO,7],[ESCORA,7],[ROCHA,1]])CLASSE[m]=c;
   const PECA=[11,12,12,11,11,11,11,15,16,15,11,11,16,12,13,14,14,14,13,13,13];
   const COMUM=`precision highp float;
 uniform vec2 uTam,uWH;uniform vec3 uCena;uniform float uT,uDpr,uFesta,uAcao,uLugar,uCeu;uniform vec4 uZona;uniform vec2 uD;
@@ -2091,7 +2270,7 @@ void main(){
     for(let y=0,i=0;y<LH;y++)for(let x=0;x<LW;x++,i++){let v=.12;for(const[a,h,f]of[[40,150,.8],[128,118,1],[66,66,.8],[140,36,.6]]){const d=(x*C-a)**2+(H-y*C-h)**2;v+=f*Math.exp(-d/3400)}for(let q=0;q<3;q++)amb[q][i]=v*c[q]*.42}
   }
   // luzes que só o desenho tem: a cor do capítulo no ar, os cristais, e um clarão no que a fase pede
-  const AR={agua:[.16,.26,.42],planta:[.30,.34,.16],fogo:[.44,.22,.13],eletricidade:[.24,.22,.44],vento:[.20,.32,.40],luz:[.20,.17,.36],metal:[.40,.27,.22],lava:[.42,.20,.18]};
+  const AR={agua:[.16,.26,.42],planta:[.30,.34,.16],fogo:[.44,.22,.13],eletricidade:[.24,.22,.44],vento:[.20,.32,.40],luz:[.20,.17,.36],metal:[.40,.27,.22],lava:[.42,.20,.18],terra:[.40,.31,.26]};
   function luzes(){
     const p=(x,h,f,c)=>{const y=Y(h)|0,X=Math.max(1,Math.min(W-2,x|0));if(y>=0&&y<H)emite(X,y,c[0]*f,c[1]*f,c[2]*f)},Q=[1,.80,.48];
     for(let y=2;y<H;y+=6)for(let x=(y*5)%8;x<W;x+=8)if(mat[y*W+x]===AGUA)emite(x,y,.004,.022,.045);
@@ -2320,6 +2499,13 @@ function pinta(){
             if(junta){r=r*.7+190*q;g=g*.68+84*q*q;b=b*.74;e=.5*q}else{r+=90*q;g+=14*q;b-=10*q;e=.22*q}
             if(gas(up)||up===AGUA){r+=40;g+=34;b+=38}else if(y<H-1&&gas(mat[i+W])){r*=.66;g*=.64;b*=.7}if(lume){r*=.72;g*=.74;b*=.86}}
           else if(m===POMES){const z=(x*5+y*3+(x*y&7))%9;if(z<2){r*=.62;g*=.62;b*=.66}else if(gas(up)){r+=30;g+=30;b+=26}}
+          else if(m===SOLTA){if(gas(up)){r+=26;g+=20;b+=14}}
+          else if(m===LAMA){const q=Math.sin(x*.4+tk*.03+y*.7);r+=q*7;g+=q*5;b+=q*4;if(gas(up)){r+=54;g+=44;b+=40}}
+          else if(m===TIJOLO){              // fiadas desencontradas, com a junta clara; quente, brilha
+            const f=y>>2,junta=(y&3)===3||(x+(f&1)*4)%8===7,z=((x+(f&1)*4>>3)*7+f*5)%4*9;r=junta?206:176+z;g=junta?166:82+z*.6;b=junta?140:58+z*.4;if(gas(up)){r+=30;g+=24;b+=20}
+            const q=Math.min(1,d/120);r+=70*q;g+=20*q;e=.5*q}
+          else if(m===ESCORA){const v=(x*5+(y>>2)*3)%7<2;if(v){r*=.8;g*=.78;b*=.76}if(up!==ESCORA&&up!==TERRA){r+=26;g+=22;b+=14}}
+          else if(m===ROCHA){if(up!==ROCHA){r+=38;g+=36;b+=36}else if(y<H-1&&mat[i+W]!==ROCHA){r*=.62;g*=.62;b*=.68}}
           else if(m===FENDA){const z=.5+.5*Math.sin(tk*.05+x*.6+y*.9);if((x*3+y*5+(x*y>>1))%7<2){r=230;g=80+60*z;b=40;e=.35+.3*z}}
           else if(m===SINO){buf[i]=0xff000000|cl(bb)<<16|cl(bg)<<8|cl(br);continue}   // o sino balança: quem o desenha é pintaMetal
           else if(m===PRATO){if(up!==PRATO){r+=44;g+=36;b+=26}else if(y<H-1&&mat[i+W]!==PRATO){r*=.66;g*=.66;b*=.7}else if((x+y)%9===0){r*=.88;g*=.88;b*=.88}}
@@ -2330,7 +2516,8 @@ function pinta(){
             r=br*(1-v)+r*v+q;g=bg*(1-v)+g*v+q;b=bb*(1-v)+b*v+q;e=.1}
           else if(m===QUENTE){if(d<70){const f=.8+.2*Math.sin(tk*.05+d);r*=f;g*=f*f;e=.7}else if(up!==QUENTE){r+=60;g+=16}}
           else if(m===RACHA){if(vel[i]){r+=40;g+=70;b+=80}else if(up!==RACHA&&d>=40){r+=26;g+=26;b+=30}}
-          else if(m===TERRA&&up!==TERRA){r+=24;g+=22;b+=14}
+          else if(m===TERRA){if(up!==TERRA){r+=24;g+=22;b+=14}
+            if(vel[i]&&barrenta){const k=vel[i]/AVISO;if((x*3+y*2+(x*y>>4))%11<1+4*k){r*=.5;g*=.48;b*=.5}else{r+=30*k;g+=20*k;b+=10*k}}}   // vai ceder: racha antes de cair
           else if(m===VIDRO){
             const t=d/150,v=.42+((x*3+y*5)%17===0?.25:0)+(up!==VIDRO?.25:0);
             if(vel[i]){const p=CORES[vel[i]],n=RISCOS[vel[i]],f=((x+y)%12+12)%12<n*3&&((x+y)%3)===0?.95:lume?.4:.6;r=br*(1-f)+p[0]*f*.85;g=bg*(1-f)+p[1]*f*.85;b=bb*(1-f)+p[2]*f*.85;e=.2}   // vitral: 1, 2 ou 3 riscos, como o facho da mesma cor
@@ -2366,6 +2553,7 @@ function pinta(){
   if(ventando||cataventos.length||dentes.length||brotos.length)pintaVento();
   if(corolas.length||fachos.length||espelhos.length)pintaLuz(q=>{if(lume)LUME.camada(q)});
   if(formas.length||sinos.length||pratos.length||poFino.length)pintaMetal(q=>{if(lume)LUME.camada(q)});
+  if(barrenta)pintaTerra(q=>{if(lume)LUME.camada(q)});
   if(bocas.length||bafo.length||geada.length)pintaLava(q=>{if(lume)LUME.camada(q)});
   // 3. por cima: pás, partículas, raios e a peça na ponta do dedo
   for(const c of comps)if(c&&c.k===MOTOR)pas(c.x+10,c.y+5,c.ang,Math.abs(c.on));
@@ -2499,14 +2687,15 @@ const FERR=[
   {n:'Cavar',m:VAZIO,terra:1},{n:'Pedra fria',p:FRIA},{n:'Semente',semente:1},{n:'Cortar',corta:1},{n:'Pó de ferro',m:LIMALHA},{n:'Apagar',m:VAZIO,desfaz:1},{n:'Soprar',sopro:1},
   {n:'Espelho',espelho:1},{n:'Prisma',p:PRISMA},{n:'Pó de concha',m:CONCHA},
   {n:'Entalhar',m:VAZIO,entalha:1},{n:'Metal',m:FUNDIDO},{n:'Esfriar',esfria:1}];
-const F_AREIA=0,F_AGUA=1,F_PLANTA=2,F_FOGO=3,F_PEDRA=4,F_FIO=7,F_MOTOR=9,F_LUPA=12,F_CAVAR=13,F_FRIA=14,F_SEMENTE=15,F_CORTAR=16,F_LIMALHA=17,F_DESFAZ=18,F_SOPRO=19,F_ESPELHO=20,F_PRISMA=21,F_CONCHA=22,F_ENTALHE=23,F_METAL=24,F_ESFRIA=25,F_BORRACHA=10,F_LAMPADA=8,F_PILHA=6;
+FERR[30]={n:'Escora',escora:1};FERR[31]={n:'Terra',m:SOLTA};
+const F_AREIA=0,F_AGUA=1,F_PLANTA=2,F_FOGO=3,F_PEDRA=4,F_FIO=7,F_MOTOR=9,F_LUPA=12,F_CAVAR=13,F_FRIA=14,F_SEMENTE=15,F_CORTAR=16,F_LIMALHA=17,F_DESFAZ=18,F_SOPRO=19,F_ESPELHO=20,F_PRISMA=21,F_CONCHA=22,F_ENTALHE=23,F_METAL=24,F_ESFRIA=25,F_ESCORA=30,F_TERRA=31,F_BORRACHA=10,F_LAMPADA=8,F_PILHA=6;
 let ferr=0,tom=0;
-function naAreia(i){                       // a chama do dedo desce até a areia logo abaixo: no celular, ele passa sempre um pouco acima dela
-  let q=i;for(let k=1;k<9;k++){const j=i+k*W,o=j<N?mat[j]:PAREDE;if(o===AREIA)return q;if(!gas(o))return i;if(o===VAZIO)q=j}
+function naAreia(i,quer=AREIA){                       // a chama do dedo desce até a areia logo abaixo: no celular, ele passa sempre um pouco acima dela
+  let q=i;for(let k=1;k<9;k++){const j=i+k*W,o=j<N?mat[j]:PAREDE;if(o===quer)return q;if(!gas(o))return i;if(o===VAZIO)q=j}
   return i;
 }
 function ponto(cx,cy,m){
-  const rr=m===FIO?1.2:m===VAZIO?(J?FERR[ferr].entalha?RASGO:3.4:6.5):m===PAREDE||m===BORRACHA?2.6:m===PLANTA?1.4:m===NASCENTE?1:4.6;
+  const rr=m===FIO?1.2:m===VAZIO?(J?FERR[ferr].entalha?RASGO:barrenta?PA:3.4:6.5):m===PAREDE||m===BORRACHA?2.6:m===PLANTA?1.4:m===NASCENTE?1:4.6;
   const n=Math.ceil(rr),capa=m===BORRACHA&&haFio(cx,cy,3,4e9)>=0;
   for(let b=-n;b<=n;b++)for(let a=-n;a<=n;a++){
     if(a*a+b*b>rr*rr+.3)continue;const x=cx+a,y=cy+b;if(x<0||x>=W||y<0||y>=H)continue;
@@ -2520,16 +2709,17 @@ function ponto(cx,cy,m){
       else if(o===ESPELHO){const e=espelhos.find(e=>!e.fixo&&e.c.includes(i));if(e)tiraEspelho(e)}
       else if(o===PAREDE&&ordem[i]&&J.cota[F_PEDRA]!==undefined){poe(i,VAZIO);ordem[i]=0;J.cota[F_PEDRA]++}   // e a parede que ela desenhou
       continue}
-    if(J&&(m===VAZIO?o!==(FERR[ferr].entalha?MOLDE:TERRA):o>=LENHA&&o!==PALHA))continue;
+    if(J&&(m===VAZIO?barrenta?o!==TERRA&&o!==SOLTA&&o!==LAMA:o!==(FERR[ferr].entalha?MOLDE:TERRA):o>=LENHA&&o!==PALHA))continue;
     const antes=o*256+dat[i];
     switch(m){
       case VAZIO:if(own[i])retira(own[i]-1);else if(o){if(o===FIO||o===ENCAPADO)sujo=true;poe(i,VAZIO)}break;
       case LIMALHA:if(gas(o)&&R()<.3*jato)poe(i,LIMALHA,ri(256));break;
       case AREIA:if(gas(o)&&R()<.3*jato)poe(i,AREIA,(tom+ri(22))&255);break;
+      case SOLTA:if(gas(o)&&R()<.3*jato)poe(i,SOLTA,ri(256));break;
       case AGUA:if(gas(o)&&R()<.4*jato)poe(i,AGUA,ri(2));break;
       case FUNDIDO:if(!formas.some(q=>!q.aberto&&x>=q.x0&&x<=q.x1&&y>=q.y0&&y<=q.y1)){if(!a&&!b)J.fora=16}else if(gas(o)&&R()<.4*jato){poe(i,FUNDIDO,255);temFundido=true}break;   // só dentro de um molde inteiro
       case CONCHA:if(gas(o)&&R()<.3*jato)poe(i,CONCHA);break;
-      case FOGO:if(queima(o)){if(R()<.3*jato)acende(i)}else if(o===VAZIO&&R()<.3*jato){const q=J?naAreia(i):i;poe(q,FOGO,14+ri(16));if(q!==i)J.cota[ferr]--}break;
+      case FOGO:if(queima(o)){if(R()<.3*jato)acende(i)}else if(o===VAZIO&&R()<.3*jato){const q=J?naAreia(i,barrenta?TERRA:AREIA):i;poe(q,FOGO,14+ri(16));if(q!==i)J.cota[ferr]--}break;
       case PLANTA:if((gas(o)||o===AGUA)&&R()<.7)poe(i,PLANTA,ri(170));break;
       case PAREDE:if(o!==FIO&&o!==ENCAPADO&&o!==COMP&&o!==PAREDE){poe(i,PAREDE,ri(256));ordem[i]=1}break;
       case NASCENTE:if(o!==COMP&&o!==FIO&&o!==ENCAPADO&&o!==NASCENTE)poe(i,NASCENTE,0);break;
@@ -2610,6 +2800,7 @@ function linha(p,X,Yy,m){                 // junta os pontos sem degraus dobrado
   p.pend=[x,y];
 }
 function traco(p,fim){
+  if(p.escora)return;
   if(FERR[ferr].corta){                   // cada passada do dedo corta uma vez
     if(p.feito||J.cota[ferr]<=0)return;const x=p.x,y=p.y;if(Math.hypot(x-p.ux,y-p.uy)<1.5)return;
     if(!naZona(Math.round(x),Math.round(y)))J.fora=16;
@@ -2670,6 +2861,7 @@ function aperta(id,x,y){
     }else if(o||J&&J.cota[ferr]<=0)return;
     else p.peca=f.p;
   }
+  if(f.escora){if(!pegaEscora(p))return;dedos.set(id,p);return}
   if(f.espelho&&!pegaEspelho(p))return;
   dedos.set(id,p);if(p.peca===undefined)traco(p);
 }
@@ -2677,9 +2869,9 @@ function arrasta(id,x,y){
   const p=dedos.get(id);if(!p)return;
   if(p.peca===undefined&&imas.length&&FERR[ferr].m===FIO){   // perto do prego o caminho do dedo conta ponto a ponto: a linha vem atrás e corta a ponta dos dentes
     const a=p.dx,b=p.dy,n=Math.max(1,Math.ceil(Math.hypot(x-a,y-b)/1.5));for(let k=1;k<=n;k++){const X=a+(x-a)*k/n,Z=b+(y-b)*k/n;volteia(p,X,Z);p.x=X;p.y=Z;traco(p)}p.dx=x;p.dy=y;return}
-  p.x=x;p.y=y;if(p.peca===undefined)traco(p);
+  p.x=x;p.y=y;if(p.peca===undefined&&!p.escora)traco(p);
 }
-function larga(id){const p=dedos.get(id);if(!p)return;dedos.delete(id);if(p.esp){largaEspelho(p);return}if(p.peca===undefined){if(CORDA[FERR[ferr].m]!==undefined)traco(p,true);if(J&&imas.length&&FERR[ferr].m===FIO)J.tentou=(J.tentou||0)+1;return}
+function larga(id){const p=dedos.get(id);if(!p)return;dedos.delete(id);if(p.escora){poeEscora(p);return}if(p.esp){largaEspelho(p);return}if(p.peca===undefined){if(CORDA[FERR[ferr].m]!==undefined)traco(p,true);if(J&&imas.length&&FERR[ferr].m===FIO)J.tentou=(J.tentou||0)+1;return}
   const[x,y]=encaixe(p),q=PECAS[p.peca];
   if(J){
     if(!naZona(x,y)||!naZona(x+q.w-1,y+q.h-1)||bate(p.peca,x,y))return;
@@ -2690,7 +2882,7 @@ function larga(id){const p=dedos.get(id);if(!p)return;dedos.delete(id);if(p.esp)
 function bate(t,x,y){const q=PECAS[t];for(let b=0;b<q.h;b++)for(let a=0;a<q.w;a++)if(q.f(a,b)){const m=mat[(y+b)*W+x+a];if(m===COMP||m===PAREDE||m===LENHA||m===FLOR||m===PALHA||m===RACHA||m===TERRA||m===QUENTE||m>=METAL&&m!==FUNDIDO)return true}return false}
 
 /* ───────── cena de abertura ───────── */
-function limpa(){mat.fill(0);dat.fill(0);vel.fill(0);own.fill(0);zap.fill(0);flow.fill(0);Lr.fill(0);Lg.fill(0);Lb.fill(0);comps=[];nuvens=[];plantas=[];sementes=[];caidas=[];imas=[];pontas=[];semVento();semLuz();semMetal();semLava();cheias=degelo=0;ax.fill(0);ay.fill(0);ordem.fill(0);np=0;raios=[];Va.fill(0);sujo=true;tk=tremor=0;semOndas()}
+function limpa(){mat.fill(0);dat.fill(0);vel.fill(0);own.fill(0);zap.fill(0);flow.fill(0);Lr.fill(0);Lg.fill(0);Lb.fill(0);comps=[];nuvens=[];plantas=[];sementes=[];caidas=[];imas=[];pontas=[];semVento();semLuz();semMetal();semLava();semTerra();cheias=degelo=0;ax.fill(0);ay.fill(0);ordem.fill(0);np=0;raios=[];Va.fill(0);sujo=true;tk=tremor=0;semOndas()}
 const Y=h=>H-1-h,set=(x,h,m,d)=>{const y=Y(h);if(x>=0&&x<W&&y>=0&&y<H)poe(y*W+x,m,d===undefined?ri(256):d)};
 const ret=(x0,h0,x1,h1,m,d)=>{for(let h=h0;h<=h1;h++)for(let x=x0;x<=x1;x++)set(x,h,m,d)};
 const lin=(pts,m,e=1,d)=>{for(let k=1;k<pts.length;k++){const[a,b]=pts[k-1],[c,f]=pts[k],n=Math.max(Math.abs(c-a),Math.abs(f-b))||1;for(let q=0;q<=n;q++){const x=Math.round(a+(c-a)*q/n),h=Math.round(b+(f-b)*q/n);for(let v=0;v<=e;v++)for(let u=0;u<=e;u++)set(x+u,h+v,m,d)}}};
@@ -3553,6 +3745,109 @@ const LAVA_FASES=[
  ganha:()=>J.acesa}
 ];
 
+/* ── capítulo Terra: cavar, escorar, amontoar, e escolher o que desaba. Um tatu-bola atravessa o que você abrir ── */
+const abriga=(x,h)=>{toca={x,y:Y(h)}};       // h é a linha logo acima do chão
+const chao=(x0,x1,h)=>ret(x0,5,x1,h,PAREDE);
+const capim=(h0=0)=>{for(let h=h0;h<196;h++)for(let x=1;x<W-1;x++){const i=Y(h)*W+x;if(mat[i]===TERRA&&gas(mat[i-W]))ordem[i]=7}};   // só no chão de fora, e só no começo
+const morro=(x0,x1,h0,h1,e=10)=>{for(let x=x0;x<=x1;x++){const d=Math.min(x-x0,x1-x),t=h1-Math.max(0,e-d)*.9+1.6*Math.sin(x*.17)+Math.sin(x*.41);terra(x,h0,x,Math.round(t))}};
+const serra=(x0,x1,h0,h1)=>{const t=x=>Math.round(h1+2.2*Math.sin(x*.07)+1.4*Math.sin(x*.19));for(let x=3;x<=172;x++)x<x0||x>x1?ret(x,h0+Math.round(.8+Math.sin(x*.3)),x,t(x),PAREDE):terra(x,h0,x,t(x))};   // montanha de rocha com um miolo de terra
+const pedraEm=(x0,x1,h)=>pecas.some(p=>p.rocha&&(p.dorme||p.quieta>30)&&p.x>=x0&&p.x<=x1&&H-1-p.y<=h);
+const TERRA_FASES=[
+{nome:'Túnel',cristais:[[3,150,1,1],[172,130,-1,0],[172,24,-1,1]],alvo:'Leve o tatu até a toca',dica:'O tatu só anda e sobe ladeira. Abra um caminho na altura dele.',
+ licao:'Onde o dedo cava, o tatu passa.',aviso:'Cave a terra com o dedo',
+ zona:[56,45,118,110],cota:{[F_CAVAR]:620},
+ monta(){caverna();chao(3,172,44);serra(74,99,58,120);terra(74,45,99,57);capim(90);tatu(26,45);abriga(148,45)},
+ ganha:emCasa},
+
+{nome:'Escora',cristais:[[3,150,1,0],[172,150,-1,1],[88,6,1,0]],alvo:'Leve o tatu até a toca',dica:'A terra só alcança um pedaço curto sem apoio. Quando o túnel ficar comprido, ponha uma escora.',
+ licao:'Teto largo cai. Teto escorado fica.',aviso:'Toque no vão para pôr uma escora. Tocar nela de novo a tira',
+ zona:[34,45,142,92],cota:{[F_CAVAR]:1150,[F_ESCORA]:3},
+ monta(){caverna();chao(3,172,44);serra(44,131,58,116);terra(44,45,131,57);capim(90);tatu(20,45);abriga(154,45)},
+ ganha:emCasa},
+
+{nome:'Arco',cristais:[[3,150,1,1],[172,150,-1,0],[172,20,-1,1]],alvo:'Leve o tatu até a toca',dica:'Sem escora, o teto reto cai. E um caminho que sobe até o meio e depois desce?',
+ licao:'Em arco, a terra se segura sozinha.',
+ zona:[40,45,136,104],cota:{[F_CAVAR]:1050},
+ monta(){caverna();chao(3,172,44);serra(52,123,58,134);terra(52,45,123,57);capim(90);tatu(22,45);abriga(152,45)},
+ ganha:emCasa},
+
+{nome:'Monte',cristais:[[3,150,1,0],[172,160,-1,1],[88,6,1,1]],alvo:'Leve o tatu até a toca lá em cima',dica:'Terra solta se amontoa em ladeira, e ladeira o tatu sobe. Onde o monte rende mais?',
+ licao:'Encostado na parede, meio monte já é uma rampa.',aviso:'Segure o dedo para despejar terra',
+ zona:[36,40,116,120],cota:{[F_TERRA]:900},
+ monta(){caverna();chao(3,104,24);chao(105,172,56);tatu(30,25);abriga(150,57)},
+ ganha:emCasa},
+
+{nome:'Matacão',cristais:[[3,150,1,1],[172,150,-1,0],[172,60,-1,1]],alvo:'Toque o sino',dica:'A pedra rola para onde a terra desce. De que lado tirar?',
+ licao:'Quem tira o chão escolhe o caminho da pedra.',
+ zona:[34,28,118,118],cota:{[F_CAVAR]:1500},
+ monta(){caverna();for(let x=3;x<=172;x++)ret(x,5,x,x<100?26:Math.max(12,Math.round(26-(x-100)*.3)),PAREDE);morro(36,100,27,92,6);matacao(68,103,10);capim();sino(152,34)},
+ ganha:tocaram,perde:()=>pedraEm(3,34,46)&&'A pedra foi para o outro lado'},
+
+{nome:'Desvio',cristais:[[3,150,1,0],[172,160,-1,1],[88,6,1,0]],alvo:'Toque o sino do outro lado do buraco',dica:'A pedra cai reto no buraco. Desenhe por onde ela deve passar antes de soltá-la.',
+ licao:'Parede não cede: aguenta até pedra rolando.',
+ zona:[12,48,132,130],cota:{[F_PEDRA]:560,[F_CAVAR]:1300},
+ monta(){caverna();ret(66,0,118,8,VAZIO,0);chao(3,64,46);chao(120,172,34);morro(10,62,47,104,4);matacao(42,115,10);capim();sino(150,56)},
+ ganha:tocaram,perde:()=>pedraEm(64,122,26)&&'A pedra caiu no buraco'},
+
+{nome:'Elevador',cristais:[[3,40,1,1],[172,150,-1,0],[172,40,-1,1]],alvo:'Leve o tatu até a toca lá embaixo',dica:'A areia não segura nada, nem ela mesma. O que a prende ali?',
+ licao:'Areia escorre por qualquer furo, e leva junto quem está em cima.',
+ zona:[66,58,110,86],cota:{[F_CAVAR]:320},
+ monta(){caverna();chao(3,172,16);
+  for(let h=70;h<=136;h++){const e=Math.max(0,Math.round((92-h)*.9));ret(60,h,67+e,h,PAREDE);ret(109-e,h,116,h,PAREDE)}ret(3,62,83,71,PAREDE);ret(93,62,172,71,PAREDE);terra(84,62,92,75);
+  for(let h=72;h<=122;h++)for(let x=66;x<=110;x++)if(mat[Y(h)*W+x]===VAZIO)set(x,h,AREIA,(x*2+h*9)&255);
+  tatu(80,123);abriga(28,17)},
+ ganha:emCasa},
+
+{nome:'Queda',cristais:[[3,160,1,0],[172,160,-1,1],[88,6,1,0]],alvo:'Toque o sino debaixo da rocha rachada',dica:'Dos dois lados a rocha está rachada. De qual deles a pedra chega com mais força?',
+ licao:'Quanto maior a queda, mais forte a pancada.',
+ zona:[46,98,126,160],cota:{[F_CAVAR]:1700},
+ monta(){caverna();for(let x=3;x<=172;x++)ret(x,5,x,8+Math.round(Math.abs(x-88)*.24),PAREDE);sino(88,31);
+  ret(3,94,12,160,PAREDE);trinca(13,94,43,102);ret(44,52,48,106,PAREDE);ret(3,85,12,94,PAREDE);
+  for(let x=49;x<=132;x++)ret(x,52,x,Math.round(110-Math.abs(x-86)*.3),PAREDE);trinca(133,52,163,60);ret(164,52,172,170,PAREDE);
+  for(let x=50;x<=122;x++)terra(x,98,x,132);matacao(86,143,10);capim(110)},
+ ganha:tocaram,perde:()=>pedraEm(8,46,120)&&'Caiu de pouca altura: a rocha aguentou'},
+
+{nome:'Lama',cristais:[[3,60,1,1],[172,60,-1,0],[172,150,-1,1]],alvo:'Toque o sino',dica:'O dedo não alcança a terra que segura a pedra. Mas a água alcança.',
+ licao:'Terra encharcada vira lama, e lama não segura nada.',aberto:1,
+ zona:[44,114,104,174],cota:{[F_AGUA]:1100},
+ monta(){caverna();for(let x=3;x<=172;x++)ret(x,5,x,Math.max(12,Math.round(62-(x-30)*.5)),PAREDE);ret(3,5,34,70,PAREDE);
+  for(let h=72;h<=136;h++){const e=Math.max(0,Math.round((112-h)*.7));ret(34,h,47+Math.min(12,e),h,PAREDE);ret(101-Math.min(12,e),h,114,h,PAREDE)}
+  for(let x=60;x<=88;x++)terra(x,80+Math.round(Math.max(0,8-Math.abs(x-74)*.65)),x,96);matacao(74,107,10);sino(140,34)},
+ ganha:tocaram},
+
+{nome:'Forno',cristais:[[3,40,1,1],[172,150,-1,0],[172,24,-1,1]],alvo:'Leve o tatu até a toca',dica:'Em cima há areia solta: se o teto cair, ela desce toda. Do que é feito um forno?',
+ licao:'Terra no fogo vira tijolo, e tijolo não cai.',
+ zona:[46,45,130,62],cota:{[F_CAVAR]:760,[F_FOGO]:520},
+ monta(){caverna();chao(3,172,44);ret(52,58,57,112,PAREDE);ret(118,58,123,112,PAREDE);
+  terra(58,45,117,69);terra(52,45,57,57);terra(118,45,123,57);
+  for(let h=70;h<=84;h++)for(let x=58;x<=117;x++)if(mat[Y(h)*W+x]===VAZIO)set(x,h,AREIA,(x*2+h*9)&255);
+  tatu(22,45);abriga(152,45)},
+ ganha:emCasa},
+
+{nome:'Aqueduto',cristais:[[3,40,1,0],[172,150,-1,1],[172,20,-1,0]],alvo:'Leve a água até a flor',dica:'A água desmancha a ponte de terra. O que a terra vira no fogo a água não desmancha.',
+ licao:'Tijolo não amolece: a água corre por cima.',sede:110,ralo:[45,129],
+ zona:[14,84,140,130],cota:{[F_FOGO]:520,[F_AGUA]:520},
+ monta(){caverna();poco(46,128);chao(3,44,96);chao(130,172,66);
+  for(let x=45;x<=129;x++){const t=Math.round(95-(x-45)*.25),a=(x-45)%28,d=Math.min(a,28-a);if(d<4)ret(x,0,x,30,PAREDE);terra(x,d<4?31:Math.round(t-7-(14-d)*.0-Math.max(0,11-d)*1.1),x,t)}
+  flor(150,67)},
+ ganha:bebida},
+
+{nome:'Mina',cristais:[[3,30,1,1],[172,160,-1,0],[88,6,1,1]],alvo:'Leve o tatu até a toca',dica:'As duas escoras já estão em uso. Depois que o tatu desce o degrau, elas ainda fazem falta ali?',
+ licao:'Escora boa é a que está segurando alguma coisa.',aviso:'Tocar numa escora a tira do lugar',
+ zona:[12,70,76,96],zona2:[92,45,160,80],cota:{[F_ESCORA]:2,[F_CAVAR]:1000},
+ monta(){caverna();chao(3,80,68);chao(81,172,44);ret(78,88,96,150,PAREDE);
+  for(let x=18;x<=77;x++)terra(x,85+Math.round(1.2*Math.sin(x*.3)),x,120);ret(3,82,17,150,PAREDE);terra(18,121,77,128);
+  ret(97,58,100,112,PAREDE);ret(152,58,155,112,PAREDE);terra(101,45,151,112);terra(97,45,100,57);terra(152,45,155,57);for(const x of[36,60])firmaEscora(cabeE(x,Y(76)));J.cota[F_ESCORA]=0;capim(90);tatu(12,69);abriga(165,45)},
+ ganha:emCasa},
+
+{nome:'Aterro',cristais:[[3,150,1,0],[172,150,-1,1],[172,30,-1,0]],alvo:'Leve o tatu até a toca',dica:'Não há terra para encher o buraco todo. E se alguma coisa grande cair lá primeiro?',
+ licao:'Primeiro as pedras grandes, depois a terra.',
+ zona:[46,48,124,146],cota:{[F_CAVAR]:700,[F_TERRA]:560},
+ monta(){caverna();chao(3,65,46);chao(66,106,16);chao(107,172,46);
+  for(let x=3;x<=70;x++)ret(x,74,x,Math.round(116-x*.5),PAREDE);terra(52,80,70,106);ret(104,64,109,132,PAREDE);matacao(40,113,15);tatu(20,47);abriga(152,47)},
+ ganha:emCasa}
+];
+
 /* A ordem do jogo é a ordem desta lista, e a das fases é a ordem dentro de cada capítulo: dá para trocar à vontade.
    O recorde é guardado pelo id do capítulo e pelo nome da fase, então mudar a ordem não mexe nele. Mudar id ou nome, sim. */
 const CAPITULOS=[
@@ -3563,7 +3858,8 @@ const CAPITULOS=[
   {id:'vento',nome:'Vento',fases:VENTO_FASES,ceu:CEU_VENTO},
   {id:'luz',nome:'Luz',fases:LUZ_FASES,ceu:CEU_LUZ},
   {id:'metal',nome:'Metal',fases:METAL_FASES,ceu:CEU_METAL},
-  {id:'lava',nome:'Lava',fases:LAVA_FASES,ceu:CEU_LAVA}
+  {id:'lava',nome:'Lava',fases:LAVA_FASES,ceu:CEU_LAVA},
+  {id:'terra',nome:'Terra',fases:TERRA_FASES,ceu:CEU_TERRA}
 ];
 for(const cap of CAPITULOS)cap.fases.forEach(f=>{f.cap=cap});
 const acha=(cap,n)=>CAPITULOS.find(c=>c.id===cap)?.fases.find((f,k)=>f.nome===n||k===n-1);   // pelo nome, que não muda com a ordem, ou pelo número
@@ -3612,7 +3908,7 @@ function regras(){                        // chamada no fim de cada passo
   }
   if(d.ralo)for(let x=d.ralo[0];x<=d.ralo[1];x++)for(let h=0;h<2;h++){const i=Y(h)*W+x;if(mat[i]===AGUA||mat[i]===CONCHA||mat[i]===LAVA||mat[i]===POMES)poe(i,VAZIO);else if(mat[i]===FUNDIDO)desmetala(x,Y(h),i)}
   if(J.fora)J.fora--;
-  if(J.fim){J.depois++;if(J.fim==='ganhou'&&J.depois<70&&J.depois%5===1){const l=abertas(),[x,h]=J.festa||J.fog||(corolas.length?(o=>[o.x|0,H-1-o.y+HASTE])(corolas[ri(corolas.length)]):0)||(l.length?(f=>[f.x|0,H-5-f.y|0])(l[ri(l.length)].flor):J.flor?[(J.flor[0]+J.flor[2])/2|0,J.flor[3]]:J.tanque?[(J.tanque[0]+J.tanque[2])/2|0,J.tanque[3]]:J.janela?[(J.janela[0]+J.janela[1])/2|0,100]:comps.length?(c=>[c.x+10,H-1-c.y+4])(comps[ri(comps.length)]):[W>>1,100]);fagulhas(x-12+ri(25),Y(h+4),5,1.3)}return}
+  if(J.fim){J.depois++;if(J.fim==='ganhou'&&J.depois<70&&J.depois%5===1){const l=abertas(),[x,h]=(toca&&[toca.x,H-1-toca.y+4])||J.festa||J.fog||(corolas.length?(o=>[o.x|0,H-1-o.y+HASTE])(corolas[ri(corolas.length)]):0)||(l.length?(f=>[f.x|0,H-5-f.y|0])(l[ri(l.length)].flor):J.flor?[(J.flor[0]+J.flor[2])/2|0,J.flor[3]]:J.tanque?[(J.tanque[0]+J.tanque[2])/2|0,J.tanque[3]]:J.janela?[(J.janela[0]+J.janela[1])/2|0,100]:comps.length?(c=>[c.x+10,H-1-c.y+4])(comps[ri(comps.length)]):[W>>1,100]);fagulhas(x-12+ri(25),Y(h+4),5,1.3)}return}
   if(tk%6)return;
   const mal=d.perde&&d.perde();
   if(mal){acaba('perdeu',mal);return}
@@ -3623,6 +3919,10 @@ function regras(){                        // chamada no fim de cada passo
     const g=[F_AGUA,F_CONCHA].find(k=>d.cota[k]);
     if(g===undefined||J.cota[g]>8||dedos.size||corolas.some(o=>o.lit||o.a>.5&&o.a<1))J.parado=0;else if(++J.parado>(fachos[0].ciclo?30:130)&&(!fachos[0].ciclo||J.claro>45))acaba('perdeu','Acabou o material');   // no eclipse, só depois de o pó ter tido um dia inteiro para se acender
     if(fachos[0].ciclo)J.claro=J.cota[g]>8?0:(J.claro||0)+(fachos[0].a>.9?1:0);
+    return}
+  if(d.cap.id==='terra'){                 // só acaba quando não há mais o que despejar nem cavar, nenhuma escora para mudar de lugar e tudo está parado há muito tempo
+    if(dedos.size||mexeuTerra||escoras.some(e=>!e.fixo)||pecas.some(p=>!p.dorme)||tatus.some(t=>t.casa)||Object.values(J.cota).some(v=>v>8)||Math.abs(J.bebeu-J.avanco)>2){J.avanco=J.bebeu;J.parado=0}
+    else if(++J.parado>400)acaba('perdeu','Acabou o material');
     return}
   if((d.cap.id==='vento'||d.cap.id==='metal'||d.cap.id==='lava')&&d.cota[F_DESFAZ])return;   // dá para apagar e tentar de novo: o vento, o metal e a lava nunca acabam
   if(d.cap.id==='agua'||d.cap.id==='planta'||d.cap.id==='vento'||d.morna){   // aqui a água corre sem parar: conta como parado quando nada avança
@@ -3746,15 +4046,16 @@ function mede(){
   tela.className=(menu||pe)&&w<r.width-4?'solta':'';
   if(menu){const c=rampa(CEU,Math.max(0,1-r.height/(200*w/W)));$('topo').style.background=`linear-gradient(#2c184a 40%,rgb(${c.map(v=>v*.82|0)}))`}   // o céu do logo emenda com o da cena, cortada em cima
   if(H&&Math.abs(h-H)<6)return;
-  const velho=H&&{H,mat,dat,own,vel,comps,N,corpo};
+  const velho=H&&{H,mat,dat,own,vel,comps,N,corpo,ordem};
   aloca(h);alocaLuz();alocaCeu();
   tela.width=W;tela.height=H;img=ctx.createImageData(W,H);buf=new Uint32Array(img.data.buffer);
   if(!velho)return;
   const o=(H-velho.H)*W;                  // mantém o desenho apoiado no chão
-  for(let i=0;i<N;i++){const j=i-o;if(j>=0&&j<velho.N){mat[i]=velho.mat[j];corpo[i]=velho.corpo[j];dat[i]=velho.dat[j];own[i]=velho.own[j];if(mat[i]===CAULE||mat[i]===VIDRO)vel[i]=velho.vel[j]}}
+  for(let i=0;i<N;i++){const j=i-o;if(j>=0&&j<velho.N){mat[i]=velho.mat[j];corpo[i]=velho.corpo[j];dat[i]=velho.dat[j];own[i]=velho.own[j];if(mat[i]===CAULE||mat[i]===VIDRO)vel[i]=velho.vel[j];if(mat[i]===TERRA)ordem[i]=velho.ordem[j]}}
   comps=velho.comps;comps.forEach((c,k)=>{if(c){c.y+=H-velho.H;if(c.y<0)retira(k)}});
   for(const p of plantas){p.y+=H-velho.H;for(const r of p.ramos){for(const q of r.p)q[1]+=H-velho.H;if(r.flor)r.flor.y+=H-velho.H}}
-  for(const s of[...sementes,...caidas,...imas,...respiros,...cataventos,...dentes,...plumas,...brotos,...fachos,...corolas,...jorros,...sinos,...pratos,...poFino,...bocas,...bafo,...geada])s.y+=H-velho.H;
+  for(const s of[...sementes,...caidas,...imas,...respiros,...cataventos,...dentes,...plumas,...brotos,...fachos,...corolas,...jorros,...sinos,...pratos,...poFino,...bocas,...bafo,...geada,...tatus])s.y+=H-velho.H;
+  for(const t of tatus){t.z+=H-velho.H;t.de+=H-velho.H}for(const e of escoras){e.y0+=H-velho.H;e.y1+=H-velho.H;e.c=e.c.map(i=>i+o)}if(toca)toca.y+=H-velho.H;mexeuTerra=true;
   for(const p of pecas){p.y+=H-velho.H;p.iy+=H-velho.H;p.qy+=H-velho.H;p.dorme=false;for(const l of[p.c,...p.era.map(e=>e.c)])for(let k=0;k<l.length;k++)l[k]+=o}
   for(const m of formas){m.y0+=H-velho.H;m.y1+=H-velho.H;m.fixas=new Set([...m.fixas].map(i=>i+o))}for(const m of pratos){m.alto+=H-velho.H;if(m.porta){m.porta[1]+=H-velho.H;m.porta[3]+=H-velho.H}}
   for(const e of espelhos){e.y0+=H-velho.H;e.y1+=H-velho.H;e.c=e.c.map(i=>i+o)}pousos=[];pontas=[];sopros=[];
@@ -3939,7 +4240,7 @@ const FIGURAS={                           // o que não é material nem ferramen
 };
 const interroga=(x,y)=>{const r=Math.hypot(x-22,y-10);return(r<6.6&&r>3.4&&!(x<21&&y>9))||x>20&&x<24&&y>14&&y<19||Math.hypot(x-22,y-23)<1.9?[232,222,240]:0};
 function retrato(e,c,sabe){               // a figura da ficha. Sem cor enquanto o elemento não é conhecido
-  const[tipo,v]=e.fig,f=!sabe&&e.oculto?{fig:interroga}:tipo==='f'?FERR.find(f=>f.n===v):tipo==='m'?{m:v}:{fig:FIGURAS[v]};
+  const[tipo,v]=e.fig,f=!sabe&&e.oculto?{fig:interroga}:tipo==='f'?FERR.find(f=>f?.n===v):tipo==='m'?{m:v}:{fig:FIGURAS[v]};
   return amostra({...f,cinza:!sabe,ceu:sabe?null:[[42,40,50],[84,80,92]]},c);
 }
 let fotos=[],bestT=0;
@@ -4792,7 +5093,7 @@ hot?.snapshot?.(()=>modo==='livre'?{modo,h:H,m:b64(mat),d:b64(dat),o:b64(own),c:
 if(hot?.ready)hot.ready(inicia);else inicia(hot?.data);
 
 // para brincar no console: jogo.carimba(1, 40, 40), jogo.passo()…
-window.jogo={W,som,surpresas:{soltaLogo,tocaCeu,lugarDoCeu,get queda(){return queda},get ceu(){return astro},get sono(){return sono},adormece(ms=SONO){parado_=performance.now()-ms-1}},get cordel(){return cordel},poeVisual,lume:LUME,BESTIARIO,get net(){return net},get nuvens(){return nuvens},vai,placar,CAPITULOS,acha,conta,get J(){return J},get H(){return H},get mat(){return mat},get dat(){return dat},get comps(){return comps},get plantas(){return plantas},get imas(){return imas},gesto,get pontas(){return pontas},get sementes(){return sementes},abertas,get np(){return np},get vel(){return vel},get luz(){return{fachos,espelhos,corolas,jorros,get cores(){return luzM},get pontos(){return nL}}},get lava(){return{bocas,get geada(){return geada},get quanta(){return nLava},get pomes(){return nPomes}}},get metal(){return{pecas,formas,sinos,pratos,corpo,forja,tiraPeca}},get vento(){return{ax,ay,respiros,cataventos,dentes,plumas,brotos,sopros}},logo(cv){const v=vista(cv,{id:'logo'},176,40);return{largura:v.w,altura:v.h,pontos:v.u}},get ondas(){return{agitada,altura:oH,quantas:oN,linha:oY}},empurra,get pm(){return pm},get buf(){return buf},get emCurto(){return emCurto},get tk(){return tk},get flow(){return flow},get raios(){return raios},FERR,poe,passo,pinta,limpa,cena,carimba,escolhe,mede};
+window.jogo={W,som,surpresas:{soltaLogo,tocaCeu,lugarDoCeu,get queda(){return queda},get ceu(){return astro},get sono(){return sono},adormece(ms=SONO){parado_=performance.now()-ms-1}},get cordel(){return cordel},poeVisual,lume:LUME,BESTIARIO,get net(){return net},get nuvens(){return nuvens},vai,placar,CAPITULOS,acha,conta,get J(){return J},get H(){return H},get mat(){return mat},get dat(){return dat},get comps(){return comps},get plantas(){return plantas},get imas(){return imas},gesto,get pontas(){return pontas},get sementes(){return sementes},abertas,get np(){return np},get vel(){return vel},get luz(){return{fachos,espelhos,corolas,jorros,get cores(){return luzM},get pontos(){return nL}}},get terra(){return{tatus,escoras,get toca(){return toca},get apoio(){return apoio}}},get lava(){return{bocas,get geada(){return geada},get quanta(){return nLava},get pomes(){return nPomes}}},get metal(){return{pecas,formas,sinos,pratos,corpo,forja,tiraPeca}},get vento(){return{ax,ay,respiros,cataventos,dentes,plumas,brotos,sopros}},logo(cv){const v=vista(cv,{id:'logo'},176,40);return{largura:v.w,altura:v.h,pontos:v.u}},get ondas(){return{agitada,altura:oH,quantas:oN,linha:oY}},empurra,get pm(){return pm},get buf(){return buf},get emCurto(){return emCurto},get tk(){return tk},get flow(){return flow},get raios(){return raios},FERR,poe,passo,pinta,limpa,cena,carimba,escolhe,mede};
 }
 </script>
 </body>
