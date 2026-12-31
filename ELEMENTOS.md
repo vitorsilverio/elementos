@@ -48,7 +48,7 @@ Usar um elemento antes da hora é permitido. Esta lista só lembra de fazer a fa
 | Palha | material | Pavio | Fogo (Atalho, Chuva, Curto, Atrito, Esmeril, Sol, Vidraça, Tudo junto); Vento (Dragão, Fagulha) | no jogo |
 | Brasa | efeito | Pavio | Fogo (Atalho, Chuva, Curto, Fogão, Atrito, Esmeril, Sol, Vidraça, Tudo junto); Vento (Dragão, Fagulha) | no jogo |
 | Fumaça | efeito | Pavio | Planta (Capa, Estufa); Fogo (Atalho, Degelo, Chuva, Ampulheta, Curto, Fogão, Atrito, Esmeril, Sol, Vidraça, Tudo junto); Eletricidade (Mergulho, Chaleira, Ladrão); Vento (Dragão, Fagulha); Metal (Espeto); Lava (Língua, Represa, Duas saídas, Tampa, Rojão, Ilha) | no jogo |
-| Cinza | material | Pavio | Fogo (Atalho, Chuva, Curto, Fogão, Atrito, Esmeril, Sol, Vidraça, Tudo junto); Vento (Dragão, Fagulha) | no jogo |
+| Cinza | material | Pavio | Fogo (Atalho, Chuva, Curto, Fogão, Atrito, Sol, Vidraça, Tudo junto); Vento (Dragão, Fagulha) | no jogo |
 | Surpresa do Fogo | material | Ampulheta | Fogo (Vidraça, Tudo junto); Luz (Vitral, Dois vitrais) | no jogo |
 | Faísca | efeito | Atrito |  | no jogo |
 | Lupa | ferramenta | Sol | Fogo (Vidraça, Tudo junto) | no jogo |
