@@ -695,7 +695,7 @@ function passo(){                        // limo: no capítulo da Água, a rocha
   if(imas.length)magnetiza();
   if(cataventos.length||dentes.length||plumas.length)voa();
   if(corolas.length||fachos.length){for(const p of pecas)if(p.joia&&!(tk%2))p.sol={};for(const o of jorros)for(let k=o.p;R()<k;k--){const i=o.y*W+o.x-o.l+ri(2*o.l+1);if(mat[i]===VAZIO){poe(i,CONCHA);st[i]=t8}}ilumina();floreia()}
-  if(bocas.length||nLava||mexeuPedra||bafo.length||geada.length)vulcanismo();
+  if(bocas.length||J&&J.def.mar||nLava||mexeuPedra||bafo.length||geada.length)vulcanismo();
   if(nCarvao&&tk%6===0)aperta_();
   if(pecas.length||formas.length||temFundido||pratos.length||sinos.length||poFino.length)metalurgia();
   for(const c of comps)if(c){if(c.k===MOTOR)gira(c);else if(c.k===FRIA)esfria(c);else if(c.k>=GERADOR)converte(c)}
@@ -1222,7 +1222,13 @@ function boia(p){                         // empuxo: cada coluna conta o que a p
 }
 function forasteiras(p,agua){             // nos desafios, o ímã puxa a peça de metal, e o vento empurra o que boia
   if(!p.pedra&&!p.joia){const m=puxao(p.x,p.y);if(m&&imas.length){reage('ima-metal');p.puxada=tk;const d=Math.max(1,m[2]),f=G_PECA*(d<p.r+6?2.6:2);p.vx+=m[0]/d*f-p.vx*.05;p.vy+=m[1]/d*f-p.vy*.05;p.w*=.93}}
-  if(ventando&&agua){let d=0,e=0;for(let k=tk%3;k<p.c.length;k+=3){const i=p.c[k];d+=Math.max(0,ax[i-1],ax[i-2]);e+=Math.min(0,ax[i+1],ax[i+2])}const u=d>-e?d:e;if(Math.abs(u)>.5){reage('vento-barco');p.vx+=Math.max(-.045,Math.min(.045,u*2.4/p.m))}}
+  if(!ventando||!agua){if(p.quilha&&agua)p.w-=Math.sin(p.a)*.004;return}
+  let d=0,e=0;
+  if(p.quilha){                           // barco: a quilha pesa embaixo, e ele aderna sem virar. O mastro inteiro pega o vento, e o que volta da parede conta pouco
+    p.w-=Math.sin(p.a)*.004;let t=N;for(const i of p.c)if(i<t)t=i;
+    for(let v=-10;v<30;v+=2){let a=0,b=0;for(let u=3;u<14;u+=2){const i=t+v*W;a=Math.max(a,ax[i-u]||0);b=Math.min(b,ax[i+u]||0)}d+=a;e+=b/3}
+  }else for(let k=tk%3;k<p.c.length;k+=3){const i=p.c[k];d+=Math.max(0,ax[i-1],ax[i-2]);e+=Math.min(0,ax[i+1],ax[i+2])}
+  const u=d>-e?d:e;if(Math.abs(u)>.4){reage('vento-barco');p.vx+=Math.max(-.045,Math.min(.045,u*(p.quilha?6:2.4)/p.m))}
 }
 const EMPUXO=.62;                         // peso da água, com o do metal valendo 1
 function move(p){
@@ -1860,7 +1866,7 @@ function mapeia(){                        // nós: 1..nNets são trechos de fio;
   if(nos('eletricidade'))achaPontas();
 }
 let ger=0;
-function salgada(p){let n=0;for(const i of p.cel)if(dat[i]&2)n++;const q=n/p.cel.length;if(q>.4)reage('sal-corrente');return q*q*8+.008}   // água doce quase não conduz; quanto mais sal, melhor
+function salgada(p){let n=0;for(const i of p.cel)if(dat[i]&2)n++;const q=n/p.cel.length;if(q>.05)reage('sal-corrente');return q*q*8+.008}   // água doce quase não conduz; quanto mais sal, melhor
 function circuito(){
   if(sujo)mapeia();
   emCurto=false;
@@ -3530,7 +3536,7 @@ const molde=(x0,h0,x1,h1)=>{const o={x0,y0:Y(h1),x1,y1:Y(h0),aberto:false,vazio:
   for(let y=o.y0;y<=o.y1;y++)for(let x=x0;x<=x1;x++){const i=y*W+x;if(corpo[i])o.fixas.add(i);else if(mat[i]===VAZIO){poe(i,MOLDE,ri(256));o.molda[(y-o.y0)*(x1-x0+1)+x-x0]=1}}formas.push(o)};
 // a moldura do dedo fica um pouco para dentro do molde: assim o entalhe nunca vaza por baixo nem pelos lados
 const barra=(x0,h0,x1,h1)=>{const l=[];for(let h=h0;h<=h1;h++)for(let x=x0;x<=x1;x++)l.push(Y(h)*W+x);for(const i of l)poe(i,VAZIO);return forja(l,{pago:0})};   // peça solta do cenário
-const casco=(x,h,alto=14,vela=0)=>{const l=[];for(let b=0;b<=Math.max(alto,vela);b++)for(let a=0;a<=40;a++)if(b<4||b<=alto&&(a<4||a>36)||b<=vela&&a>18&&a<22)l.push(Y(h+b)*W+x+a);for(const i of l)poe(i,VAZIO);return forja(l,{pago:0})};   // barco de metal do cenário
+const casco=(x,h,alto=14,vela=0)=>{const l=[];for(let b=0;b<=Math.max(alto,vela);b++)for(let a=0;a<=40;a++)if(b<4||b<=alto&&(a<4||a>36)||b<=vela&&a>18&&a<22)l.push(Y(h+b)*W+x+a);for(const i of l)poe(i,VAZIO);return forja(l,{pago:0,quilha:true})};   // barco de metal do cenário
 const caixote=(x0,h0,x1,h1)=>{ret(x0-5,h0,x0-1,194,PAREDE);ret(x1+1,h0,x1+5,194,PAREDE);molde(x0,h0,x1,h1)};   // molde preso entre duas hastes de pedra que descem do teto
 const sino=(x,h)=>{SINO_.forEach((w,k)=>ret(x-w,h-k,x+w,h-k,SINO));sinos.push({x,y:Y(h),tocou:0,ang:0,va:0,pausa:0,onda:0});J.festa??=[x,h]};   // h é o alto do sino
 const viga=(x0,h0,x1,h1)=>{const l=[];for(let h=h0;h<=h1;h++)for(let x=x0;x<=x1;x++)l.push(Y(h)*W+x);for(const i of l)poe(i,VAZIO);return forja(l,{fixo:true,pago:0})};   // metal do cenário, preso na rocha
@@ -3846,7 +3852,7 @@ const DUPLAS_FASES=[
   cabo([138,103],[134,103],[134,149],[139,149]);cabo([165,103],[168,103],[168,94],[132,94],[132,100],[129,100]);cabo([162,149],[171,149],[171,60],[44,60],[44,101],[47,101])},
  ganha:acesas},
 
-{nome:'Soprano',cristais:[[3,60,1,0],[172,30,-1,1],[172,170,-1,0]],alvo:'Solte a água em cima da flor',dica:'O vidro aguenta a água, mas não aguenta uma nota aguda. Que tamanho de pedra passa pelo vão e chega ao sino?',
+{nome:'Soprano',ferve:1,cristais:[[3,60,1,0],[172,30,-1,1],[172,170,-1,0]],alvo:'Solte a água em cima da flor',dica:'O vidro aguenta a água, mas não aguenta uma nota aguda. Que tamanho de pedra passa pelo vão e chega ao sino?',
  licao:'O som também empurra: o vidro treme junto e se parte.',sede:60,ralo:[3,172],
  zona:[22,104,60,170],cota:{[F_ESFRIA]:700,[F_DESFAZ]:1},
  monta(){caverna();poco(53,73);poco(3,16);goteira(38,41,186);
@@ -3858,7 +3864,7 @@ const DUPLAS_FASES=[
  licao:'O vento esfria a lava, e a lava faz a própria barragem.',ralo:[3,172],
  zona:[84,136,166,184],cota:{[F_PEDRA]:420,[F_DESFAZ]:1},
  monta(){caverna();poco(106,126);goteira(92,95,186);boca(164,166,-1,0,13,1);
-  for(let x=52;x<=112;x++){const h=Math.round(132-(x-52)*.42);ret(x,h-6,x,h,PAREDE)}
+  for(let x=52;x<=112;x++){const h=Math.round(132-(x-52)*.36);ret(x,h-6,x,h,PAREDE)}
   lousa(24,40,66,46);fogueira(46,47)},
  ganha:()=>J.acesa},
 
@@ -3882,10 +3888,10 @@ const DUPLAS_FASES=[
  ganha:acesas},
 
 {nome:'Barca',cristais:[[3,40,1,0],[172,170,-1,1],[88,192,1,0]],alvo:'Acenda a lâmpada',dica:'O casco de metal conduz e boia, e o mastro pede vento. Mas o vento sopra para cima.',
- licao:'O vento move o barco, e o barco fecha o circuito.',
+ licao:'O vento move o barco, e o barco fecha o circuito.',mar:[33,135,61],
  zona:[4,78,100,150],cota:{[F_PEDRA]:640,[F_DESFAZ]:1},
- monta(){caverna();fenda(150,180);ret(3,5,32,72,PAREDE);boca(19,73,0,-1,14,1.1);ret(136,5,172,84,PAREDE);enche(33,5,135,57);casco(38,57,25,56);
-  ret(133,66,139,68,FIO);ret(133,72,139,75,FIO);fixa(PILHA,144,94);cabo([140,66],[142,66],[142,88],[142,88]);lousa(140,118,168,124);fixa(LAMPADA,143,146);cabo([169,88],[171,88],[171,127],[164,127]);cabo([138,75],[138,127],[141,127])},
+ monta(){caverna();fenda(150,180);ret(3,5,32,72,PAREDE);boca(19,73,0,-1,14,1.1);ret(136,5,172,84,PAREDE);enche(33,5,135,57);casco(43,57,39,60);
+  ret(133,64,139,66,FIO);ret(133,70,139,73,FIO);fixa(PILHA,144,94);cabo([140,64],[142,64],[142,88],[142,88]);lousa(140,118,168,124);fixa(LAMPADA,143,146);cabo([169,88],[171,88],[171,127],[164,127]);cabo([138,73],[138,127],[141,127])},
  ganha:acesas},
 
 {nome:'Porta de gelo',cristais:[[3,150,1,0],[172,60,-1,1],[88,6,1,0]],alvo:'Leve a luz até o girassol',dica:'A luz também esquenta. Se ela ficar parada no gelo, o que acontece?',
