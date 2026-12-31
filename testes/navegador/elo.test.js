@@ -1,10 +1,10 @@
 // O link de uma criação num navegador de verdade, no tamanho do celular em que mais se joga: o estragado não abre nem apaga nada, e o do Força vai e volta pelo QR code.
-import { test, before, after } from 'node:test';
+import { before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { liga, desliga, abre, assenta, livre, menuLivre, mede } from './pagina.js';
+import { emPartes, liga, desliga, abre, assenta, livre, menuLivre, mede } from './pagina.js';
 import { leQR } from '../qr.js';
 
-const teste = (nome, f) => test(nome, { timeout: 240000 }, f), CELULAR = [320, 551];
+const teste = emPartes(() => ({ timeout: 240000 })), CELULAR = [320, 551];
 before(liga); after(desliga);
 
 // uma criação da pessoa, feita com o dedo: água não serve, porque se mexe sozinha

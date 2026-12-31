@@ -1,5 +1,6 @@
 // Abre o jogo num navegador de verdade (o Chrome que já está na máquina) e mede o que ele desenhou.
 // O jsdom dos outros testes não calcula posição nem tamanho: tudo o que é de tela mora aqui.
+import { test } from 'node:test';
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { chromium, webkit, firefox } from 'playwright-core';
@@ -47,6 +48,10 @@ export async function abre([width, height], { preparo, firme, ...opcoes } = {}) 
   p.gira = async (tamanho) => { await p.setViewportSize({ width: tamanho[0], height: tamanho[1] }); await assenta(p); };
   return p;
 }
+// No GitHub os testes de tela se dividem em máquinas ao mesmo tempo: PARTE=2/3 roda um teste em cada três, a partir do segundo.
+const [PARTE, PARTES] = (process.env.PARTE || '1/1').split('/').map(Number);
+export const emPartes = (opcoes, vez = 0) => (nome, f) => { if (vez++ % PARTES === PARTE - 1) test(nome, opcoes(nome), f); };
+
 // Dois quadros desenhados: o observador de tamanho e a primeira pintura já rodaram.
 export const assenta = (p) => p.evaluate(() => new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(ok, 30)))));
 
