@@ -269,7 +269,8 @@ function cresce(i){                       // a seiva anda pela planta até uma p
 const CHEIA=46,PARADA=150;       // gotas que a fazem chover na hora; quadros quieta até chover sozinha
 let nuvens=[];
 const largN=n=>5+2.5*Math.sqrt(Math.min(n.m,70)),altN=n=>Math.min(3+1.05*Math.sqrt(Math.min(n.m,70)),n.vao/2);
-const passaN=(x,y)=>{x|=0;y|=0;return x>=0&&x<W&&y>=0&&y<H&&(gas(mat[y*W+x])||mat[y*W+x]===AGUA)};
+const fino=m=>m===FIO||m===ENCAPADO;     // o fio não é teto nem parede para a nuvem: ela passa por ele, como o vapor
+const passaN=(x,y)=>{x|=0;y|=0;if(x<0||x>=W||y<0||y>=H)return false;const m=mat[y*W+x];return gas(m)||m===AGUA||fino(m)};
 const livreN=(x0,y0,x1,y1)=>{const n=Math.max(1,Math.ceil(Math.max(Math.abs(x1-x0),Math.abs(y1-y0))/2));for(let k=0;k<=n;k++)if(!passaN(x0+(x1-x0)*k/n,y0+(y1-y0)*k/n))return false;return true};
 function condensa(i,x,y){                 // o vapor entra na nuvem mais próxima ou começa outra
   if(J&&J.def.tunel&&x>=J.def.tunel[0]&&x<=J.def.tunel[1]&&H-1-y<=J.def.tunel[2]){dat[i]=200;return}   // no túnel que a pessoa cava não cabe nuvem: o vapor segue até sair
@@ -309,7 +310,7 @@ function ceu(){
     if(n.chove){
       n.g+=n.m>10?.5*Math.max(1,n.m/CHEIA):.25;
       while(n.g>1&&n.m>0){n.g--;const x=n.x+(R()+R()-1)*w*.85|0;let y=n.y+h*.6|0;
-        if(x>=0&&x<W&&livreN(n.x,n.y,x,n.y)&&passaN(x,y)&&mat[y*W+x]!==AGUA){poe(y*W+x,AGUA,ri(2));vel[y*W+x]=6}
+        if(x>=0&&x<W&&livreN(n.x,n.y,x,n.y)&&passaN(x,y)&&mat[y*W+x]!==AGUA&&!fino(mat[y*W+x])){poe(y*W+x,AGUA,ri(2));vel[y*W+x]=6}
         else{y=n.y|0;const i=y*W+(n.x|0);if(gas(mat[i]))poe(i,AGUA,ri(2));else continue}
         n.m--}
       if(n.m<1){nuvens.splice(q,1);continue}
@@ -641,7 +642,7 @@ function passo(){                        // limo: no capítulo da Água, a rocha
             else if(u===VAZIO||u===FUMACA||u===FOGO)troca(i,i-W+a);
             else if(u===AGUA&&R()<.3)troca(i,i-W+a);
             else if(u===GELO){if(R()<.2)poe(i-W+a,AGUA,ri(2))}
-            else if((!a||!limo)&&!gas(u)&&!solto(u)&&R()<.05)condensa(i,x,y);
+            else if((!a||!limo)&&!gas(u)&&!solto(u)&&!fino(u)&&R()<.05)condensa(i,x,y);
             else{const b=R()<.5?1:-1;if(x+b>=0&&x+b<W){if(mat[i+b]===VAZIO)troca(i,i+b);else if(mat[i+b]===FIO||mat[i+b]===ENCAPADO){const j=furaFio(i,x,b,0);if(j>=0)troca(i,j)}}}
           }
           continue;
