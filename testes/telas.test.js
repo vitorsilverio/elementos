@@ -236,7 +236,7 @@ test('todo botão fixo tem um ícone e o nome escrito, e o leitor de tela lê s�
   for (const m of ['menu', 'capitulos', 'opcoes', 'creditos', 'livre']) {
     p.jogo.vai(m);
     for (const b of d.querySelectorAll('[data-i]')) {
-      assert.equal(b.querySelectorAll('svg[aria-hidden=true] path').length, 1, b.id); assert.ok(b.textContent.trim(), b.id);
+      assert.equal([...b.querySelectorAll('svg[aria-hidden=true] path')].filter((e) => !e.closest('.marca')).length, 1, b.id); assert.ok(b.textContent.trim(), b.id);
       assert.equal(b.getAttribute('aria-label'), null, b.id); assert.ok(b.querySelector('path').getAttribute('d').length > 20, b.id);
     }
   }
