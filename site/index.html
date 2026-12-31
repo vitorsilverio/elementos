@@ -5391,7 +5391,7 @@ function gasto(){const l=Object.keys(J.def.cota).filter(k=>!FERR[k].desfaz);retu
 function acaba(r,motivo=''){
   J.fim=r;J.motivo=motivo;J.depois=0;
   for(const id of[...dedos.keys()])dedos.delete(id);
-  if(r==='ganhou'){const faltava=!placar.de(J.def),c=J.def.cap;J.novo=placar.grava(J.def,{tempo:Math.round(J.t/60),material:gasto()});J.tudo=faltava&&acabou();J.fechou=faltava&&completo(c);anotaGanhas()}
+  if(r==='ganhou'){const faltava=!placar.de(J.def),c=J.def.cap;J.novo=placar.grava(J.def,{tempo:Math.round(J.t/60),material:gasto()});J.tudo=faltava&&acabou();J.fechou=faltava&&completo(c);J.conq=anotaGanhas()}
 }
 
 /* ───────── bestiário: o que a pessoa já conheceu e as reações que já viu ─────────
@@ -6064,7 +6064,7 @@ function mostraFase(){                    // barras de material e cartão do fim
   fimVisto=J.fim;const f=J.def,ultima=numero(f)===f.cap.fases.length,inteiro=J.fechou||ultima&&completo(f.cap),g=J.fim==='ganhou',m=g&&placar.de(f);
   $('fimt').textContent=g?J.tudo?'Você completou tudo!':f.fecho?'Tudo reagiu!':(inteiro?`Capítulo ${f.cap.nome} completo!`:'Fase resolvida!'):J.motivo;
   $('fiml').textContent=g?J.tudo?`Parabéns! ${completou()}`:f.licao:'';
-  $('fimr').textContent=g?`${relogio(Math.round(J.t/60))} e ${gasto()}% do material. Recorde: ${relogio(m.tempo)} e ${m.material}%`+(J.novo?', agora':'')+(J.fechou?'. Nova conquista!':''):'';
+  $('fimr').textContent=g?`${relogio(Math.round(J.t/60))} e ${gasto()}% do material. Recorde: ${relogio(m.tempo)} e ${m.material}%`+(J.novo?', agora':'')+(J.conq?.length?`. ${J.conq.length>1?'Novas conquistas':'Nova conquista'}: ${J.conq.map(nomeGanha).join(', ')}`:''):'';
   rotula($('denovo'),g?'De novo':'Recomeçar');$('proxima').hidden=!g;rotula($('proxima'),f.fecho&&acabou()?'Créditos':f.fecho||J.tudo?'Ver capítulos':ultima?'Ver as fases':'Próxima fase');
   if(g&&f.fecho&&!J.tudo){const n=faltam();$('fiml').textContent=f.licao+(n?` ${n===1?'Falta 1 fase':`Faltam ${n} fases`} para completar o jogo.`:' '+completou())}
   dica.className='some';$('fim').className=foco()<100?'alto':'';$('fim').hidden=false;   // o cartão fica na metade em que o alvo não está
@@ -6605,7 +6605,7 @@ function poeVisual(v){
 }
 function trocaVisual(v,x,y){              // a tinta se espalha a partir do toque, e o jogo volta impresso
   const novo=!achado;achado=true;const n=$('nanquim');try{localStorage.setItem(VISUAL,JSON.stringify({achado,cordel:v}))}catch{}
-  if(novo)avisa('Você liberou o visual Cartoon! Dá para ligar e desligar quando quiser, em Opções.');else fala(v?'O jogo agora está no visual Cartoon':'O jogo voltou ao visual Clássico');
+  if(novo){anotaGanhas();avisa('Você liberou o visual Cartoon! Dá para ligar e desligar quando quiser, em Opções.')}else fala(v?'O jogo agora está no visual Cartoon':'O jogo voltou ao visual Clássico');
   if(CLAROS<1||!n.animate){poeVisual(v);return}
   const p=`${x}px ${y}px`,r=Math.hypot(innerWidth,innerHeight);n.style.display='block';
   n.animate([{clipPath:`circle(0px at ${p})`},{clipPath:`circle(${r}px at ${p})`}],{duration:420,easing:'ease-in',fill:'forwards'}).onfinish=()=>{poeVisual(v);n.animate([{opacity:1},{opacity:0}],{duration:380,delay:120,fill:'both'}).onfinish=()=>{n.style.display='';for(const a of n.getAnimations())a.cancel()}};
@@ -6877,7 +6877,7 @@ function compartilha(){
   elo=b?SITE+'#c='+texto(b):'';if(elo.length-SITE.length>ELO_MAX)elo='';
   const q=elo&&qrcode(SITE+'#q=',digitos(b),QR_VERSAO);$('qr').hidden=!q;if(q)desenhaQR(q);
   $('envp').textContent=!elo?'Esta criação é grande demais para caber num link. Tire algumas coisas e tente de novo.':q?'Aponte a câmera de outro celular ou envie o link. Quem abrir vê a sua criação.':'Esta criação tem detalhes demais para um QR code que a câmera leia. Envie o link.'+(elo.length>ELO_LONGO?' Ele é comprido, e algum aplicativo pode cortá-lo.':'');
-  $('enviar').hidden=!elo||!navigator.share;$('copiar').hidden=!elo;rotula($('copiar'),'Copiar link');$('elo').hidden=true;$('elo').value=elo;abreFolha('envio');
+  $('enviar').hidden=!elo||!navigator.share;$('copiar').hidden=!elo;rotula($('copiar'),'Copiar link');$('elo').hidden=true;$('elo').value=elo;abreFolha('envio');if(elo&&(mexeu||minha))criou();   // o QR code já é compartilhar, e daqui não dá para saber quem o leu
 }
 $('compartilhar').onclick=compartilha;
 $('enviar').onclick=async()=>{try{await navigator.share({title:'Elementos',text:'Olhe o que eu criei no Elementos',url:elo})}catch(e){if(e?.name!=='AbortError')mostraElo()}};
@@ -6993,13 +6993,27 @@ function cutucaImagem(x,y){                     // x e y em pontos da imagem; se
 $('cenario').onclick=e=>{const r=$('faixa').getBoundingClientRect();if(e.detail&&r.width)cutucaImagem((e.clientX-r.left)/r.width*176,(e.clientY-r.top)/r.height*56);else cutucaImagem()};
 
 /* ───────── conquistas ─────────
-   Duas famílias: as comuns, um capítulo completo e todas as fases, que saem do placar e têm nome desde o começo; e os segredos, que até serem achados são só uma interrogação.
+   Duas famílias: as comuns (um capítulo completo, todas as fases e as ESPECIAIS), que saem do que já está guardado e têm nome desde o começo; e os segredos, que até serem achados são só uma interrogação.
    A conquista ganha não se perde: se chegam fases novas, ela continua lá e diz quantas faltam. SEGREDOS usa os ids de catalogo/surpresas.json, que nunca mudam. */
-const CONQ='elementos:conquistas',ganhas={s:[],c:[]};   // s: segredos achados; c: capítulos já completos alguma vez, e 'tudo'
+const CONQ='elementos:conquistas',ganhas={s:[],c:[]};   // s: segredos achados; c: capítulos já completos alguma vez, 'tudo' e os ids de ESPECIAIS
 try{const d=JSON.parse(localStorage.getItem(CONQ)||'{}');for(const k of['s','c'])for(const id of Array.isArray(d?.[k])?d[k]:[])if(typeof id==='string'&&!ganhas[k].includes(id))ganhas[k].push(id)}catch{}
 const guardaGanhas=()=>{try{localStorage.setItem(CONQ,JSON.stringify(ganhas))}catch{}};
 const completo=c=>c.fases.length>0&&c.fases.every(f=>placar.de(f));
-function anotaGanhas(){const l=[...abertos().filter(completo).map(c=>c.id),...acabou()?['tudo']:[]].filter(id=>!ganhas.c.includes(id));if(l.length){ganhas.c.push(...l);guardaGanhas()}}
+const leveza=()=>abertos().flatMap(c=>c.fases).map(f=>[f,placar.de(f)?.material]).filter(([,m])=>m<=50).sort((a,b)=>a[1]-b[1])[0];   // a fase vencida com menos material, se ao menos uma saiu com metade
+const fichasDe=()=>grupos().flatMap(g=>g[1]);
+/* as que olham o jogo inteiro: id, nome, quantas faltam para ganhar, o que se lê antes e depois, retrato */
+const ESPECIAIS=[
+  ['bestiario','Bestiário completo',()=>fichasDe().filter(e=>!conhece(e)).length,n=>`${fichasDe().length-n} de ${fichasDe().length} conhecidos`,()=>'Você conheceu todos',(x,y)=>icone('livro',x,y,[232,222,240])],
+  ['leve','Mão leve',()=>leveza()?0:1,()=>'Vença uma fase com metade do material',()=>{const l=leveza();return l?`${l[0].nome}, com ${l[1]}%`:'Com metade do material'},(x,y)=>FIGURAS.pluma(x,y,0)],
+  ['segredos','Todos os segredos',()=>segredos().filter(s=>!temSegredo(s[0])).length,n=>`${segredos().length-n} de ${segredos().length} achados`,()=>'Você achou todos',(x,y)=>[-13,0,13].some(d=>interroga(x+d,y))&&[255,214,130]],
+  ['criador','Criador',()=>ganhas.c.includes('criador')?0:1,()=>'Compartilhe uma criação sua do modo livre',()=>'Você compartilhou uma criação',(x,y)=>icone('lapis',x,y,[255,190,110])]
+];
+const icone=(i,x,y,c)=>{const l=ICONES[i].split('|'),v=Math.floor((y-3)/2);return l[v]?.[Math.floor((x-10)/2)]==='#'&&c};
+const nomeGanha=id=>id==='tudo'?'Todas as fases':ESPECIAIS.find(e=>e[0]===id)?.[1]||'Capítulo '+CAPITULOS.find(c=>c.id===id).nome;
+function anotaGanhas(){                   // guarda o que acabou de ser ganho, e devolve
+  const l=[...abertos().filter(completo).map(c=>c.id),...acabou()?['tudo']:[],...ESPECIAIS.filter(e=>!e[2]()).map(e=>e[0])].filter(id=>!ganhas.c.includes(id));if(l.length){ganhas.c.push(...l);guardaGanhas()}return l;
+}
+function criou(){if(ganhas.c.includes('criador'))return;ganhas.c.push('criador');guardaGanhas();avisa('Nova conquista: Criador.')}
 const cenaViva=(id,o)=>v=>{v.id=id;v.po=[];v.n=v.calor=v.giro=0;Object.assign(v,o);quadroVivo(v)};   // o retrato do que se achou na imagem de um capítulo é a própria cena
 const figurinha=f=>v=>{for(let y=0;y<30;y++)for(let x=0;x<44;x++){const q=f(x,y,0);if(q)mistura(v,x+22,y+5,q)}};
 const SEGREDOS=[                          // id, nome, onde rever, retrato
@@ -7015,19 +7029,21 @@ const SEGREDOS=[                          // id, nome, onde rever, retrato
 ];
 const segredos=()=>SEGREDOS.filter(([id])=>!id.startsWith('imagem-')||abertos().some(c=>'imagem-'+c.id===id)),temSegredo=id=>id==='visual-cordel'?achado:ganhas.s.includes(id);
 function achou(id,espera){                // guarda na hora, e conta quando a surpresa acaba, para não passar por cima dela
-  if(ganhas.s.includes(id))return;ganhas.s.push(id);guardaGanhas();setTimeout(()=>avisa(`Segredo achado: ${SEGREDOS.find(s=>s[0]===id)[1]}. Está em Conquistas.`),espera);
+  if(ganhas.s.includes(id))return;ganhas.s.push(id);guardaGanhas();const todos=anotaGanhas().includes('segredos');setTimeout(()=>avisa(`Segredo achado: ${SEGREDOS.find(s=>s[0]===id)[1]}. ${todos?'Você achou todos os segredos!':'Está em Conquistas.'}`),espera);
 }
 function pintaConquistas(){
-  anotaGanhas();const caps=abertos(),seg=segredos(),nc=caps.filter(c=>ganhas.c.includes(c.id)).length,ns=seg.filter(s=>temSegredo(s[0])).length,total=caps.reduce((n,c)=>n+c.fases.length,0),resta=faltam(),g=$('ganhos');
-  $('conqp').textContent=`Você tem ${nc+ns+ganhas.c.includes('tudo')} de ${caps.length+seg.length+1}.`;g.textContent='';vistas=[];
+  anotaGanhas();const caps=abertos(),seg=segredos(),nc=caps.filter(c=>ganhas.c.includes(c.id)).length,ns=seg.filter(s=>temSegredo(s[0])).length,total=caps.reduce((n,c)=>n+c.fases.length,0),resta=faltam(),g=$('ganhos'),ne=ESPECIAIS.filter(e=>ganhas.c.includes(e[0])).length,tudo=ganhas.c.includes('tudo');
+  $('conqp').textContent=`Você tem ${nc+ns+ne+tudo} de ${caps.length+seg.length+ESPECIAIS.length+1}.`;g.textContent='';vistas=[];
   const faz=(n,p)=>{const e=document.createElement(n);p.append(e);return e},estrela=li=>{rotula(li,'','estrela');li.querySelector('span').remove()};
   const grupo=(nome,conta)=>{const s=faz('section',g);if(nome){const h=faz('h2',s);h.append(nome);faz('span',h).textContent=conta}const u=faz('ul',s);u.setAttribute('role','list');return u};
   const poe_=(u,tem,nome,nota)=>{const li=faz('li',u);if(tem)estrela(li);faz('b',li).textContent=nome;faz('small',li).textContent=nota;li.className=tem?'tem':'';return li};
   const quadro_=(li,c,pinta)=>{const v=document.createElement('canvas');li.prepend(v);const o=vista(v,c,88,40);if(pinta){pinta(o);if(cordel)gravura(o);o.g.putImageData(o.im,0,0)}return o};
-  const tudo=ganhas.c.includes('tudo'),t=poe_(grupo(),tudo,'Todas as fases',!resta?completou():tudo?`Você já completou tudo, e chegaram fases novas. ${resta===1?'Falta 1':'Faltam '+resta}.`:`${total-resta} de ${total} fases vencidas`);t.classList.add('larga');
+  const t=poe_(grupo(),tudo,'Todas as fases',!resta?completou():tudo?`Você já completou tudo, e chegaram fases novas. ${resta===1?'Falta 1':'Faltam '+resta}.`:`${total-resta} de ${total} fases vencidas`);t.classList.add('larga');
   const b=document.createElement('progress');b.max=total;b.value=total-resta;b.setAttribute('aria-hidden','true');t.append(b);
   const u=grupo('Capítulos',`${nc} de ${caps.length}`);
   for(const c of caps){const n=c.fases.length,k=c.fases.filter(f=>placar.de(f)).length,tem=ganhas.c.includes(c.id),li=poe_(u,tem,c.nome,k===n?'Completo':tem?(n-k===1?'Falta 1 fase nova':`Faltam ${n-k} fases novas`):`${k} de ${n} fases`),v=quadro_(li,c);li.id='q-'+c.id;if(tem)vistas.push(v)}
+  const z=grupo('Especiais',`${ne} de ${ESPECIAIS.length}`);
+  for(const[id,nome,falta,antes,depois,f]of ESPECIAIS){const n=falta(),tem=ganhas.c.includes(id),li=poe_(z,tem,nome,!tem?antes(n):n&&id!=='leve'?(n===1?'Falta 1 que chegou depois':`Faltam ${n} que chegaram depois`):depois());li.id='q-'+id;quadro_(li,{id:0},figurinha(f))}
   const w=grupo('Segredos',`${ns} de ${seg.length}`);
   for(const[id,nome,onde,pinta]of[...seg.filter(s=>temSegredo(s[0])),...seg.filter(s=>!temSegredo(s[0]))]){
     if(temSegredo(id)){quadro_(poe_(w,true,nome,onde),{id:0},pinta).f=null;continue}
