@@ -87,4 +87,41 @@ const eletricidade = {
   },
 };
 
-export const SOLUCOES = { agua, planta, eletricidade, fogo };
+const rampas = (p, ...l) => { p.usa('Parede'); for (const r of l) p.t(r); };
+function sopraPluma(p, alvo) {                 // leva uma pluma nova com o dedo, de sopro em sopro, passando pelos pontos de alvo
+  const { jogo } = p, nova = () => jogo.vento.plumas.at(-1);
+  for (let k = 0; k < 400 && !(nova()?.t < 20); k++) p.quadros(5);
+  const q = nova(), voa = () => jogo.vento.plumas.includes(q) && !jogo.J.fim;
+  for (const [X, H] of alvo) {
+    for (let n = 0; n < 40 && voa(); n++) {
+      const x = q.x, h = jogo.H - 1 - q.y, d = Math.hypot(X - x, H - h); if (d < 12) break;
+      const u = (X - x) / d, v = (H - h) / d, vai = Math.min(16, 4 + d / 3) - 8;
+      p.t([[x - u * 8, h - v * 8], [x + u * vai, h + v * vai]], 4); p.quadros(12);
+    }
+  }
+  for (let k = 0; k < 500 && voa(); k++) p.quadros(1);
+}
+const vento = {
+  Brisa: (p) => { rampas(p, [[64, 46], [84, 48], [98, 56], [108, 70], [114, 88], [116, 112]]); return p.ate(1500); },
+  Pluma: (p) => { rampas(p, [[54, 68], [66, 74], [76, 86], [84, 102]]); return p.ate(4000); },
+  Sopro: (p) => { p.usa('Soprar'); for (let k = 0; k < 8 && !p.jogo.J.fim; k++) sopraPluma(p, [[56, 132], [100, 138], [126, 118]]); return p.ate(1000); },
+  Duna: (p) => { rampas(p, [[36, 126], [50, 122], [62, 112], [70, 98], [78, 78]]); return p.ate(5000); },
+  Rebanho: (p) => { rampas(p, [[70, 86], [84, 90], [96, 100], [104, 114], [108, 134]]); return p.ate(5000); },
+  Fagulha: (p) => { rampas(p, [[62, 56], [78, 60], [92, 70], [104, 84], [112, 98]]); return p.ate(4000); },
+  Partilha: (p) => { rampas(p, [[138, 144], [138, 58]]); return p.ate(1000); },
+  Maresia: (p) => { rampas(p, [[24, 136], [36, 132], [50, 120], [62, 104], [74, 86]]); return p.ate(5000); },
+  Geleira: (p) => { rampas(p, [[24, 160], [36, 154], [46, 142], [54, 124], [64, 108], [78, 96]]); return p.ate(5000); },
+  'Fôlego': (p) => {
+    p.usa('Soprar');
+    for (let k = 0; k < 14 && !p.jogo.J.fim; k++) sopraPluma(p, k % 2 ? [[42, 64], [50, 140], [104, 150], [134, 124], [148, 90]] : [[42, 64], [50, 140], [80, 148], [106, 130]]);
+    return p.ate(1000);
+  },
+  Temporal: (p) => {                           // primeiro o vento no mar; aberto o túnel, apaga a rampa e mira nele
+    const r = [[24, 158], [42, 150], [54, 138], [66, 122]];
+    rampas(p, r); for (let k = 0; k < 4000 && (p.jogo.J.bebeu < 40 || p.conta(21) > 20); k++) p.quadros(1);
+    p.usa('Apagar'); for (const e of [-2, 0, 2]) p.t(r.map(([x, h]) => [x + e, h + e]), 2);
+    rampas(p, [[26, 158], [50, 150], [72, 138], [90, 124]]); return p.ate(4000);
+  },
+};
+
+export const SOLUCOES = { agua, planta, eletricidade, fogo, vento };
