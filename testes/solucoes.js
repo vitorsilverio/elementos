@@ -268,12 +268,15 @@ const cadeiaDe = (monta, max) => (p) => {
   return p.jogo.J.fim || 'segue';
 };
 const parede = (p, ...l) => { p.usa('Parede'); for (const pts of l) p.t(pts, 6); };
-const nada = {
+const quase = {
   'Um palmo': (p) => { parede(p, [[48, 118], [36, 110]]); return p.ate(2500); },
   'Dois copos': (p) => { parede(p, [[93, 112], [60, 98]]); p.quadros(1500); p.usa('Apagar'); for (let h = 94; h < 118; h += 3) p.t([[56, h], [98, h]], 12); parede(p, [[83, 112], [116, 98]]); return p.ate(2500); },
   'Uma tábua': (p) => {
-    const t = () => p.jogo.terra.tatus[0].x, ate = (a, b) => { for (let k = 0; k < 6000 && !(t() > a && t() < b); k++) p.quadros(1); }; let antes = null;
-    for (const [a, b] of [[34, 56], [76, 98], [118, 140]]) { if (antes) { ate(antes[1] + 6, a - 1); p.usa('Apagar'); p.t([[antes[0] - 3, 60], [antes[1] + 3, 60]], 8); } parede(p, [[a - 1, 59], [b + 1, 59]]); antes = [a, b]; }
+    const t = () => p.jogo.terra.tatus[0].x, passou = (x) => { for (let k = 0; k < 6000 && t() < x; k++) p.quadros(1); }; let antes = null;
+    for (const v of [[29, 53, 99], [81, 105, 85], [133, 157, 71]]) {
+      if (antes) { passou(antes[1] + 2); p.usa('Apagar'); for (const d of [-2, 2]) p.t([[antes[0] - 4, antes[2] + d], [antes[1] + 5, antes[2] + d]], 8); }
+      parede(p, [[v[0], v[2]], [v[1], v[2]]]); antes = v;
+    }
     return p.ate(4000);
   },
   'Um espelho': (p) => { p.usa('Espelho'); p.t([[86, 94], [98, 106]]); return p.ate(1500); },
@@ -300,4 +303,4 @@ const cadeia = {
   'Um empurrão': cadeiaDe((p) => rampas(p, [[42, 144], [68, 126]], [[40, 62], [55, 46]], [[146, 108], [119, 84]]), 1500),
 };
 
-export const SOLUCOES = { agua, planta, eletricidade, fogo, vento, luz, metal, lava, terra, forca, duplas, cadeia, nada };
+export const SOLUCOES = { agua, planta, eletricidade, fogo, vento, luz, metal, lava, terra, forca, duplas, cadeia, quase };

@@ -1,3 +1,3 @@
 import { semPressa } from './capitulos.js';
 
-semPressa('nada', [1, 3]);
+semPressa('quase', [2, 3]);

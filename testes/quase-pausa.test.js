@@ -1,3 +1,3 @@
 import { comPausa } from './capitulos.js';
 
-comPausa('nada');
+comPausa('quase');

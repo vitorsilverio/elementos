@@ -1,3 +1,3 @@
 import { resolve } from './capitulos.js';
 
-resolve('nada', [3, 3]);
+resolve('quase', [3, 3]);

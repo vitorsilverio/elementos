@@ -1,3 +1,3 @@
 import { maoTremida } from './capitulos.js';
 
-maoTremida('nada');
+maoTremida('quase');

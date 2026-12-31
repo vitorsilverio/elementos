@@ -2,11 +2,11 @@
 import { atalhos } from './capitulos.js';
 
 const risca = (p, nome, ...l) => { p.usa(nome); for (const r of l) p.t(r, 6); };
-atalhos('nada', [
+atalhos('quase', [
   ['Um palmo', 'tampa no primeiro buraco', (p) => risca(p, 'Parede', [[82, 93], [98, 92]])],
   ['Um palmo', 'tampa no segundo buraco', (p) => risca(p, 'Parede', [[115, 90], [133, 89]])],
   ['Dois copos', 'só o tanque da esquerda', (p) => risca(p, 'Parede', [[93, 112], [60, 98]])],
-  ['Uma tábua', 'tábua só no primeiro buraco', (p) => risca(p, 'Parede', [[33, 59], [57, 59]])],
+  ['Uma tábua', 'tábua só no primeiro buraco', (p) => risca(p, 'Parede', [[29, 99], [53, 99]])],
   ['Fósforo', 'fogo na corda de baixo', (p) => risca(p, 'Fogo', [[60, 62], [62, 62]])],
   ['Fósforo', 'fogo na segunda corda', (p) => risca(p, 'Fogo', [[60, 82], [62, 82]])],
   ...[60, 124].map((x) => ['Um espelho', `facho para cima em ${x}`, (p) => risca(p, 'Espelho', [[x - 6, 94], [x + 6, 106]])]),

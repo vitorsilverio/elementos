@@ -25,6 +25,7 @@ Depois vêm os desafios, que misturam os elementos:
 10. **Força:** uma força vira outra, e cada máquina passa a vez para a seguinte.
 11. **Duplas:** dois elementos que ainda não tinham se encontrado, e o que sai do encontro.
 12. **Reação em cadeia:** montar tudo antes, soltar uma vez e ver uma coisa empurrar a outra até o fim.
+13. **Quase nada:** cavernas grandes e um punhado de material. Vale o lugar certo, e o que se apaga volta para a mão.
 
 O que cada capítulo apresenta está em [`ELEMENTOS.md`](ELEMENTOS.md), sem estragar as surpresas.
 
