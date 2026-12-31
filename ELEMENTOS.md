@@ -9,7 +9,6 @@ Esta página é escrita por `npm run catalogo`, que joga todas as fases. Para mu
 Usar um elemento antes da hora é permitido. Esta lista só lembra de fazer a fase que o apresenta.
 
 - **Fumaça**, de Fogo: só é apresentado em Pavio, mas já aparece em Planta (Capa, Estufa).
-- **Terra solta**, de Terra: só é apresentado em Monte, mas já aparece em Terra (Túnel, Escora, Arco).
 
 ## Água
 

@@ -1612,12 +1612,13 @@ const corLava=(x,y,up)=>{                 // placas escuras que se movem por cim
 /* ───────── terra: firme enquanto tem em que se apoiar. O peso decide o resto ─────────
    Cada célula de terra firme sabe a que distância está o apoio dela (apoio): 0 se há algo firme embaixo, e mais um a cada passo para o lado.
    Uma linha acima alivia um: por isso teto reto e largo cai, e o que sobra é um arco, com lados de 45 graus. Peso em cima encurta o alcance.
-   O que passa de ALCE racha por um instante (AVISO), se solta e cai como terra solta, que se amontoa e volta a servir de apoio.
+   O que passa de ALCE racha à vista (AVISO), se solta e cai como terra solta, que se amontoa e volta a servir de apoio.
+   A espera é longa porque a fase é calma: dá para cavar, trocar de ferramenta e escorar sem correr. Ela só encurta debaixo de uma pedra, no torrão que ficou sem se ligar a nada e em volta do que já está caindo.
    Vale no capítulo da Terra, e em qualquer fase com solo:1. */
-const ALCE=13,AVISO=6,PA=4.6,PESO=40,QUENTE_T=110;   // passos para o lado que a terra aguenta; avaliações com a racha à vista antes de cair; raio do dedo que cava; peso que dobra o custo de cada passo; calor de quem encostou no fogo
+const ALCE=16,AVISO=80,PA=4.6,PESO=40,QUENTE_T=110;   // passos para o lado que a terra aguenta; avaliações, de seis quadros cada, com a racha à vista antes de cair: 8 segundos; raio do dedo que cava; peso que dobra o custo de cada passo; calor de quem encostou no fogo
 const solo=()=>J!==null&&(J.def.cap.id==='terra'||!!J.def.solo);
-let apoio=new Float32Array(0),mexeuTerra=false,barrenta=false,escoras=[],tatus=[],toca=null,poeiraT=0;
-const semTerra=()=>{escoras=[];tatus=[];toca=null;mexeuTerra=true;poeiraT=0};
+let apoio=new Float32Array(0),mexeuTerra=false,barrenta=false,escoras=[],tatus=[],toca=null,poeiraT=0,rachou=false,ruina=null;
+const semTerra=()=>{escoras=[];tatus=[];toca=null;mexeuTerra=true;poeiraT=0;rachou=false;ruina=null};
 const firmeT=i=>{const m=mat[i];if(corpo[i])return 1;if(m===TERRA||m===TIJOLO)return 0;const d=DURO[m];return d===1?2:d===2&&vel[i]<3?1:0};   // 2: rocha e madeira, que também seguram de lado; 1: o que só segura por baixo
 function terreno(){
   if(tatus.length)for(const t of tatus)andaT(t);
@@ -1631,13 +1632,16 @@ function terreno(){
     if(!mais)break;muda=pesaTerra();
   }
   for(const a of arcos)if(!a.firme){mexeuTerra=true;if(a.c.length<14)for(const i of a.c)poe(i,SOLTA,ri(256));else forja(a.c,{tijolo:true,pago:0})}
-  if(!muda)return;
-  mexeuTerra=true;let n=0,x0=W,x1=0;
+  if(ruina&&--ruina.t<0)ruina=null;
+  if(!muda&&!rachou)return;
+  mexeuTerra=muda;rachou=false;let n=0,grossa=0,x0=W,x1=0;const perto=x=>ruina&&x>ruina.x0-14&&x<ruina.x1+14;
   for(let i=0;i<N;i++)if(mat[i]===TERRA){
     if(apoio[i]<=ALCE){vel[i]=0;continue}
-    if(++vel[i]<=AVISO){if(vel[i]===2)reage('terra-vao');if(R()<.05&&i+W<N&&gas(mat[i+W])&&poFino.length<200)poFino.push({x:i%W,y:(i/W|0)+1,vx:(R()-.5)*.2,vy:.1,t:ri(20),c:3});continue}
-    poe(i,SOLTA,ri(256));n++;const x=i%W;if(x<x0)x0=x;if(x>x1)x1=x;
+    const x=i%W,torrao=apoio[i]>90,passo=torrao||perto(x)?AVISO/5:sobPedra.some(o=>x>=o[0]&&x<=o[1])?AVISO/16:1;rachou=true;
+    if((vel[i]=Math.min(250,vel[i]+passo))<=AVISO){if(vel[i]>=2)reage('terra-vao');if(R()<.01+.06*vel[i]/AVISO&&i+W<N&&gas(mat[i+W])&&poFino.length<200)poFino.push({x:i%W,y:(i/W|0)+1,vx:(R()-.5)*.2,vy:.1,t:ri(20),c:3});continue}
+    poe(i,SOLTA,ri(256));n++;if(!torrao){grossa++;if(x<x0)x0=x;if(x>x1)x1=x}
   }
+  if(grossa>7)ruina={x0,x1,t:9};           // um torrão que cai sozinho não puxa o resto
   if(n>50){tremor=Math.max(tremor,Math.min(18,5+n/50|0));poeiraT=90}
 }
 function tijolos(){                       // cada pedaço de tijolo ligado; já firme se encosta na rocha ou na madeira
@@ -1651,14 +1655,15 @@ function tijolos(){                       // cada pedaço de tijolo ligado; já 
   }
   return l;
 }
-const cargaT=new Float32Array(W),peT=new Float32Array(W);
+let sobPedra=[];                         // onde uma pedra pesa sobre a terra
+const cargaT=new Float32Array(W),pedraT=new Float32Array(W),peT=new Float32Array(W);
 function pesaTerra(){                     // devolve se alguma terra ficou sem apoio
   const apoia=[];for(const p of pecas)if(!p.fixo&&(p.dorme||p.quieta>4)){let a=W,b=-1;for(const i of p.c)if(i+W<N&&mat[i+W]===TERRA||i+2*W<N&&mat[i+2*W]===TERRA){const x=i%W;if(x<a)a=x;if(x>b)b=x}if(b>=a)apoia.push([a-4,b+4,p.y,p.m*2.5/(b-a+9)])}
   // de cima para baixo: quanto pesa sobre cada célula. Fica guardado em apoio até a volta
-  cargaT.fill(0);
+  sobPedra=apoia;cargaT.fill(0);pedraT.fill(0);
   for(let y=0,i=0;y<H;y++)for(let x=0;x<W;x++,i++){
-    const m=mat[i];if(m===TERRA){let c=cargaT[x];if(y>0&&mat[i-W]!==TERRA)for(const o of apoia)if(x>=o[0]&&x<=o[1]&&y>o[2])c+=o[3];cargaT[x]=c;apoio[i]=c}
-    else if(corpo[i])cargaT[x]=0;else if((m===AREIA||m===SOLTA||m===LAMA)&&vel[i]<3)cargaT[x]+=1;else if(m===AGUA)cargaT[x]+=.5;else cargaT[x]=0;
+    const m=mat[i];if(m===TERRA){if(y>0&&mat[i-W]!==TERRA)for(const o of apoia)if(x>=o[0]&&x<=o[1]&&y>o[2])pedraT[x]+=o[3];apoio[i]=(cargaT[x]*=.95)+pedraT[x];continue}
+    pedraT[x]=0;if(corpo[i])cargaT[x]=0;else if((m===AREIA||m===SOLTA||m===LAMA)&&vel[i]<3)cargaT[x]+=1;else if(m===AGUA)cargaT[x]+=.5;else cargaT[x]=0;
   }
   let falta=false;
   for(let y=H-1;y>=0;y--){                // de baixo para cima: o apoio
@@ -1670,8 +1675,9 @@ function pesaTerra(){                     // devolve se alguma terra ficou sem a
       apoio[i]=d;}
     for(let x=1;x<W;x++){const i=l+x;if(mat[i]===TERRA&&mat[i-1]===TERRA&&apoio[i-1]+peT[x]<apoio[i])apoio[i]=apoio[i-1]+peT[x]}
     for(let x=W-2;x>=0;x--){const i=l+x;if(mat[i]!==TERRA)continue;if(mat[i+1]===TERRA&&apoio[i+1]+peT[x]<apoio[i])apoio[i]=apoio[i+1]+peT[x];}
-    for(let x=0;x<W;x++)if(mat[l+x]===TERRA&&apoio[l+x]>ALCE){falta=true;break}
   }
+  for(let i=0;i<N;i++)if(mat[i]===TERRA){   // e de cima para baixo: a terra pendurada numa terra firme fica com ela
+    if(i>=W&&mat[i-W]===TERRA&&apoio[i-W]+1.5<apoio[i])apoio[i]=apoio[i-W]+1.5;if(apoio[i]>ALCE)falta=true}
   return falta;
 }
 /* água na terra vira lama, que escorre quase plana e não segura nada; fogo na terra coze */
@@ -1724,9 +1730,10 @@ const tatu=(x,h,d=1)=>{const y=Y(h);tatus.push({x,y,z:y,de:y,d,vy:0,bola:0,passo
 const FUNDO_T=27;                         // degrau que ele ainda desce
 const vazaT=(x,y)=>{if(x<1||x>=W-1||y>=H)return false;if(y<0)return true;const m=mat[y*W+x];return gas(m)||m===AGUA||m===ESCORA};
 const cabeT=(x,y)=>{for(let k=0;k<5;k++)if(!vazaT(x,y-k))return false;return true};
+const teme=(x,y)=>{if(x<1||x>=W-1)return false;for(let i=(y-1)*W+x;i>=0;i-=W)if(!vazaT(x,i/W|0))return mat[i]===TERRA&&vel[i]>3;return false};   // o teto logo acima está rachando
 const frouxo=(x,y)=>{if(y<0||y>=H||x<0||x>=W)return false;const m=mat[y*W+x];return grao(m)||m===LAMA};
 function andaT(t){
-  const x=Math.round(t.x);t.z+=(t.y-t.z)*.35;if(t.casa){t.casa++;return}
+  const x=Math.round(t.x);t.z+=(t.y-t.z)*.35;if(t.medo)t.medo--;if(t.casa){t.casa++;return}
   if(J&&(!J.tocou||ensaio())&&!t.acorda)return;       // dorme até o primeiro toque, ou até Soltar
   if(!vazaT(x,t.y)||!vazaT(x,t.y-2)){      // soterrado: enrolado, abre caminho até o vão mais perto, de preferência para cima
     t.bola=30;t.vy=0;if(tk%2)return;let m=null;for(let v=-26;v<=8;v++)for(let u=-20;u<=20;u++){const X=x+u,Z=t.y+v;if(Z<3||!vazaT(X,Z)||!vazaT(X,Z-2)||!vazaT(X,Z-4))continue;const d=Math.abs(u)*1.6+(v<0?-v:v*4);if(!m||d<m[0])m=[d,u,v]}
@@ -1738,6 +1745,7 @@ function andaT(t){
   if(toca&&Math.abs(t.x-toca.x)<3&&Math.abs(t.y-toca.y)<7){t.casa=1;reage('tatu-toca');return}
   if(t.vira){t.vira--;return}
   if(t.bola){t.bola--;t.ang+=t.d*.05;return}
+  if(!teme(x,t.y)&&(teme(x+t.d*5,t.y)||teme(x+t.d*8,t.y))){t.medo=12;return}   // não entra debaixo de teto rachado: espera a escora, ou o teto cair
   t.passo+=.3;t.x+=t.d*.3;const X=Math.round(t.x);if(X===x)return;
   let q=null;for(let k=0;k<=10;k++)if(cabeT(X,t.y-k)){q=t.y-k;if(k>3)t.vira=k;break}   // num degrau mais alto que o focinho, ele se ajeita e sobe
   if(q!==null){let ok=false;for(let k=-2;k<12&&!ok;k++)ok=cabeT(X+t.d*2,q-k);if(!ok)q=null}   // o focinho bate antes
@@ -1772,7 +1780,7 @@ function pintaTatu(t,bota,lz){
     for(let b=-6;b<=6;b++)for(let a=-6;a<=6;a++){const d=Math.hypot(a,b*(1+re*.12));if(d>r)continue;const z=Math.atan2(b,a)-g,f=Math.sin(z*5)>.55&&d>1.4;bota(ox+a,oy+b,...(d>r-1?c(104,72,64):f?c(136,98,82):b<-1.5?c(226,184,146):c(196,150,118)),1,false)}
     if(dorme&&CLAROS===1){const q=tk%150;if(q<100)for(const[a,b]of[[0,0],[1,0],[2,0],[1,1],[0,2],[1,2],[2,2]])bota(ox+5+q*.05+a,oy-6-q*.09+b,...c(236,226,255),1-q/110)}
     return}
-  const d=t.vira>13?-t.d:t.d,x=t.x,y=t.z,p=t.vira?0:t.passo;
+  const d=t.vira>13?-t.d:t.d,x=t.x+(t.medo&&CLAROS===1?Math.sin(tk*1.1)*.6:0),y=t.z,p=t.vira?0:t.passo;
   for(const[u,f]of[[-3,0],[-1,2.1],[2,1.1],[4,3.2]]){const s=Math.sin(p*1.5+f),v=Math.max(0,Math.cos(p*1.5+f));bota(x+d*(u+s),y-v*.8,...c(120,84,74));bota(x+d*(u+s*.6),y-1-v*.8,...c(140,100,86))}
   for(let k=0;k<5;k++)bota(x-d*(6+k),y-2.2+k*.45+Math.sin(tk*.1+k*.7)*.4*CLAROS,...c(150,110,92));   // rabo
   for(let b=0;b<=6;b++)for(let a=-6;a<=5;a++){const q=Math.hypot((a+.3)/6.2,b/6.2);if(q>1)continue;const cinta=a>-3&&a<3&&(a+9)%2===0;bota(x+d*a,y-1.4-b,...(q>.86?c(112,78,68):cinta?c(142,102,84):b>3.4?c(230,188,148):c(200,152,118)))}   // carapaça com as cintas
@@ -2679,7 +2687,7 @@ function pinta(){
           else if(m===QUENTE){if(d<70){const f=.8+.2*Math.sin(tk*.05+d);r*=f;g*=f*f;e=.7}else if(up!==QUENTE){r+=60;g+=16}}
           else if(m===RACHA){if(vel[i]){r+=40;g+=70;b+=80}else if(up!==RACHA&&d>=40){r+=26;g+=26;b+=30}}
           else if(m===TERRA){if(up!==TERRA){r+=24;g+=22;b+=14}
-            if(vel[i]&&barrenta){const k=vel[i]/AVISO;if((x*3+y*2+(x*y>>4))%11<1+4*k){r*=.5;g*=.48;b*=.5}else{r+=30*k;g+=20*k;b+=10*k}}}   // vai ceder: racha antes de cair
+            if(vel[i]&&barrenta){const k=vel[i]/AVISO;if((x*3+y*2+(x*y>>4))%11<2+3.5*k){r*=.5;g*=.48;b*=.5}else{r+=30*k;g+=20*k;b+=10*k}}}   // vai ceder: racha antes de cair
           else if(m===VIDRO){
             const t=d/150,v=.42+((x*3+y*5)%17===0?.25:0)+(up!==VIDRO?.25:0);
             if(vel[i]){const p=CORES[vel[i]],n=RISCOS[vel[i]],f=((x+y)%12+12)%12<n*3&&((x+y)%3)===0?.95:lume?.4:.6;r=br*(1-f)+p[0]*f*.85;g=bg*(1-f)+p[1]*f*.85;b=bb*(1-f)+p[2]*f*.85;e=.2}   // vitral: 1, 2 ou 3 riscos, como o facho da mesma cor
@@ -3935,10 +3943,10 @@ const TERRA_FASES=[
 {nome:'Túnel',cristais:[[3,150,1,1],[172,130,-1,0],[172,24,-1,1]],alvo:'Leve o tatu até a toca',dica:'O tatu só anda e sobe ladeira. Abra um caminho na altura dele.',
  licao:'Onde o dedo cava, o tatu passa.',aviso:'Cave a terra com o dedo',
  zona:[56,45,118,110],cota:{[F_CAVAR]:620},
- monta(){caverna();chao(3,172,44);serra(74,99,58,120);terra(74,45,99,57);capim(90);tatu(26,45);abriga(148,45)},
+ monta(){caverna();chao(3,172,44);serra(76,97,58,120);terra(76,45,97,57);capim(90);tatu(26,45);abriga(148,45)},
  ganha:emCasa},
 
-{nome:'Escora',cristais:[[3,150,1,0],[172,150,-1,1],[88,6,1,0]],alvo:'Leve o tatu até a toca',dica:'A terra só alcança um pedaço curto sem apoio, e em cima dela há areia. Quando o túnel ficar comprido, ponha uma escora.',
+{nome:'Escora',cristais:[[3,150,1,0],[172,150,-1,1],[88,6,1,0]],alvo:'Leve o tatu até a toca',dica:'Túnel curto fica de pé. Quando o teto rachar, ele cai em alguns segundos e vira terra solta: ponha uma escora debaixo da racha.',
  licao:'Teto largo cai. Teto escorado fica.',aviso:'Toque no vão para pôr uma escora. Tocar nela de novo a tira',
  zona:[34,45,142,92],cota:{[F_CAVAR]:1300,[F_ESCORA]:4},
  monta(){caverna();chao(3,172,44);serra(44,131,58,116);ret(44,45,131,130,VAZIO,0);terra(44,45,131,75);for(let h=76;h<=94;h++)for(let x=44;x<=131;x++)set(x,h,AREIA,(x*2+h*9)&255);capim(90);tatu(20,45);abriga(154,45)},
