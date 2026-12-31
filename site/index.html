@@ -1428,12 +1428,26 @@ function correL(i,x,y){
   if(y===H-1)return;const b=i+W;
   if(gas(mat[b])){troca(i,b);return}
   if(mat[b]===POMES&&R()<.12){const g=J&&J.def.balsa||GROSSA;let k=2;while(k<g&&i+k*W<N&&mat[i+k*W]===POMES)k++;if(k<g&&i+k*W<N&&mat[i+k*W]===AGUA){poe(i,POMES,ri(256));reage('pomes-lava');if(R()<.2)chia(x,y);return}}   // com água logo abaixo, a balsa engrossa
-  if((tk+y)%2)return;                     // grossa: para os lados, anda na metade do tempo
-  const a=dat[i]&1?1:-1;
-  for(const s of[a,-a])if(x+s>=0&&x+s<W&&gas(mat[b+s])&&gas(mat[i+s])){troca(i,b+s);return}
-  if(y>0&&mat[i-W]!==LAVA&&mat[b]!==POMES&&R()<.6)return;  // a camada fina escorre devagar; a que tem lava em cima é empurrada
+  if((tk>>1)+y&1)return;                  // grossa: para os lados, anda na metade do tempo. A conta não pode ser a de ltr, em passo(): igual, a lava só andaria para um lado
+  let a=dat[i]&1?1:-1;
+  for(const s of[a,-a])if(x+s>=0&&x+s<W&&gas(mat[i+s])){
+    if(empurra_(i,x,s))return;
+    if(gas(mat[b+s])){troca(i,b+s);return}
+  }
+  if(y>0&&mat[i-W]!==LAVA&&mat[b]!==POMES){   // por cima, ela procura um degrau para descer, e assim se nivela; sem degrau, só se arrasta
+    const p=desce_(i,x,a),q=desce_(i,x,-a);
+    if(p||q){if(!p||q&&q<p)a=-a}else if(R()<ARRASTA)return}
   let k=i,X=x;for(let q=0;q<3;q++){X+=a;if(X<0||X>=W||!gas(mat[k+a]))break;k+=a;if(gas(mat[k+W]))break}
-  if(k!==i)troca(i,k);else dat[i]^=1;
+  if(k!==i){dat[i]=dat[i]&254|(a>0?1:0);troca(i,k)}else dat[i]^=1;
+}
+const DEGRAU_L=14,ARRASTA=.7,PUXA=44,DECLIVE=.12;   // até onde procura o degrau; chance de ficar parada; até onde vai o peso do monte; quanto de monte ela aguenta por célula de distância
+function desce_(i,x,a){                   // a quantas células, para aquele lado, o caminho livre desce; 0 se não desce
+  for(let q=1;q<=DEGRAU_L;q++){x+=a;i+=a;if(x<0||x>=W||!gas(mat[i]))return 0;if(gas(mat[i+W]))return q}return 0;
+}
+function empurra_(i,x,a){                 // o peso do monte empurra a beirada: a lava que sai aqui é a do alto dele
+  let k=i,r=1+ri(PUXA),n=0;while(n<r&&x-a*(n+1)>=0&&x-a*(n+1)<W&&mat[k-a]===LAVA){k-=a;n++}
+  let h=0;while(k>=W&&mat[k-W]===LAVA){k-=W;h++}
+  if(h<2+n*DECLIVE||st[k]===(tk&255))return false;troca(k,i+a);return true;
 }
 function encontro(i,j,x,y){               // quem está em maior número vence: pouca água ferve; pouca lava incha de bolhas e boia
   let a=0,l=0;for(let v=-2;v<=2;v++)for(let u=-2;u<=2;u++){if(x+u<0||x+u>=W||y+v<0||y+v>=H)continue;const m=mat[i+v*W+u];if(m===AGUA)a++;else if(m===LAVA)l++}
@@ -4329,10 +4343,10 @@ const LAVA_FASES=[
  ganha:()=>J.acesa},
 
 {nome:'Represa',cristais:[[3,150,1,1],[172,120,-1,0],[88,6,1,0]],alvo:'Acenda a fogueira da esquerda',dica:'A lava sempre desce. Se o caminho da direita se fechar, para onde ela sobe?',
- licao:'Uma barragem de pedra faz a lava subir.',ralo:[124,150],
+ licao:'Uma barragem de pedra faz a lava subir.',refeita:1,ralo:[124,150],
  zona:[94,50,150,116],cota:{[F_ESFRIA]:900,[F_DESFAZ]:1},
  monta(){caverna();poco(124,150);for(let x=44;x<=120;x++)ret(x,5,x,Math.round(60-(x-44)*.08),PAREDE);ret(151,5,172,40,PAREDE);
-  ret(40,5,52,87,PAREDE);ret(3,5,39,62,PAREDE);fogueira(20,63);goteira(74,78,160)},
+  ret(40,5,52,94,PAREDE);ret(3,5,39,62,PAREDE);fogueira(20,63);goteira(74,78,160)},
  ganha:()=>J.acesa},
 
 {nome:'Crosta',cristais:[[3,150,1,0],[172,150,-1,1],[172,30,-1,0]],alvo:'Leve a água até a flor',dica:'A água ferve quando cai na lava. E se ela não encostar?',
@@ -4396,11 +4410,11 @@ const LAVA_FASES=[
  ganha:()=>J.acesa},
 
 {nome:'Bica',cristais:[[3,40,1,1],[172,150,-1,0],[172,20,-1,1]],alvo:'Encha o tanque até a linha',dica:'A água foge por um furo bem na altura dela. O que boia até lá?',
- licao:'O que boia tapa furo na linha da água.',balsa:60,ralo:[3,172],
+ licao:'O que boia tapa furo na linha da água.',refeita:1,balsa:60,ralo:[3,172],
  zona:[16,84,92,136],cota:{[F_ESFRIA]:700,[F_DESFAZ]:1},
  monta(){caverna();poco(4,171);lousa(0,110,34,116);goteira(22,25,164,.2);ret(52,30,58,96,PAREDE);ret(146,30,152,96,PAREDE);ret(52,57,58,61,VAZIO,0);ret(41,66,51,69,PAREDE);lousa(52,30,152,36);
   enche(59,38,145,56);lousa(158,150,172,156);mina(140,143,148,3);ret(138,149,146,152,PAREDE);
-  J.tanque=[59,62,145,80];J.cheio=800},
+  J.tanque=[59,62,145,80];J.cheio=1100},
  ganha:()=>conta(AGUA,...J.tanque)>J.cheio},
 
 {nome:'Ilha',cristais:[[3,150,1,1],[172,150,-1,0],[88,192,1,0]],alvo:'Acenda a fogueira do farol',dica:'No fundo do mar a lava só vira espuma de pedra. Faça a boca do vulcão subir até sair da água.',
