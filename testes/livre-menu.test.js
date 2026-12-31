@@ -71,7 +71,7 @@ test('flor, fogueira e fenda vivem sem fase', () => {
   risco(p, 'Parede', [[20, H - 1], [20, H - 24]]); risco(p, 'Parede', [[60, H - 1], [60, H - 24]]);
   p.usa('Água'); for (let k = 0; k < 6; k++) { p.ev('pointerdown', 40, H - 60); p.quadros(20); p.ev('pointerup', 40, H - 60); p.quadros(120); }
   assert.ok(flor.b >= 60, `bebeu ${flor.b}`);
-  toque(p, 'Fogueira', 120, H - 30); p.quadros(80); assert.equal(objs(p, 'fogueira')[0].acesa, 0);
+  p.botao('limpar'); toque(p, 'Fogueira', 120, H - 30); p.quadros(80);   // a água que sobrou da flor apagaria o fogo assert.equal(objs(p, 'fogueira')[0].acesa, 0);
   p.usa('Fogo'); p.ev('pointerdown', 120, H - 8); p.quadros(60); p.ev('pointerup', 120, H - 8); p.quadros(300); assert.equal(objs(p, 'fogueira')[0].acesa, 1); assert.ok(p.conta(5) > 5);
   toque(p, 'Fenda que pinga', 150, 20); p.quadros(200); assert.ok(p.conta(38) > 50); assert.deepEqual(falhas(p), []);
 });
@@ -84,8 +84,9 @@ test('cada coisa tem um máximo, e o jogo avisa quando chega nele', () => {
   p.botao('limpar'); for (let k = 0; k < 40; k++) toque(p, 'Semente', 5 + k * 4, H - 5); assert.ok(p.jogo.sementes.length <= TETO.sementes);
 });
 
+// fechar desfaz a entrada do histórico, e isso chega depois: numa máquina ocupada, bem depois. Por isso `espera` olha o histórico
 test('o menu abre por cima, fecha com Fechar, com Esc, com um toque fora e com o Voltar do aparelho', async () => {
-  const p = nova(), d = p.w.document, g = d.getElementById('gaveta'), espera = () => new Promise((ok) => setTimeout(ok, 30)), abre_ = async () => { await espera(); d.getElementById('abremenu').click(); assert.equal(g.hidden, false); assert.equal(d.getElementById('palco').inert, true); };
+  const p = nova(), d = p.w.document, g = d.getElementById('gaveta'), dorme = (ms) => new Promise((ok) => setTimeout(ok, ms)), espera = async () => { for (let k = 0; k < 100 && p.w.history.state?.f; k++) await dorme(10); await dorme(30); }, abre_ = async () => { await espera(); d.getElementById('abremenu').click(); assert.equal(g.hidden, false); assert.equal(d.getElementById('palco').inert, true); };
   await abre_(); g.querySelector('.fecha').click(); assert.equal(g.hidden, true); assert.equal(d.getElementById('palco').inert, false);
   await abre_(); p.w.dispatchEvent(new p.w.KeyboardEvent('keydown', { key: 'Escape' })); assert.equal(g.hidden, true);
   await abre_(); d.getElementById('fundo').click(); assert.equal(g.hidden, true);

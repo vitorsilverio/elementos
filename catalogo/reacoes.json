@@ -63,5 +63,12 @@
   {"id": "corrente-facho", "de": ["painel", "holofote", "fio"], "texto": "A corrente volta a ser luz do outro lado."},
   {"id": "lava-palha", "de": ["lava", "palha"], "texto": "Coberta de lava, sem ar, a palha não pega fogo: vira carvão."},
   {"id": "surpresa-forca", "de": ["lava", "esfriar", "palha"], "texto": "Apertado na pedra que esfria, o carvão vira diamante.", "revela": "surpresa-forca"},
-  {"id": "joia-facho", "de": ["surpresa-forca", "facho"], "texto": "O diamante espalha o facho em cores, para todos os lados."}
+  {"id": "joia-facho", "de": ["surpresa-forca", "facho"], "texto": "O diamante espalha o facho em cores, para todos os lados."},
+  {"id": "terra-vao", "de": ["terra", "cavar"], "texto": "Sem apoio por perto, o teto de terra racha e cai."},
+  {"id": "escora-teto", "de": ["escora", "terra"], "texto": "A escora segura a terra que cairia."},
+  {"id": "tatu-toca", "de": ["tatu", "toca"], "texto": "O tatu chega em casa, se enrola e dorme."},
+  {"id": "pedra-sino", "de": ["matacao", "sino"], "texto": "O matacão bate, e o sino toca."},
+  {"id": "pedra-rocha", "de": ["matacao", "rocha-rachada"], "texto": "O matacão que cai de alto parte a rocha rachada."},
+  {"id": "terra-agua", "de": ["terra", "agua"], "texto": "A água entra na terra e faz lama."},
+  {"id": "terra-fogo", "de": ["terra", "fogo"], "texto": "O fogo coze a terra, e ela vira tijolo.", "revela": "surpresa-terra"}
 ]

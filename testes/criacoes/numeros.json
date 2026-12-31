@@ -65,7 +65,10 @@
     "62": ["METAL",0,0],
     "63": ["ACO",0,0],
     "160": ["CARVAO",0,0],
-    "161": ["DIAMANTE",0,0]
+    "161": ["DIAMANTE",0,0],
+    "162": ["SOLTA",0,0],
+    "163": ["LAMA",0,0],
+    "164": ["TIJOLO",0,0]
   },
   "fichas": {
     "1": [175,339],
@@ -98,7 +101,11 @@
     "42": [175,339,14],
     "43": [175,339],
     "44": [175,339,46],
-    "45": "própria"
+    "45": "própria",
+    "64": [175,339],
+    "65": [175,339,1],
+    "66": [175,339],
+    "67": [1407,2719,1023,12]
   },
   "reservados": {
     "materiais": [[64,159,"estados novos de hoje"],[160,161,"materiais 42 e 43, da série de desafios",42],[162,167,"materiais 44 a 49, do capítulo da Terra",44],[168,181,"materiais 50 a 63, das fases novas",50],[182,223,"materiais que vierem"],[224,254,"mecânicas que ainda não existem"],[255,255,"extensão"]],
