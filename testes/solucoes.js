@@ -291,7 +291,7 @@ const quase = {
   },
 };
 const grande = {
-  Octeto: (p) => { entalha(p, [[135, 151], [161, 151]], [[148, 164], [148, 151]]); despeja(p, 148, 158); p.quadros(200); p.usa('Cipó'); p.t([[60, 122], [76, 106], [88, 100]]); for (let h = 162; h > 142; h -= 5) cava(p, [[32, h], [48, h]]); p.quadros(1500); reflete(p, [122, 34], [1, 0], [163, 85], 9, abriu(0)); return p.ate(3000); },
+  Octeto: (p) => { entalha(p, [[135, 151], [161, 151]], [[148, 164], [148, 151]]); despeja(p, 148, 158); p.quadros(200); p.usa('Cipó'); p.t([[60, 122], [80, 110], [103, 114]]); for (let h = 162; h > 142; h -= 5) cava(p, [[32, h], [48, h]]); p.quadros(1500); reflete(p, [122, 34], [1, 0], [163, 85], 9, abriu(0)); return p.ate(3000); },
   Septeto: (p) => { for (let h = 106; h > 72; h -= 5) cava(p, [[31, h], [49, h]]); p.quadros(1200); rampas(p, [[106, 94], [131, 84]]); p.quadros(600); reflete(p, [84, 170], [-1, 0], [84, 138], 9, passa(80, 150, 88, 150)); return p.ate(3000); },
   Sexteto: (p) => { for (let k = 0; k < 6 && p.jogo.metal.pratos[0].d < 10; k++) { frio(p, 18, 120, 240); p.quadros(300); } rampas(p, [[86, 138], [108, 122]]); return p.ate(4000); },
   Trio: (p) => { p.usa('Cipó'); p.t([[96, 46], [96, 90], [94, 120]]); p.quadros(2500); p.t([[43, 70], [28, 64], [14, 60]]); return p.ate(2500); },
