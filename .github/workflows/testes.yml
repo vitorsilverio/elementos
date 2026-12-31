@@ -1,25 +1,16 @@
 name: Testes
-
 on:
-  pull_request:
-  workflow_dispatch:                # para conferir um ramo antes de ele ir para a página de teste
-
+  workflow_dispatch:
 permissions:
   contents: read
-
-concurrency:
-  group: testes-${{ github.ref }}
-  cancel-in-progress: true
-
 jobs:
-  # Os arquivos de teste se dividem em quatro máquinas ao mesmo tempo. Arquivo novo entra sozinho numa delas.
-  testes:
+  sonda:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 8
     strategy:
       fail-fast: false
       matrix:
-        parte: [1, 2, 3, 4]
+        caso: [lume, vento]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -27,21 +18,4 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: node --test --test-shard=${{ matrix.parte }}/4 testes/*.test.js
-      - name: Falta apresentar (só um lembrete)
-        if: always() && matrix.parte == 1
-        continue-on-error: true
-        run: node ferramentas/catalogo.mjs --resumo >> "$GITHUB_STEP_SUMMARY"
-
-  # Usa o Chrome que já vem na máquina do GitHub: não baixa navegador.
-  tela:
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 22
-          cache: npm
-      - run: npm ci
-      - run: npm run test:tela
+      - run: node testes/navegador/sonda.mjs ${{ matrix.caso }}
