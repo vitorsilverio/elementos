@@ -135,6 +135,16 @@ function espelho(p, [x, h], vem, [X, A], l = 8, chegou = null) {
   for (let k = 1; k < 90 && !chegou(p); k++) { const a = a0 + (k < 30 ? k : 60 - k) * 0.015; p.ev('pointermove', fx + Math.cos(a) * L, fy + Math.sin(a) * L); p.quadros(3); }
   p.ev('pointerup', 0, Y(0));
 }
+// Põe o espelho no meio do facho que está vendo. Se a luz não chega (`chegou`), apaga e estica de novo, como a pessoa faria.
+function reflete(p, [x, h], vem, alvo, l, chegou) {
+  const { jogo } = p, n = Math.hypot(...vem), [a, b] = [-vem[1] / n, vem[0] / n];
+  for (let k = 0; k < 7; k++) {
+    let t = 0, q = 0; for (let d = -14; d <= 14; d++) if (jogo.luz.cores[(jogo.H - 1 - Math.round(h + b * d - vem[1] / n * 9)) * jogo.W + Math.round(x + a * d - vem[0] / n * 9)] === 7) { t += d; q++; }
+    const c = q > 3 ? t / q : 0, X = x + a * c, Z = h + b * c;
+    espelho(p, [X, Z], vem, alvo, l); p.quadros(6); if (chegou(p)) return;
+    p.usa('Apagar'); p.t([[X - l, Z + l], [X + l, Z - l]], 3); p.t([[X - l, Z - l], [X + l, Z + l]], 3); p.quadros(6);
+  }
+}
 const VERM = [1, -.1717], VERDE = [1, -.4708], AZUL = [1, -.877];
 const abriu = (k, cor) => (p) => { const o = p.jogo.luz.corolas[k]; return cor ? !!(o.ve & cor) : o.lit; };                       // a luz (ou uma cor) chegou à flor k
 const passa = (x0, h0, x1, h1, cor = 7, n = 7) => (p) => { const { jogo } = p; let t = 0; for (let h = h0; h <= h1; h++) for (let x = x0; x <= x1; x++) if (jogo.luz.cores[(jogo.H - 1 - h) * jogo.W + x] === cor) t++; return t >= n; };   // o facho passa quase inteiro por este risco
@@ -214,16 +224,16 @@ const forca = {
 };
 
 const duplas = {
-  Trepadeira: (p) => { espelho(p, [24, 170], [-1, 0], [24, 110], 11, passa(14, 125, 34, 125)); espelho(p, [24, 110], [0, -1], [150, 110], 11, passa(120, 100, 120, 120)); espelho(p, [150, 110], [1, 0], [150, 68], 11, passa(140, 80, 160, 80)); espelho(p, [150, 68], [0, -1], [40, 68], 11, passa(60, 58, 60, 78)); return p.ate(5000); },
+  Trepadeira: (p) => { reflete(p, [24, 170], [-1, 0], [24, 110], 15, passa(14, 125, 34, 125)); reflete(p, [24, 110], [0, -1], [150, 110], 15, passa(120, 100, 120, 120)); reflete(p, [150, 110], [1, 0], [150, 68], 15, passa(140, 80, 160, 80)); reflete(p, [150, 68], [0, -1], [40, 68], 15, passa(60, 58, 60, 78)); return p.ate(5000); },
   'Arco-íris': (p) => { rampas(p, [[52, 166], [118, 142]]); return p.ate(2500); },
   Guindaste: (p) => { voltas(p, 74, 102, 114, 4, [[56, 136], [64, 128]], [[110, 126], [121, 136]]); return p.ate(2500); },
   Soprano: (p) => { for (let k = 0; k < 8 && !p.jogo.metal.sinos[0].tocou; k++) { frio(p, 40, 130, 240); p.quadros(300); } return p.ate(2000); },
   Dique: (p) => { rampas(p, [[116, 148], [142, 178]]); return p.ate(4000); },
   'Fundição': (p) => { p.quadros(200); anda(p, [[24, 138], [72, 103]], 1); return p.ate(4000); },
   Salmoura: (p) => { rampas(p, [[62, 150], [112, 116]]); return p.ate(4000); },
-  Barca: (p) => { rampas(p, [[6, 80], [22, 97], [50, 99]]); return p.ate(3000); },
-  'Porta de gelo': (p) => { espelho(p, [30, 168], [-1, 0], [30, 84], 11, passa(20, 110, 40, 110)); espelho(p, [30, 84], [0, -1], [154, 83], 11, passa(90, 74, 90, 92)); return p.ate(4000); },
-  Primavera: (p) => { espelho(p, [159, 112], [1, 0], [159, 172], 11, passa(149, 140, 169, 140)); espelho(p, [159, 172], [0, 1], [120, 172], 11, passa(142, 160, 142, 184)); return p.ate(4000); },
+  Barca: (p) => { rampas(p, [[5, 82], [22, 104], [48, 104]]); return p.ate(3000); },
+  'Porta de gelo': (p) => { reflete(p, [30, 168], [-1, 0], [30, 84], 15, passa(20, 110, 40, 110)); reflete(p, [30, 84], [0, -1], [154, 83], 15, passa(90, 74, 90, 92)); return p.ate(4000); },
+  Primavera: (p) => { reflete(p, [159, 112], [1, 0], [159, 172], 11, passa(149, 140, 169, 140)); reflete(p, [159, 172], [0, 1], [120, 172], 11, passa(142, 160, 142, 184)); return p.ate(4000); },
 };
 
 export const SOLUCOES = { agua, planta, eletricidade, fogo, vento, luz, metal, lava, forca, duplas };

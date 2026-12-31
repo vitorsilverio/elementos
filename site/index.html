@@ -960,7 +960,7 @@ function raioDeLuz(x,y,u,v,c,f,s,fora,voltas,prismas){
       else if(m===COMP){const p=comps[own[i]-1];if(p&&p.k!==PRISMA&&p.k!==LUPA){pousos.push(i,c);return}}
       else if(m===DIAMANTE&&corpo[i]){const p=pecas.find(p=>p.id===corpo[i]);if(p)for(const b of[1,2,4])if(c&b)p.sol[b]=(p.sol[b]||0)+f;pousos.push(i,c);return}
       else if(!gas(m)&&m!==AGUA&&m!==GELO&&m!==ESPELHO&&m!==FIO&&m!==ENCAPADO){pousos.push(i,c);return}
-      else if(m===GELO&&nos()){if(f>.3&&R()<.009){reage('facho-gelo');degelo++;poe(i,AGUA,ri(2))}resto-=.9;if(resto<0){pousos.push(i,c);return}}   // nos desafios a luz só atravessa gelo fino, e o derrete   // fio é fino: a luz passa
+      else if(m===GELO&&nos()){if(f>.3&&R()<.009){reage('facho-gelo');degelo+=.01;poe(i,AGUA,ri(2))}resto-=.9;if(resto<0){pousos.push(i,c);return}}   // nos desafios a luz só atravessa gelo fino, e o derrete   // fio é fino: a luz passa
       if(!luzM[i]){luzL[nL++]=i;luzF[i]=f;luzS[i]=s+k}else if(f>luzF[i])luzF[i]=f;
       luzM[i]|=c;antes=m;
     }
@@ -1096,7 +1096,7 @@ function mira(e,fx,fy,x,y){              // quase na direção de uma flor, o es
       if(Math.abs(q)<melhor){melhor=Math.abs(q);const C=Math.cos(q),S=Math.sin(q);r=[fx+(x-fx)*C-(y-fy)*S,fy+(x-fx)*S+(y-fy)*C]}
     }
     if(melhor===.09&&nos())for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]]){   // nos desafios, quase reto vira reto
-      const g=Math.atan2(l.v+b,l.u+a);let q=(g-Math.atan2(y-fy,x-fx))%Math.PI;if(q>Math.PI/2)q-=Math.PI;if(q<-Math.PI/2)q+=Math.PI;if(Math.hypot(l.u+a,l.v+b)<.2||Math.abs(q)>.13)continue;
+      const g=Math.atan2(l.v+b,l.u+a);let q=(g-Math.atan2(y-fy,x-fx))%Math.PI;if(q>Math.PI/2)q-=Math.PI;if(q<-Math.PI/2)q+=Math.PI;if(Math.hypot(l.u+a,l.v+b)<.2||Math.abs(q)>.26)continue;
       const C=Math.cos(q),S=Math.sin(q);r=[fx+(x-fx)*C-(y-fy)*S,fy+(x-fx)*S+(y-fy)*C]}
   }
   return r;
@@ -3884,7 +3884,7 @@ const DUPLAS_FASES=[
 {nome:'Barca',cristais:[[3,40,1,0],[172,170,-1,1],[88,192,1,0]],alvo:'Acenda a lâmpada',dica:'O casco de metal conduz e boia, e o mastro pede vento. Mas o vento sopra para cima.',
  licao:'O vento move o barco, e o barco fecha o circuito.',
  zona:[4,78,100,150],cota:{[F_PEDRA]:640,[F_DESFAZ]:1},
- monta(){caverna();fenda(150,180);ret(3,5,32,72,PAREDE);boca(19,73,0,-1,14,1.1);ret(136,5,172,84,PAREDE);enche(33,5,135,57);casco(36,57,25,52);
+ monta(){caverna();fenda(150,180);ret(3,5,32,72,PAREDE);boca(19,73,0,-1,14,1.1);ret(136,5,172,84,PAREDE);enche(33,5,135,57);casco(38,57,25,56);
   ret(133,66,139,68,FIO);ret(133,72,139,75,FIO);fixa(PILHA,144,94);cabo([140,66],[142,66],[142,88],[142,88]);lousa(140,118,168,124);fixa(LAMPADA,143,146);cabo([169,88],[171,88],[171,127],[164,127]);cabo([138,75],[138,127],[141,127])},
  ganha:acesas},
 
