@@ -32,9 +32,10 @@ export async function liga() {
 }
 export async function desliga() { await navegador?.close(); servidor?.close(); }
 
-export async function abre([width, height], opcoes = {}) {
+export async function abre([width, height], { preparo, ...opcoes } = {}) {   // preparo: roda na página antes do jogo
   const contexto = await navegador.newContext({ viewport: { width, height }, hasTouch: width < 1200, locale: 'pt-BR', ...opcoes });
   const p = await contexto.newPage(), erros = [];
+  if (preparo) await p.addInitScript(preparo);
   p.on('pageerror', (e) => erros.push(e.message));
   await p.goto(`http://127.0.0.1:${servidor.address().port}/`);
   await p.evaluate(() => document.fonts.ready);
@@ -92,7 +93,7 @@ export const mede = (p) => p.evaluate(() => {
   };
   const m = { tela: document.body.dataset.tela, pausada: 'apertado' in document.body.dataset, janela: [L, A], transborda: document.documentElement.scrollWidth > L || document.body.scrollWidth > L };
   const tela = document.getElementById('tela'), t = tela.getBoundingClientRect(), v = corta(tela);
-  if (t.width && m.tela !== 'menu') {
+  if (t.width && ['fase', 'livre'].includes(m.tela)) {   // no início e no pé dos menus a cena é enfeite, e aparece só um pedaço
     m.desenho = { largura: r1(t.width), altura: r1(t.height), visivel: r1(v.l * v.a / (t.width * t.height)), celula: r1(t.width / jogo.W * 100) / 100, esticada: r1(t.height / jogo.H / (t.width / jogo.W) * 100) / 100 };
     const z = jogo.J?.def.zona;
     if (z) {                                  // a moldura onde o dedo alcança: quanto dela aparece e quantos px tem

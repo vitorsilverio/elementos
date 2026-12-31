@@ -15,12 +15,12 @@ function sorteio(semente) {
   };
 }
 
-export function abre({ largura = 400, altura = 570, semente = 1, parado = false } = {}) {
+export function abre({ largura = 400, altura = 570, semente = 1, parado = false, lume = false, placa = {} } = {}) {
   const erros = [];
   const vc = new VirtualConsole();
   vc.on('jsdomError', (e) => erros.push(e.detail || e.message));
   vc.on('error', (...a) => erros.push(a));
-  let fila = [];
+  let fila = [], cor = 0, simples = 0;
   const area = { altura, largura };
   const dom = new JSDOM(HTML, {
     runScripts: 'dangerously', url: 'https://exemplo.test/', virtualConsole: vc,
@@ -29,8 +29,11 @@ export function abre({ largura = 400, altura = 570, semente = 1, parado = false 
       if (parado) w.matchMedia = () => ({ matches: true });   // aparelho com movimento reduzido
       w.requestAnimationFrame = (f) => fila.push(f);
       w.ResizeObserver = class { observe() {} };
-      w.HTMLCanvasElement.prototype.getContext = () => ({
-        createImageData: (a, b) => ({ data: new w.Uint8ClampedArray(a * b * 4) }), putImageData() {},
+      // placa de vídeo de mentira: aceita tudo e não desenha nada. `placa` troca uma função, para imitar defeito
+      const boa = { getAttribLocation: () => 0, isContextLost: () => false, FRAMEBUFFER_COMPLETE: 1, checkFramebufferStatus: () => 1, getError: () => 0, readPixels: (x, y, l, a, f, t, d) => w.jogo?.lume.pede ? d.set(w.jogo.lume.pede) : d.fill(40 + (cor += 37) % 200) };
+      const gl = new Proxy({}, { get: (o, k) => placa[k] ?? boa[k] ?? (() => ({})) });
+      w.HTMLCanvasElement.prototype.getContext = (tipo) => (tipo === 'webgl' ? (lume ? gl : null) : {
+        createImageData: (a, b) => ({ data: new w.Uint8ClampedArray(a * b * 4) }), putImageData() { simples++; },
       });
       w.HTMLElement.prototype.getBoundingClientRect = function () {
         if (this.id === 'palco') return { left: 0, top: 56, width: area.largura, height: area.altura };
@@ -43,8 +46,8 @@ export function abre({ largura = 400, altura = 570, semente = 1, parado = false 
   });
   const w = dom.window, jogo = w.jogo, tela = w.document.getElementById('tela');
   let t = 0;
-  const p = { w, jogo, erros, area };
-  p.quadros = (n) => { while (n-- > 0) { t += 16.67; const f = fila; fila = []; for (const g of f) g(t); } };
+  const p = { w, jogo, erros, area, get simples() { return simples; } };   // quadros da pintura simples
+  p.quadros = (n, dt = 16.67) => { while (n-- > 0) { t += dt; const f = fila; fila = []; for (const g of f) g(t); } };
   p.ev = (tipo, x, y, id = 1) => {
     const r = tela.getBoundingClientRect();
     const e = new w.MouseEvent(tipo, { bubbles: true, cancelable: true, clientX: r.left + (x / jogo.W) * r.width, clientY: r.top + (y / jogo.H) * r.height });
