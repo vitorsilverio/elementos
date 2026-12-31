@@ -90,6 +90,24 @@ for (const [sufixo, preparo] of Object.entries(VISUAIS)) teste('nada sai pela bo
   } finally { await p.fecha(); }
 });
 
+// O quadro de prova já confundiu a tinta preta da pedra, no outro visual, com cor fora do lugar, e a fase caía na pintura simples.
+teste('nenhuma fase reprova no quadro de prova, nos dois visuais', async () => {
+  for (const preparo of Object.values(VISUAIS)) {
+    const p = await abre([320, 640], preparo);
+    try {
+      const reprovadas = await p.evaluate(async () => {
+        const l = [], quadro = () => new Promise(requestAnimationFrame);
+        for (const c of jogo.CAPITULOS) for (const f of c.fases) {
+          jogo.vai('fase', jogo.acha(c.id, f.nome)); await quadro(); await quadro();
+          if (jogo.lume.codigo.startsWith('Lume C')) return [...l, `${c.id} ${f.nome}: ${jogo.lume.codigo}`];
+        }
+        return l;
+      });
+      assert.deepEqual(reprovadas, []);
+    } finally { await p.fecha(); }
+  }
+});
+
 // A caixa do texto que quebra em duas linhas ocupa a sobra toda e engana: vale o texto que se vê, medido com Range.
 teste('o ícone fica junto do nome, e os dois no meio do botão', async () => {
   const p = await abre([312, 640]), achados = {}; let medidos = 0;

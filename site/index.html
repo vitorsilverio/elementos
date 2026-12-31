@@ -2132,7 +2132,8 @@ void main(){
       const marcas=[],antes=prova&&c.width>9&&[base.slice(),obj.slice(),capa.slice()];
       if(antes)for(let q=0;q<12;q++){            // quadradinhos de cor conhecida, metade na camada das células e metade na de cima
         const x=12+((W-25)*(q%4)/3|0),y=8+((H-17)*(q>>2)/2|0),X=c.left+(x+.5)*c.width/W,V=c.top+(y+.5)*c.width/W;if(X<2||V<2||X>w-3||V>h-3)continue;
-        for(let v=-1;v<2;v++)for(let u=-1;u<2;u++){const i=(y+v)*W+x+u;obj[i]=0;if(q%2)capa[i]=0xffff00ff;else{capa[i]=0;base[i]=0xff00ff00;m[i]=16}}marcas.push([X,V,q%2])
+        let cima=q%2;if(cordel)for(let v=-6;v<7&&!cima;v++)for(let u=-6;u<7;u++){const c=m[(y+v)*W+x+u]&255;if(c===1||c===5||c===6){cima=1;break}}   // no Cordel, o preto da pedra e o contorno do fogo cobrem a célula ao lado
+        for(let v=-1;v<2;v++)for(let u=-1;u<2;u++){const i=(y+v)*W+x+u;obj[i]=0;if(cima)capa[i]=0xffff00ff;else{capa[i]=0;base[i]=0xff00ff00;m[i]=16}}marcas.push([X,V,cima])
       }
       const by=u=>new Uint8Array(u.buffer,u.byteOffset,u.byteLength);
       textura('tM',W,H,false,by(m));textura('tA',W,H,false,by(base));textura('tO',W,H,false,by(obj));textura('tK',W,H,false,by(capa));textura('k0',W,H,true,by(k));textura('tL',LW,LH,true,l);
