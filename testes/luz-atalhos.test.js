@@ -11,5 +11,5 @@ atalhos('luz', [
   ['Buquê', 'só o vermelho', espelhos([[127, 127], [133, 142]])],
   ['Concha', 'facho no teto, longe do pó', espelhos([[24, 90], [44, 110]])],
   ['Concha', 'espelho que manda a luz para o chão', espelhos([[24, 110], [44, 90]])],
-  ['Eclipse', 'pó longe da flor', po(84)],
+  ['Eclipse', 'pó longe da flor', po(76)],
 ], [1, 2]);
