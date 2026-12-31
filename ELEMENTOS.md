@@ -123,7 +123,7 @@ Usar um elemento antes da hora é permitido. Esta lista só lembra de fazer a fa
 | Tatu-bola | componente | Túnel | Terra (Escora, Arco, Monte, Elevador, Forno, Mina, Aterro); Reação em cadeia (Passagem) | no jogo |
 | Toca | componente | Túnel | Terra (Escora, Arco, Monte, Elevador, Forno, Mina, Aterro); Reação em cadeia (Passagem) | no jogo |
 | Escora | ferramenta | Escora | Terra (Mina); Reação em cadeia (Passagem) | no jogo |
-| Terra solta | material | Monte | Terra (Túnel, Escora, Arco, Lama, Aqueduto, Mina, Aterro); Reação em cadeia (Passagem) | no jogo |
+| Terra solta | material | Escora | Terra (Monte, Lama, Aqueduto, Aterro) | no jogo |
 | Matacão | material | Matacão | Terra (Desvio, Queda, Lama, Aterro) | no jogo |
 | Lama | material | Lama | Terra (Aqueduto) | no jogo |
 | Surpresa da Terra | material | Forno | Terra (Aqueduto) | no jogo |
