@@ -208,7 +208,7 @@ const terra = {
   Desvio: (p) => { p.usa('Parede'); p.t([[58, 80], [128, 54]], 2); for (let h = 104; h > 80; h -= 6) cava(p, [[38 + (104 - h) * 0.7, h], [64, h]]); return p.ate(2500); },
   Elevador: (p) => { cava(p, [[88, 78], [88, 60]]); return p.ate(5000); },
   Queda: (p) => { for (let h = 131; h > 100; h -= 6) cava(p, [[84 + (131 - h) * 0.4, h], [125, h]]); return p.ate(2500); },
-  Lama: (p) => { p.usa('Água'); for (let k = 0; k < 14 && !p.jogo.J.fim; k++) { p.segura(k % 2 ? 58 : 90, 144, 30); p.quadros(260); } return p.ate(2000); },
+  Lama: (p) => { p.usa('Água'); for (let k = 0; k < 16 && !p.jogo.J.fim; k++) { p.segura(k % 2 ? 58 : 90, 144, 30); p.quadros(260); } return p.ate(2000); },
   Forno: (p) => { for (let x = 48; x < 124; x += 14) { cava(p, [[x, 50], [x + 14, 50]]); chama(p, [[x + 2, 50], [x + 14, 50]]); p.quadros(120); } return p.ate(4000); },
   Aqueduto: (p) => { chama(p, [[46, 99], [86, 89], [128, 79]]); chama(p, [[128, 79], [86, 89], [46, 99]]); p.quadros(200); p.usa('Água'); p.segura(30, 104, 900); return p.ate(4000); },
   Mina: (p) => { const t = () => p.jogo.terra.tatus[0]; for (let k = 0; k < 4000 && t().x < 84; k++) { if (k === 2) p.segura(88, 100, 1); p.quadros(1); } cava(p, [[94, 49], [118, 49]]); p.usa('Escora'); p.peca(114, 48, [36, 76]); cava(p, [[116, 49], [148, 49]]); p.peca; p.usa('Escora'); p.peca(142, 48, [60, 76]); cava(p, [[144, 49], [160, 49]]); return p.ate(5000); },

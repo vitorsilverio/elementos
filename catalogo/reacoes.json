@@ -52,5 +52,12 @@
   {"id": "lava-prato", "de": ["pedregulho", "prato"], "texto": "O pedregulho pesa no prato e puxa a corda."},
   {"id": "lava-pressao", "de": ["lava", "pedra-de-lava", "pressao"], "texto": "Sem saída, a lava deixa a tampa em brasa e a atira para cima."},
   {"id": "lava-mar", "de": ["lava", "agua"], "texto": "Pouca lava em muita água incha de bolhas, endurece e boia.", "revela": "surpresa-lava"},
-  {"id": "pomes-lava", "de": ["surpresa-lava", "lava"], "texto": "A pedra que boia leva a lava por cima da água."}
+  {"id": "pomes-lava", "de": ["surpresa-lava", "lava"], "texto": "A pedra que boia leva a lava por cima da água."},
+  {"id": "terra-vao", "de": ["terra", "cavar"], "texto": "Sem apoio por perto, o teto de terra racha e cai."},
+  {"id": "escora-teto", "de": ["escora", "terra"], "texto": "A escora segura a terra que cairia."},
+  {"id": "tatu-toca", "de": ["tatu", "toca"], "texto": "O tatu chega em casa, se enrola e dorme."},
+  {"id": "pedra-sino", "de": ["matacao", "sino"], "texto": "O matacão bate, e o sino toca."},
+  {"id": "pedra-rocha", "de": ["matacao", "rocha-rachada"], "texto": "O matacão que cai de alto parte a rocha rachada."},
+  {"id": "terra-agua", "de": ["terra", "agua"], "texto": "A água entra na terra e faz lama."},
+  {"id": "terra-fogo", "de": ["terra", "fogo"], "texto": "O fogo coze a terra, e ela vira tijolo.", "revela": "surpresa-terra"}
 ]
