@@ -8,6 +8,7 @@ await new Promise((ok) => s.listen(8123, '127.0.0.1', ok));
 adb('reverse', 'tcp:8123', 'tcp:8123');
 const [d] = await _android.devices(); console.log(d.model(), d.serial()); d.setDefaultTimeout(60000);
 const foto = async (nome) => { const b = await d.screenshot(); const { execSync } = await import('node:child_process'); (await import('node:fs')).writeFileSync('/tmp/f.png', b); execSync('convert /tmp/f.png -resize 320x -quality 45 /tmp/f.jpg'); console.log('FOTO', nome, (await readFile('/tmp/f.jpg')).toString('base64')); };
+console.log(String(adb("shell", "pm", "list", "packages")).split("\n").filter((x) => /chrom|webv/.test(x)).join(" "));
 for (const caminho of ['/', '/novo']) {
   adb('shell', 'am', 'force-stop', 'org.chromium.webview_shell');
   adb('shell', 'am', 'start', '-n', 'org.chromium.webview_shell/.WebViewBrowserActivity', '-a', 'android.intent.action.VIEW', '-d', `http://127.0.0.1:8123${caminho}`);
