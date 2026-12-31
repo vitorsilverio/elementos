@@ -178,6 +178,11 @@ export const anda = (p, pts, v = 0.3) => {
   const l = [pts[0]]; for (let k = 1; k < pts.length; k++) { const [a, b] = pts[k - 1], [c, d] = pts[k], n = Math.ceil(Math.hypot(c - a, d - b) / 10); for (let q = 1; q <= n; q++) l.push([a + ((c - a) * q) / n, b + ((d - b) * q) / n]); }
   p.usa('Esfriar'); p.t(l, v);
 };
+// esfria a língua de lava até a pedra parar no berço; se ela se perde, a palha volta e a pessoa esfria de novo
+const lapida = (p, pts) => {
+  const { jogo } = p, [a, b, c, d] = jogo.J.def.berco, la = () => jogo.metal.pecas.some((q) => q.joia && q.x > a && q.x < c && jogo.H - q.y > b && jogo.H - q.y < d);
+  for (let k = 0; k < 9 && !jogo.J.fim; k++) { const [x, h] = pts.at(-1); anda(p, k ? [...pts, [x + 6, h + 2]] : pts, 1); for (let n = 0; n < 12 && !jogo.J.fim && !la(); n++) p.quadros(40); if (la()) { p.quadros(200); if (la()) return; } }
+};
 export const frio = (p, x, h, n) => { p.usa('Esfriar'); p.segura(x, h, n); };
 const lava = {
   'Língua': (p) => { p.quadros(300); anda(p, [[48, 114], [122, 90]], 1); return p.ate(2000); },
@@ -208,4 +213,18 @@ Object.assign(eletricidade, {
   'Ladrão': (p) => { p.usa('Borracha'); p.t([[58, 72], [118, 72]]); return p.ate(2000); },
 });
 
-export const SOLUCOES = { agua, planta, eletricidade, fogo, vento, luz, metal, lava };
+const forca = {
+  Moinho: (p) => { rampas(p, [[24, 126], [112, 92]]); return p.ate(2500); },
+  Leque: (p) => { rampas(p, [[52, 152], [29, 136]]); return p.ate(3000); },
+  Recado: (p) => { espelho(p, [40, 150], [1, 0], [40, 40], 11, () => p.jogo.comps.some((c) => c && c.k === 7 && c.sol > 6)); p.quadros(200); espelho(p, [116, 150], [0, 1], [154, 107], 11, abriu(0)); return p.ate(1500); },
+  Soma: (p) => { rampas(p, [[62, 104], [30, 92]]); return p.ate(2500); },
+  'Telefone sem fio': (p) => { rampas(p, [[52, 154], [29, 140]], [[96, 118], [112, 108], [128, 92], [138, 74]]); return p.ate(3000); },
+  Caldeira: (p) => { p.quadros(300); anda(p, [[24, 102], [48, 66]], 1); return p.ate(6000); },
+  Viga: (p) => { entalha(p, [[44, 120], [130, 120]], [[88, 144], [88, 120]]); despeja(p, 88, 133); return p.ate(3000); },
+  Rodízio: (p) => { rampas(p, [[34, 164], [56, 158], [78, 142], [97, 122]], [[34, 38], [58, 44], [78, 56], [97, 73]]); return p.ate(3000); },
+  Eclusa: (p) => { espelho(p, [146, 158], [1, 0], [146, 140], 11, () => p.jogo.comps.some((c) => c && c.k === 7 && c.sol > 6)); voltas(p, 70, 108, 96, 5, [[50, 102]], [[118, 110], [126, 102]]); return p.ate(4000); },
+  Ninho: (p) => { p.quadros(300); lapida(p, [[36, 136], [72, 114]]); return p.ate(3000); },
+  Gruta: (p) => { rampas(p, [[84, 66], [93, 57], [105, 57], [115, 65]]); p.quadros(200); lapida(p, [[28, 144], [60, 122]]); return p.ate(3500); },
+};
+
+export const SOLUCOES = { agua, planta, eletricidade, fogo, vento, luz, metal, lava, forca };
