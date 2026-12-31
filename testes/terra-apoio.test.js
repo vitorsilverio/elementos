@@ -60,6 +60,6 @@ test('girar no meio da fase não perde escora, tatu, toca nem capim', () => {
 });
 
 test('errar não fecha a fase: teto que caiu se cava de novo', () => {
-  const p = fase('terra', 'Escora', { semente: 5 }); cava(p, [[40, 49], [74, 49]]); p.quadros(200); assert.ok(p.conta(SOLTA) > 20, 'caiu');
+  const p = fase('terra', 'Escora', { semente: 5 }); cava(p, [[40, 49], [84, 49]]); p.quadros(600); assert.ok(p.conta(SOLTA) > 20, 'caiu');
   cava(p, [[40, 49], [66, 49]], [[40, 49], [66, 49]]); assert.equal(SOLUCOES.terra.Escora(p), 'ganhou', p.jogo.J.motivo);
 });
