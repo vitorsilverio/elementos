@@ -33,6 +33,7 @@ function tem(p, codigo) {
     if (nome === 'cores') return luz.cores.some((c) => c && c < 7);
     return jogo.mat.some((m, i) => m === numeros.CONCHA && jogo.dat[i] > 7);
   }
+  if (tipo === 'lava') return nome === 'pedregulho' ? jogo.metal.pecas.some((o) => o.pedra) : jogo.lava.bocas.some((b) => b.press > 10);
   if (nome === 'sementes') return jogo.sementes.length > 0 || paleta.includes('Semente');
   if (nome === 'fogueira') return !!jogo.J.fog;            // a lenha sozinha também faz o vaso da flor
   if (nome === 'sol') return !!(d.sois || d.sol);
@@ -75,7 +76,7 @@ export function pendencias(elementos, { lista, onde }) {
 
 const fases = (l) => Object.entries(Object.groupBy(l, (f) => CAPS[f.cap])).map(([c, f]) => `${c} (${f.map((x) => x.nome).join(', ')})`).join('; ');
 
-const VIVOS = ['agua', 'nascente', 'vapor', 'nuvem', 'sol', 'fogo', 'fumaca', 'faisca', 'planta', 'areia', 'brasa', 'surpresa-eletricidade', 'vento', 'respiradouro', 'cata-vento', 'pluma', 'agua-do-mar', 'facho', 'cores', 'surpresa-luz', 'metal', 'sino', 'surpresa-metal'];   // fichas que se mexem
+const VIVOS = ['agua', 'nascente', 'vapor', 'nuvem', 'sol', 'fogo', 'fumaca', 'faisca', 'planta', 'areia', 'brasa', 'surpresa-eletricidade', 'vento', 'respiradouro', 'cata-vento', 'pluma', 'agua-do-mar', 'facho', 'cores', 'surpresa-luz', 'metal', 'sino', 'surpresa-metal', 'lava', 'pressao'];   // fichas que se mexem
 export function paraPagina(elementos, surpresas, reacoes, onde) {   // o que o bestiário precisa, e só dos elementos que já estão no jogo
   const e = elementos.filter((x) => x.situacao === 'no jogo').map((x) => {
     const [tipo, v] = x.figura.split(':'), s = surpresas.find((y) => y.id === x.id);

@@ -43,5 +43,14 @@
   {"id": "metal-calor", "de": ["metal", "pedra-em-brasa"], "texto": "O calor entra por uma ponta do metal e sai pela outra."},
   {"id": "metal-boia", "de": ["metal", "agua"], "texto": "Bloco cheio afunda, e casco oco boia."},
   {"id": "metal-agua", "de": ["metal-derretido", "agua"], "texto": "O metal quente esfria de repente na água e vira aço.", "revela": "surpresa-metal"},
-  {"id": "aco-rocha", "de": ["surpresa-metal", "rocha-rachada"], "texto": "O aço parte a rocha rachada."}
+  {"id": "aco-rocha", "de": ["surpresa-metal", "rocha-rachada"], "texto": "O aço parte a rocha rachada."},
+  {"id": "lava-dedo", "de": ["lava", "esfriar"], "texto": "Onde o frio encosta, a lava vira pedra."},
+  {"id": "lava-fogueira", "de": ["lava", "fogueira"], "texto": "A lava encosta na lenha, e a lenha acende."},
+  {"id": "lava-agua", "de": ["lava", "agua"], "texto": "Pouca água na lava ferve na hora."},
+  {"id": "lava-ar", "de": ["lava", "esfriar", "pedregulho"], "texto": "Esfriada no ar, a lava cresce na ponta do dedo e cai como pedregulho."},
+  {"id": "lava-sino", "de": ["pedregulho", "sino"], "texto": "O pedregulho bate, e o sino toca."},
+  {"id": "lava-prato", "de": ["pedregulho", "prato"], "texto": "O pedregulho pesa no prato e puxa a corda."},
+  {"id": "lava-pressao", "de": ["lava", "pedra-de-lava", "pressao"], "texto": "Sem saída, a lava deixa a tampa em brasa e a atira para cima."},
+  {"id": "lava-mar", "de": ["lava", "agua"], "texto": "Pouca lava em muita água incha de bolhas, endurece e boia.", "revela": "surpresa-lava"},
+  {"id": "pomes-lava", "de": ["surpresa-lava", "lava"], "texto": "A pedra que boia leva a lava por cima da água."}
 ]

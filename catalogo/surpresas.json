@@ -6,5 +6,6 @@
   {"id": "surpresa-eletricidade", "nome": "Ímã", "faz": "Fio com corrente enrolado no prego. Puxa o ferro de longe."},
   {"id": "surpresa-vento", "nome": "Sal", "faz": "O que o vento deixa quando seca o mar. Derrete gelo."},
   {"id": "surpresa-luz", "nome": "Pó de luar", "faz": "Guarda a luz que recebeu, da mesma cor, e brilha no escuro."},
-  {"id": "surpresa-metal", "nome": "Aço", "faz": "Metal que esfriou de repente. Duro que chega: parte rocha rachada."}
+  {"id": "surpresa-metal", "nome": "Aço", "faz": "Metal que esfriou de repente. Duro que chega: parte rocha rachada."},
+  {"id": "surpresa-lava", "nome": "Pedra-pomes", "faz": "Lava que esfriou na água e inchou de bolhas. É pedra, e boia."}
 ]

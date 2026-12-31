@@ -173,4 +173,35 @@ const metal = {
   'Carrilhão': (p) => { entalha(p, disco(56, 142, 11), bloco(100, 130, 126, 146), [[113, 164], [113, 146]]); despeja(p, 56, 146); despeja(p, 113, 142); molha(p, 113, 172); return p.ate(3000); },
 };
 
-export const SOLUCOES = { agua, planta, eletricidade, fogo, vento, luz, metal };
+// o dedo frio: `anda` arrasta devagar, para a lava acompanhar; `frio` segura num ponto
+export const anda = (p, pts, v = 0.3) => {
+  const Y = (h) => p.jogo.H - 1 - h; p.usa('Esfriar'); p.ev('pointerdown', pts[0][0], Y(pts[0][1])); p.quadros(20);
+  for (let k = 1; k < pts.length; k++) { const [a, b] = pts[k - 1], [c, d] = pts[k], n = Math.ceil(Math.hypot(c - a, d - b) / v); for (let q = 1; q <= n && !p.jogo.J.fim; q++) { p.ev('pointermove', a + ((c - a) * q) / n, Y(b + ((d - b) * q) / n)); p.quadros(1); } }
+  p.quadros(20); p.ev('pointerup', 0, 0);
+};
+export const frio = (p, x, h, n) => { p.usa('Esfriar'); p.segura(x, h, n); };
+// ergue as bordas da cratera, uma de cada vez: esfria onde está transbordando, um pouco acima da pedra que já existe
+const alto = (p, x) => { const { mat, W, H } = p.jogo; for (let h = 170; h > 0; h--) { const m = mat[(H - 1 - h) * W + x]; if (m === 1 || m === 39) return h; } return 0; };
+const cone = (p, x, r, e, d) => {
+  const topo = (s) => Math.max(...[0, 1, 2, 3, 4].map((q) => alto(p, x + s * (r + q))));
+  for (let k = 0; k < 70 && !p.jogo.J.fim; k++) {
+const a = topo(-1), b = topo(1); if (a >= e && b >= d) return;
+    const s = a >= e ? 1 : b >= d ? -1 : a === b ? (k % 2 ? 1 : -1) : a < b ? -1 : 1; frio(p, x + s * r, topo(s) + 2, 60); p.quadros(15);
+  }
+};
+const lava = {
+  'Língua': (p) => { p.quadros(400); anda(p, [[50, 113], [122, 90]], 0.15); return p.ate(1500); },
+  Represa: (p) => { anda(p, [[112, 56], [112, 84]], 0.05); return p.ate(3000); },
+  Crosta: (p) => { anda(p, [[46, 58], [134, 58]], 1); return p.ate(3000); },
+  Pedregulho: (p) => { for (let k = 0; k < 5 && !p.jogo.J.fim; k++) { frio(p, 88, 130, 150); p.quadros(200); } return p.ate(300); },
+  Tampa: (p) => { for (let k = 0; k < 5 && !p.jogo.J.fim; k++) { frio(p, 88, 130, 240); p.quadros(500); } return p.ate(2500); },
+  Cratera: (p) => { cone(p, 72, 15, 83, 82); for (let k = 0; k < 6 && !p.jogo.J.fim; k++) { frio(p, 91, 81, 40); p.quadros(200); frio(p, 57, 86, 60); } return p.ate(2000); },
+  Comporta: (p) => { for (let k = 0; k < 4 && p.jogo.metal.pratos[0].d < 18; k++) { frio(p, 37, 130, 260); p.quadros(260); } anda(p, [[82, 39], [142, 39]], 0.8); return p.ate(4000); },
+  Ilha: (p) => { cone(p, 60, 15, 80, 77); return p.ate(5000); },
+  'Chaminés': (p) => { frio(p, 44, 86, 260); frio(p, 88, 98, 260); return p.ate(3000); },
+  'Canhão': (p) => { for (let k = 0; k < 4 && !p.jogo.J.fim; k++) { frio(p, 88, 68, 160); p.quadros(500); } return p.ate(500); },
+  Jangada: (p) => { p.quadros(300); anda(p, [[26, 109], [66, 92]], 0.1); return p.ate(5000); },
+  Bica: (p) => { p.quadros(300); anda(p, [[36, 115], [68, 103]], 0.06); return p.ate(5000); },
+};
+
+export const SOLUCOES = { agua, planta, eletricidade, fogo, vento, luz, metal, lava };
