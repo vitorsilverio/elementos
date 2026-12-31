@@ -186,7 +186,7 @@ const lava = {
   Pedregulho: (p) => { for (let k = 0; k < 5 && !p.jogo.J.fim; k++) { frio(p, 88, 130, 240); p.quadros(200); } return p.ate(300); },
   Tampa: (p) => { for (let k = 0; k < 5 && !p.jogo.J.fim; k++) { frio(p, 88, 130, 240); p.quadros(500); } return p.ate(2500); },
   Cratera: (p) => { for (let k = 0; k < 3 && !p.jogo.J.fim; k++) { anda(p, [[57, 62], [57, 92]], 1); anda(p, [[87, 62], [88, 80], [100, 80]], 1); p.ate(900); } return p.ate(100); },
-  Comporta: (p) => { for (let k = 0; k < 4 && p.jogo.metal.pratos[0].d < 18; k++) { frio(p, 37, 130, 260); p.quadros(260); } anda(p, [[82, 39], [142, 39]], 1); return p.ate(4000); },
+  Comporta: (p) => { for (let k = 0; k < 4 && p.jogo.metal.pratos[0].d < 18; k++) { frio(p, 32, 130, 260); p.quadros(260); } anda(p, [[82, 39], [142, 39]], 1); return p.ate(4000); },
   'Chaminés': (p) => { frio(p, 44, 86, 260); frio(p, 88, 98, 260); return p.ate(3000); },
   'Canhão': (p) => { for (let k = 0; k < 4 && !p.jogo.J.fim; k++) { frio(p, 88, 68, 160); p.quadros(500); } return p.ate(500); },
   Jangada: (p) => { p.quadros(300); anda(p, [[24, 110], [66, 92]], 1); return p.ate(5000); },
