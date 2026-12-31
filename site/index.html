@@ -1466,10 +1466,10 @@ const matDe=p=>p.joia?DIAMANTE:p.rocha?ROCHA:p.tijolo?TIJOLO:p.pedra?BASALTO:p.a
 const chia=(x,y,n=1)=>{for(let k=0;k<n&&bafo.length<240;k++)bafo.push({x:x+R()*2-1,y,vx:(R()-.5)*.35,vy:-.25-R()*.4,t:0})};
 const seguraFrio=()=>FERR[ferr]?.esfria&&dedos.size>0;
 function ventoNaLava(i,x,y){              // nos desafios, a lava rasa que o vento alcança endurece de baixo para cima
-  let j=i;for(let k=0;k<7&&j+W<N&&mat[j+W]===LAVA;k++)j+=W;
+  let j=i;for(let k=0;k<12&&j+W<N&&mat[j+W]===LAVA;k++)j+=W;
   for(const n of[j+W,x>0?j-1:j,x<W-1?j+1:j]){if(n>=N||n===j)continue;const m=mat[n];if(m===PAREDE||m===BASALTO&&!corpo[n]){poe(j,BASALTO,215+ri(40));reage('vento-lava');mexeuPedra=true;if(R()<.1)chia(x,y);return j===i}}return false}
 function correL(i,x,y){
-  if(ventando&&(ax[i]||ay[i]||y>0&&(ax[i-W]||ay[i-W]))&&R()<.12&&nos()&&ventoNaLava(i,x,y))return;
+  if(ventando&&(ax[i]||ay[i]||y>0&&(ax[i-W]||ay[i-W]))&&R()<.16&&nos()&&ventoNaLava(i,x,y))return;
   nLava++;if(y>0&&mat[i-W]===AGUA&&J&&J.def.ferve&&encontro(i,i-W,x,y))return;
   const j=vizinho(i,x);
   if(j>=0){const m=mat[j];
@@ -4950,11 +4950,11 @@ const DUPLAS_FASES=[
  ganha:bebida},
 
 {nome:'Dique',cristais:[[3,40,1,0],[172,60,-1,1],[88,6,1,0]],alvo:'Acenda a fogueira',dica:'A lava desce para o lado errado. O vento esfria o que toca, e pedra segura lava.',
- licao:'O vento esfria a lava, e a lava faz a própria barragem.',ralo:[3,172],
- zona:[84,136,166,184],cota:{[F_PEDRA]:420,[F_DESFAZ]:1},
+ licao:'O vento esfria a lava, e a lava faz a própria barragem.',refeita:1,ralo:[3,172],
+ zona:[106,136,166,184],cota:{[F_PEDRA]:420,[F_DESFAZ]:1},
  monta(){caverna();poco(106,126);goteira(92,95,186);boca(164,166,-1,0,13,1);
-  for(let x=52;x<=112;x++){const h=Math.round(132-(x-52)*.36);ret(x,h-6,x,h,PAREDE)}
-  lousa(24,40,66,46);fogueira(46,47)},
+  for(let x=52;x<=112;x++){const h=Math.round(130-(x-52)*.33);ret(x,h-6,x,h,PAREDE)}
+  for(let x=98;x<=112;x++)ret(x,Math.round(157+(112-x)*1.6),x,Math.round(162+(112-x)*1.6),PAREDE);lousa(24,40,66,46);fogueira(46,47)},
  ganha:()=>J.acesa},
 
 {nome:'Fundição',cristais:[[3,60,1,0],[172,150,-1,1],[88,6,1,0]],alvo:'Acenda a lâmpada',dica:'O pó de ferro está do lado errado do vão. E se ele pudesse correr como água?',
