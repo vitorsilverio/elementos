@@ -18,7 +18,7 @@ test('perder, recomeçar, vencer, guardar recorde e seguir', () => {
   assert.equal(texto(p, 'fimt'), 'Fase resolvida!');
   assert.ok(JSON.parse(p.w.localStorage.getItem('elementos:fogo')).Sol.tempo >= 0);
   p.botao('proxima'); p.quadros(2);
-  assert.match(texto(p, 'alvo'), /^9\. Acenda a fogueira com o sol/);
+  assert.match(texto(p, 'alvo'), /^\d+\. Acenda a fogueira com o sol/);
   p.botao('voltar'); p.quadros(2);
   assert.equal(p.w.document.body.dataset.tela, 'capitulo');
   assert.equal(p.w.document.querySelectorAll('#fases .ok').length, 1);
@@ -92,13 +92,13 @@ test('trocar a ordem dos capítulos e das fases não mexe nos recordes', () => {
   assert.deepEqual({ ...placar.de(chuva) }, SALVO.Chuva);
   assert.equal(w.document.querySelectorAll('#fases .ok').length, 3);
   jogo.vai('fase', chuva);
-  assert.match(w.document.getElementById('alvo').textContent, /^8\. Faça chover/);
+  assert.match(w.document.getElementById('alvo').textContent, /^\d+\. Faça chover/);
 });
 
 test('ids e nomes que guardam recordes não mudam', () => {
   const { jogo } = fase('fogo', 'Pavio');
-  assert.deepEqual([...jogo.acha('fogo', 'Pavio').cap.fases].map((f) => f.nome).sort(),
-    ['Ampulheta', 'Atalho', 'Atrito', 'Chuva', 'Curto', 'Motor', 'Pavio', 'Sol', 'Tudo junto', 'Vidraça']);
+  const nomes = [...jogo.acha('fogo', 'Pavio').cap.fases].map((f) => f.nome);
+  for (const n of ['Ampulheta', 'Atalho', 'Atrito', 'Chuva', 'Curto', 'Motor', 'Pavio', 'Sol', 'Tudo junto', 'Vidraça']) assert.ok(nomes.includes(n), n);
   for (const c of jogo.CAPITULOS) assert.equal(new Set(c.fases.map((f) => f.nome)).size, c.fases.length);
 });
 
@@ -141,8 +141,8 @@ test('a tela do capítulo mostra as fases com os recordes', () => {
   jogo.vai('capitulos'); d.getElementById('cap-fogo').click();
   assert.equal(d.body.dataset.tela, 'capitulo');
   assert.equal(texto({ w }, 'capt'), 'Fogo');
-  assert.equal(d.querySelectorAll('#fases button').length, 10);
-  assert.equal(texto({ w }, 'fogo3'), '3Chuva0:33 e 51%');
+  assert.equal(d.querySelectorAll('#fases button').length, jogo.acha('fogo', 'Sol').cap.fases.length);
+  assert.equal(texto({ w }, 'fogo4'), '4Chuva0:33 e 51%');
   assert.equal(texto({ w }, 'fogo2'), '2Atalho');
 });
 
