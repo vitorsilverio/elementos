@@ -209,6 +209,29 @@ const lava = {
   Ilha: (p) => { for (let k = 0; k < 4 && !p.jogo.J.fim; k++) { anda(p, [[45, 54], [45, 86]], 1); anda(p, [[75, 54], [76, 80]], 1); p.ate(900); } return p.ate(100); },
 };
 
+// o dedo que cava, a escora que se ajusta ao vão, a terra que se despeja e a chama que coze
+export const cava = (p, ...l) => { p.usa('Cavar'); for (const r of l) { p.t(r, 2); p.quadros(4); } };
+export const escora = (p, x, h) => { p.usa('Escora'); p.segura(x, h, 3); p.quadros(6); };
+export const joga = (p, x, h, n) => { p.usa('Terra'); p.segura(x, h, n); };
+export const chama = (p, pts) => { p.usa('Fogo'); p.t(pts, 1); };
+// quem erra um pouco olha e passa o dedo de novo onde sobrou terra
+const insiste = (p, vezes, faz, espera = 500) => { for (let k = 0; k < vezes && !p.jogo.J.fim; k++) { faz(k); p.ate(espera); } return p.ate(3000); };
+const terra = {
+  'Túnel': (p) => { cava(p, [[70, 49], [104, 49]]); return p.ate(2500); },
+  Escora: (p) => { cava(p, [[40, 49], [66, 49]]); escora(p, 60, 48); cava(p, [[64, 49], [96, 49]]); escora(p, 90, 48); cava(p, [[94, 49], [118, 49]]); escora(p, 114, 48); cava(p, [[116, 49], [136, 49]]); return insiste(p, 3, (k) => { if (k) cava(p, [[44, 49], [136, 49]]); }, 1600); },
+  Arco: (p) => insiste(p, 2, () => cava(p, [[48, 49], [87, 86], [126, 49]]), 2600),
+  Monte: (p) => { joga(p, 100, 100, 400); return p.ate(4000); },
+  'Matacão': (p) => { for (let h = 92; h > 34; h -= 7) { const x = 66 + (92 - h) * 0.55; cava(p, [[x, h], [104, h]]); if (p.jogo.J.fim) break; } return p.ate(2500); },
+  Desvio: (p) => { p.usa('Parede'); p.t([[56, 77], [128, 54]], 2); return insiste(p, 2, () => { for (let h = 104; h > 80; h -= 6) cava(p, [[38 + (104 - h) * 0.7, h], [64, h]]); }); },
+  Elevador: (p) => { cava(p, [[88, 78], [88, 60]]); return p.ate(5000); },
+  Queda: (p) => insiste(p, 2, () => { for (let h = 131; h > 100; h -= 6) cava(p, [[84 + (131 - h) * 0.4, h], [125, h]]); }),
+  Lama: (p) => { p.usa('Água'); for (let k = 0; k < 16 && !p.jogo.J.fim; k++) { p.segura(k % 2 ? 58 : 90, 144, 30); p.quadros(260); } return p.ate(2000); },
+  Forno: (p) => { const vai = (x) => { cava(p, [[x, 50], [x + 14, 50]]); chama(p, [[x + 2, 50], [x + 14, 50]]); p.quadros(120); }; for (let x = 48; x < 124; x += 14) vai(x); return insiste(p, 2, (k) => { if (k) cava(p, [[48, 49], [128, 49]]); }, 3000); },
+  Aqueduto: (p) => { chama(p, [[46, 99], [86, 89], [128, 79]]); chama(p, [[128, 79], [86, 89], [46, 99]]); p.quadros(200); p.usa('Água'); p.segura(30, 104, 1300); return p.ate(4000); },
+  Mina: (p) => { const t = () => p.jogo.terra.tatus[0]; for (let k = 0; k < 4000 && t().x < 84; k++) { if (k === 2) p.segura(88, 100, 1); p.quadros(1); } cava(p, [[94, 49], [118, 49]]); p.usa('Escora'); p.peca(114, 48, [36, 76]); cava(p, [[116, 49], [148, 49]]); p.usa('Escora'); p.peca(142, 48, [60, 76]); cava(p, [[144, 49], [160, 49]]); return insiste(p, 3, (k) => { if (k) cava(p, [[94, 49], [160, 49]]); }, 1600); },
+  Aterro: (p) => { cava(p, [[56, 110], [72, 104]], [[54, 104], [72, 98]], [[54, 98], [72, 92]], [[52, 92], [72, 86]], [[56, 86], [72, 80]]); p.quadros(300); return insiste(p, 3, (k) => { joga(p, 104, 66, k ? 40 : 120); joga(p, 70, 66, k ? 40 : 120); }, 700); },
+};
+
 const forca = {
   Moinho: (p) => { rampas(p, [[24, 126], [112, 92]]); return p.ate(2500); },
   Leque: (p) => { rampas(p, [[52, 152], [29, 136]]); return p.ate(3000); },
@@ -256,4 +279,4 @@ const cadeia = {
   'Um empurrão': cadeiaDe((p) => rampas(p, [[42, 144], [68, 126]], [[40, 62], [55, 46]], [[146, 108], [119, 84]]), 1500),
 };
 
-export const SOLUCOES = { agua, planta, eletricidade, fogo, vento, luz, metal, lava, forca, duplas, cadeia };
+export const SOLUCOES = { agua, planta, eletricidade, fogo, vento, luz, metal, lava, terra, forca, duplas, cadeia };
