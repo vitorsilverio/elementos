@@ -178,6 +178,11 @@ export const anda = (p, pts, v = 0.3) => {
   const l = [pts[0]]; for (let k = 1; k < pts.length; k++) { const [a, b] = pts[k - 1], [c, d] = pts[k], n = Math.ceil(Math.hypot(c - a, d - b) / 10); for (let q = 1; q <= n; q++) l.push([a + ((c - a) * q) / n, b + ((d - b) * q) / n]); }
   p.usa('Esfriar'); p.t(l, v);
 };
+// esfria a língua de lava até a pedra parar no berço; se ela se perde, a palha volta e a pessoa esfria de novo
+const lapida = (p, pts) => {
+  const { jogo } = p, [a, b, c, d] = jogo.J.def.berco, la = () => jogo.metal.pecas.some((q) => q.joia && q.x > a && q.x < c && jogo.H - q.y > b && jogo.H - q.y < d);
+  for (let k = 0; k < 9 && !jogo.J.fim; k++) { anda(p, pts, 1); for (let n = 0; n < 12 && !jogo.J.fim && !la(); n++) p.quadros(40); if (la()) { p.quadros(200); if (la()) return; } }
+};
 export const frio = (p, x, h, n) => { p.usa('Esfriar'); p.segura(x, h, n); };
 const lava = {
   'Língua': (p) => { p.quadros(300); anda(p, [[48, 114], [122, 90]], 1); return p.ate(2000); },
@@ -203,10 +208,10 @@ const tudo = {
   Revezamento: (p) => { rampas(p, [[34, 164], [56, 158], [78, 142], [97, 122]], [[34, 38], [58, 44], [78, 56], [97, 73]]); return p.ate(3000); },
   Eclusa: (p) => { espelho(p, [146, 158], [1, 0], [146, 140], 11, () => p.jogo.comps.some((c) => c && c.k === 7 && c.sol > 6)); voltas(p, 70, 108, 96, 5, [[50, 102]], [[118, 110], [126, 102]]); return p.ate(4000); },
   Ninho: (p) => { p.quadros(300); anda(p, [[36, 136], [72, 114]], 1); return p.ate(3000); },
-  Gruta: (p) => { rampas(p, [[79, 62], [88, 52], [106, 52], [116, 62]]); p.quadros(200); anda(p, [[28, 144], [60, 122]], 1); return p.ate(3500); },
+  Gruta: (p) => { rampas(p, [[84, 66], [93, 57], [105, 57], [115, 65]]); p.quadros(200); lapida(p, [[28, 144], [60, 122]]); return p.ate(3500); },
   'Tudo reage': (p) => {
-    rampas(p, [[159, 60], [141, 50]]); p.quadros(300); espelho(p, [103, 175], [-1, 0], [103, 60], 12, passa(97, 120, 110, 120));
-    anda(p, [[26, 154], [56, 134]], 1); return p.ate(4000);
+    rampas(p, [[159, 61], [139, 50]]); p.quadros(300); espelho(p, [103, 175], [-1, 0], [103, 60], 12, passa(97, 75, 109, 75));
+    lapida(p, [[26, 154], [56, 134]]); return p.ate(3000);
   },
 };
 
