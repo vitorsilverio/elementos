@@ -58,3 +58,12 @@ test('cada segredo tem um retrato próprio, nos dois visuais, e o que foi salvo 
   for (const v of [null, 3, 'x', [], { s: 'a', c: 4 }, { s: [1, null], c: [{}] }]) { const p = abre({ guardado: { [ID]: v } }); assert.match(p.tela(), /Todas as fases/); assert.deepEqual(p.erros, []); }
   const p = abre(); p.w.history.replaceState({ nivel: 1, m: 'conquistas' }, ''); p.w.dispatchEvent(new p.w.PopStateEvent('popstate', { state: { nivel: 1, m: 'conquistas' } })); assert.equal(p.w.document.body.dataset.tela, 'conquistas');
 });
+
+test('o que se esconde nas imagens dos capítulos vira conquista quando aparece, e só aí', () => {
+  const p = abre(); Object.defineProperty(p.w.document, 'hidden', { value: false });
+  for (const c of p.jogo.CAPITULOS) {
+    const id = 'imagem-' + c.id, tem = p.s.segredos().some((s) => s[0] === id); p.w.dispatchEvent(new p.w.Event('pointerdown')); p.jogo.vai('capitulo', c); p.quadros(10); p.s.cutuca(3, 3); assert.ok(!p.s.ganhas.s.includes(id), id);
+    for (let k = 0; k < 60 && !p.s.ganhas.s.includes(id); k++) { p.s.cutuca(); p.quadros(25); if (!tem && k > 12) break; } assert.equal(p.s.ganhas.s.includes(id), tem, id);
+  }
+  assert.deepEqual(p.erros, []);
+});
