@@ -214,7 +214,7 @@ Object.assign(planta, {
 });
 Object.assign(fogo, {
   Degelo: (p) => { p.usa('Fogo'); for (let k = 0; k < 6 && !p.jogo.J.fim; k++) { p.segura(117, 103, 30); p.quadros(80); } return p.ate(3000); },
-  'Fogão': (p) => { p.usa('Parede'); p.t([[12, 92], [54, 110]]); p.quadros(200); p.usa('Cipó'); p.t([[34, 45], [50, 70], [90, 90], [124, 86], [146, 84]]); return p.ate(3000); },
+  'Fogão': (p) => { p.usa('Parede'); p.t([[64, 100], [100, 116]]); p.quadros(200); p.usa('Cipó'); p.t([[28, 41], [44, 62], [90, 90], [124, 86], [146, 84]]); return p.ate(3000); },
   Esmeril: (p) => { p.usa('Parede'); p.t([[72, 103], [90, 103]]); return p.ate(3000); },
 });
 
