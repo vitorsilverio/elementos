@@ -22,7 +22,7 @@
   {"id": "fogueira", "nome": "Fogueira", "categoria": "material", "capitulo": "fogo", "apresentado": "Pavio", "situacao": "no jogo", "codigo": "fogueira", "faz": "Pega fogo e fica acesa.", "figura": "m:LENHA", "livre": "o:fogueira"},
   {"id": "palha", "nome": "Palha", "categoria": "material", "capitulo": "fogo", "apresentado": "Pavio", "situacao": "no jogo", "codigo": "PALHA", "faz": "Queima depressa e leva o fogo adiante.", "figura": "m:PALHA", "livre": "m:PALHA"},
   {"id": "brasa", "nome": "Brasa", "categoria": "efeito", "capitulo": "fogo", "apresentado": "Pavio", "situacao": "no jogo", "codigo": "BRASA", "faz": "Resto quente, que ainda acende.", "figura": "m:BRASA"},
-  {"id": "fumaca", "nome": "Fumaça", "categoria": "efeito", "capitulo": "fogo", "apresentado": "Pavio", "situacao": "no jogo", "codigo": "FUMACA", "faz": "Sobe do que queimou.", "figura": "fumaca"},
+  {"id": "fumaca", "nome": "Fumaça", "categoria": "efeito", "capitulo": "fogo", "apresentado": "vento:Fumaceira", "situacao": "no jogo", "codigo": "FUMACA", "faz": "Sobe do que queimou.", "figura": "fumaca"},
   {"id": "cinza", "nome": "Cinza", "categoria": "material", "capitulo": "fogo", "apresentado": "Pavio", "situacao": "no jogo", "codigo": "CINZA", "faz": "O que sobra do fogo.", "figura": "m:CINZA"},
   {"id": "surpresa-fogo", "nome": "Surpresa do Fogo", "categoria": "material", "capitulo": "fogo", "apresentado": "Ampulheta", "situacao": "no jogo", "codigo": "VIDRO", "surpresa": true, "figura": "m:VIDRO", "livre": "m:VIDRO"},
   {"id": "faisca", "nome": "Faísca", "categoria": "efeito", "capitulo": "fogo", "apresentado": "Atrito", "situacao": "no jogo", "faz": "Salta, cai e acende palha.", "figura": "faisca"},

@@ -35,11 +35,15 @@ test('o jogo instalado abre sem internet e troca de versão com ela', async (t) 
   await p.evaluate(async () => { localStorage.setItem('elementos-teste', 'fica'); await fetch('sons/m-settlers.mp3'); });
   await p.waitForFunction(async () => !!(await caches.match('sons/m-settlers.mp3')));
 
+  const toca = (de = 0) => p.evaluate((de) => new Promise((ok) => { const a = new Audio('sons/m-manha.mp3'); a.muted = true; a.onerror = () => ok('erro'); a.ontimeupdate = () => { if (a.currentTime > de + 0.3) { a.pause(); ok('tocou'); } }; a.onloadedmetadata = () => { if (de) a.currentTime = de; }; a.play(); }), de);
+  assert.equal(await toca(), 'tocou', 'o tocador pede em pedaços, e mesmo assim a música inteira fica guardada'); await p.waitForFunction(async () => !!(await caches.match('sons/m-manha.mp3')));
+
   versao = 2; await p.reload(); assert.equal((await estado(p)).versao, '2', 'com rede, a versão nova vem na hora');
   await p.waitForFunction(async () => (await (await caches.match('./')).text()).includes('data-versao="2"'));
 
   await cai(); await p.reload(); assert.deepEqual(await estado(p), { versao: '2', jogo: true, feitas: 'fica' }, 'sem rede, abre a guardada, com o progresso');
   assert.deepEqual(await p.evaluate(async () => { const r = async (n) => { try { return (await fetch(n)).ok; } catch { return false; } }; return [await r('sons/m-settlers.mp3'), await r('sons/toque.mp3')]; }), [true, false], 'toca o som guardado; o outro falta sem quebrar');
+  assert.equal(await toca(), 'tocou', 'música sem rede'); assert.equal(await toca(40), 'tocou', 'do meio em diante também');
   await p.goto('about:blank'); await p.goto(casa + '#c=estragado'); assert.equal((await estado(p)).jogo, true, 'o link também abre');
 
   await sobe(); trava = true; const inicio = Date.now(); await p.goto('about:blank'); await p.goto(casa); assert.equal((await estado(p)).versao, '2'); assert.ok(Date.now() - inicio < 20000, 'sinal que não anda: não espera para sempre');

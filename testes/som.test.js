@@ -72,3 +72,28 @@ test('toda fase tem música, mesmo capítulo que ainda não está na tabela', ()
   const p = comAudio(); p.toca();
   for (const c of p.jogo.CAPITULOS) for (const f of c.fases) { p.jogo.vai('fase', f); assert.ok(p.jogo.som.lista.length, `${c.id} ${f.nome}`); }
 });
+
+// um tocador de mentira que anda, para, cai e volta quando o teste manda
+function comTocador() {
+  const p = comAudio(), { w } = p, tocadores = []; let agora = 0;
+  w.Audio = class { constructor(u) { this.u = u; this.paused = true; this.ended = false; this.currentTime = 0; this.pedidos = 0; tocadores.push(this); } play() { this.pedidos++; if (!this.recusa) this.paused = false; return this.recusa ? Promise.reject(new Error('não')) : Promise.resolve(); } pause() { this.paused = true; } removeAttribute() {} load() {} };
+  const marcados = []; w.setTimeout = (f, ms) => { marcados.push({ f, em: agora + (ms || 0) }); return marcados.length; }; w.clearTimeout = (k) => { if (marcados[k - 1]) marcados[k - 1].f = null; };
+  Object.defineProperty(w.performance, 'now', { value: () => agora, configurable: true });
+  const passa = (s, anda = true) => { for (let k = 0; k < s * 10; k++) { agora += 100; const t = tocadores.at(-1); if (anda && t && !t.paused) t.currentTime += 0.1; for (const m of marcados) if (m.f && m.em <= agora) { const f = m.f; m.f = null; f(); } p.jogo.som.vigia(); } };
+  return { ...p, tocadores, passa };
+}
+test('entre duas músicas o silêncio é curto', () => {
+  const p = comTocador(); p.jogo.vai('fase', p.jogo.acha('agua', 'Rampa')); p.toca(); p.passa(20); const t = p.tocadores; assert.equal(t.length, 1);
+  t[0].ended = true; t[0].paused = true; t[0].onended(); p.passa(3.2); assert.equal(t.length, 2, 'a próxima veio em até 3 segundos');
+});
+test('se o celular pausa a música, ela volta sozinha', () => {
+  const p = comTocador(); p.jogo.vai('fase', p.jogo.acha('agua', 'Rampa')); p.toca(); p.passa(20); const [t] = p.tocadores;
+  t.paused = true; p.passa(1.2); assert.equal(t.paused, false); assert.equal(p.tocadores.length, 1, 'a mesma música, de onde parou');
+  p.jogo.som.muda({ mudo: true }); p.passa(1); assert.equal(t.paused, true); p.passa(30); assert.equal(t.paused, true, 'sem som, ela não insiste');
+});
+test('música que trava ou não carrega dá lugar à próxima, sem insistir demais', () => {
+  const p = comTocador(); p.jogo.vai('fase', p.jogo.acha('agua', 'Rampa')); p.toca(); p.passa(20); const t = p.tocadores;
+  p.passa(16, false); assert.equal(t.length, 2, 'travou no meio: a próxima vem em uns 14 segundos');
+  t[1].onerror(); p.passa(5); assert.equal(t.length, 3, 'erro: 4 segundos, e não dois minutos');
+  for (let k = 0; k < 6; k++) { t.at(-1).onerror?.(); p.passa(31, false); } assert.ok(t.length <= 10, `sem rede, ${t.length} tentativas`);
+});

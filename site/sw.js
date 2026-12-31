@@ -13,11 +13,16 @@ self.addEventListener('fetch', (e) => {
   if (q.method !== 'GET' || u.origin !== aqui.origin || !u.pathname.startsWith(aqui.pathname)) return;
   if (pagina && u.pathname !== aqui.pathname && u.pathname !== aqui.pathname + 'index.html') return;
   const chave = pagina ? JOGO : u.origin + u.pathname;   // o link de uma criação vem depois do #, e não chega aqui
-  const rede = fetch(pagina ? aqui.href : q, { cache: 'no-cache' }).then(async (r) => {
+  const som = /\.mp3$/.test(u.pathname);   // o tocador de música pede em pedaços, e pedaço não dá para guardar: baixa inteiro
+  const rede = fetch(pagina ? aqui.href : som ? chave : q, { cache: 'no-cache' }).then(async (r) => {
     if (r.status === 200) await caches.open(CAIXA).then((c) => c.put(chave, r.clone())).catch(() => {});   // aparelho cheio: joga sem guardar
     return r;
   });
   const guardado = () => caches.match(chave), demora = new Promise((ok) => setTimeout(ok, ESPERA));
   e.waitUntil(rede.catch(() => {}));
-  e.respondWith(Promise.race([rede, demora.then(guardado).then((r) => r || rede)]).then((r) => (r.status < 500 ? r : guardado().then((g) => g || r)), () => guardado().then((r) => r || Response.error())));
+  const pedaco = async (r) => {   // de onde o tocador parou em diante
+    const de = +(som && /^bytes=(\d+)-/.exec(q.headers.get('range'))?.[1]); if (!de || r.status !== 200) return r;
+    const b = await r.arrayBuffer(); return new Response(b.slice(de), { status: 206, headers: { 'content-type': 'audio/mpeg', 'content-range': `bytes ${de}-${b.byteLength - 1}/${b.byteLength}`, 'content-length': String(b.byteLength - de) } });
+  };
+  e.respondWith(Promise.race([rede, demora.then(guardado).then((r) => r || rede)]).then((r) => (r.status < 500 ? r : guardado().then((g) => g || r)), () => guardado().then((r) => r || Response.error())).then(pedaco));
 });
