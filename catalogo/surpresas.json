@@ -9,8 +9,12 @@
   {"id": "surpresa-metal", "nome": "Aço", "faz": "Metal que esfriou de repente. Duro que chega: parte rocha rachada."},
   {"id": "surpresa-lava", "nome": "Pedra-pomes", "faz": "Lava que esfriou na água e inchou de bolhas. É pedra, e boia."},
   {"id": "surpresa-forca", "nome": "Diamante", "faz": "Palha que a lava abafou virou carvão, e o carvão, preso na pedra que esfria, vira diamante. Rola, pesa e espalha a luz em cores."},
-  {"id": "visual-cordel", "nome": "Cordel", "faz": "Outro visual do jogo inteiro. Quem liga é o bloco de madeira entalhado, no fundo dos créditos. A dica é a marca dele no botão Créditos, em Opções. Depois de achado, Opções ganha um botão para trocar."},
+  {"id": "visual-cordel", "nome": "Cordel", "faz": "Outro visual do jogo inteiro. No jogo, os nomes são Clássico e Cartoon. No fundo dos créditos há uma prateleira de objetos, e todos reagem. Quem troca é o bloco de madeira, e só depois de o dedo passar pelo pote de tinta. A dica é a flor do bloco, que está também no rótulo do pote e, meio apagada, no botão Créditos, em Opções. Depois de achado, Opções ganha os dois botões."},
   {"id": "logo-solto", "nome": "O logo se solta", "faz": "Três toques seguidos no logo, no início, ou a palavra elementos no teclado. Cada toque já balança o logo, e essa é a dica."},
   {"id": "ceu-desenha", "nome": "O céu desenha", "faz": "Tocar no céu vazio do início acende uma estrela e mostra as outras do desenho. Cada toque liga mais uma. No teclado, a palavra estrela."},
-  {"id": "caverna-adormece", "nome": "A caverna adormece", "faz": "Ficar 45 segundos parado num menu. Depois de dois minutos e meio, nem os vaga-lumes são desenhados."}
+  {"id": "caverna-adormece", "nome": "A caverna adormece", "faz": "Ficar 45 segundos parado num menu. Depois de dois minutos e meio, nem os vaga-lumes são desenhados."},
+  {"id": "imagem-agua", "nome": "A baleia", "faz": "Na imagem do capítulo Água, três toques chamam uma sombra. Tocar perto dela faz a baleia saltar."},
+  {"id": "imagem-fogo", "nome": "O dragãozinho", "faz": "Na imagem do capítulo Fogo, cada toque aumenta a chama. Uns seis toques seguidos, e ele sai voando."},
+  {"id": "imagem-eletricidade", "nome": "O gato no fio", "faz": "Na imagem do capítulo Eletricidade, tocar na lâmpada apaga tudo, e dois olhos aparecem. Tocar neles antes que a luz volte."},
+  {"id": "imagem-vento", "nome": "O cata-vento decola", "faz": "Na imagem do capítulo Vento, tocar várias vezes no cata-vento até ele voar. Depois ele volta."}
 ]

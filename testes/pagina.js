@@ -20,7 +20,7 @@ export function abre({ largura = 400, altura = 570, semente = 1, parado = false,
   const vc = new VirtualConsole();
   vc.on('jsdomError', (e) => erros.push(e.detail || e.message));
   vc.on('error', (...a) => erros.push(a));
-  let fila = [], cor = 0, simples = 0;
+  let fila = [], cor = 0, simples = 0, t = 0;
   const area = { altura, largura };
   const dom = new JSDOM(HTML, {
     runScripts: 'dangerously', url: 'https://exemplo.test/', virtualConsole: vc,
@@ -29,6 +29,7 @@ export function abre({ largura = 400, altura = 570, semente = 1, parado = false,
       for (const [k, v] of Object.entries(guardado)) w.localStorage.setItem(k, JSON.stringify(v));   // o que o aparelho já tinha salvo
       if (parado) w.matchMedia = () => ({ matches: true });   // aparelho com movimento reduzido
       w.requestAnimationFrame = (f) => fila.push(f);
+      w.performance.now = () => t;   // um relógio só: o dos quadros
       w.ResizeObserver = class { observe() {} };
       // placa de vídeo de mentira: aceita tudo e não desenha nada. `placa` troca uma função, para imitar defeito
       const boa = { getAttribLocation: () => 0, isContextLost: () => false, FRAMEBUFFER_COMPLETE: 1, checkFramebufferStatus: () => 1, getError: () => 0, readPixels: (x, y, l, a, f, t, d) => w.jogo?.lume.pede ? d.set(w.jogo.lume.pede) : d.fill(40 + (cor += 37) % 200) };
@@ -48,7 +49,6 @@ export function abre({ largura = 400, altura = 570, semente = 1, parado = false,
     },
   });
   const w = dom.window, jogo = w.jogo, tela = w.document.getElementById('tela');
-  let t = 0;
   const p = { w, jogo, erros, area, get simples() { return simples; } };   // quadros da pintura simples
   p.quadros = (n, dt = 16.67) => { while (n-- > 0) { t += dt; const f = fila; fila = []; for (const g of f) g(t); } };
   p.ev = (tipo, x, y, id = 1) => {
