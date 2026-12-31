@@ -6,5 +6,5 @@ atalhos('duplas', [
   ['Salmoura', 'água sem sal', (p) => risca(p, 'Parede', [[62, 150], [82, 112]])],
   ['Barca', 'vento que passa por cima do mastro', (p) => risca(p, 'Parede', [[7, 80], [31, 104]])],
   ['Porta de gelo', 'um espelho só', (p) => risca(p, 'Espelho', [[20, 158], [40, 178]])],
-  ['Primavera', 'um espelho só', (p) => risca(p, 'Espelho', [[149, 102], [169, 122]])],
+  ['Florada', 'um espelho só', (p) => risca(p, 'Espelho', [[149, 102], [169, 122]])],
 ], [2, 2]);

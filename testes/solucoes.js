@@ -233,7 +233,7 @@ const duplas = {
   Salmoura: (p) => { rampas(p, [[62, 150], [112, 116]]); return p.ate(4000); },
   Barca: (p) => { rampas(p, [[5, 82], [22, 104], [48, 104]]); return p.ate(3000); },
   'Porta de gelo': (p) => { reflete(p, [30, 168], [-1, 0], [30, 84], 15, passa(20, 110, 40, 110)); reflete(p, [30, 84], [0, -1], [154, 83], 15, passa(90, 74, 90, 92)); return p.ate(4000); },
-  Primavera: (p) => { reflete(p, [159, 112], [1, 0], [159, 172], 11, passa(149, 140, 169, 140)); reflete(p, [159, 172], [0, 1], [120, 172], 11, passa(142, 160, 142, 184)); return p.ate(4000); },
+  Florada: (p) => { reflete(p, [159, 112], [1, 0], [159, 172], 11, passa(149, 140, 169, 140)); reflete(p, [159, 172], [0, 1], [120, 172], 11, passa(142, 160, 142, 184)); return p.ate(4000); },
 };
 
 export const SOLUCOES = { agua, planta, eletricidade, fogo, vento, luz, metal, lava, forca, duplas };

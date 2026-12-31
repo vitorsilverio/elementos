@@ -14,8 +14,8 @@ Usar um elemento antes da hora é permitido. Esta lista só lembra de fazer a fa
 
 | Elemento | Categoria | Apresentado em | Também aparece em | Situação |
 | --- | --- | --- | --- | --- |
-| Água | material | Rampa | Água (Canal, Poços, Duna, Vapor, Nuvem, Dois furos, Trinca, Ciclo); Planta (Semente, Boia, Tronco, Cipó, Vazamento, Capa, Estufa); Fogo (Atalho, Chuva); Eletricidade (Lago, Mergulho, Prego); Vento (Pluma, Sopro, Rebanho, Fagulha, Maresia, Geleira, Temporal); Luz (Lagoa); Metal (Ponte, Contrapeso, Cabo, Barco, Marreta, Gancho, Boliche, Carrilhão); Lava (Crosta, Comporta, Jangada, Bica, Ilha); Força (Moinho, Leque, Soma, Telefone sem fio, Caldeira, Viga, Eclusa); Duplas (Arco-íris, Soprano, Salmoura, Barca, Porta de gelo, Primavera) | no jogo |
-| Parede | material | Rampa | Água (Canal, Poços, Duna, Vapor, Nuvem, Dois furos, Trinca, Ciclo); Planta (Semente, Janela, Boia, Tronco, Cipó, Poda, Viagem, Vazamento, Lâmpada, Capa, Estufa); Fogo (Pavio, Atalho, Chuva, Ampulheta, Curto, Motor, Atrito, Sol, Vidraça, Tudo junto); Eletricidade (Volta, Giro, Lago, Brilho, Dobro, Mergulho, Pó de ferro, Prego, Cidade); Vento (Brisa, Pluma, Sopro, Duna, Rebanho, Fagulha, Partilha, Maresia, Geleira, Fôlego, Temporal); Luz (Reflexo, Esquina, Metade, Lagoa, Vitral, Prisma, Buquê, Reunião, Concha, Cometa, Eclipse, Aurora); Metal (Sino, Ponte, Roda, Contrapeso, Emenda, Cabo, Barco, Marreta, Gancho, Boliche, Carrilhão); Lava (Língua, Represa, Crosta, Pedregulho, Tampa, Cratera, Comporta, Chaminés, Canhão, Jangada, Bica, Ilha); Força (Moinho, Leque, Recado, Soma, Telefone sem fio, Caldeira, Viga, Rodízio, Ninho, Gruta, Eclusa); Duplas (Trepadeira, Arco-íris, Guindaste, Soprano, Dique, Fundição, Salmoura, Barca, Porta de gelo, Primavera) | no jogo |
+| Água | material | Rampa | Água (Canal, Poços, Duna, Vapor, Nuvem, Dois furos, Trinca, Ciclo); Planta (Semente, Boia, Tronco, Cipó, Vazamento, Capa, Estufa); Fogo (Atalho, Chuva); Eletricidade (Lago, Mergulho, Prego); Vento (Pluma, Sopro, Rebanho, Fagulha, Maresia, Geleira, Temporal); Luz (Lagoa); Metal (Ponte, Contrapeso, Cabo, Barco, Marreta, Gancho, Boliche, Carrilhão); Lava (Crosta, Comporta, Jangada, Bica, Ilha); Força (Moinho, Leque, Soma, Telefone sem fio, Caldeira, Viga, Eclusa); Duplas (Arco-íris, Soprano, Salmoura, Barca, Porta de gelo, Florada) | no jogo |
+| Parede | material | Rampa | Água (Canal, Poços, Duna, Vapor, Nuvem, Dois furos, Trinca, Ciclo); Planta (Semente, Janela, Boia, Tronco, Cipó, Poda, Viagem, Vazamento, Lâmpada, Capa, Estufa); Fogo (Pavio, Atalho, Chuva, Ampulheta, Curto, Motor, Atrito, Sol, Vidraça, Tudo junto); Eletricidade (Volta, Giro, Lago, Brilho, Dobro, Mergulho, Pó de ferro, Prego, Cidade); Vento (Brisa, Pluma, Sopro, Duna, Rebanho, Fagulha, Partilha, Maresia, Geleira, Fôlego, Temporal); Luz (Reflexo, Esquina, Metade, Lagoa, Vitral, Prisma, Buquê, Reunião, Concha, Cometa, Eclipse, Aurora); Metal (Sino, Ponte, Roda, Contrapeso, Emenda, Cabo, Barco, Marreta, Gancho, Boliche, Carrilhão); Lava (Língua, Represa, Crosta, Pedregulho, Tampa, Cratera, Comporta, Chaminés, Canhão, Jangada, Bica, Ilha); Força (Moinho, Leque, Recado, Soma, Telefone sem fio, Caldeira, Viga, Rodízio, Ninho, Gruta, Eclusa); Duplas (Trepadeira, Arco-íris, Guindaste, Soprano, Dique, Fundição, Salmoura, Barca, Porta de gelo, Florada) | no jogo |
 | Nascente | material | Rampa | Água (Duna, Vapor, Nuvem, Dois furos, Ciclo); Planta (Semente, Janela, Tronco, Poda, Viagem, Vazamento, Lâmpada, Capa, Estufa); Vento (Rebanho); Metal (Ponte); Lava (Crosta, Comporta, Bica); Força (Moinho, Leque, Soma, Telefone sem fio, Caldeira, Viga); Duplas (Trepadeira, Arco-íris, Salmoura) | no jogo |
 | Flor de vaso | material | Rampa | Água (Poços, Duna, Vapor, Nuvem, Trinca, Ciclo); Planta (Tronco); Fogo (Atalho, Chuva, Ampulheta, Motor, Sol); Eletricidade (Prego); Vento (Rebanho, Maresia, Geleira, Temporal); Metal (Ponte, Contrapeso, Cabo, Gancho); Lava (Crosta, Comporta); Duplas (Soprano) | no jogo |
 | Terra | material | Canal | Planta (Semente, Janela, Boia, Tronco, Poda, Viagem, Vazamento, Lâmpada, Capa, Estufa); Vento (Pluma, Sopro, Fôlego); Força (Caldeira); Duplas (Trepadeira) | no jogo |
@@ -26,7 +26,7 @@ Usar um elemento antes da hora é permitido. Esta lista só lembra de fazer a fa
 | Nuvem | efeito | Vapor | Água (Nuvem, Ciclo); Fogo (Atalho, Chuva); Vento (Rebanho, Maresia, Temporal); Metal (Cabo); Força (Caldeira); Duplas (Salmoura, Barca) | no jogo |
 | Pedra fria | ferramenta | Dois furos | Água (Trinca, Ciclo) | no jogo |
 | Rocha rachada | material | Trinca | Água (Ciclo); Metal (Marreta, Boliche, Carrilhão) | no jogo |
-| Surpresa da Água | material | Dois furos | Água (Trinca, Ciclo); Vento (Geleira, Temporal); Metal (Cabo); Duplas (Porta de gelo, Primavera) | no jogo |
+| Surpresa da Água | material | Dois furos | Água (Trinca, Ciclo); Vento (Geleira, Temporal); Metal (Cabo); Duplas (Porta de gelo, Florada) | no jogo |
 
 ## Planta
 
@@ -82,12 +82,12 @@ Usar um elemento antes da hora é permitido. Esta lista só lembra de fazer a fa
 
 | Elemento | Categoria | Apresentado em | Também aparece em | Situação |
 | --- | --- | --- | --- | --- |
-| Facho de luz | efeito | Reflexo | Luz (Esquina, Metade, Lagoa, Vitral, Prisma, Buquê, Reunião, Concha, Cometa, Eclipse, Aurora); Força (Recado, Ninho, Gruta, Eclusa); Duplas (Trepadeira, Arco-íris, Porta de gelo, Primavera) | no jogo |
-| Espelho | ferramenta | Reflexo | Luz (Esquina, Metade, Vitral, Buquê, Reunião, Concha, Cometa, Aurora); Força (Recado, Eclusa); Duplas (Trepadeira, Porta de gelo, Primavera) | no jogo |
+| Facho de luz | efeito | Reflexo | Luz (Esquina, Metade, Lagoa, Vitral, Prisma, Buquê, Reunião, Concha, Cometa, Eclipse, Aurora); Força (Recado, Ninho, Gruta, Eclusa); Duplas (Trepadeira, Arco-íris, Porta de gelo, Florada) | no jogo |
+| Espelho | ferramenta | Reflexo | Luz (Esquina, Metade, Vitral, Buquê, Reunião, Concha, Cometa, Aurora); Força (Recado, Eclusa); Duplas (Trepadeira, Porta de gelo, Florada) | no jogo |
 | Girassol | material | Reflexo | Luz (Esquina, Metade, Lagoa, Reunião, Concha, Cometa, Eclipse); Força (Recado, Gruta); Duplas (Porta de gelo) | no jogo |
 | Vitral | material | Vitral |  | no jogo |
-| Luz colorida | efeito | Vitral | Luz (Prisma, Buquê, Reunião, Aurora); Força (Ninho, Gruta); Duplas (Arco-íris, Porta de gelo, Primavera) | no jogo |
-| Tulipa | material | Vitral | Luz (Prisma, Buquê, Aurora); Força (Ninho); Duplas (Arco-íris, Primavera) | no jogo |
+| Luz colorida | efeito | Vitral | Luz (Prisma, Buquê, Reunião, Aurora); Força (Ninho, Gruta); Duplas (Arco-íris, Porta de gelo, Florada) | no jogo |
+| Tulipa | material | Vitral | Luz (Prisma, Buquê, Aurora); Força (Ninho); Duplas (Arco-íris, Florada) | no jogo |
 | Prisma | ferramenta | Prisma | Luz (Buquê, Reunião, Aurora) | no jogo |
 | Pó de concha | material | Concha | Luz (Cometa, Eclipse, Aurora) | no jogo |
 | Surpresa da Luz | material | Concha | Luz (Cometa, Eclipse, Aurora) | no jogo |
