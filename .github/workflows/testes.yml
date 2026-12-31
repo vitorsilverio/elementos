@@ -36,7 +36,11 @@ jobs:
   # Usa o Chrome que já vem na máquina do GitHub: não baixa navegador.
   tela:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        parte: [1, 2, 3]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -45,3 +49,5 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run test:tela
+        env:
+          PARTE: ${{ matrix.parte }}/3
