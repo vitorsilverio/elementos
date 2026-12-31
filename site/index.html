@@ -4916,7 +4916,7 @@ function codigoPix({chave,nome,cidade}){  // sem valor: quem paga escolhe
 }
 function pintaApoio(){
   for(const id of['abreapoio','apoiar'])$(id).hidden=!APOIO.vale;$('pix').hidden=!APOIO.temPix;$('sponsors').hidden=!APOIO.temSponsors;
-  $('abreapoio').onclick=$('apoiar').onclick=()=>vai('apoio');
+  $('abreapoio').onclick=$('apoiar').onclick=()=>{vai('apoio');$('apoio').scrollTop=0};
   if(APOIO.temSponsors)$('sponsors').href=APOIO.sponsors;
   if(!APOIO.temPix)return;
   const cod=codigoPix(APOIO),q=qrcode(cod,''),c=$('qrpix'),s=6,L=(q.n+8)*s,g=c.getContext('2d');c.width=c.height=L;g.fillStyle='#fff';g.fillRect(0,0,L,L);g.fillStyle='#1b1020';
