@@ -20,18 +20,33 @@ export function resolve(cap, parte = [1, 1]) {
 }
 
 // Mão tremida: cada ponto do traço erra até 3 células (uns 7 px no celular) para qualquer lado.
+function treme(p, q) {
+  const { t, segura, peca } = p, erro = () => { q = (q * 1103515245 + 12345) & 0x7fffffff; return (q / 0x7fffffff) * 6 - 3; };
+  p.t = (pts, passo) => t(pts.map(([x, h]) => [x + erro(), h + erro()]), passo);
+  p.segura = (x, h, k) => segura(x + erro(), h + erro(), k);
+  p.peca = (x, h, de) => peca(x + erro(), h + erro(), de);
+  return p;
+}
 export function maoTremida(cap) {
   for (const [n, faz] of Object.entries(SOLUCOES[cap])) {
     test(`${cap} ${n} aceita mão tremida`, () => {
-      const p = fase(cap, n, { semente: 11 }), { t, segura, peca } = p;
-      let q = 77;
-      const erro = () => { q = (q * 1103515245 + 12345) & 0x7fffffff; return (q / 0x7fffffff) * 6 - 3; };
-      p.t = (pts, passo) => t(pts.map(([x, h]) => [x + erro(), h + erro()]), passo);
-      p.segura = (x, h, k) => segura(x + erro(), h + erro(), k);
-      p.peca = (x, h, de) => peca(x + erro(), h + erro(), de);
+      const p = treme(fase(cap, n, { semente: 11 }), 77);
       assert.equal(faz(p), 'ganhou', p.jogo.J.motivo);
     });
   }
+}
+
+// Fase que já falhou só de vez em quando: a mesma solução, com mão tremida, em muitos sorteios e nas três alturas de tela.
+export function sorteios(cap, n, quantos) {
+  test(`${cap} ${n} vence em ${quantos} sorteios, com mão tremida`, () => {
+    const falhas = [];
+    for (let s = 1; s <= quantos; s++) {
+      const p = treme(fase(cap, n, { semente: s, altura: [570, 430, 720][s % 3] }), s * 7919 + 77);
+      const r = SOLUCOES[cap][n](p);
+      if (r !== 'ganhou') falhas.push(`sorteio ${s}: ${r} ${p.jogo.J.motivo || ''}`);
+    }
+    assert.deepEqual(falhas, []);
+  });
 }
 
 export function atalhos(cap, lista, parte = [1, 1]) {
