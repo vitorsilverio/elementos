@@ -10,7 +10,7 @@ after(() => abertas.forEach((w) => w.close()));   // o respiro entre duas músic
 function comAudio(opcoes, { falha = false } = {}) {
   const p = abre(opcoes), { w } = p, pedidos = []; abertas.push(w);
   const par = () => ({ value: 0, setTargetAtTime() {}, setValueAtTime() {}, linearRampToValueAtTime() {}, exponentialRampToValueAtTime() {}, cancelScheduledValues() {} });
-  const no = () => ({ gain: par(), frequency: par(), Q: par(), threshold: par(), ratio: par(), playbackRate: par(), connect: (d) => d, disconnect() {}, start() {}, stop() {} });
+  const no = () => ({ gain: par(), frequency: par(), detune: par(), Q: par(), threshold: par(), ratio: par(), playbackRate: par(), connect: (d) => d, disconnect() {}, start() {}, stop() {} });
   w.AudioContext = class {
     constructor() { this.state = 'running'; this.sampleRate = 8000; this.currentTime = 0; this.destination = no(); }
     createBuffer(_, n) { return { getChannelData: () => new w.Float32Array(n), copyToChannel() {} }; }
@@ -53,6 +53,12 @@ test('Opções muda os dois volumes, guarda, e o botão de silenciar volta como 
   b.click(); assert.deepEqual({ ...jogo.som.volumes() }, { musica: 0.35, efeitos: 0, mudo: false });
   d.getElementById('abrecred').click(); assert.equal(d.body.dataset.tela, 'creditos'); assert.match(d.getElementById('lista').textContent, /Vítor Silvério Rodrigues.*Claude, da Anthropic/s);
   d.getElementById('voltar').click(); assert.equal(d.body.dataset.tela, 'opcoes'); d.getElementById('voltar').click(); assert.equal(d.body.dataset.tela, 'menu');
+});
+
+test('todo som contínuo toca de algum lugar: do jogo ou de um arquivo que existe', async () => {
+  const p = comAudio(), { som } = p.jogo; p.toca(); await new Promise((r) => setTimeout(r, 5)); const nomes = [...HTML.match(/const GANHO=\{([^}]*)\}/)[1].matchAll(/(\w+):/g)].map((m) => m[1]);
+  assert.ok(nomes.length >= 20); p.pedidos.length = 0; for (const n of nomes) som.nivel(n, 0.5, 0.5);
+  assert.deepEqual(p.pedidos.filter((u) => !existsSync(new URL(u.replace('sons/', ''), PASTA))), []); assert.deepEqual(p.erros, []);
 });
 
 test('todo arquivo de som tem crédito e é usado, e todo som usado existe', () => {
