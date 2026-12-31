@@ -15,6 +15,7 @@
   {"id": "brasa-seco", "de": ["pedra-em-brasa", "cipo"], "texto": "A pedra em brasa acende o que está seco."},
   {"id": "fogo-areia", "de": ["fogo", "areia"], "texto": "A areia derrete e vira vidro.", "revela": "surpresa-fogo"},
   {"id": "sol-lupa", "de": ["sol", "lupa"], "texto": "A luz se junta num ponto e queima."},
+  {"id": "fumaca-sol", "de": ["fumaca", "sol"], "texto": "Fumaça grossa faz sombra."},
   {"id": "pilha-curto", "de": ["pilha", "fio"], "texto": "Em curto, o fio fica em brasa."},
   {"id": "motor-parede", "de": ["motor", "parede"], "texto": "A pá raspa na parede e solta faísca."},
   {"id": "lampada-volta", "de": ["pilha", "fio", "lampada"], "texto": "Volta fechada, lâmpada acesa."},
