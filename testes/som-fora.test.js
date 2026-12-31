@@ -2,6 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { abre, fase } from './pagina.js';
+import { SOLUCOES } from './solucoes.js';
 
 // troca o som por um caderno: guarda o que a cena pediu, sem mexer nos intervalos do jogo
 function escuta(p) {
@@ -56,4 +57,14 @@ test('guardar uma peça que já estava na cena não soa como erro', () => {
   const c = p.jogo.comps?.find((o) => o && !o.fixo), de = c ? [c.x + 6, p.jogo.H - 1 - (c.y + 6)] : posta;
   p.peca(...fora(p), de); p.quadros(20);
   assert.equal(p.jogo.J.cota[14], 1, 'a pedra voltou para a mão'); assert.ok(!pedidos.includes('nao'), pedidos.join());
+});
+
+// A pedra que rola é a mesma lava já fria mudando de célula: contava como casca nova, e o estalo tocava sem parar.
+test('pedra de lava que rola não estala como casca nova', () => {
+  const p = fase('lava', [...abre().jogo.CAPITULOS].find((c) => c.id === 'lava').fases.findIndex((f) => f.nome === 'Comporta') + 1, { largura: 320, altura: 390, semente: 3 }), { pedidos } = escuta(p), { quadros } = p, casca = []; let falsos = 0, certos = 0;
+  p.quadros = (n) => { while (n-- > 0) {
+    quadros(1); casca.push(p.conta(39) - p.jogo.metal.pecas.filter((q) => q.pedra && !q.joia).reduce((t, q) => t + q.c.length, 0)); const nova = Math.max(...casca.slice(-8)) > Math.min(...casca.slice(-16)) + 1;
+    if (pedidos.splice(0).includes('gela')) nova ? certos++ : falsos++;
+  } };
+  assert.equal(SOLUCOES.lava.Comporta(p), 'ganhou'); assert.ok(certos > 5, `a casca nova ainda estala: ${certos}`); assert.equal(falsos, 0);
 });

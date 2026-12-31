@@ -1,11 +1,11 @@
 // O modo livre num navegador de verdade: o QR code como ele aparece na tela, o Voltar do aparelho e a barra que não muda de altura.
-import { test, before, after } from 'node:test';
+import { before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { liga, desliga, abre, assenta, livre } from './pagina.js';
+import { emPartes, liga, desliga, abre, assenta, livre } from './pagina.js';
 import { leQR } from '../qr.js';
 
-const teste = (nome, f) => test(nome, { timeout: 240000 }, f);
+const teste = emPartes(() => ({ timeout: 240000 }));
 const V1 = JSON.parse(readFileSync(new URL('../criacoes/v1.json', import.meta.url), 'utf8'));
 before(liga); after(desliga);
 
