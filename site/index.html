@@ -58,7 +58,7 @@ header span{flex:1}
 #fim.alto{inset:16px 16px auto}#fim[hidden]{display:none}#fim h2{font-size:23px}#fim p{margin:6px 0 0;font-size:16px;text-wrap:balance}#fim #fimr{font-size:14px}
 #fim div{display:flex;gap:8px;margin-top:14px}#fim button{flex:1;min-height:50px;padding:4px 8px;line-height:1.1;border-radius:25px;border:0;background:var(--brasa);color:var(--tinta);font-size:16px}
 #fim #denovo{border:2px solid var(--borda);background:var(--nicho);color:var(--claro)}
-body:not([data-tela=capitulos]) #capitulos,body:not([data-tela=bestiario]) #bestiario,body:not([data-tela=opcoes]) #opcoes,body:not([data-tela=creditos]) #creditos,body:not([data-tela=menu]) :is(#menu,#topo),body:not([data-tela=capitulo]) #capitulo,[data-tela=menu] :is(header,#alvo,nav,#dica),:is([data-tela=capitulo],[data-tela=capitulos],[data-tela=bestiario],[data-tela=opcoes],[data-tela=creditos]) :is(#alvo,nav,#ajuda,#limpar,#cena),[data-tela=livre] :is(#ajuda,#fim),[data-tela=fase] #cena{display:none}
+body:not([data-tela=capitulos]) #capitulos,body:not([data-tela=bestiario]) #bestiario,body:not([data-tela=opcoes]) #opcoes,body:not([data-tela=creditos]) #creditos,body:not([data-tela=menu]) :is(#menu,#topo),body:not([data-tela=capitulo]) #capitulo,[data-tela=menu] :is(header,#alvo,nav,#dica),:is([data-tela=capitulo],[data-tela=capitulos],[data-tela=bestiario],[data-tela=opcoes],[data-tela=creditos]) :is(#alvo,nav,#ajuda,#limpar,#cena),[data-tela=livre] :is(#ajuda,#fim){display:none}
 nav i{display:block;width:44px;height:6px;border-radius:3px;background:#0a0512;overflow:hidden}nav i:after{content:"";display:block;height:100%;width:calc(var(--q,1)*100%);background:var(--luz)}
 nav button.fim{opacity:.55}
 [data-tela=fase] nav{display:flex;justify-content:center;gap:10px}[data-tela=fase] nav button{width:92px;min-width:max-content;white-space:nowrap;font-size:15px;padding:7px 0}[data-tela=fase] nav canvas{width:60px;height:41px}[data-tela=fase] nav button{position:relative}[data-tela=fase] nav i{position:absolute;top:7px;left:50%;width:60px;height:41px;margin-left:-30px;border-radius:9px;background:none}[data-tela=fase] nav i:after{width:auto;height:calc((1 - var(--q,1))*100%);background:#150a22d8;box-shadow:0 2px 0 var(--luz)}
@@ -129,11 +129,33 @@ nav,[data-tela=fase] nav{position:absolute;right:0;top:0;bottom:0;width:var(--di
 #virar p{margin:0;max-width:34em}#virar button{height:44px;padding:0 22px;border-radius:22px;background:var(--claro);color:var(--tinta)}#virar button:focus-visible{outline-color:var(--claro);outline-offset:3px}
 [data-apertado] #virar{display:grid}
 #fala{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}[tabindex="-1"]{outline:none}
+/* modo livre: a barra de baixo, o menu e as folhas de compartilhar */
+body:not([data-tela=livre]) #compartilhar{display:none}#compartilhar{flex:0 1 auto}
+[data-tela=livre] nav,[data-tela=livre] nav button{letter-spacing:0}[data-tela=livre] nav button{min-height:calc(48px + 2.3em)}[data-tela=livre] nav button b{padding:1px 5px;line-height:1.15}[data-tela=livre] nav{align-items:flex-start;gap:4px}
+#abremenu .ic{box-sizing:border-box;width:44px;height:30px;padding:4px 11px;border-radius:9px;background:var(--brasa);color:var(--tinta)}
+#fundo{position:fixed;inset:0;z-index:2;background:#0d061899}#fundo[hidden],.folha[hidden],#aviso[hidden],.folha [hidden]{display:none!important}
+.folha{position:fixed;z-index:3;left:0;right:0;margin:0 auto;width:100%;max-width:640px;overflow-y:auto;touch-action:pan-y;background:var(--pedra);border:2px solid var(--borda);padding:10px 12px 14px}
+#gaveta{bottom:0;max-height:calc(100% - 60px);border-width:2px 0 0;border-radius:20px 20px 0 0}
+.folha h2{font-size:19px}.cab{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.cab h2{flex:1 1 3em}
+.cab button{display:flex;align-items:center;gap:6px;min-height:44px;padding:4px 12px;border-radius:22px;font-size:15px}.cab .ic{width:16px;height:16px}
+#grupos{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}#grupos button{flex:1 1 auto;min-width:56px;min-height:42px;padding:2px 9px;border-radius:21px;font-size:15px}#grupos button[aria-pressed=true]{background:var(--luz);color:var(--tinta);border-color:var(--luz)}
+#acoes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,5em),1fr));gap:8px 4px;font-size:15px}
+#acoes button{display:grid;justify-items:center;align-content:start;gap:5px;padding:6px 2px;border:0;border-radius:14px;background:none;font-size:14px;line-height:1.12}
+#acoes canvas{width:60px;height:41px;border-radius:9px;image-rendering:pixelated;background:var(--noite);box-shadow:0 0 0 2px var(--borda)}#acoes button[aria-pressed=true] canvas{box-shadow:0 0 0 2px var(--tinta),0 0 0 5px var(--luz)}#acoes b{font-weight:700}
+#envio,#troca{top:50%;transform:translateY(-50%);width:calc(100% - 20px);max-width:380px;max-height:calc(100% - 16px);padding:14px 12px;border-radius:20px;text-align:center}
+#envio p,#troca p{margin:8px 0 0;font-size:16px;text-wrap:balance}#qr{width:min(100%,58vh);height:auto;aspect-ratio:1;margin:8px auto 0;border-radius:10px;image-rendering:pixelated;background:#fff}
+#elo{width:100%;margin-top:8px;padding:10px;border-radius:10px;border:2px solid var(--borda);background:var(--noite);color:var(--claro);font:inherit;font-size:16px;-webkit-user-select:text;user-select:text}
+.botoes{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.botoes button{flex:1 1 5.4em;display:grid;justify-items:center;align-content:center;gap:3px;min-height:52px;padding:4px 6px;border-radius:18px;font-size:15px;line-height:1.1}.botoes .ic{width:18px;height:18px}.botoes .forte{border:0;background:var(--brasa);color:var(--tinta)}
+#aviso{position:fixed;z-index:5;top:max(10px,env(safe-area-inset-top));left:12px;right:12px;margin:0 auto;max-width:420px;padding:12px 16px;border-radius:18px;border:2px solid var(--luz);background:#1b0f2bf7;text-align:center;cursor:pointer}
+@media(max-width:479px){[data-tela=livre] nav{flex-wrap:nowrap;padding:8px 6px 4px}[data-tela=livre] nav button{flex:1 1 40px;min-width:min-content;overflow:visible}[data-tela=livre] nav .longo{min-width:5.7em}}
+@media(max-height:560px) and (min-width:480px) and (orientation:landscape){#gaveta{left:auto;top:0;max-height:none;width:min(440px,62vw);border-width:0 0 0 2px;border-radius:0;margin:0}#compartilhar{grid-column:1/-1}[data-tela=livre] nav button{min-height:0}[data-tela=livre] #alvo{top:152px}
+[data-tela=livre] nav{align-items:center}[data-tela=livre] nav button b{padding:0;font-size:12px}#abremenu .ic{width:42px;height:27px}
+#envio:has(#qr:not([hidden])){display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 14px;max-width:560px;text-align:left}#envio #qr{grid-area:1/1/9/2;width:min(calc(100vh - 48px),46vw);margin:0}}
 </style>
 </head>
 <body data-tela="menu">
 <canvas id="lume" aria-hidden="true"></canvas><canvas id="sono" aria-hidden="true"></canvas><div id="ceu" aria-hidden="true"></div>
-<header><button id="voltar" data-i="volta">Voltar</button><span></span><button class="mudo" data-i="som">Com som</button><button id="ajuda" data-i="duvida">Dica</button><button id="limpar" data-i="lixo">Limpar</button><button id="cena" data-i="quadro">Cena</button></header>
+<header><button id="voltar" data-i="volta">Voltar</button><span></span><button class="mudo" data-i="som">Com som</button><button id="ajuda" data-i="duvida">Dica</button><button id="limpar" data-i="lixo">Limpar</button><button id="compartilhar" data-i="envia">Compar&shy;tilhar</button></header>
 <p id="alvo" tabindex="-1"></p>
 <h1 id="topo" tabindex="-1"><canvas id="logo" role="img" aria-label="Elementos"></canvas></h1>
 <main id="palco"><canvas id="tela" aria-label="Cena do jogo: desenhe com o dedo"></canvas><p id="dica" class="some" role="status"></p>
@@ -149,6 +171,11 @@ nav,[data-tela=fase] nav{position:absolute;right:0;top:0;bottom:0;width:var(--di
 <div class="volume"><label for="v-efeitos">Efeitos</label><output id="t-efeitos" for="v-efeitos" aria-hidden="true"></output><input id="v-efeitos" type="range" min="0" max="100" step="5"></div>
 <p id="calado" hidden>O som está desligado. Mexa em um dos volumes ou toque no alto-falante para ligar.</p>
 <div id="visuais" role="group" aria-label="Visual do jogo" hidden><button id="vis-classico" class="porta" aria-pressed="true">Clássico</button><button id="vis-cartoon" class="porta" aria-pressed="false">Cartoon</button></div><button id="abrecred" class="porta" data-i="estrela">Créditos</button></section>
+<div id="fundo" hidden></div>
+<section id="gaveta" class="folha" role="dialog" aria-modal="true" aria-labelledby="gavt" hidden><div class="cab"><h2 id="gavt" tabindex="-1">Menu</h2><button id="cena" data-i="quadro">Cena</button><button class="fecha" data-i="fecha">Fechar</button></div><div id="grupos" role="group" aria-label="Grupos"></div><div id="acoes" role="group" aria-label="Materiais e ferramentas"></div></section>
+<section id="envio" class="folha" role="dialog" aria-modal="true" aria-labelledby="envt" hidden><h2 id="envt" tabindex="-1">Compartilhar criação</h2><canvas id="qr" role="img" aria-label="QR code do link desta criação"></canvas><p id="envp"></p><input id="elo" aria-label="Link da criação" readonly hidden><div class="botoes"><button id="enviar" class="forte" data-i="envia">Enviar</button><button id="copiar" data-i="copia">Copiar link</button><button class="fecha" data-i="fecha">Fechar</button></div></section>
+<section id="troca" class="folha" role="dialog" aria-modal="true" aria-labelledby="trocat" hidden><h2 id="trocat" tabindex="-1">Abrir a criação do link?</h2><p id="trocap"></p><div class="botoes"><button id="abretroca" class="forte" data-i="toca">Abrir</button><button id="ficatroca" data-i="volta">Ficar com a minha</button></div></section>
+<p id="aviso" role="alert" hidden></p>
 <p id="codigo" hidden></p>
 <section id="creditos"><h1 id="credt" tabindex="-1">Créditos</h1><dl id="lista"></dl><div id="prateleira" role="group" aria-label="Prateleira"></div></section>
 <div id="nanquim" aria-hidden="true"></div><canvas id="solto" aria-hidden="true"></canvas>
@@ -233,7 +260,7 @@ function acende(i){
   if(m===BORRACHA)poe(i,BRASA,70+ri(70));
   else if(m===ENCAPADO){mat[i]=FIO;dat[i]=ri(40)}
   else if(queima(m)&&!molhado(i)){
-    if(m===LENHA){if(dat[i]<128&&J)J.acesa=true}
+    if(m===LENHA){if(dat[i]<128){if(J)J.acesa=true;else atica(i)}}
     else if(m===PALHA){reage('fogo-palha');poe(i,BRASA,26+ri(30));vel[i]=1}
     else{if(m===PLANTA)reage('fogo-cipo');poe(i,BRASA,45+ri(70))}
   }
@@ -364,10 +391,10 @@ function enxerga(x0,y0,x1,y1){
   for(let k=0;k<=n;k++){const x=Math.round(x0+(x1-x0)*k/(n||1)),y=Math.round(y0+(y1-y0)*k/(n||1));if(x<0||x>=W||y<0||y>=H||!deixaLuz(mat[y*W+x]))return false}
   return true;
 }
-const noSol=(x,y)=>{x=Math.round(x);return J.sois.some(s=>x>=s[0]&&x<=s[1])&&y<=solY[x]+1};
+const noSol=(x,y)=>{x=Math.round(x);return soisDe().some(s=>x>=s[0]&&x<=s[1])&&y<=solY[x]+1};
 function luzes(x,y,lado=0){                      // as luzes que a ponta enxerga: [distância, para onde ir, qual é]
   const l=[];
-  J.sois.forEach((s,q)=>{const X=Math.max(s[0]+(lado>0?14:4),Math.min(s[1]-(lado<0?14:4),x)),d=Math.abs(X-x);
+  soisDe().forEach((s,q)=>{const X=Math.max(s[0]+(lado>0?14:4),Math.min(s[1]-(lado<0?14:4),x)),d=Math.abs(X-x);
     for(const f of[.25,.6,1.1,0,1.8]){const Z=y-f*d;if(Z>1&&noSol(X,Z)&&enxerga(x,y,X,Z)){l.push([d,X,Z-(d<6?12:0),q]);break}}});
   comps.forEach((c,k)=>{if(c&&c.k===LAMPADA&&c.on>.4){const X=c.x+10,Z=c.y+8;for(const[a,b]of[[X,c.y-2],[c.x-2,Z],[c.x+22,Z],[X,c.y+23]])if(enxerga(x,y,a,b)){l.push([Math.hypot(X-x,Z-y),X,Z,100+k]);break}}});
   return l.sort((a,b)=>a[0]-b[0]);
@@ -681,7 +708,7 @@ function passo(){                        // limo: no capítulo da Água, a rocha
   }
   passoP();
   ceu();
-  if(J&&(plantas.length||sementes.length||caidas.length))cuida();
+  if(plantas.length||sementes.length||caidas.length)cuida();
   if(limou&&tk%3===0){sujo=true;limou=false}
   if(sujo||tk%3===0)circuito();
   if(imas.length)magnetiza();
@@ -691,7 +718,7 @@ function passo(){                        // limo: no capítulo da Água, a rocha
   if(nCarvao&&tk%6===0)aperta_();
   if(pecas.length||formas.length||temFundido||pratos.length||sinos.length||poFino.length)metalurgia();
   for(const c of comps)if(c){if(c.k===MOTOR)gira(c);else if(c.k===FRIA)esfria(c);else if(c.k>=GERADOR)converte(c)}
-  if(J)regras();
+  if(J)regras();else if(modo==='livre')vivaLivre();
 }
 
 let degelo=0;                             // gelo que o sal já derreteu: depois de bastante, o que ficou pendurado pinga até acabar
@@ -1663,7 +1690,7 @@ function pintaEletrica(){
       }
     for(let x=o.x-2;x<o.x+o.w+2;x+=3)emite(Math.max(0,Math.min(W-1,x)),o.y+3,.01*o.f,.03*o.f,.07*o.f);
   }
-  for(const o of imas)if(o.voltas<VOLTAS&&!J.fim){
+  for(const o of imas)if(o.voltas<VOLTAS&&!J?.fim){
     if(o.voltas&&o.vivo>0){               // já passa corrente, e ainda faltam voltas: o lugar delas pisca
       const a=o.a+o.voltas*VAO+(VOLTAS-o.voltas)*VAO>o.x+o.w-7?-1:1;
       for(let k=0;k<VOLTAS-o.voltas;k++)for(let y=o.y;y<o.y+6;y++)for(let u=0;u<3;u++){const x=(a>0?o.a+(o.voltas+k)*VAO:o.a-(k+1)*VAO)+u+((o.y+5-y)*.45|0);if(x>0&&x<W)mescla(y*W+x,230,140,80,.25+.45*(z-.1)*(z-.1))}
@@ -1674,7 +1701,7 @@ function pintaEletrica(){
       const[x,y]=on(Math.min(1,q));for(let b=-4;b<=4;b++)for(let a=-4;a<=4;a++){const d=Math.hypot(a,b);if(d<4.4)mescla(Math.round(y+b)*W+Math.round(x+a),255,244,226,d>3?.9:.35)}
     }
   }
-  if(J.predios){                          // a cidade: cada janela acende com a lâmpada da rua
+  if(J?.predios){                          // a cidade: cada janela acende com a lâmpada da rua
     const l=comps.filter(c=>c&&c.k===LAMPADA);let q=0;
     for(const[a,b,c,d,dono]of J.predios)for(let h=b+4;h<=d-4;h+=7)for(let x=a+3;x<=c-4;x+=6){q++;const e=Math.max(0,Math.min(1,(l[dono]?.on||0)*1.4-(q*37%10)*.06));for(let v=0;v<4;v++)for(let u=0;u<3;u++)cor(Y(h+v)*W+x+u,34+e*(q%5?221:150),30+e*(q%5?170:200),52+e*(q%5?60:180));if(e>.3&&q%3===0)emite(x,Y(h+1),.03*e,.024*e,.01*e)}
   }
@@ -1723,15 +1750,21 @@ const PECAS=[
 const RODA=14;                            // raio da roda do gerador
 const RAIO=10;                            // alcance das pás do motor
 const eixo=c=>[c.x+10,c.y+5];
-function retira(k){if(!comps[k])return;for(let i=0;i<N;i++)if(own[i]===k+1)poe(i,VAZIO);comps[k]=null;sujo=true}
+function retira(k){if(!comps[k])return;if(!J)soltaMaquina(comps[k]);for(let i=0;i<N;i++)if(own[i]===k+1)poe(i,VAZIO);comps[k]=null;sujo=true}
 function carimba(tipo,x,y){
   const p=PECAS[tipo];x=Math.max(0,Math.min(W-p.w,x));y=Math.max(0,Math.min(H-p.h,y));
   for(let b=0;b<p.h;b++)for(let a=0;a<p.w;a++)if(p.f(a,b)){const o=own[(y+b)*W+x+a];if(o)retira(o-1)}
   let k=comps.findIndex(c=>!c);if(k<0)k=comps.length;if(k>250)return null;
   for(let b=0;b<p.h;b++)for(let a=0;a<p.w;a++){const f=p.f(a,b);if(f){const i=(y+b)*W+x+a;poe(i,COMP,f);own[i]=k+1}}
   empurra(x+(p.w>>1),y+(p.h>>1),-1);
-  sujo=true;return comps[k]={k:tipo,x,y,on:0,v:0,i:0,ang:0,hot:0,fixo:0};
+  sujo=true;const c=comps[k]={k:tipo,x,y,on:0,v:0,i:0,ang:0,hot:0,fixo:0};if(!J)armaMaquina(c);return c;
 }
+/* no modo livre, o facho do holofote e o vento do ventilador entram e saem com a peça; nas fases, quem monta a cena cuida disso */
+function armaMaquina(c,g=c.x<W/2?0:180){
+  if(c.k===HOLOFOTE){const a=g*Math.PI/180;c.g=g;c.facho=facho(c.x+10+Math.cos(a)*10,H-1-c.y-6+Math.sin(a)*10,g,9);c.facho.dono=c;c.facho.a=0}
+  else if(c.k===VENTILADOR){const o=respiro(c.x+22,H-1-c.y-5,1,0,14,1.05);o.dono=c;o.a=0}
+}
+function soltaMaquina(c){for(const l of[fachos,respiros])for(let k=l.length-1;k>=0;k--)if(l[k].dono===c)l.splice(k,1);if(!fachos.length)apagaLuz()}
 function gira(c){
   const alvo=Math.max(-1.2,Math.min(1.2,c.v/6.5));c.on+=(alvo-c.on)*.035;c.ang+=c.on*.42;
   const s=Math.abs(c.on);if(s<.18)return;
@@ -1795,6 +1828,7 @@ function pintaMaquina(c){
 }
 
 /* ───────── eletricidade: resolve o circuito de verdade (análise nodal) ───────── */
+const NOS=240;                            // teto de nós do circuito: uma chuva de pedacinhos de fio na água não pode travar o jogo
 const forca=c=>c.k===PILHA?FEM:c.k===GERADOR?Math.abs(c.on)<.15?0:FEM*c.on:c.k===PAINEL?c.on<.15?0:FEM*c.on:0;   // quanto cada fonte empurra, e para que lado
 const FEM=9,G_INT=1/1.2,G_LAMP=1/12,G_MOTOR=1/10;
 let uf=[],nNets=0,condutores=[],pega=[],raios=[],emCurto=false;
@@ -1829,7 +1863,7 @@ function circuito(){
   if(!comps.some(ehFonte)){for(const c of comps)if(c)c.v=c.i=0;flow.fill(0);return}
   const noDe=i=>raiz(mat[i]===FIO?net[i]:nNets+1+(own[i]-1)*2+(dat[i]===2?1:0));
   // poças que encostam em metal descoberto
-  const pocas=[];ger++;const g0=ger;
+  const pocas=new Map();ger++;const g0=ger;
   for(const c of condutores){
     if(mat[c]!==FIO&&mat[c]!==COMP)continue;
     const x=c%W;
@@ -1837,12 +1871,12 @@ function circuito(){
       const j=v===0?c-W:v===1?c+W:v===2?(x>0?c-1:-1):(x<W-1?c+1:-1);
       if(j<0||j>=N||mat[j]!==AGUA)continue;
       if(lbl[j]<g0){
-        ger++;const p={id:ger,t:new Map(),cel:[]};pocas.push(p);
+        ger++;const p={id:ger,t:new Map(),cel:[]};pocas.set(ger,p);
         let a=0,b=0;fila[b++]=j;lbl[j]=ger;
         while(a<b){const u=fila[a++],ux=u%W;if(p.cel.length<500)p.cel.push(u);
           for(let s=0;s<4;s++){const n=s===0?u-W:s===1?u+W:s===2?(ux>0?u-1:-1):(ux<W-1?u+1:-1);if(n>=0&&n<N&&mat[n]===AGUA&&lbl[n]<g0){lbl[n]=ger;fila[b++]=n}}}
       }
-      const p=pocas.find(q=>q.id===lbl[j]),no=noDe(c);
+      const p=pocas.get(lbl[j]),no=noDe(c);
       if(!p.t.has(no))p.t.set(no,[]);p.t.get(no).push(j,c);
     }
   }
@@ -1850,8 +1884,8 @@ function circuito(){
   const idx=new Map(),ix=n=>{if(!idx.has(n))idx.set(n,idx.size);return idx.get(n)};
   const el=[];
   for(const c of comps)if(eletrica(c)){const a=ix(raiz(c.nL)),b=ix(raiz(c.nR));const e=forca(c);el.push([a,b,ehFonte(c)?e||c.k===PILHA?G_INT:1e-6:c.k===LAMPADA||c.k===HOLOFOTE?G_LAMP:G_MOTOR,c,e])}   // fonte parada não deixa a corrente voltar por ela
-  const ativas=pocas.filter(p=>p.t.size>1);
-  for(const p of ativas){p.no=ix('p'+p.id);p.lig=[];for(const[n,l]of p.t){const a=ix(n),g=Math.min(4,l.length*.2)*(.65+R()*.7);p.lig.push([a,g,l,n]);el.push([a,p.no,g,null])}}
+  const ativas=[];
+  for(const p of pocas.values()){if(p.t.size<2||idx.size+p.t.size>NOS)continue;ativas.push(p);p.no=ix('p'+p.id);p.lig=[];for(const[n,l]of p.t){const a=ix(n),g=Math.min(4,l.length*.2)*(.65+R()*.7);p.lig.push([a,g,l,n]);el.push([a,p.no,g,null])}}
   const n=idx.size,A=Array.from({length:n},()=>new Float64Array(n+1));
   for(let k=0;k<n;k++)A[k][k]=1e-7;
   for(const[a,b,g,c,e]of el){if(a!==b){A[a][a]+=g;A[b][b]+=g;A[a][b]-=g;A[b][a]-=g;if(ehFonte(c)){A[b][n]+=e*g;A[a][n]-=e*g}}}
@@ -1979,7 +2013,7 @@ const rampa=(cs,t)=>{t=Math.max(0,Math.min(.9999,t))*(cs.length-1);return mist(c
   def(AGUA,()=>[52,148,214]);def(RAIZ,g([112,72,56],24));def(CINZA,g([120,112,122],40));
   def(VIDRO,()=>[150,214,214]);def(PALHA,g([224,184,104],70));
   def(LENHA,d=>d>=128?[104,74,66]:d<32?g([112,62,42],16)(d):d<64?g([206,146,92],20)(d):g([164,100,62],50)(d));   // miolo e casca da tora; o resto é madeira comum
-  def(FLOR,d=>[[46,140,84],[88,186,96],[88,150,255],[150,200,255],[255,232,130],[176,104,76]][d%6]);
+  def(FLOR,d=>[[46,140,84],[88,186,96],[88,150,255],[150,200,255],[255,232,130],[176,104,76]][d%6].map((v,k)=>v+([150,116,92][k]-v)*Math.min(1,(d/6|0)/40)*.75));   // de 6 em 6, a flor do modo livre vai murchando
   def(GELO,()=>[176,224,246]);def(QUENTE,d=>d<70?[255,150+d,60]:g([112,58,58],36)(d));def(RACHA,d=>d<40?[52,40,74]:g([124,122,166],26)(d));def(TERRA,d=>d<16?[186,146,112]:d%5===0?[70,44,44]:d%7===0?[134,88,70]:g([104,66,58],24)(d));
   def(LIMALHA,d=>d%9===0?[214,222,236]:g([98,106,124],70)(d));def(PREGO,d=>{const l=d/30|0;return[[232,238,246],[196,204,216],[166,174,190],[138,146,164],[108,114,134],[80,84,104]][Math.min(5,l)]});
   def(SAL,g([236,234,240],30));def(ESPELHO,()=>[214,226,244]);
@@ -2348,7 +2382,7 @@ function pinta(){
   }}
   for(let k=0;k<np;k++)if(pm[k]===FAGULHA)emite(px[k],py[k],.07,.05,.03);
   for(const[a,b]of raios){const e=.55*CLAROS;emite(a%W,a/W|0,e*.5,e*.75,e);emite(b%W,b/W|0,e*.5,e*.75,e)}
-  if(J)luzFase();
+  if(J)luzFase();else if(soisL.length)luzSol();
   if(corolas.length||fachos.length)luzFachos();
   espalha(1);espalha(0);
   nevoa();const lume=LUME.comeca();
@@ -2473,8 +2507,8 @@ function pinta(){
   if(lume)LUME.camada(1);pintaCipo();if(lume)LUME.camada(0);
   if(CLAROS===1){balanca();pintaOndas()}else{sN.fill(0);toques.length=0}
   if(lume)LUME.camada(1);
-  if(J&&(plantas.length||sementes.length||caidas.length))pintaPlantas();
-  if(!lume){if(nos('eletricidade'))pintaEletrica();pintaNevoa()}   // no Lume a névoa é da placa de vídeo, e as luzes vão na camada de cima
+  if(plantas.length||sementes.length||caidas.length)pintaPlantas();
+  if(!lume){if(J?nos('eletricidade'):imas.length)pintaEletrica();pintaNevoa()}   // no Lume a névoa é da placa de vídeo, e as luzes vão na camada de cima
   for(const n of nuvens)pintaNuvem(n);
   if(ventando||cataventos.length||dentes.length||brotos.length)pintaVento();
   if(corolas.length||fachos.length||espelhos.length)pintaLuz(q=>{if(lume)LUME.camada(q)});
@@ -2487,8 +2521,8 @@ function pinta(){
     if(pm[k]===FAGULHA){const t=Math.min(1,pl[k]/30);soma(i,255*t,(150+pd[k]*.4)*t,(60+pd[k]*.6)*t);const j=i-Math.round(pvy[k])*W-Math.round(pvx[k]);if(j>=0&&j<N)soma(j,150*t,80*t,26*t)}
     else{const q=(pm[k]*256+pd[k])*3,l=(y>>2)*LW+(x>>2);cor(i,LUT[q]*(.62+Lr[l]),LUT[q+1]*(.62+Lg[l]),LUT[q+2]*(.62+Lb[l]))}
   }
-  if(lume){LUME.avisos();if(nos('eletricidade'))pintaEletrica()}
-  if(J)pintaFase();
+  if(lume){LUME.avisos();if(J?nos('eletricidade'):imas.length)pintaEletrica()}
+  if(J)pintaFase();else if(modo==='livre')pintaLivre(q=>{if(lume)LUME.camada(q)});
   for(const[a,b]of raios)raio(a%W,a/W|0,b%W,b/W|0);
   for(const p of dedos.values())if(p.peca!==undefined)fantasma(p);
   if(lume)LUME.acaba();
@@ -2619,8 +2653,9 @@ function naAreia(i){                       // a chama do dedo desce até a areia
   return i;
 }
 function ponto(cx,cy,m){
-  const rr=m===FIO?1.2:m===VAZIO?(J?FERR[ferr].entalha?RASGO:3.4:6.5):m===PAREDE||m===BORRACHA?2.6:m===PLANTA?1.4:m===NASCENTE?1:4.6;
+  const rr=m===FIO?1.2:m===VAZIO?(FERR[ferr].entalha?RASGO:J||FERR[ferr].terra?3.4:6.5):m===PAREDE||m===BORRACHA?2.6:m===PLANTA?1.4:m===NASCENTE?1:4.6;
   const n=Math.ceil(rr),capa=m===BORRACHA&&haFio(cx,cy,3,4e9)>=0;
+  if(!J&&m===VAZIO&&!FERR[ferr].entalha&&!FERR[ferr].terra)apagaPerto(cx,cy);
   for(let b=-n;b<=n;b++)for(let a=-n;a<=n;a++){
     if(a*a+b*b>rr*rr+.3)continue;const x=cx+a,y=cy+b;if(x<0||x>=W||y<0||y>=H)continue;
     if(J){if(!naZona(x,y)){if(!a&&!b)J.fora=16;continue}if(J.cota[ferr]<=0)continue}
@@ -2634,13 +2669,14 @@ function ponto(cx,cy,m){
       else if(o===PAREDE&&ordem[i]&&J.cota[F_PEDRA]!==undefined){poe(i,VAZIO);ordem[i]=0;J.cota[F_PEDRA]++}   // e a parede que ela desenhou
       continue}
     if(J&&(m===VAZIO?o!==(FERR[ferr].entalha?MOLDE:TERRA):o>=LENHA&&o!==PALHA))continue;
+    if(!J&&pontoLivre(i,x,y,m,o,FERR[ferr]))continue;
     const antes=o*256+dat[i];
     switch(m){
       case VAZIO:if(own[i])retira(own[i]-1);else if(o){if(o===FIO||o===ENCAPADO)sujo=true;poe(i,VAZIO)}break;
       case LIMALHA:if(gas(o)&&R()<.3*jato)poe(i,LIMALHA,ri(256));break;
       case AREIA:if(gas(o)&&R()<.3*jato)poe(i,AREIA,(tom+ri(22))&255);break;
       case AGUA:if(gas(o)&&R()<.4*jato)poe(i,AGUA,ri(2));break;
-      case FUNDIDO:if(!formas.some(q=>!q.aberto&&x>=q.x0&&x<=q.x1&&y>=q.y0&&y<=q.y1)){if(!a&&!b)J.fora=16}else if(gas(o)&&R()<.4*jato){poe(i,FUNDIDO,255);temFundido=true}break;   // só dentro de um molde inteiro
+      case FUNDIDO:if(J&&!formas.some(q=>!q.aberto&&x>=q.x0&&x<=q.x1&&y>=q.y0&&y<=q.y1)){if(!a&&!b)J.fora=16}else if(gas(o)&&R()<.4*jato){poe(i,FUNDIDO,255);temFundido=true}break;   // só dentro de um molde inteiro
       case CONCHA:if(gas(o)&&R()<.3*jato)poe(i,CONCHA);break;
       case FOGO:if(queima(o)){if(R()<.3*jato)acende(i)}else if(o===VAZIO&&R()<.3*jato){const q=J?naAreia(i):i;poe(q,FOGO,14+ri(16));if(q!==i)J.cota[ferr]--}break;
       case PLANTA:if((gas(o)||o===AGUA)&&R()<.7)poe(i,PLANTA,ri(170));break;
@@ -2723,6 +2759,7 @@ function linha(p,X,Yy,m){                 // junta os pontos sem degraus dobrado
   p.pend=[x,y];
 }
 function traco(p,fim){
+  if(!J&&tracoLivre(p,fim))return;
   if(FERR[ferr].corta){                   // cada passada do dedo corta uma vez
     if(p.feito||J.cota[ferr]<=0)return;const x=p.x,y=p.y;if(Math.hypot(x-p.ux,y-p.uy)<1.5)return;
     if(!naZona(Math.round(x),Math.round(y)))J.fora=16;
@@ -2771,6 +2808,7 @@ function aperta(id,x,y){
   const f=FERR[ferr],p={x,y,ux:x,uy:y,dx:x,dy:y,feitos:[]};
   if(J&&(J.fim||ferr<0))return;
   if(J){if(!J.tocou){J.tocou=true;apresenta(J.def)}}else mexeu=true;
+  if(!J&&apertaLivre(id,x,y,f))return;
   const longe=J&&!naZona(Math.round(x),Math.round(y));if(longe&&(f.corta||f.sopro||f.semente))J.fora=16;   // tesoura e sopro só agem quando o dedo anda: o toque parado também precisa de resposta
   if(f.desfaz&&pecas.length){const o=pecaPerto(x,y);if(o){tiraPeca(o);return}}   // a peça volta para a mão de onde estiver, também fora da moldura
   if(f.semente){
@@ -2793,7 +2831,7 @@ function arrasta(id,x,y){
     const a=p.dx,b=p.dy,n=Math.max(1,Math.ceil(Math.hypot(x-a,y-b)/1.5));for(let k=1;k<=n;k++){const X=a+(x-a)*k/n,Z=b+(y-b)*k/n;volteia(p,X,Z);p.x=X;p.y=Z;traco(p)}p.dx=x;p.dy=y;return}
   p.x=x;p.y=y;if(p.peca===undefined)traco(p);
 }
-function larga(id){const p=dedos.get(id);if(!p)return;dedos.delete(id);if(p.esp){largaEspelho(p);return}if(p.peca===undefined){if(CORDA[FERR[ferr].m]!==undefined)traco(p,true);if(J&&imas.length&&FERR[ferr].m===FIO)J.tentou=(J.tentou||0)+1;return}
+function larga(id){const p=dedos.get(id);if(!p)return;dedos.delete(id);if(!J&&largaLivre(p))return;if(p.esp){largaEspelho(p);return}if(p.peca===undefined){if(CORDA[FERR[ferr].m]!==undefined)traco(p,true);if(J&&imas.length&&FERR[ferr].m===FIO)J.tentou=(J.tentou||0)+1;return}
   const[x,y]=encaixe(p),q=PECAS[p.peca];
   if(J){
     if(!naZona(x,y)||!naZona(x+q.w-1,y+q.h-1)){if(!p.tirou)J.fora=16;return}   // quem arrasta para fora a peça que já estava na cena quer guardá-la
@@ -2804,8 +2842,458 @@ function larga(id){const p=dedos.get(id);if(!p)return;dedos.delete(id);if(p.esp)
 }
 function bate(t,x,y){const q=PECAS[t];for(let b=0;b<q.h;b++)for(let a=0;a<q.w;a++)if(q.f(a,b)){const m=mat[(y+b)*W+x+a];if(m===COMP||m===PAREDE||m===LENHA||m===FLOR||m===PALHA||m===RACHA||m===TERRA||m===QUENTE||m>=METAL&&m!==FUNDIDO)return true}return false}
 
+/* ───────── modo livre: o que se põe na cena com um toque ─────────
+   No modo livre não há fase (J é null). Tudo o que não é célula solta nem peça elétrica é um objeto de OBJ: posto com o dedo, tirado com Apagar,
+   e escrito no link com o seu número. Objeto usa o mesmo motor dos capítulos: liga() só o registra na lista que o motor já lê.
+   Para um elemento novo entrar no menu basta o campo "livre" em catalogo/elementos.json; para ir no link, uma linha em CODIGO ou em FICHAS. */
+let objs=[],soisL=[],deObj=new Uint8Array(0);     // os objetos, as janelas de sol, e de que objeto é cada célula
+const soisDe=()=>J?J.sois:soisL;
+const PRESO=new Uint8Array(MATS);for(const m of[COMP,PREGO,SINO,PRATO,FENDA,CAULE,MOLDE,ESPELHO,FLOR,LENHA])PRESO[m]=1;   // pincel nenhum passa por cima destes
+const TETO={pecas:48,metal:40,espelhos:20,plantas:10,sementes:12,plumas:12,brotos:24,nuvens:16};
+const objDe=i=>{const d=deObj[i];if(!d)return null;const o=objs.find(o=>o.id===d);return o&&o.ms.has(mat[i])?o:null};
+const alheio=i=>own[i]>0||corpo[i]>0||PRESO[mat[i]]===1||objDe(i)!==null;
+const semLivre=()=>{objs=[];soisL=[];if(deObj.length!==N)deObj=new Uint8Array(N);else deObj.fill(0)};
+const chapa=(x0,y0,x1,y1,m,d=()=>ri(256))=>{const l=[];for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)l.push([x,y,m,d(x,y)]);return l};
+const bocaDe=(o,w)=>{const a=o.g*Math.PI/180,u=Math.cos(a),v=-Math.sin(a),l=new Map();   // o bloco de pedra em volta de uma boca que aponta para g graus
+  for(let b=.6;b<=8.4;b+=.5)for(let q=-w/2-3.4;q<=w/2+3.4;q+=.5){const x=Math.round(-u*b-v*q),y=Math.round(-v*b+u*q);l.set(x*999+y,[x,y,PAREDE,(x*37+y*91)&255])}return[...l.values()]};
+const SEDE_L=60;                          // quanta água uma flor de vaso bebe até ficar viçosa
+const tora=(t,e)=>[0,32,32][e]+((t*7+e*5)&31);
+const OBJ={
+  /* chao: pousa no que houver embaixo e cai se ele sumir. mira: arrastar aponta. cels: as células, contadas a partir do objeto; toma: o lugar que precisa estar vago */
+  flor:{teto:8,chao:4,novo:{b:0,viva:1},
+    cels(o){const s=Math.round((1-Math.min(1,o.b/SEDE_L))*40)*6,l=[...chapa(-4,-3,4,0,LENHA,(x,y)=>170+(x&7)*9),...chapa(-5,-4,5,-3,LENHA,(x,y)=>200+(x&3)*5)];
+      if(o.viva)FLORES.forEach((r,k)=>[...r].forEach((c,a)=>{if(c!==' ')l.push([a-4,k-FLORES.length-4,FLOR,+c+s])}));return l},
+    vive(o){if(!o.viva)return;
+      if(tk%20===0&&o.c.reduce((n,i)=>n+(mat[i]===FLOR),0)<40){o.viva=0;return}
+      if(o.b>=SEDE_L||tk%2)return;const antes=o.b*40/SEDE_L|0;
+      for(let y=o.y-19;y<=o.y+1;y++)for(let x=o.x-8;x<=o.x+8;x++){const i=y*W+x;if(x>=0&&x<W&&y>=0&&y<H&&mat[i]===AGUA&&!(dat[i]&2)&&o.b<SEDE_L&&R()<.3){poe(i,VAZIO);o.b++}}
+      if((o.b*40/SEDE_L|0)!==antes){const s=Math.round((1-o.b/SEDE_L)*40)*6;for(const i of o.c)if(mat[i]===FLOR)dat[i]=dat[i]%6+s}}},
+  fogueira:{teto:5,chao:7,novo:{acesa:0},
+    cels(){const l=new Map();for(let t=-10;t<=10;t++)for(let e=0;e<3;e++){const a=Math.round((t+10)*.28);for(const s of[1,-1])l.set(s*t*99-a-e,[s*t,-a-e,LENHA,tora(t,e)])}return[...l.values()]},
+    vive(o){if(!o.acesa)return;let agua=0;
+      for(let k=0;k<3;k++){const x=o.x-7+ri(15),y=o.y-7-ri(3);if(x<0||x>=W||y<0)continue;const i=y*W+x;if(gas(mat[i]))poe(i,FOGO,12+ri(18))}
+      for(let k=0;k<12;k++){const x=o.x-11+ri(23),y=o.y-ri(9);if(x>=0&&x<W&&y>=0&&mat[y*W+x]===AGUA)agua++}if(agua>5)o.acesa=0}},   // bastante água apaga
+  sol:{teto:3,ceu:1,toca:(o,x,y)=>y<14&&Math.abs(x-o.x)<14,liga(o){o.y=0;contaSois()},desliga(){contaSois()},toma:o=>objs.some(q=>q.t==='sol'&&Math.abs(q.x-o.x)<28)?null:[]},
+  prego:{teto:4,cels(){const l=[];for(let b=0;b<6;b++)for(let a=0;a<44;a++)if(a<3||b>0&&b<5&&a<38||b>1&&b<4||b>0&&b<5&&a<41)l.push([a-22,b-3,PREGO,b*30+(a*5+b)%14]);return l},
+    liga(o){o.r={x:o.x-22,y:o.y-3,w:44,h:6,voltas:0,f:0,a:0,vivo:-1};imas.push(o.r);if(o.n>0)rebobina(o)},desliga(o){desenrola(o.r);tiraDe(imas,o.r)}},
+  respiro:{teto:4,mira:45,cels:o=>bocaDe(o,14),liga(o){const a=o.g*Math.PI/180,u=Math.round(Math.cos(a)*1e6)/1e6,v=-Math.round(Math.sin(a)*1e6)/1e6;o.r=respiro(o.x,H-1-o.y,u,v)},desliga(o){tiraDe(respiros,o.r)}},
+  cata:{teto:8,toca:(o,x,y)=>Math.hypot(x-o.x,y-o.y)<11,toma:()=>chapa(-3,-3,3,3),liga(o){o.r={x:o.x,y:o.y,h:20,deitado:false,v:0,ang:.4,lado:1};cataventos.push(o.r);haste(o)},desliga(o){tiraDe(cataventos,o.r)},vive(o){if(tk%30===o.id)haste(o)}},
+  dente:{teto:4,chao:1,toca:(o,x,y)=>Math.abs(x-o.x)<7&&y>o.y-19&&y<o.y+3,toma:()=>chapa(0,-16,0,0),liga(o){o.r={x:o.x,y:o.y-11,h:11,espera:40};dentes.push(o.r)},desliga(o){tiraDe(dentes,o.r)}},
+  facho:{teto:4,mira:1,cels:o=>bocaDe(o,9),liga(o){o.r=facho(o.x,H-1-o.y,o.g)},desliga(o){tiraDe(fachos,o.r);if(!fachos.length)apagaLuz()}},
+  corola:{teto:8,chao:4,novo:{cor:7,a:0},toca:(o,x,y)=>Math.abs(x-o.x)<8&&y>o.y-25&&y<o.y+3,toma:()=>chapa(0,-20,0,0),liga(o){o.r=corola(o.x,H-1-o.y,o.cor);o.r.a=o.a/7},desliga(o){o.a=Math.round(o.r.a*7);tiraDe(corolas,o.r)}},
+  molde:{teto:3,novo:{w:44,a:30,aberto:0},toca:(o,x,y)=>x>=o.x&&x<o.x+o.w&&y>=o.y&&y<o.y+o.a&&mat[(y|0)*W+(x|0)]===MOLDE,liga(o){ligaMolde(o)},
+    desliga(o){for(let y=o.r.y0;y<=o.r.y1;y++)for(let x=o.r.x0;x<=o.r.x1;x++)if(mat[y*W+x]===MOLDE)poe(y*W+x,VAZIO);tiraDe(formas,o.r);for(const p of pecas)p.preso=false}},
+  sino:{teto:6,toca:(o,x,y)=>Math.abs(x-o.x)<11&&y>o.y-4&&y<o.y+17,cels:()=>SINO_.flatMap((w,k)=>chapa(-w,k,w,k,SINO)),liga(o){o.r={x:o.x,y:o.y,tocou:0,ang:0,va:0,pausa:0,onda:0};sinos.push(o.r)},desliga(o){tiraDe(sinos,o.r)}},
+  prato:{teto:2,novo:{d:0},                // o prato à esquerda e a comporta à direita, ligados pela corda
+    toma:()=>[...chapa(-26,-19,10,-1),...chapa(22,-27,25,0)],cels:o=>[...chapa(-26,-19+o.d,10,-17+o.d,PRATO),...chapa(22,-27,25,-o.d,PRATO)],
+    liga(o){o.r={x0:o.x-26,x1:o.x+10,y:o.y-19,d:o.d,curso:14,peso:260,carga:0,porta:[o.x+22,o.y-27,o.x+25,o.y],alto:o.y-52};pratos.push(o.r)},
+    desliga(o){const r=o.r;for(const[a,b,c,d]of[[r.x0,r.y,r.x1,r.y+r.curso+3],r.porta])for(let y=Math.max(0,b);y<=Math.min(H-1,d);y++)for(let x=Math.max(0,a);x<=Math.min(W-1,c);x++)if(mat[y*W+x]===PRATO)poe(y*W+x,VAZIO);tiraDe(pratos,r)}},
+  goteira:{teto:4,cels:()=>chapa(-7,-4,7,0,FENDA,(x,y)=>(x*37+y*91)&255),liga(o){o.r={x0:o.x-4,x1:o.x+4,y:o.y,q:.75};bocas.push(o.r)},desliga(o){tiraDe(bocas,o.r)}},
+  veio:{teto:2,novo:{p:0},cels:()=>chapa(-8,0,8,3,FENDA,(x,y)=>(x*37+y*91)&255),toma:()=>chapa(-8,-1,8,3),liga(o){o.r={x0:o.x-6,x1:o.x+6,y:o.y,q:4,sobe:true,press:o.p,jorro:0,jx:0,jy:0};bocas.push(o.r)},desliga(o){tiraDe(bocas,o.r)}}
+};
+function rebobina(o){                     // o fio que já vinha enrolado, como enrola() o deixaria
+  const r=o.r;r.voltas=Math.min(o.n,cabem(r));r.a=Math.max(r.x+4,Math.min(r.x+r.w-7-r.voltas*VAO,r.x+(o.va||0)));o.n=0;
+  for(let y=r.y;y<r.y+r.h;y++)for(let x=r.a;x<r.a+r.voltas*VAO+2;x++){const i=y*W+x,eixo=y>r.y&&y<r.y+5,q=naVolta(r,x,y);if(x<0||x>=W||y<0||y>=H||q<0||!eixo&&q%VAO===VAO-1||own[i]||corpo[i])continue;poe(i,FIO,ri(170));ordem[i]=1}
+  sujo=true;
+}
+function tiraDe(l,e){const k=l.indexOf(e);if(k>=0)l.splice(k,1)}
+function contaSois(){soisL=objs.filter(o=>o.t==='sol').map(o=>[Math.max(0,o.x-13),Math.min(W-1,o.x+13)])}
+function apagaLuz(){for(let k=0;k<nL;k++)luzM[luzL[k]]=0;nL=0;pousos.length=0}
+function haste(o){let k=4;while(k<70&&o.y+k<H-1&&!DURO[mat[(o.y+k+1)*W+o.x]])k++;o.r.h=k}   // o cabo do cata-vento vai até onde houver apoio
+function ligaMolde(o){
+  const refaz=o.refaz,x1=Math.min(W-1,o.x+o.w-1),y1=Math.min(H-1,o.y+o.a-1),w=x1-o.x+1,r=o.r={x0:o.x,y0:o.y,x1,y1,aberto:!!o.aberto,vazio:0,racha:0,molda:new Uint8Array(w*(y1-o.y+1)),fixas:new Set()};
+  for(let y=o.y;y<=y1;y++)for(let x=o.x;x<=x1;x++){const i=y*W+x,m=mat[i];if(refaz?m!==MOLDE&&DURO[m]===1:corpo[i]||own[i]||!gas(m)&&!solto(m))continue;r.molda[(y-o.y)*w+x-o.x]=1;if(!refaz)poe(i,MOLDE,ri(256))}
+  formas.push(r);
+}
+function poeObj(o){
+  const t=OBJ[o.t];o={...t.novo,...o,c:[],ms:new Set(),id:1};while(objs.some(q=>q.id===o.id))o.id++;
+  for(const[a,b,m,d]of t.cels?t.cels(o):[]){const x=o.x+a,y=o.y+b;if(x<0||x>=W||y<0||y>=H)continue;const i=y*W+x;if(own[i]||corpo[i])continue;poe(i,m,d);ordem[i]=0;deObj[i]=o.id;o.c.push(i);o.ms.add(m)}
+  objs.push(o);t.liga?.(o);sujo=true;return o;
+}
+function tiraObj(o){
+  if(!objs.includes(o))return;tiraDe(objs,o);OBJ[o.t].desliga?.(o);
+  for(const i of o.c)if(deObj[i]===o.id){deObj[i]=0;if(o.ms.has(mat[i])&&!own[i]&&!corpo[i])poe(i,VAZIO)}o.c=[];sujo=true;
+}
+const apoia=(o,x,y)=>{if(x<0||x>=W)return false;if(y>=H)return true;const i=y*W+x;return DURO[mat[i]]>0&&!(deObj[i]===o.id&&o.ms?.has(mat[i]))&&vel[i]<3};
+const pousado=(o,n)=>apoia(o,o.x,o.y+1)||n>1&&(apoia(o,o.x-n,o.y+1)||apoia(o,o.x+n,o.y+1));
+function desce(o){                        // o chão sumiu: cai inteiro, e o líquido que estava embaixo passa para cima
+  const t=OBJ[o.t],l=t.cels?.(o)||[],tinha=[];for(const i of o.c)if(deObj[i]===o.id){deObj[i]=0;if(o.ms.has(mat[i]))poe(i,VAZIO)}
+  o.y++;if(o.r)o.r.y++;const c=[];
+  for(const[a,b,m,d]of l){const x=o.x+a,y=o.y+b,i=y*W+x;if(x<0||x>=W||y<0||y>=H||alheio(i))continue;if(!gas(mat[i]))tinha.push(mat[i],dat[i]);poe(i,m,d);deObj[i]=o.id;c.push(i)}
+  o.c=c;for(let y=Math.max(0,o.y-22);y<=o.y&&tinha.length;y++)for(let x=Math.max(0,o.x-9);x<=Math.min(W-1,o.x+9)&&tinha.length;x++)if(mat[y*W+x]===VAZIO&&y+1<H&&!gas(mat[(y+1)*W+x])){const d=tinha.pop();poe(y*W+x,tinha.pop(),d)}
+}
+function cabeObj(o){                      // há lugar para ele aqui?
+  const t=OBJ[o.t],l=t.toma?t.toma(o):t.cels?t.cels(o):[];if(!l)return false;
+  for(const[a,b]of l){const x=o.x+a,y=o.y+b;if(x<0||x>=W||y>=H)return false;if(y<0)continue;const i=y*W+x;if(parado(mat[i])||alheio(i))return false}
+  return true;
+}
+function achaVaga(o){                     // o lugar mais perto do dedo em que ele cabe; o que pousa desce até o apoio. null se não há
+  const t=OBJ[o.t],X=Math.max(0,Math.min(W-1,Math.round(o.x))),Z=Math.max(0,Math.min(H-1,Math.round(o.y)));let q={...t.novo,...o,id:-1};
+  if(t.ceu)return cabeObj(q={...q,x:Math.max(13,Math.min(W-14,X)),y:0})?q:null;
+  if(t.chao){
+    for(let k=0;k<=14;k+=2)for(const s of k?[-k,k]:[0]){
+      let x=X+s,y=Z;if(x<1||x>W-2)continue;for(let c=0;c<30&&y>0&&(parado(mat[y*W+x])||alheio(y*W+x));c++)y--;
+      while(y<H-1&&!pousado({x,y,id:-1},t.chao))y++;if(cabeObj({...q,x,y}))return{...q,x,y}}
+    return null}
+  for(let r=0;r<=16;r+=2)for(let k=0,n=r?Math.ceil(r*2.4):1;k<n;k++){const a=k/n*6.283-1.57,x=Math.round(X+Math.cos(a)*r),y=Math.round(Z+Math.sin(a)*r);if(cabeObj({...q,x,y}))return{...q,x,y}}
+  return null;
+}
+const ALCANCE_O=2;
+const objPerto=(x,y,t)=>{x=Math.round(x);y=Math.round(y);for(let k=objs.length-1;k>=0;k--){const o=objs[k];if(t&&o.t!==t)continue;if(OBJ[o.t].toca?.(o,x,y))return o}
+  for(let v=-ALCANCE_O;v<=ALCANCE_O;v++)for(let u=-ALCANCE_O;u<=ALCANCE_O;u++){if(x+u<0||x+u>=W||y+v<0||y+v>=H)continue;const o=objDe((y+v)*W+x+u);if(o&&(!t||o.t===t))return o}return null};
+function vivaLivre(){                     // no fim de cada passo do modo livre
+  for(let k=0;k<objs.length;k++){const o=objs[k],t=OBJ[o.t];t.vive?.(o);
+    if(t.chao&&(tk+k)%2===0){if(o.y<H-1&&!pousado(o,t.chao)){o.cai=(o.cai||0)+.12;for(let q=0;q<Math.min(3,1+o.cai|0)&&o.y<H-1&&!pousado(o,t.chao);q++)desce(o)}else o.cai=0}}
+  for(const[a,b]of soisL)for(let x=a;x<=b;x++){let y=0;while(y<H&&(deixaLuz(mat[y*W+x])||mat[y*W+x]===CINZA))y++;solY[x]=y}
+  if(soisL.length)for(const c of comps)if(c&&c.k===LUPA)lente(c.x,c.y,true);
+  if(brotos.length>TETO.brotos)brotos.shift();
+}
+const solEm=x=>soisL.find(s=>x+12>=s[0]&&x+12<=s[1])||soisL.find(s=>x+21>=s[0]&&x+3<=s[1]);   // a janela de sol em cima desta lupa
+function atica(i){const o=objDe(i);if(o&&o.t==='fogueira'&&!o.acesa){o.acesa=1;return true}return false}
+function luzSol(){for(const[a,b]of soisL)for(let x=a+2;x<=b;x+=6)for(let y=6;y<solY[x];y+=14)emite(x,y,.05,.042,.02)}
+
+/* o dedo no modo livre. Cada função devolve true quando já cuidou do toque */
+const nao=t=>{som.toca('nao');if(t)diz(t,3200)};
+const cheio=t=>nao(`Já há ${t} na cena, que é o máximo`);
+function apertaLivre(id,x,y,f){
+  const p={x,y,ux:x,uy:y,dx:x,dy:y,feitos:[]},X=Math.round(x),Z=Math.round(y);
+  if(f.semente){if(!passaP(X,Z))nao();else if(sementes.length>=TETO.sementes||plantas.length>=TETO.plantas)cheio(TETO.plantas+' plantas');else sementes.push({x:X,y:Z,vx:0,vy:0,t:0,n:0});return true}
+  if(f.p!==undefined){                    // peça elétrica, lupa, pedra fria ou prisma: segue o caminho de sempre, com um teto
+    const o=X>=0&&X<W&&Z>=0&&Z<H?own[Z*W+X]:0;if(!o&&comps.filter(Boolean).length>=TETO.pecas){cheio(TETO.pecas+' peças');return true}return false}
+  if(f.espelho){if(espelhos.length>=TETO.espelhos&&!espelhos.some(e=>Math.hypot((e.x0+e.x1)/2-x,(e.y0+e.y1)/2-y)<tamanho(e)/2+6)){cheio(TETO.espelhos+' espelhos');return true}return false}
+  if(f.o){
+    const t=OBJ[f.o],o=objPerto(x,y,f.o);
+    if(o&&t.mira)p.obj=o;                 // já está posto: arrastar aponta de novo
+    else if(o){p.leva={...o,ref:null};p.era={x:o.x,y:o.y};tiraObj(o);if(f.o==='corola')p.leva.a=o.a}   // pega e muda de lugar
+    else if(objs.filter(q=>q.t===f.o).length>=t.teto){cheio(t.teto);return true}
+    else if(t.mira){const v=achaVaga({t:f.o,x,y,g:X<W/2?0:180,...f.com});if(!v){nao('Não cabe aqui');return true}p.obj=poeObj(v)}
+    else if(f.o==='molde')p.caixa=[x,y];
+    else p.leva={t:f.o,...f.com};
+    dedos.set(id,p);return true}
+  if(f.forja&&pecas.length>=TETO.metal){cheio(TETO.metal+' peças de metal');return true}
+  return false;
+}
+function aponta(p){                       // de quantos em quantos graus depende do objeto; perto da linha reta, o facho se ajeita
+  const o=p.obj,t=OBJ[o.t],dx=p.x-o.x,dy=o.y-p.y;if(!objs.includes(o)||Math.hypot(dx,dy)<9)return;
+  let g=Math.round(Math.atan2(dy,dx)*180/Math.PI/t.mira)*t.mira;if(t.mira<5){const r=Math.round(g/45)*45;if(Math.abs(g-r)<4)g=r}
+  g=(g+360)%360;if(g===o.g)return;const n={t:o.t,x:o.x,y:o.y,g};tiraObj(o);if(cabeObj({...n,id:-1}))p.obj=poeObj(n);else p.obj=poeObj({...n,g:o.g});
+}
+const caixaDe=p=>{const[a,b]=p.caixa,x0=Math.max(0,Math.min(a,p.x)),x1=Math.min(W-1,Math.max(a,p.x)),y0=Math.max(0,Math.min(b,p.y)),y1=Math.min(H-1,Math.max(b,p.y));   // o molde é o retângulo que o dedo abriu; um toque só dá um de tamanho bom
+  if(x1-x0<14||y1-y0<12)return{t:'molde',x:Math.max(0,Math.min(W-44,Math.round(a-22))),y:Math.max(0,Math.min(H-30,Math.round(b-15))),w:44,a:30};
+  return{t:'molde',x:Math.round(x0),y:Math.round(y0),w:Math.min(120,Math.round(x1-x0)+1),a:Math.min(110,Math.round(y1-y0)+1)}};
+function largaLivre(p){
+  if(p.obj)return true;
+  if(p.caixa){const o=caixaDe(p);if(formas.some(f=>o.x<=f.x1&&o.x+o.w>f.x0&&o.y<=f.y1&&o.y+o.a>f.y0))nao('Já há um molde aí');else poeObj(o);return true}
+  if(p.leva){
+    if(p.era&&(p.x<-3||p.x>W+3||p.y>H+3||p.y<-3))return true;   // quem arrasta para fora da cena quer tirar
+    const v=achaVaga({...p.leva,x:p.x,y:p.y});if(v)poeObj(v);else if(p.era)poeObj({...p.leva,...p.era});else nao('Não cabe aqui');return true}
+  const f=FERR[ferr];
+  if(f.livre&&f.m===BASALTO){mexeuPedra=true;return true}
+  if(f.forja){soltaMetal(f.m);return true}
+  return f.capa?(traco(p,true),true):false;
+}
+function soltaMetal(m){                   // o que se desenhou de metal vira peça, uma para cada pedaço ligado
+  const g=++ger;for(let i=0;i<N;i++)if(mat[i]===m&&!corpo[i]&&lbl[i]!==g){const l=[i];lbl[i]=g;
+    for(let a=0;a<l.length;a++){const j=l[a],x=j%W;for(const n of[j-W,j+W,x>0?j-1:-1,x<W-1?j+1:-1])if(n>=0&&n<N&&mat[n]===m&&!corpo[n]&&lbl[n]!==g){lbl[n]=g;l.push(n)}}
+    if(l.length<MIUDO||pecas.length>=TETO.metal){for(const j of l)poe(j,VAZIO)}else{for(const j of l)dat[j]=0;const p=forja(l,{aco:m===ACO});if(p)p.t=999}}
+}
+function tracoLivre(p,fim){
+  const f=FERR[ferr];
+  if(p.leva||p.caixa)return true;if(p.obj){aponta(p);return true}
+  if(f.corta){if(p.feito||Math.hypot(p.x-p.ux,p.y-p.uy)<1.5)return true;for(const q of plantas)if(corta(q,p.ux,p.uy,p.x,p.y)){p.feito=true;break}p.ux=p.x;p.uy=p.y;return true}
+  if(f.capa){                             // fio já encapado: o mesmo traço do fio, com a capa por cima
+    if(p.capando)return false;p.capando=true;traco(p,fim);p.capando=false;for(const[i]of p.feitos.splice(0))if(mat[i]===FIO){mat[i]=ENCAPADO;sujo=true}return true}
+  if(!f.livre||f.m===undefined)return false;
+  const chuva=solto(f.m),corda=chuva?0:1.5;if(p.bx===undefined){p.bx=p.ux;p.by=p.uy;pincel(p.bx,p.by,f)}   // sólido segue o dedo puxado por uma cordinha: tremor não engrossa o traço
+  const dx=p.x-p.bx,dy=p.y-p.by,d=Math.hypot(dx,dy),q=d-corda;
+  if(chuva&&d<=0)pincel(p.x,p.y,f);else if(q>0){const n=Math.ceil(q/(chuva?4:1.4));for(let k=1;k<=n;k++)pincel(p.bx+dx/d*q*k/n,p.by+dy/d*q*k/n,f);p.bx+=dx/d*q;p.by+=dy/d*q}
+  p.ux=p.x;p.uy=p.y;return true;
+}
+function pincel(cx,cy,f){
+  const m=f.m,chuva=solto(m),r=chuva?4.6:f.forja?2.2:m===TERRA||m===RACHA||m===GELO?3.8:2.8,n=Math.ceil(r);cx=Math.round(cx);cy=Math.round(cy);
+  for(let b=-n;b<=n;b++)for(let a=-n;a<=n;a++){
+    if(a*a+b*b>r*r+.3)continue;const x=cx+a,y=cy+b;if(x<0||x>=W||y<0||y>=H)continue;const i=y*W+x,o=mat[i];
+    if(chuva?!gas(o)||R()>=(m===LAVA?.45:.3):alheio(i)||!gas(o)&&!solto(o))continue;
+    poe(i,m,f.d1?f.d1(x,H-1-y):ri(256));if(f.v1)vel[i]=f.v1;
+  }
+}
+/* o que ponto() faz com cada célula quando não há fase: true se já cuidou dela */
+function pontoLivre(i,x,y,m,o,f){
+  if(m!==VAZIO)return m!==FOGO&&alheio(i);
+  if(f.entalha||f.terra){if(o===(f.entalha?MOLDE:TERRA))poe(i,VAZIO);return true}
+  if(!o)return true;
+  if(corpo[i]){const p=pecas.find(p=>p.id===corpo[i]);if(p)tiraPeca(p);return true}
+  const q=objDe(i)||(o===PRATO||o===MOLDE?objs.find(q=>o===PRATO?q.t==='prato'&&(x>=q.r.x0&&x<=q.r.x1||x>=q.r.porta[0]&&x<=q.r.porta[2])&&y<=q.y&&y>=q.y-30:q.t==='molde'&&x>=q.r.x0&&x<=q.r.x1&&y>=q.r.y0&&y<=q.r.y1):null);if(q){tiraObj(q);return true}
+  if(o===CAULE){let b=null,d=1e9;for(const p of plantas)for(const r of p.ramos)for(const[u,v]of r.p){const e=Math.hypot(u-x,v-y);if(e<d){d=e;b=p}}if(b)tiraPlanta(b);else poe(i,VAZIO);return true}
+  if(o===ESPELHO){const e=espelhos.find(e=>e.c.includes(i));if(e)tiraEspelho(e);else poe(i,VAZIO);return true}
+  if(o===FIO){const b=bobina(x,y);if(b){desenrola(b);return true}}
+  if(o===BASALTO)mexeuPedra=true;
+  return false;
+}
+function tiraPlanta(p){tiraDe(plantas,p);for(const r of p.ramos)for(const[x,y]of r.p)for(let b=-5;b<=5;b++)for(let a=-5;a<=5;a++){const X=Math.round(x)+a,Z=Math.round(y)+b;if(X>=0&&X<W&&Z>=0&&Z<H&&mat[Z*W+X]===CAULE)poe(Z*W+X,VAZIO)}}
+function apagaPerto(x,y){                 // o que não é célula: flor de luz, cata-vento, pluma, nuvem, sol
+  const o=objPerto(x,y);if(o)tiraObj(o);
+  for(const l of[plumas,brotos,sementes])for(let k=l.length-1;k>=0;k--)if(Math.abs(l[k].x-x)<7&&Math.abs(l[k].y-(l===brotos?6:0)-y)<9)l.splice(k,1);
+  for(let k=nuvens.length-1;k>=0;k--){const n=nuvens[k];if(Math.abs(n.x-x)<largN(n)&&Math.abs(n.y-y)<altN(n)+3)nuvens.splice(k,1)}
+  if(geada.length)geada=geada.filter(g=>Math.hypot(g.x-x,g.y-y)>7);
+}
+function pintaLivre(camada){              // o sol das janelas, a lupa, e o que está na ponta do dedo
+  const lupas=[];for(const c of comps)if(c&&c.k===LUPA)lupas.push([c.x,c.y]);for(const p of dedos.values())if(p.peca===LUPA)lupas.push(encaixe(p));
+  for(const[a,b]of soisL)for(let x=a;x<=b;x++){
+    const o=lupas.find(l=>x>=l[0]+1&&x<=l[0]+23&&solY[x]>=l[1]),y1=Math.min(H,o?o[1]+1:solY[x]),v=(.8+.2*Math.sin(x*.5+tk*.01*CLAROS)+.1*Math.sin(x*1.6-tk*.017*CLAROS))*Math.min(1,(Math.min(x-a,b-x)+2)/5);
+    for(let y=0;y<y1;y++)soma(y*W+x,56*v,46*v,19*v);for(let y=0;y<3;y++)mescla(y*W+x,255,232,170,.85-.2*y);
+    if(x%6===3)for(let y=4;y<y1;y+=8)emite(x,y,.030,.024,.012);if(y1<H&&x%4===0)emite(x,Math.max(0,y1-2),.05,.042,.02)}
+  for(const[x,y]of lupas){const l=lente(x,y,false);if(!l)continue;
+    for(const[k,m]of l.raiosL)for(let q=0;q<m;q++){const f=.35+q/FOCO*.9,u=Math.round(l.cx+k*(1-q/FOCO)),v=l.yb+q;if(v<H)soma(v*W+u,86*f,70*f,34*f)}
+    if(l.certo)for(let q=-3;q<=3;q++)for(let u=-3;u<=3;u++){const z=Math.max(0,1-Math.hypot(u,q)/3.6),i=(l.alvo.y+q)*W+l.alvo.x+u;if(i>=0&&i<N)soma(i,300*z,250*z,150*z)}}
+  for(const p of dedos.values()){
+    const risca=(x0,y0,x1,y1,c)=>{for(let x=x0;x<=x1;x++)for(const y of[y0,y1])if(x>=0&&x<W&&y>=0&&y<H&&(x+y)%4<3)mescla(y*W+x,...c,.9);for(let y=y0;y<=y1;y++)for(const x of[x0,x1])if(x>=0&&x<W&&y>=0&&y<H&&(x+y)%4<3)mescla(y*W+x,...c,.9)};
+    if(p.caixa){const o=caixaDe(p);risca(o.x,o.y,o.x+o.w-1,o.y+o.a-1,[255,214,160]);continue}
+    if(!p.leva)continue;
+    const v=achaVaga({...p.leva,x:p.x,y:p.y}),o=v||{...OBJ[p.leva.t].novo,...p.leva,x:Math.round(p.x),y:Math.round(p.y)},t=OBJ[o.t];
+    for(const[a,b,m,d]of t.cels?t.cels(o):[]){const x=o.x+a,y=o.y+b;if(x<0||x>=W||y<0||y>=H)continue;const q=(m*256+d)*3;v?mescla(y*W+x,LUT[q],LUT[q+1],LUT[q+2],.8):mescla(y*W+x,255,110,90,.55)}
+    if(o.t==='corola')pintaCorola({x:o.x,y:o.y,cor:o.cor,a:.6,u:0,v:-1,ve:0},camada);else if(o.t==='dente')pintaDente(o.x,o.y-11,11,1,1);else if(o.t==='cata')pintaCatavento({x:o.x,y:o.y,h:12,ang:.4,v:0});
+    else if(o.t==='sol')for(let x=o.x-13;x<=o.x+13;x++)for(let y=0;y<H;y+=2)if(x>=0&&x<W&&gas(mat[y*W+x]))soma(y*W+x,40,33,14);
+    if(o.t==='sino')for(const[a,b]of chapa(-10,-1,10,15))if(Math.abs(a)===10||b===-1)bota_(o.x+a,o.y+b);
+  }
+}
+const bota_=(x,y)=>{if(x>=0&&x<W&&y>=0&&y<H&&(x+y)%3)mescla(y*W+x,255,226,140,.6)};
+
+/* ───────── compartilhar: a criação inteira vai no endereço, depois do #, e nunca passa por servidor ─────────
+   O link é público e pode vir de qualquer um: só números, tudo conferido antes de tocar na cena, e nada dele vira texto, código ou nome de campo.
+   Em bytes: versão, soma de conferência (3) e blocos [tipo, tamanho, conteúdo]. Tipo abaixo de 128 é essencial: quem não conhece avisa e não abre.
+   De 128 em diante é dispensável: quem não conhece pula. Assim uma mecânica nova guarda o que quiser sem estragar o que já existe.
+   Os números de CODIGO (materiais) e FICHAS (peças e mecânicas) são públicos e não têm relação com os do motor. Número usado não muda de sentido nem é
+   reaproveitado, nem se a coisa sair do jogo; os reservados estão em AGENTS.md. Link antigo se lê para sempre: formato novo é uma entrada nova em LEITORES. */
+const SITE='https://elementos.vitorsilverio.dev/',ALTO=340,VERSAO=1,ELO_MAX=16000,ELO_LONGO=4000,GUARDA_MAX=90000;
+const RUIM='ruim',NOVO='novo',NAO_CABE='cheia';     // o que pode dar errado: link estragado; coisa que esta versão não conhece; cena que não cabe
+const texd=n=>()=>ri(n),fixo_=n=>()=>n;
+const veioR=(x,h)=>Math.abs(Math.sin(x*.21+h*.12+1.3*Math.sin(h*.33)))<.12||Math.abs(Math.sin(h*.17-x*.1+Math.sin(x*.5)*.7))<.1?ri(40):40+ri(210);   // a mesma trinca, o mesmo lugar
+const CODIGO=[                            // [número no link, material, estado de volta (dat), quando vale (dat, vel), vel de volta]
+  [0,VAZIO,fixo_(0)],[1,PAREDE,texd(256)],[2,AREIA,(x,h)=>x*.5+h*8+ri(16)&255],[3,AGUA,texd(2),d=>!(d&2)],[4,AGUA,()=>2+ri(2),d=>(d&2)>0],
+  [5,TERRA,(x,h)=>(x*13+h*7+(x*h>>3))%89<3?ri(16):16+ri(240)],[6,QUENTE,(x,h)=>Math.abs(Math.sin(x*.3+1.6*Math.sin(h*.45+x*.08)))<.2||Math.abs(Math.sin(h*.42+x*.13))<.13?ri(70):70+ri(180)],
+  [7,RACHA,veioR,(d,v)=>!v],[8,RACHA,veioR,(d,v)=>v>0,1],[9,GELO,fixo_(0),d=>d<=FRIO],[10,GELO,fixo_(30),d=>d>FRIO&&d<46],[11,GELO,fixo_(62),d=>d>45],
+  [12,PLANTA,texd(170),d=>d<200],[13,PLANTA,()=>200+ri(4),d=>d>199&&d<210],[14,PLANTA,()=>210+ri(4),d=>d>209&&d<220],[15,PLANTA,()=>220+ri(4),d=>d>219&&d<230],[16,PLANTA,()=>230+ri(4),d=>d>229&&d<250],[17,PLANTA,fixo_(250),d=>d>249],
+  [18,SEIVA,()=>150+ri(60)],[19,BORRACHA,texd(256)],[20,FOGO,()=>14+ri(16)],[21,BRASA,()=>45+ri(70)],[22,PALHA,texd(256)],[23,CINZA,texd(80)],
+  [24,VIDRO,fixo_(0),(d,v)=>d<61&&![1,2,4].includes(v)],[25,VIDRO,fixo_(120),(d,v)=>d>60&&![1,2,4].includes(v)],[26,VIDRO,fixo_(0),(d,v)=>v===1,1],[27,VIDRO,fixo_(0),(d,v)=>v===2,2],[28,VIDRO,fixo_(0),(d,v)=>v===4,4],
+  [29,VAPOR,()=>190+ri(60)],[30,FIO,texd(170)],[31,ENCAPADO,texd(170)],[32,LIMALHA,texd(256)],...[0,1,2,3,4,5].map(k=>[33+k,NASCENTE,fixo_(k),d=>d===k]),
+  [39,RAIZ,texd(60)],[40,SAL,texd(256)],[41,CONCHA,fixo_(0),d=>d<8||!(d&7)],...[1,2,3,4,5,6,7].flatMap(c=>[[41+c,CONCHA,fixo_(12<<3|c),d=>d>7&&d<128&&(d&7)===c],[48+c,CONCHA,fixo_(28<<3|c),d=>d>127&&(d&7)===c]]),
+  [56,FUNDIDO,fixo_(240),d=>d>180],[57,FUNDIDO,fixo_(140),d=>d<181],[58,MOLDE,texd(256)],[59,LAVA,texd(256)],[60,BASALTO,fixo_(0)],[61,POMES,texd(256)],[62,METAL,fixo_(0)],[63,ACO,fixo_(0)],
+  [160,CARVAO,fixo_(0)],[161,DIAMANTE,fixo_(0)]];
+const SEM_CODIGO=[FUMACA,FAGULHA,COMP,LENHA,FLOR,CAULE,PREGO,ESPELHO,SINO,PRATO,FENDA];   // fumaça e faísca somem sozinhas; o resto vem de FICHAS
+const doMaterial=m=>CODIGO.filter(c=>c[1]===m);
+const codigoDe=(m,d,v)=>{for(const c of CODIGO)if(c[1]===m&&(!c[3]||c[3](d,v)))return c[0];return SEM_CODIGO.includes(m)?0:-1};
+
+/* codificador aritmético binário adaptativo, como o do LZMA. P guarda a chance de cada bit ser 0, em 2048 avos. Escrever e ler têm a mesma cara */
+const MEIO=new Uint16Array(1);
+const comum=z=>{z.n=(max,v=0)=>{let r=0;for(let k=(32-Math.clz32(max))-1;k>=0;k--){MEIO[0]=1024;r=r*2+z.bit(MEIO,0,v>>k&1)}if(r>max)throw RUIM;return r};   // um número de 0 a max
+  z.s=(P,q,v=0,o=0)=>{let t=1;for(let k=q-1;k>=0;k--)t=t*2+z.bit(P,o+t,v>>k&1);return t-(1<<q)};return z};                                             // um símbolo de q bits, que aprende
+function escritor(){
+  const b=[];let lo=0,faixa=0xffffffff,guarda=0,n=1;
+  const sai=()=>{if(lo<0xff000000||lo>=4294967296){const c=lo>=4294967296?1:0;let g=guarda;do{b.push(g+c&255);g=255}while(--n);guarda=Math.floor(lo/16777216)&255}n++;lo=lo%16777216*256};
+  return comum({escreve:true,bit(P,i,v){const m=(faixa>>>11)*P[i];if(v){lo+=m;faixa-=m;P[i]-=P[i]>>4}else{faixa=m;P[i]+=2048-P[i]>>4}while(faixa<16777216){faixa*=256;sai()}return v},
+    fim(){for(let k=0;k<5;k++)sai();b.shift();while(b.length&&!b[b.length-1])b.pop();return b}});
+}
+function leitor(b,p,fim){                 // passou do fim, lê zeros: o laço de quem chama é que tem tamanho certo
+  let faixa=0xffffffff,v=0;const um=()=>p<fim?b[p++]:0;for(let k=0;k<4;k++)v=v*256+um();
+  return comum({escreve:false,bit(P,i){const m=(faixa>>>11)*P[i];let r=0;if(v<m){faixa=m;P[i]+=2048-P[i]>>4}else{v-=m;faixa-=m;P[i]-=P[i]>>4;r=1}while(faixa<16777216){faixa*=256;v=v*256+um()}return r}});
+}
+const probs=n=>new Uint16Array(n).fill(1024);
+
+/* a grade: uma célula por vez, do chão para cima. Quase toda célula é igual à da esquerda ou à de baixo, e aí custa uma fração de bit */
+function grade(z,c){                      // c.linhas e c.cel, com os números de CODIGO
+  const L=c.linhas=z.n(ALTO-1,c.linhas-1)+1,n=L*W,usados=z.escreve?[...new Set(c.cel)].filter(Boolean).sort((a,b)=>a-b):[],np_=z.n(255,usados.length);
+  for(let k=0;k<np_;k++){const q=z.n(255,usados[k]);if(!z.escreve){if(q<=(usados[k-1]||0))throw RUIM;if(!CODIGO.some(o=>o[0]===q))throw NOVO;usados.push(q)}}
+  const pal=[0,...usados],q=Math.max(1,32-Math.clz32(np_)),S=1<<q,g=new Uint8Array(n);if(z.escreve)for(let i=0;i<n;i++)g[i]=pal.indexOf(c.cel[i]);
+  const A=probs(S*128),B=probs(S*128),T=probs(S*S*2);
+  if(np_)for(let i=0;i<n;i++){
+    const x=i%W,e=x?g[i-1]:0,ee=x>1?g[i-2]:0,b=i>=W?g[i-W]:0,bb=i>=2*W?g[i-2*W]:0,eb=x&&i>=W?g[i-W-1]:0,db=x<W-1&&i>=W?g[i-W+1]:0,dd=x<W-2&&i>=W?g[i-W+2]:0,v=g[i];
+    const k=(e===b?1:0)|(b===db?2:0)|(eb===e?4:0)|(ee===e?8:0)|(bb===b?16:0)|(db===dd?32:0);
+    if(!z.bit(A,e*64+k,z.escreve&&v!==e?1:0)){g[i]=e;continue}
+    if(b!==e&&!z.bit(B,b*64+k,z.escreve&&v!==b?1:0)){g[i]=b;continue}
+    if((g[i]=z.s(T,q,v,e*S))>np_)throw RUIM;
+  }
+  if(!z.escreve){c.cel=new Uint8Array(n);for(let i=0;i<n;i++)c.cel[i]=pal[g[i]]}
+  return c;
+}
+
+/* FICHAS: o que não é célula. num é o número no link; campos, o maior valor de cada um (também é do formato: mudar o maior valor muda a leitura); quando: 0 antes da grade, 1 depois dela */
+const alt=y=>Math.max(0,Math.min(ALTO-1,Math.round(H-1-y))),lado=x=>Math.max(0,Math.min(W-1,Math.round(x)));
+const PX=W-1,PH=ALTO-1;
+const deObjeto=(num,t,campos,ida,volta,quando=0)=>({num,teto:OBJ[t].teto,campos,quando,lista:()=>objs.filter(o=>o.t===t).map(ida),poe:v=>poeObj({t,...volta(v)})});
+const passaMapa=(z,w,h,bits=new Uint8Array(w*h))=>{const P=probs(64);for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=y*w+x,f=(a,b)=>x+a<0||x+a>=w||y+b<0?0:bits[i+b*w+a];bits[i]=z.bit(P,f(-1,0)|f(0,-1)<<1|f(-1,-1)<<2|f(1,-1)<<3|f(-2,0)<<4|f(0,-2)<<5,bits[i])}return bits};
+const FICHAS=[
+  ...[PILHA,LAMPADA,MOTOR,LUPA,FRIA,PRISMA,GERADOR,PAINEL,VENTILADOR].map(k=>({num:k+1,teto:TETO.pecas,campos:[PX,PH],quando:0,lista:()=>comps.filter(c=>c&&c.k===k).map(c=>[c.x,H-c.y-PECAS[k].h]),poe:([x,h])=>carimba(k,x,H-h-PECAS[k].h)})),
+  {num:9,teto:8,campos:[PX,PH,359],quando:0,lista:()=>comps.filter(c=>c&&c.k===HOLOFOTE).map(c=>[c.x,H-c.y-PECAS[HOLOFOTE].h,c.g||0]),poe:([x,h,g])=>{const c=carimba(HOLOFOTE,x,H-h-PECAS[HOLOFOTE].h);if(c){soltaMaquina(c);armaMaquina(c,g)}}},
+  {num:20,teto:TETO.nuvens,campos:[PX,PH,255],quando:1,lista:()=>nuvens.map(n=>[lado(n.x),alt(n.y),Math.max(1,Math.min(255,Math.round(n.m)))]),poe:([x,h,m])=>nuvens.push({x,y:Y(h),m,vao:20,chove:0,parada:0,vx:0,g:0,s:ri(1000)})},
+  {num:21,teto:TETO.sementes+8,campos:[PX,PH],quando:1,lista:()=>sementes.map(s=>[lado(s.x),alt(s.y)]),poe:([x,h])=>sementes.push({x,y:Y(h),vx:0,vy:0,t:0,n:0})},
+  {num:22,teto:TETO.plantas,quando:1,lista:()=>plantas,passa:passaPlanta,poe:poePlanta},
+  {num:23,teto:TETO.plumas,campos:[PX,PH],quando:1,lista:()=>plumas.map(p=>[lado(p.x),alt(p.y)]),poe:([x,h])=>plumas.push({x,y:Y(h),vx:0,vy:0,t:0,n:0,s:R()*6})},
+  {num:24,teto:TETO.brotos,campos:[PX,PH],quando:1,lista:()=>brotos.map(b=>[lado(b.x),alt(b.y)]),poe:([x,h])=>brotos.push({x,y:Y(h),t:1,s:R()*6})},
+  deObjeto(30,'flor',[PX,PH,60,1],o=>[o.x,alt(o.y),o.b,o.viva],([x,h,b,viva])=>({x,y:Y(h),b,viva})),
+  deObjeto(31,'fogueira',[PX,PH,1],o=>[o.x,alt(o.y),o.acesa],([x,h,acesa])=>({x,y:Y(h),acesa})),
+  deObjeto(32,'sol',[PX],o=>[o.x],([x])=>({x,y:0})),
+  deObjeto(33,'prego',[PX,PH,10,PX],o=>[o.x,alt(o.y),o.r.voltas,o.r.voltas?lado(o.r.a-o.r.x):0],([x,h,n,a])=>({x,y:Y(h),n,va:a})),
+  deObjeto(34,'respiro',[PX,PH,7],o=>[o.x,alt(o.y),o.g/45],([x,h,g])=>({x,y:Y(h),g:g*45})),
+  deObjeto(35,'cata',[PX,PH],o=>[o.x,alt(o.y)],([x,h])=>({x,y:Y(h)})),
+  deObjeto(36,'dente',[PX,PH],o=>[o.x,alt(o.y)],([x,h])=>({x,y:Y(h)})),
+  deObjeto(37,'facho',[PX,PH,359],o=>[o.x,alt(o.y),o.g],([x,h,g])=>({x,y:Y(h),g})),
+  deObjeto(38,'corola',[PX,PH,3,7],o=>[o.x,alt(o.y),[7,1,2,4].indexOf(o.cor),Math.round(o.r.a*7)],([x,h,c,a])=>({x,y:Y(h),cor:[7,1,2,4][c],a})),
+  {num:39,teto:TETO.espelhos,campos:[W*8-1,ALTO*8-1,W*8-1,ALTO*8-1],quando:1,lista:()=>espelhos.map(e=>[e.x0*8,(H-e.y0)*8,e.x1*8,(H-e.y1)*8].map((v,k)=>Math.max(0,Math.min((k%2?ALTO:W)*8-1,Math.round(v))))),   // oitavos de célula: a luz vai longe
+    poe:([a,b,c,d])=>{const e={x0:a/8,y0:H-b/8,x1:c/8,y1:H-d/8,fixo:false,c:[]};if(tamanho(e)<CURTO||tamanho(e)>201)return;espelhos.push(e);estampa(e)}},
+  deObjeto(40,'molde',[PX,PH,PX,PH,1],o=>[o.x,alt(o.y),o.w-1,o.a-1,+o.r.aberto],([x,h,w,a,aberto])=>({x,y:Y(h),w:w+1,a:a+1,aberto,refaz:true}),1),
+  deObjeto(41,'sino',[PX,PH],o=>[o.x,alt(o.y)],([x,h])=>({x,y:Y(h)})),
+  deObjeto(42,'prato',[PX,PH,14],o=>[o.x,alt(o.y),o.r.d],([x,h,d])=>({x,y:Y(h),d})),
+  deObjeto(43,'goteira',[PX,PH],o=>[o.x,alt(o.y)],([x,h])=>({x,y:Y(h)})),
+  deObjeto(44,'veio',[PX,PH,46],o=>[o.x,alt(o.y),Math.max(0,Math.min(46,Math.round(o.r.press)))],([x,h,p])=>({x,y:Y(h),p})),
+  {num:45,teto:TETO.metal+20,quando:-1,lista:()=>pecas,passa:passaPeca,poe:poePeca}
+];
+function passaPeca(z,p){                  // peça de metal ou pedregulho: forma, lugar, giro, calor
+  const v={},g=(n,max,q)=>v[n]=z.n(max,p?Math.max(0,Math.min(max,Math.round(q))):0),volta=Math.PI*2;
+  g('x',W*8-1,p&&p.x*8);g('y',ALTO*8-1,p&&(H-p.y)*8);g('a',1023,p&&((p.a%volta+volta)%volta)/volta*1024%1024);g('tipo',3,p&&(p.joia?3:p.pedra?2:p.aco?1:0));
+  g('q',15,p&&(p.media||0)*15);g('lw',W-1,p&&p.lw-1);g('lh',ALTO-1,p&&p.lh-1);
+  if((v.lw+1)*(v.lh+1)>W*ALTO)throw RUIM;v.bits=passaMapa(z,v.lw+1,v.lh+1,p?p.bits.slice():undefined);if(!z.escreve&&v.bits.reduce((a,b)=>a+b,0)<10)throw RUIM;return v;
+}
+function poePeca(v){                      // a mesma conta de forja(), a partir da forma e não da cena
+  let id=1;while(pecas.some(p=>p.id===id))id++;if(id>250)return;const lw=v.lw+1,lh=v.lh+1,bits=v.bits;let n=0,sx=0,sy=0;
+  for(let y=0;y<lh;y++)for(let x=0;x<lw;x++)if(bits[y*lw+x]){n++;sx+=x+.5;sy+=y+.5}
+  const q=v.q/15,p={id,m:n,x:v.x/8,y:H-v.y/8,a:v.a/1024*Math.PI*2,vx:0,vy:0,w:0,I:0,r:0,lw,lh,bits,q:new Float32Array(lw*lh),beira:[],c:[],k:[],t:q>.1?PRENDE:999,dorme:false,quieta:0,choque:0,fixo:false,aco:v.tipo===1,era:[],pago:n,quente:q>.03,media:q,cx:sx/n,cy:sy/n};if(v.tipo===2)p.pedra=true;if(v.tipo===3)Object.assign(p,{joia:true,sol:{},luz:{},acesa:0,longe:0,pago:0});
+  const tem=(x,y)=>x>=0&&x<lw&&y>=0&&y<lh&&bits[y*lw+x];
+  for(let y=0;y<lh;y++)for(let x=0;x<lw;x++)if(tem(x,y)){const d=Math.hypot(x+.5-p.cx,y+.5-p.cy);p.q[y*lw+x]=q;p.I+=d*d+.17;p.r=Math.max(p.r,d+.7);if(!(tem(x-1,y)&&tem(x+1,y)&&tem(x,y-1)&&tem(x,y+1)))p.beira.push(x+.5-p.cx,y+.5-p.cy)}
+  pecas.push(p);imprime(p);
+}
+const RUMOS=64,GALHOS=60,PONTOS=3000;
+function passaPlanta(z,p){                // a planta é uma árvore de linhas: cada passo é um rumo, e quase sempre o mesmo do passo anterior
+  const v={ramos:[]},P=probs(RUMOS),num=(max,q)=>z.n(max,p?Math.max(0,Math.min(max,Math.round(q))):0);
+  v.x=num(PX,p&&p.x);v.h=num(PH,p&&H-1-p.y);v.agua=num(150,p&&p.agua);v.cor=num(2,p&&p.cor);const n=num(GALHOS-1,p&&p.ramos.length-1)+1;if(p&&p.ramos.length>GALHOS)throw NAO_CABE;let total=0;
+  for(let k=0;k<n;k++){
+    const r=p&&p.ramos[k],o={};if(k){o.pai=num(k-1,r&&p.ramos.indexOf(r.pai));o.no=num(1023,r&&r.no);if(o.no>=v.ramos[o.pai].p.length)o.no=v.ramos[o.pai].p.length-1}
+    o.viva=num(1,r&&r.viva);o.lado=num(2,r&&(r.lado||0)+1);o.sol=num(27,r&&r.sol);o.flor=num(2,r&&(r.flor?r.flor.t>=1?2:1:0));if(o.flor){o.fcor=num(2,r&&r.flor.cor);o.solta=num(1,r&&r.flor.solta)}
+    const m=num(1023,r&&r.p.length-1)+1;if((total+=m)>PONTOS||r&&r.p.length>1024)throw z.escreve?NAO_CABE:RUIM;
+    let[x,y]=k?v.ramos[o.pai].p[o.no]:[0,0],antes=RUMOS*3/4;o.p=[[x,y]];
+    for(let q=1;q<m;q++){               // o rumo mira o ponto de verdade a partir do que já foi escrito: o erro não se acumula
+      let g=0;if(r){const[a,b]=r.p[q];g=Math.round(Math.atan2(b-p.y-y,a-p.x-x)/(Math.PI*2)*RUMOS)}g=(antes+z.s(P,6,(g-antes+RUMOS*4)%RUMOS))%RUMOS;antes=g;x+=Math.cos(g/RUMOS*Math.PI*2);y+=Math.sin(g/RUMOS*Math.PI*2);o.p.push([x,y])}
+    if(num(1,r&&!!r.talho)){o.tk=num(m-1,r&&r.talho.k);o.tl=num(2,r&&r.talho.l+1);o.resta=num(150,r&&r.talho.resta)}
+    v.ramos.push(o)}
+  return v;
+}
+function poePlanta(v){
+  const p=planta(v.x,Y(v.h));p.agua=v.agua;p.cor=v.cor;p.ramos=[];
+  for(const o of v.ramos){
+    const pai=o.pai===undefined?null:p.ramos[o.pai],l=o.p.map(([x,y])=>[p.x+x,p.y+y]),r=ramo(l[0][0],l[0][1],-1.57,pai,pai?o.no:0);r.p=l;if(l.length>1){const[a,b]=[l[l.length-2],l[l.length-1]];r.a=Math.atan2(b[1]-a[1],b[0]-a[0])}
+    r.viva=!!o.viva&&!o.flor;r.lado=o.lado-1;r.sol=o.sol;const u=l[l.length-1];if(o.flor)r.flor={x:u[0],y:u[1]-1,t:o.flor===2?1:.4,cor:o.fcor,solta:o.solta,m:0};if(o.tk!==undefined)r.talho={k:o.tk,l:o.tl-1,resta:o.resta};
+    for(let k=4;k<l.length-1;k+=5){const q=k/5|0,g=q%4===2;p.folhas.push({r,k,l:q%2?1:-1,t:1,q:g?4+R()*1.5:4.5+R()*2.5,h:g?10+R()*6:1.5+R()*2.5,c:ri(3),g,b:g&&R()<.6?ri(3):-1})}   // folhas são só desenho: nascem de novo
+    p.ramos.push(r)}
+  for(const r of p.ramos)for(let k=0;k<r.p.length;k++)engrossa(p,r,k);
+}
+
+/* ler e escrever */
+const soma24=(b,p)=>{let h=2166136261^b[0];for(let k=p;k<b.length;k++)h=Math.imul(h^b[k],16777619);h^=h>>>15;return h>>>8};
+const bloco=(tipo,l)=>{const t=[];let n=l.length;do{t.push(n&127|(n>127?128:0));n>>=7}while(n);return[tipo,...t,...l]};
+function coisas(z,l){                     // a lista de FICHAS: quantas, e de cada uma o número e os campos
+  const n=z.n(255,l.length),fora=[];let antes=0,caixa=0,metal=0;const conta_={};
+  for(let k=0;k<n;k++){
+    const o=l[k],num=z.n(255,o&&o.f.num),f=FICHAS.find(f=>f.num===num);if(!f)throw NOVO;if(num<antes||(conta_[num]=(conta_[num]||0)+1)>f.teto)throw RUIM;antes=num;
+    const v=f.passa?f.passa(z,o&&o.v):f.campos.map((max,j)=>z.n(max,o?Math.max(0,Math.min(max,+o.v[j])):0));
+    if(v.bits){caixa+=v.bits.length;metal+=v.bits.reduce((a,b)=>a+b,0);if(caixa>W*ALTO*4||metal>W*ALTO)throw z.escreve?NAO_CABE:RUIM}   // peças que juntas não caberiam na cena
+    fora.push({f,v})}
+  return fora;
+}
+function serializa(c){                    // {linhas, cel, coisas:[{f, v}]} vira bytes
+  const a=escritor(),b=escritor();grade(a,{linhas:c.linhas,cel:c.cel});const l=[...bloco(1,a.fim())];
+  if(c.coisas.length){if(c.coisas.length>255)throw NAO_CABE;coisas(b,c.coisas);l.push(...bloco(2,b.fim()))}
+  const r=[VERSAO,0,0,0,...l],h=soma24(r,4);for(let k=0;k<3;k++)r[1+k]=h>>>8*k&255;return Uint8Array.from(r);
+}
+const LEITORES={
+  1(b){                                   // o que cada bloco diz só vale depois de todos conferidos
+    const c={linhas:0,cel:null,coisas:[]},vistos=new Set();let p=4;
+    while(p<b.length){
+      const tipo=b[p++];let n=0,k=0,q;do{if(p>=b.length||k>2)throw RUIM;q=b[p++];n|=(q&127)<<7*k++}while(q>127);if(p+n>b.length||vistos.has(tipo))throw RUIM;vistos.add(tipo);
+      if(tipo===1)grade(leitor(b,p,p+n),c);else if(tipo===2)c.coisas=coisas(leitor(b,p,p+n),[]);else if(tipo<128)throw NOVO;p+=n}
+    if(!c.cel)throw RUIM;return c}
+};
+function desserializa(b,max=ELO_MAX){     // {cena} ou {erro}. Não toca na cena que está na tela
+  if(b.length<5||b.length>max)return{erro:RUIM};if(soma24(b,4)!==(b[1]|b[2]<<8|b[3]<<16))return{erro:RUIM};
+  if(!Object.hasOwn(LEITORES,b[0]))return{erro:b[0]>VERSAO?NOVO:RUIM};
+  try{return{cena:LEITORES[b[0]](b)}}catch(e){return{erro:e===NOVO?NOVO:RUIM}}
+}
+function retrata(){                       // a cena da tela, medida a partir do chão; null se está vazia
+  const g=new Uint8Array(N),l=[];let topo=0;
+  for(let y=H-1,h=0;y>=0;y--,h++)for(let x=0;x<W;x++){
+    const i=y*W+x,m=mat[i],j=h*W+x;if(!m)continue;
+    if(own[i]||corpo[i]||m===PRATO||m===FENDA||m===SINO||m===CAULE||m===ESPELHO||objDe(i)||m===FIO&&bobina(x,y)){const e=x?g[j-1]:0;g[j]=e===3||e===4?e:0;continue}   // embaixo das coisas não vai nada: repete a água, se é de lá que ela sai
+    const c=codigoDe(m,dat[i],vel[i]);if(c<0)throw NAO_CABE;g[j]=c;if(c)topo=h+1}
+  for(let k=0;k<np;k++){const x=px[k]|0,h=H-1-(py[k]|0),j=h*W+x;if(pm[k]!==FAGULHA&&x>=0&&x<W&&h>=0&&h<H&&!g[j]){const c=codigoDe(pm[k],pd[k],0);if(c>0){g[j]=c;topo=Math.max(topo,h+1)}}}   // o que está no ar entra onde está
+  for(const f of FICHAS)for(const v of f.lista()){if(l.filter(o=>o.f===f).length>=f.teto)throw NAO_CABE;l.push({f,v})}l.sort((a,b)=>a.f.num-b.f.num);
+  if(!topo&&!l.length)return null;topo=Math.max(topo,1,Math.min(H,alturaUsada()));return{linhas:topo,cel:g.slice(0,topo*W),coisas:l};
+}
+function poeCena(c){                      // apoia no chão; tela mais alta ganha céu em cima
+  limpa();const poeL=q=>{for(const o of c.coisas)if(o.f.quando===q)o.f.poe(o.v)};poeL(-1);poeL(0);
+  const de=new Map(CODIGO.map(q=>[q[0],q]));
+  for(let j=0;j<c.cel.length;j++){const q=c.cel[j];if(!q)continue;const h=j/W|0,x=j%W,i=Y(h)*W+x;if(i<0||mat[i])continue;const[,m,d,,v]=de.get(q);poe(i,m,d(x,h));if(v)vel[i]=v;if(m===FIO)ordem[i]=1}
+  poeL(1);temFundido=true;mexeuPedra=true;toques.length=0;sujo=true;
+}
+
+/* os bytes viram letras (link) ou só algarismos (QR code, que guarda algarismo em menos espaço) */
+const ALFA='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_',CASAS=[0,3,5,8,10,13,15,17];
+const texto=b=>{let s='';for(let k=0;k<b.length;k+=3){const v=b[k]<<16|b[k+1]<<8|b[k+2];s+=ALFA[v>>18]+ALFA[v>>12&63]+(k+1<b.length?ALFA[v>>6&63]:'')+(k+2<b.length?ALFA[v&63]:'')}return s};
+const digitos=b=>{let s='';for(let k=0;k<b.length;k+=7){let v=0n;const l=b.slice(k,k+7);for(const q of l)v=v*256n+BigInt(q);s+=String(v).padStart(CASAS[l.length],'0')}return s};
+function deTexto(s){
+  const b=[];for(let k=0;k<s.length;k+=4){const n=Math.min(4,s.length-k);let v=0;if(n<2)return null;for(let q=0;q<4;q++)v=v<<6|(q<n?ALFA.indexOf(s[k+q]):0);b.push(v>>16&255);if(n>2)b.push(v>>8&255);if(n>3)b.push(v&255)}
+  return Uint8Array.from(b);
+}
+function deDigitos(s){
+  const b=[];for(let k=0;k<s.length;k+=17){const l=s.slice(k,k+17),n=CASAS.indexOf(l.length);if(n<1)return null;const v=BigInt(l);if(v>>BigInt(8*n))return null;for(let q=n-1;q>=0;q--)b.push(Number(v>>BigInt(8*q)&255n))}
+  return Uint8Array.from(b);
+}
+function leElo(s,max=ELO_MAX){            // '#c=letras' ou '#q=algarismos'. O tamanho é conferido antes de qualquer leitura
+  if(typeof s!=='string'||s.length>max)return{erro:RUIM};
+  const l=/^#c=([\w-]+)/.exec(s),q=l?null:/^#q=(\d+)/.exec(s),b=l?deTexto(l[1]):q?deDigitos(q[1]):null;return b?desserializa(b,max):{erro:RUIM};
+}
+
+/* ───────── QR code (ISO 18004), correção M: um trecho em bytes para o endereço e um de algarismos para a criação ───────── */
+const QR_EC=[0,10,16,26,18,24,16,18,22,22,26,30,22,22,24,24,28,28,26,26,26,26,28,28,28,28],QR_BL=[0,1,1,1,2,2,4,4,4,5,5,5,8,9,9,10,10,11,13,14,16,17,17,18,20,21];
+const EXP=new Uint8Array(512),LOG=new Uint8Array(256);for(let k=0,v=1;k<255;k++){EXP[k]=EXP[k+255]=v;LOG[v]=k;v=v<<1^(v>>7)*285}
+const qrTotal=v=>{const a=v>1?(v/7|0)+2:0,l=v*4+17;return(l*l-192-31-2*(l-16)-(a?(a*a-3)*25-(a-2)*10:0)-(v>6?36:0))/8|0};
+const qrCabe=(v,letras,alg)=>12+(v>9?16:8)+letras*8+(v>9?12:10)-8+Math.ceil(alg*10/3)+8<=8*(qrTotal(v)-QR_EC[v]*QR_BL[v]);
+function qrcode(ini,alg,max=25){      // devolve {n, m} com m[y*n+x]=1 no escuro, ou null se não couber
+  let v=1;while(v<=max&&!qrCabe(v,ini.length,alg.length))v++;if(v>max)return null;
+  const n=v*4+17,dados=qrTotal(v)-QR_EC[v]*QR_BL[v],bits=[],p=(x,q)=>{for(let k=q-1;k>=0;k--)bits.push(x>>k&1)};
+  p(4,4);p(ini.length,v>9?16:8);for(const c of ini)p(c.charCodeAt(0),8);
+  p(1,4);p(alg.length,v>9?12:10);for(let k=0;k<alg.length;k+=3){const t=alg.slice(k,k+3);p(+t,[0,4,7,10][t.length])}
+  for(let k=0;k<4&&bits.length<dados*8;k++)bits.push(0);while(bits.length%8)bits.push(0);
+  const cw=[];for(let k=0;k<bits.length;k+=8)cw.push(parseInt(bits.slice(k,k+8).join(''),2));for(let k=0;cw.length<dados;k++)cw.push(k&1?17:236);
+  // correção de erros: Reed-Solomon em cada bloco, e os blocos intercalados
+  const ec=QR_EC[v],nb=QR_BL[v],curto=dados/nb|0,longos=dados%nb,g=[1];
+  for(let k=0;k<ec;k++){g.push(0);for(let q=k+1;q>0;q--)g[q]^=g[q-1]&&EXP[LOG[g[q-1]]+k]}
+  const D=[],E=[];for(let b=0,o=0;b<nb;b++){const t=curto+(b>=nb-longos),d=cw.slice(o,o+t),r=new Uint8Array(ec);o+=t;for(const x of d){const f=x^r[0];r.copyWithin(0,1);r[ec-1]=0;if(f)for(let q=0;q<ec;q++)r[q]^=EXP[LOG[g[q+1]]+LOG[f]]}D.push(d);E.push(r)}
+  const fim=[];for(let k=0;k<=curto;k++)for(const d of D)if(k<d.length)fim.push(d[k]);for(let k=0;k<ec;k++)for(const e of E)fim.push(e[k]);
+  // desenhos fixos; f marca o que a máscara não alcança
+  const m=new Uint8Array(n*n),f=new Uint8Array(n*n),bota=(x,y,c)=>{if(x>=0&&x<n&&y>=0&&y<n){m[y*n+x]=c?1:0;f[y*n+x]=1}};
+  for(let k=0;k<n;k++){bota(k,6,k%2===0);bota(6,k,k%2===0)}
+  for(const[X,Z]of[[3,3],[n-4,3],[3,n-4]])for(let b=-4;b<=4;b++)for(let a=-4;a<=4;a++){const d=Math.max(Math.abs(a),Math.abs(b));bota(X+a,Z+b,d!==2&&d!==4)}
+  if(v>1){const q=(v/7|0)+2,passo=v===32?26:Math.ceil((n-13)/(q*2-2))*2,l=[6];for(let k=0;k<q-1;k++)l.splice(1,0,n-7-k*passo);
+    for(const X of l)for(const Z of l)if(!(X===6&&Z===6||X===6&&Z===n-7||X===n-7&&Z===6))for(let b=-2;b<=2;b++)for(let a=-2;a<=2;a++)bota(X+a,Z+b,Math.max(Math.abs(a),Math.abs(b))!==1)}
+  if(v>6){let r=v;for(let k=0;k<12;k++)r=r<<1^(r>>11)*0x1f25;r|=v<<12;for(let k=0;k<18;k++){const a=n-11+k%3,b=k/3|0;bota(a,b,r>>k&1);bota(b,a,r>>k&1)}}
+  const formato=(M,q)=>{let r=q;for(let k=0;k<10;k++)r=r<<1^(r>>9)*0x537;r=(q<<10|r)^0x5412;const B=(x,y,k)=>{M[y*n+x]=r>>k&1;f[y*n+x]=1};
+    for(let k=0;k<6;k++)B(8,k,k);B(8,7,6);B(8,8,7);B(7,8,8);for(let k=9;k<15;k++)B(14-k,8,k);
+    for(let k=0;k<8;k++)B(n-1-k,8,k);for(let k=8;k<15;k++)B(8,n-15+k,k);M[(n-8)*n+8]=1;f[(n-8)*n+8]=1};
+  formato(m,0);
+  let i=0;for(let d=n-1;d>0;d-=2){if(d===6)d=5;for(let k=0;k<n;k++)for(let q=0;q<2;q++){const x=d-q,y=(d+1&2)===0?n-1-k:k;if(!f[y*n+x]){m[y*n+x]=i<fim.length*8?fim[i>>3]>>7-(i&7)&1:0;i++}}}
+  const MASC=[(x,y)=>(x+y)%2,(x,y)=>y%2,x=>x%3,(x,y)=>(x+y)%3,(x,y)=>((x/3|0)+(y/2|0))%2,(x,y)=>x*y%2+x*y%3,(x,y)=>(x*y%2+x*y%3)%2,(x,y)=>((x+y)%2+x*y%3)%2];
+  let melhor=null,nota=1e9;
+  for(let q=0;q<8;q++){const M=m.slice();for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(!f[y*n+x]&&!MASC[q](x,y))M[y*n+x]^=1;formato(M,q);const s=feiura(M,n);if(s<nota){nota=s;melhor=M}}
+  return{n,m:melhor,v};
+}
+function feiura(m,n){                     // a máscara boa é a que não cria manchas nem imita os cantos
+  let s=0,e=0;for(const v of m)e+=v;
+  for(let d=0;d<2;d++)for(let a=0;a<n;a++){let k=0,u=-1,h=0;for(let b=0;b<n;b++){const v=d?m[b*n+a]:m[a*n+b];if(v===u){k++;if(k===5)s+=3;else if(k>5)s++}else{u=v;k=1}h=(h<<1|v)&2047;if(b>9&&(h===0x5d0||h===0x05d))s+=40}}
+  for(let y=1;y<n;y++)for(let x=1;x<n;x++){const v=m[y*n+x];if(v===m[y*n+x-1]&&v===m[y*n-n+x]&&v===m[y*n-n+x-1])s+=3}
+  return s+10*Math.floor(Math.abs(e*20/n/n-10));
+}
+
 /* ───────── cena de abertura ───────── */
-function limpa(){mat.fill(0);dat.fill(0);vel.fill(0);own.fill(0);zap.fill(0);flow.fill(0);Lr.fill(0);Lg.fill(0);Lb.fill(0);comps=[];nuvens=[];plantas=[];sementes=[];caidas=[];imas=[];pontas=[];semVento();semLuz();semMetal();semLava();cheias=degelo=0;ax.fill(0);ay.fill(0);ordem.fill(0);np=0;raios=[];Va.fill(0);sujo=true;tk=tremor=0;semOndas()}
+function limpa(){mat.fill(0);dat.fill(0);vel.fill(0);own.fill(0);zap.fill(0);flow.fill(0);Lr.fill(0);Lg.fill(0);Lb.fill(0);comps=[];nuvens=[];plantas=[];sementes=[];caidas=[];imas=[];pontas=[];semVento();semLuz();semMetal();semLava();semLivre();cheias=degelo=0;ax.fill(0);ay.fill(0);ordem.fill(0);np=0;raios=[];Va.fill(0);sujo=true;tk=tremor=0;semOndas()}
 const Y=h=>H-1-h,set=(x,h,m,d)=>{const y=Y(h);if(x>=0&&x<W&&y>=0&&y<H)poe(y*W+x,m,d===undefined?ri(256):d)};
 const ret=(x0,h0,x1,h1,m,d)=>{for(let h=h0;h<=h1;h++)for(let x=x0;x<=x1;x++)set(x,h,m,d)};
 const lin=(pts,m,e=1,d)=>{for(let k=1;k<pts.length;k++){const[a,b]=pts[k-1],[c,f]=pts[k],n=Math.max(Math.abs(c-a),Math.abs(f-b))||1;for(let q=0;q<=n;q++){const x=Math.round(a+(c-a)*q/n),h=Math.round(b+(f-b)*q/n);for(let v=0;v<=e;v++)for(let u=0;u<=e;u++)set(x+u,h+v,m,d)}}};
@@ -3890,7 +4378,7 @@ function sol(){
   }
 }
 function lente(x,y,quente){               // raios convergem a FOCO células da lupa
-  const s=J.def.sol;if(!s)return null;
+  const s=J?J.def.sol:solEm(x);if(!s)return null;
   let n=0;for(let k=3;k<=21;k++)if(x+k>=s[0]&&x+k<=s[1]&&solY[x+k]>=y)n++;
   if(n<14)return null;
   const cx=x+12,yb=y+9,raiosL=[];let alvo=null;
@@ -3955,7 +4443,7 @@ function acaba(r,motivo=''){
 
 /* ───────── bestiário: o que a pessoa já conheceu e as reações que já viu ─────────
    A lista vem de catalogo/*.json: mude lá e rode npm run catalogo. */
-const BESTIARIO=/*catálogo*/{"e":[{"id":"agua","g":"agua","nome":"Água","faz":"Corre para o ponto mais baixo.","fig":["m",3],"em":["agua:Rampa","agua:Canal","agua:Barragem","agua:Poços","agua:Duna","agua:Vapor","agua:Nuvem","agua:Duas águas","agua:Dois furos","agua:Passarela","agua:Trinca","agua:Ciclo","planta:Semente","planta:Boia","planta:Tronco","planta:Cipó","planta:Vazamento","planta:Capa","planta:Estufa","fogo:Atalho","fogo:Chuva","eletricidade:Lago","eletricidade:Bomba","eletricidade:Mergulho","eletricidade:Chaleira","eletricidade:Prego","vento:Pluma","vento:Sopro","vento:Rebanho","vento:Fagulha","vento:Maresia","vento:Geleira","vento:Temporal","luz:Lagoa","metal:Ponte","metal:Contrapeso","metal:Cabo","metal:Barco","metal:Marreta","metal:Gancho","metal:Boliche","metal:Carrilhão","lava:Crosta","lava:Comporta","lava:Jangada","lava:Bica","lava:Ilha","forca:Moinho","forca:Leque","forca:Soma","forca:Telefone sem fio","forca:Caldeira","forca:Viga","forca:Eclusa"],"vivo":1},{"id":"parede","g":"agua","nome":"Parede","faz":"Segura, desvia e faz sombra.","fig":["m",1],"em":["agua:Rampa","agua:Canal","agua:Barragem","agua:Poços","agua:Duna","agua:Vapor","agua:Nuvem","agua:Duas águas","agua:Dois furos","agua:Passarela","agua:Trinca","agua:Ciclo","planta:Semente","planta:Janela","planta:Boia","planta:Tronco","planta:Cipó","planta:Poda","planta:Viagem","planta:Vazamento","planta:Lâmpada","planta:Capa","planta:Estufa","fogo:Pavio","fogo:Atalho","fogo:Chuva","fogo:Ampulheta","fogo:Curto","fogo:Motor","fogo:Atrito","fogo:Sol","fogo:Vidraça","fogo:Tudo junto","eletricidade:Volta","eletricidade:Giro","eletricidade:Lago","eletricidade:Bomba","eletricidade:Brilho","eletricidade:Varal","eletricidade:Dobro","eletricidade:Contramão","eletricidade:Mergulho","eletricidade:Chaleira","eletricidade:Pó de ferro","eletricidade:Ladrão","eletricidade:Prego","eletricidade:Cidade","vento:Brisa","vento:Pluma","vento:Sopro","vento:Duna","vento:Rebanho","vento:Fagulha","vento:Partilha","vento:Maresia","vento:Geleira","vento:Fôlego","vento:Temporal","luz:Reflexo","luz:Esquina","luz:Metade","luz:Lagoa","luz:Vitral","luz:Prisma","luz:Buquê","luz:Reunião","luz:Concha","luz:Cometa","luz:Eclipse","luz:Aurora","metal:Sino","metal:Ponte","metal:Roda","metal:Contrapeso","metal:Emenda","metal:Cabo","metal:Barco","metal:Marreta","metal:Gancho","metal:Boliche","metal:Carrilhão","lava:Língua","lava:Represa","lava:Crosta","lava:Pedregulho","lava:Tampa","lava:Cratera","lava:Comporta","lava:Chaminés","lava:Canhão","lava:Jangada","lava:Bica","lava:Ilha","forca:Moinho","forca:Leque","forca:Recado","forca:Soma","forca:Telefone sem fio","forca:Caldeira","forca:Viga","forca:Rodízio","forca:Ninho","forca:Gruta","forca:Eclusa"]},{"id":"nascente","g":"agua","nome":"Nascente","faz":"Pinga água sem parar.","fig":["m",13],"em":["agua:Rampa","agua:Duna","agua:Vapor","agua:Nuvem","agua:Dois furos","agua:Passarela","agua:Ciclo","planta:Semente","planta:Janela","planta:Tronco","planta:Poda","planta:Viagem","planta:Vazamento","planta:Lâmpada","planta:Capa","planta:Estufa","eletricidade:Bomba","vento:Rebanho","metal:Ponte","lava:Crosta","lava:Comporta","lava:Bica","forca:Moinho","forca:Leque","forca:Soma","forca:Telefone sem fio","forca:Caldeira","forca:Viga"],"vivo":1},{"id":"flor","g":"agua","nome":"Flor de vaso","faz":"Quer água, e queima com fogo.","fig":["d","flor"],"em":["agua:Rampa","agua:Poços","agua:Duna","agua:Vapor","agua:Nuvem","agua:Duas águas","agua:Passarela","agua:Trinca","agua:Ciclo","planta:Tronco","fogo:Atalho","fogo:Chuva","fogo:Ampulheta","fogo:Motor","fogo:Sol","eletricidade:Bomba","eletricidade:Chaleira","eletricidade:Prego","vento:Rebanho","vento:Maresia","vento:Geleira","vento:Temporal","metal:Ponte","metal:Contrapeso","metal:Cabo","metal:Gancho","lava:Crosta","lava:Comporta"]},{"id":"terra","g":"agua","nome":"Terra","faz":"Segura tudo, dá para cavar e é onde a semente brota.","fig":["m",24],"em":["agua:Canal","agua:Barragem","agua:Duas águas","planta:Semente","planta:Janela","planta:Boia","planta:Tronco","planta:Poda","planta:Viagem","planta:Vazamento","planta:Lâmpada","planta:Capa","planta:Estufa","vento:Pluma","vento:Sopro","vento:Fôlego","forca:Caldeira"]},{"id":"cavar","g":"agua","nome":"Cavar","faz":"Abre caminho na terra.","fig":["f","Cavar"],"em":["agua:Canal","agua:Barragem","agua:Duas águas"]},{"id":"areia","g":"agua","nome":"Areia","faz":"Escorre, amontoa e afunda na água.","fig":["m",2],"em":["agua:Poços","agua:Duna","fogo:Ampulheta","fogo:Motor","fogo:Vidraça","fogo:Tudo junto","eletricidade:Giro","eletricidade:Lago","vento:Duna"],"vivo":1},{"id":"pedra-em-brasa","g":"agua","nome":"Pedra em brasa","faz":"Ferve a água que encosta nela.","fig":["m",22],"em":["agua:Vapor","agua:Nuvem","agua:Duas águas","agua:Ciclo","vento:Rebanho","metal:Cabo"]},{"id":"vapor","g":"agua","nome":"Vapor","faz":"Sobe até achar um teto e vira nuvem.","fig":["d","nevoa"],"em":["agua:Vapor","agua:Nuvem","agua:Duas águas","agua:Ciclo","fogo:Atalho","fogo:Chuva","eletricidade:Chaleira","vento:Rebanho","vento:Maresia","vento:Geleira","vento:Temporal","metal:Cabo","metal:Marreta","metal:Boliche","metal:Carrilhão","forca:Caldeira"],"vivo":1},{"id":"nuvem","g":"agua","nome":"Nuvem","faz":"Corre pelo teto, escurece e chove.","fig":["d","nuvem"],"em":["agua:Vapor","agua:Nuvem","agua:Duas águas","agua:Ciclo","fogo:Atalho","fogo:Chuva","eletricidade:Chaleira","vento:Rebanho","vento:Maresia","vento:Temporal","metal:Cabo","forca:Caldeira"],"vivo":1},{"id":"pedra-fria","g":"agua","nome":"Pedra fria","faz":"Gela o que estiver em volta.","fig":["f","Pedra fria"],"em":["agua:Dois furos","agua:Passarela","agua:Trinca","agua:Ciclo"]},{"id":"rocha-rachada","g":"agua","nome":"Rocha rachada","faz":"Firme, mas com uma trinca por dentro.","fig":["m",23],"em":["agua:Trinca","agua:Ciclo","metal:Marreta","metal:Boliche","metal:Carrilhão"]},{"id":"surpresa-agua","g":"agua","nome":"Surpresa da Água","faz":"Tapa furo, e cresce quando a água congela.","fig":["m",21],"em":["agua:Dois furos"],"oculto":"Gelo"},{"id":"semente","g":"planta","nome":"Semente","faz":"Boia, rola e brota em terra molhada.","fig":["f","Semente"],"em":["planta:Semente","planta:Boia","planta:Tronco","planta:Poda","planta:Viagem","planta:Vazamento","planta:Capa","planta:Estufa"]},{"id":"planta","g":"planta","nome":"Planta","faz":"Bebe, cresce para a luz e abre flor.","fig":["d","planta"],"em":["planta:Semente","planta:Janela","planta:Boia","planta:Tronco","planta:Poda","planta:Viagem","planta:Vazamento","planta:Lâmpada","planta:Capa","planta:Estufa","forca:Caldeira"],"vivo":1},{"id":"sol","g":"planta","nome":"Raio de sol","faz":"Desce reto, e parede faz sombra.","fig":["d","sol"],"em":["planta:Semente","planta:Janela","planta:Boia","planta:Tronco","planta:Cipó","planta:Poda","planta:Viagem","planta:Vazamento","planta:Lâmpada","planta:Capa","planta:Estufa","fogo:Sol","fogo:Vidraça","fogo:Tudo junto","forca:Caldeira"],"vivo":1},{"id":"cipo","g":"planta","nome":"Cipó","faz":"Você desenha como corda. Bebe água e cresce.","fig":["f","Cipó"],"em":["planta:Cipó","fogo:Pavio","fogo:Tudo junto"]},{"id":"cortar","g":"planta","nome":"Cortar","faz":"Corta caule e tronco.","fig":["f","Cortar"],"em":["planta:Poda","planta:Vazamento","planta:Capa","planta:Estufa"]},{"id":"surpresa-planta","g":"planta","nome":"Surpresa da Planta","faz":"Nasce da seiva do tronco. Tapa furo e encapa fio.","fig":["m",11],"em":["planta:Vazamento"],"oculto":"Borracha"},{"id":"fogo","g":"fogo","nome":"Fogo","faz":"Sobe, espalha e queima o que encontra.","fig":["m",5],"em":["fogo:Pavio","fogo:Atalho","fogo:Chuva","fogo:Ampulheta","fogo:Curto","fogo:Atrito","fogo:Sol","fogo:Vidraça","fogo:Tudo junto","vento:Fagulha","lava:Língua","lava:Represa","lava:Tampa","lava:Cratera","lava:Chaminés","lava:Jangada","lava:Ilha","forca:Leque"],"vivo":1},{"id":"fogueira","g":"fogo","nome":"Fogueira","faz":"Pega fogo e fica acesa.","fig":["m",17],"em":["fogo:Pavio","fogo:Curto","fogo:Atrito","fogo:Sol","fogo:Vidraça","fogo:Tudo junto","vento:Fagulha","lava:Língua","lava:Represa","lava:Tampa","lava:Cratera","lava:Chaminés","lava:Jangada","lava:Ilha","forca:Leque"]},{"id":"palha","g":"fogo","nome":"Palha","faz":"Queima depressa e leva o fogo adiante.","fig":["m",18],"em":["fogo:Pavio","fogo:Atalho","fogo:Chuva","fogo:Curto","fogo:Atrito","fogo:Sol","fogo:Vidraça","fogo:Tudo junto","vento:Fagulha","forca:Leque","forca:Ninho","forca:Gruta"]},{"id":"brasa","g":"fogo","nome":"Brasa","faz":"Resto quente, que ainda acende.","fig":["m",6],"em":["fogo:Pavio","fogo:Atalho","fogo:Chuva","fogo:Curto","fogo:Atrito","fogo:Sol","fogo:Vidraça","fogo:Tudo junto","vento:Fagulha","forca:Leque"],"vivo":1},{"id":"fumaca","g":"fogo","nome":"Fumaça","faz":"Sobe do que queimou.","fig":["d","fumaca"],"em":["planta:Capa","planta:Estufa","fogo:Pavio","fogo:Atalho","fogo:Chuva","fogo:Ampulheta","fogo:Curto","fogo:Atrito","fogo:Sol","fogo:Vidraça","fogo:Tudo junto","eletricidade:Mergulho","eletricidade:Chaleira","eletricidade:Ladrão","vento:Fagulha","lava:Língua","lava:Represa","lava:Tampa","lava:Ilha","forca:Leque","forca:Gruta"],"vivo":1},{"id":"cinza","g":"fogo","nome":"Cinza","faz":"O que sobra do fogo.","fig":["m",15],"em":["fogo:Pavio","fogo:Atalho","fogo:Chuva","fogo:Curto","fogo:Atrito","fogo:Sol","fogo:Vidraça","fogo:Tudo junto","vento:Fagulha"]},{"id":"surpresa-fogo","g":"fogo","nome":"Surpresa do Fogo","faz":"Deixa a luz passar. Curvado, vira lupa.","fig":["m",16],"em":["fogo:Ampulheta"],"oculto":"Vidro"},{"id":"faisca","g":"fogo","nome":"Faísca","faz":"Salta, cai e acende palha.","fig":["d","faisca"],"em":[],"vivo":1},{"id":"lupa","g":"fogo","nome":"Lupa","faz":"Junta o sol num ponto só.","fig":["f","Lupa"],"em":["fogo:Sol","fogo:Vidraça","fogo:Tudo junto"]},{"id":"pilha","g":"eletricidade","nome":"Pilha","faz":"Empurra a corrente de uma ponta à outra.","fig":["f","Pilha"],"em":["planta:Lâmpada","planta:Capa","planta:Estufa","fogo:Curto","fogo:Motor","fogo:Atrito","fogo:Tudo junto","eletricidade:Volta","eletricidade:Giro","eletricidade:Lago","eletricidade:Bomba","eletricidade:Brilho","eletricidade:Varal","eletricidade:Dobro","eletricidade:Contramão","eletricidade:Mergulho","eletricidade:Chaleira","eletricidade:Pó de ferro","eletricidade:Ladrão","eletricidade:Prego","eletricidade:Cidade","metal:Emenda"]},{"id":"fio","g":"eletricidade","nome":"Fio","faz":"Leva a corrente por onde você desenhar.","fig":["m",9],"em":["planta:Lâmpada","planta:Capa","planta:Estufa","fogo:Curto","fogo:Motor","fogo:Atrito","fogo:Tudo junto","eletricidade:Volta","eletricidade:Giro","eletricidade:Lago","eletricidade:Bomba","eletricidade:Brilho","eletricidade:Varal","eletricidade:Dobro","eletricidade:Contramão","eletricidade:Mergulho","eletricidade:Chaleira","eletricidade:Pó de ferro","eletricidade:Ladrão","eletricidade:Prego","eletricidade:Cidade","metal:Emenda","forca:Viga","forca:Eclusa"]},{"id":"lampada","g":"eletricidade","nome":"Lâmpada","faz":"Acende quando a volta se fecha.","fig":["f","Lâmpada"],"em":["planta:Lâmpada","planta:Capa","planta:Estufa","eletricidade:Volta","eletricidade:Brilho","eletricidade:Varal","eletricidade:Dobro","eletricidade:Contramão","eletricidade:Mergulho","eletricidade:Pó de ferro","eletricidade:Ladrão","eletricidade:Prego","eletricidade:Cidade","metal:Emenda","forca:Moinho","forca:Soma","forca:Telefone sem fio","forca:Caldeira","forca:Viga","forca:Rodízio","forca:Eclusa"]},{"id":"motor","g":"eletricidade","nome":"Motor","faz":"Gira com a corrente e arremessa o que cair nele.","fig":["f","Motor"],"em":["fogo:Motor","fogo:Atrito","eletricidade:Giro","eletricidade:Lago","eletricidade:Bomba"]},{"id":"fio-encapado","g":"eletricidade","nome":"Fio encapado","faz":"Fio que não deixa a corrente escapar.","fig":["d","encapado"],"em":["planta:Capa","planta:Estufa","eletricidade:Mergulho","eletricidade:Ladrão","forca:Moinho","forca:Leque","forca:Recado","forca:Soma","forca:Telefone sem fio","forca:Caldeira","forca:Viga","forca:Rodízio","forca:Eclusa"]},{"id":"po-de-ferro","g":"eletricidade","nome":"Pó de ferro","faz":"Cai como areia e conduz como fio.","fig":["f","Pó de ferro"],"em":["eletricidade:Pó de ferro","eletricidade:Ladrão","eletricidade:Prego","eletricidade:Cidade","forca:Eclusa"]},{"id":"prego","g":"eletricidade","nome":"Prego","faz":"Ferro firme, por onde dá para passar o fio.","fig":["d","prego"],"em":["eletricidade:Prego","eletricidade:Cidade","forca:Eclusa"]},{"id":"surpresa-eletricidade","g":"eletricidade","nome":"Surpresa da Eletricidade","faz":"Fio com corrente enrolado no prego. Puxa o ferro de longe.","fig":["d","ima"],"em":["eletricidade:Prego"],"oculto":"Ímã","vivo":1},{"id":"vento","g":"vento","nome":"Vento","faz":"Anda reto, escorrega em rampa e leva o que é leve.","fig":["d","vento"],"em":["vento:Brisa","vento:Pluma","vento:Sopro","vento:Duna","vento:Rebanho","vento:Fagulha","vento:Partilha","vento:Maresia","vento:Geleira","vento:Fôlego","vento:Temporal","luz:Cometa","forca:Leque","forca:Telefone sem fio","forca:Rodízio"],"vivo":1},{"id":"respiradouro","g":"vento","nome":"Respiradouro","faz":"Fenda na rocha por onde o vento sai.","fig":["d","respiradouro"],"em":["vento:Brisa","vento:Pluma","vento:Duna","vento:Rebanho","vento:Fagulha","vento:Partilha","vento:Maresia","vento:Geleira","vento:Fôlego","vento:Temporal","luz:Cometa","forca:Leque","forca:Telefone sem fio","forca:Rodízio"],"vivo":1},{"id":"cata-vento","g":"vento","nome":"Cata-vento","faz":"Gira quando o vento passa por ele.","fig":["d","catavento"],"em":["vento:Brisa","vento:Duna","vento:Partilha","vento:Temporal"],"vivo":1},{"id":"pluma","g":"vento","nome":"Pluma","faz":"Voa com o vento e brota na terra, onde o ar está parado.","fig":["d","pluma"],"em":["vento:Pluma","vento:Sopro","vento:Fôlego"],"vivo":1},{"id":"soprar","g":"vento","nome":"Soprar","faz":"O dedo empurra o ar para onde vai.","fig":["f","Soprar"],"em":["vento:Sopro","vento:Fôlego"]},{"id":"agua-do-mar","g":"vento","nome":"Água do mar","faz":"Corre como a outra, mas planta não bebe.","fig":["d","mar"],"em":["agua:Duas águas","vento:Maresia","vento:Geleira","vento:Temporal"],"vivo":1},{"id":"surpresa-vento","g":"vento","nome":"Surpresa do Vento","faz":"O que o vento deixa quando seca o mar. Derrete gelo.","fig":["m",29],"em":["vento:Maresia"],"oculto":"Sal"},{"id":"facho","g":"luz","nome":"Facho de luz","faz":"Anda reto até encontrar alguma coisa.","fig":["d","facho"],"em":["luz:Reflexo","luz:Esquina","luz:Metade","luz:Lagoa","luz:Vitral","luz:Prisma","luz:Buquê","luz:Reunião","luz:Concha","luz:Cometa","luz:Eclipse","luz:Aurora","forca:Recado","forca:Ninho","forca:Gruta","forca:Eclusa"],"vivo":1},{"id":"espelho","g":"luz","nome":"Espelho","faz":"Devolve a luz com a mesma inclinação.","fig":["f","Espelho"],"em":["luz:Reflexo","luz:Esquina","luz:Metade","luz:Vitral","luz:Buquê","luz:Reunião","luz:Concha","luz:Cometa","luz:Aurora","forca:Recado","forca:Eclusa"]},{"id":"girassol","g":"luz","nome":"Girassol","faz":"Abre com luz branca, venha de onde vier.","fig":["d","girassol"],"em":["luz:Reflexo","luz:Esquina","luz:Metade","luz:Lagoa","luz:Reunião","luz:Concha","luz:Cometa","luz:Eclipse","forca:Recado","forca:Gruta"]},{"id":"vitral","g":"luz","nome":"Vitral","faz":"Só deixa passar a cor dele.","fig":["d","vitral"],"em":["luz:Vitral"]},{"id":"cores","g":"luz","nome":"Luz colorida","faz":"Vermelho tem um risco, verde tem dois e azul tem três.","fig":["d","cores"],"em":["luz:Vitral","luz:Prisma","luz:Buquê","luz:Reunião","luz:Aurora","forca:Ninho","forca:Gruta"],"vivo":1},{"id":"tulipa","g":"luz","nome":"Tulipa","faz":"Só abre com a sua cor.","fig":["d","tulipa"],"em":["luz:Vitral","luz:Prisma","luz:Buquê","luz:Aurora","forca:Ninho"]},{"id":"prisma","g":"luz","nome":"Prisma","faz":"Abre a luz branca em três cores.","fig":["f","Prisma"],"em":["luz:Prisma","luz:Buquê","luz:Reunião","luz:Aurora"]},{"id":"po-de-concha","g":"luz","nome":"Pó de concha","faz":"Cai como areia, fino e claro.","fig":["m",31],"em":["luz:Concha","luz:Cometa","luz:Eclipse","luz:Aurora"]},{"id":"surpresa-luz","g":"luz","nome":"Surpresa da Luz","faz":"Guarda a luz que recebeu, da mesma cor, e brilha no escuro.","fig":["d","luar"],"em":["luz:Concha"],"oculto":"Pó de luar","vivo":1},{"id":"molde","g":"metal","nome":"Molde","faz":"Areia socada, que guarda o entalhe do dedo.","fig":["m",34],"em":["metal:Sino","metal:Ponte","metal:Roda","metal:Contrapeso","metal:Emenda","metal:Cabo","metal:Barco","metal:Marreta","metal:Gancho","metal:Boliche","metal:Carrilhão","forca:Viga"]},{"id":"entalhar","g":"metal","nome":"Entalhar","faz":"O dedo abre no molde a forma da peça.","fig":["f","Entalhar"],"em":["metal:Sino","metal:Ponte","metal:Roda","metal:Contrapeso","metal:Emenda","metal:Cabo","metal:Barco","metal:Marreta","metal:Gancho","metal:Boliche","metal:Carrilhão","forca:Viga"]},{"id":"metal-derretido","g":"metal","nome":"Metal derretido","faz":"Corre como água e enche o entalhe.","fig":["f","Metal"],"em":["metal:Sino","metal:Ponte","metal:Roda","metal:Contrapeso","metal:Emenda","metal:Cabo","metal:Barco","metal:Marreta","metal:Gancho","metal:Boliche","metal:Carrilhão","forca:Viga"]},{"id":"metal","g":"metal","nome":"Metal","faz":"Uma peça só, com a forma e o peso que você deu.","fig":["d","peca"],"em":["metal:Sino","metal:Ponte","metal:Roda","metal:Contrapeso","metal:Emenda","metal:Cabo","metal:Barco","metal:Gancho","metal:Carrilhão","forca:Viga"],"vivo":1},{"id":"sino","g":"metal","nome":"Sino","faz":"Toca quando alguma coisa pesada bate nele.","fig":["d","sino"],"em":["metal:Sino","metal:Roda","metal:Marreta","metal:Boliche","metal:Carrilhão","lava:Pedregulho","lava:Canhão"],"vivo":1},{"id":"prato","g":"metal","nome":"Prato de peso","faz":"Desce com o peso e puxa a corda.","fig":["d","prato"],"em":["metal:Contrapeso","metal:Gancho","lava:Comporta"]},{"id":"surpresa-metal","g":"metal","nome":"Surpresa do Metal","faz":"Metal que esfriou de repente. Duro que chega: parte rocha rachada.","fig":["d","aco"],"em":["metal:Marreta"],"oculto":"Aço","vivo":1},{"id":"lava","g":"lava","nome":"Lava","faz":"Corre grossa, acende o que queima e não para de sair.","fig":["m",38],"em":["lava:Língua","lava:Represa","lava:Crosta","lava:Pedregulho","lava:Tampa","lava:Cratera","lava:Comporta","lava:Chaminés","lava:Canhão","lava:Jangada","lava:Bica","lava:Ilha","forca:Caldeira","forca:Ninho","forca:Gruta"],"vivo":1},{"id":"esfriar","g":"lava","nome":"Esfriar","faz":"O dedo deixa um risco de frio, e a lava que encosta nele endurece.","fig":["f","Esfriar"],"em":["lava:Língua","lava:Represa","lava:Crosta","lava:Pedregulho","lava:Tampa","lava:Cratera","lava:Comporta","lava:Chaminés","lava:Canhão","lava:Jangada","lava:Bica","lava:Ilha","forca:Caldeira","forca:Ninho","forca:Gruta"]},{"id":"pedra-de-lava","g":"lava","nome":"Pedra de lava","faz":"Lava que esfriou. Segura tudo, até mais lava.","fig":["m",39],"em":["lava:Língua","lava:Represa","lava:Crosta","lava:Pedregulho","lava:Tampa","lava:Cratera","lava:Comporta","lava:Chaminés","lava:Canhão","lava:Jangada","lava:Bica","lava:Ilha","forca:Caldeira","forca:Ninho","forca:Gruta"]},{"id":"fenda","g":"lava","nome":"Fenda","faz":"Racha na rocha por onde a lava sai.","fig":["m",41],"em":["lava:Língua","lava:Represa","lava:Pedregulho","lava:Tampa","lava:Cratera","lava:Comporta","lava:Chaminés","lava:Canhão","lava:Jangada","lava:Bica","lava:Ilha","forca:Caldeira","forca:Ninho","forca:Gruta"]},{"id":"pedregulho","g":"lava","nome":"Pedregulho","faz":"Lava que esfriou no ar. Cai, rola e pesa.","fig":["d","pedregulho"],"em":["lava:Pedregulho","lava:Tampa","lava:Comporta","lava:Canhão"]},{"id":"pressao","g":"lava","nome":"Pressão","faz":"Lava sem saída empurra até arrancar a tampa.","fig":["d","pressao"],"em":["lava:Canhão"],"vivo":1},{"id":"surpresa-lava","g":"lava","nome":"Surpresa da Lava","faz":"Lava que esfriou na água e inchou de bolhas. É pedra, e boia.","fig":["m",40],"em":["lava:Jangada"],"oculto":"Pedra-pomes"},{"id":"roda","g":"forca","nome":"Roda","faz":"Gira com água, vento ou vapor e empurra a corrente.","fig":["d","roda"],"em":["forca:Moinho","forca:Leque","forca:Soma","forca:Telefone sem fio","forca:Caldeira","forca:Viga","forca:Rodízio","forca:Eclusa"],"vivo":1},{"id":"ventilador","g":"forca","nome":"Ventilador","faz":"Vira a corrente em vento. Os polos decidem o lado.","fig":["d","ventilador"],"em":["forca:Leque","forca:Telefone sem fio"],"vivo":1},{"id":"painel","g":"forca","nome":"Painel de luz","faz":"Recebe um facho e empurra a corrente.","fig":["d","painel"],"em":["forca:Recado","forca:Eclusa"],"vivo":1},{"id":"holofote","g":"forca","nome":"Holofote","faz":"Vira a corrente em facho de luz.","fig":["d","holofote"],"em":["forca:Recado"],"vivo":1},{"id":"surpresa-forca","g":"forca","nome":"Surpresa da Força","faz":"Palha que a lava abafou virou carvão, e o carvão, preso na pedra que esfria, vira diamante. Rola, pesa e espalha a luz em cores.","fig":["d","joia"],"em":["forca:Ninho"],"oculto":"Diamante","vivo":1}],"r":[{"id":"areia-agua","de":["areia","agua"],"texto":"A areia afunda, e a água sobe em volta."},{"id":"agua-calor","de":["agua","pedra-em-brasa"],"texto":"A água ferve e vira vapor."},{"id":"vapor-nuvem","de":["vapor","nuvem"],"texto":"Vapor junto vira nuvem, e nuvem cheia chove."},{"id":"agua-frio","de":["agua","pedra-fria"],"texto":"A água endurece e vira gelo.","revela":"surpresa-agua"},{"id":"gelo-rocha","de":["surpresa-agua","rocha-rachada"],"texto":"O gelo cresce na trinca e parte a rocha."},{"id":"semente-terra","de":["semente","terra","agua"],"texto":"A semente brota."},{"id":"planta-sol","de":["planta","sol"],"texto":"A flor abre na luz."},{"id":"planta-corte","de":["planta","cortar"],"texto":"Da ponta cortada nascem duas."},{"id":"tronco-corte","de":["planta","cortar"],"texto":"O tronco solta seiva, que endurece e vira borracha.","revela":"surpresa-planta"},{"id":"cipo-agua","de":["cipo","agua"],"texto":"O cipó bebe e cresce."},{"id":"fogo-cipo","de":["fogo","cipo"],"texto":"O cipó seco vira pavio."},{"id":"fogo-palha","de":["fogo","palha"],"texto":"A palha pega fogo na hora."},{"id":"fogo-agua","de":["fogo","agua"],"texto":"O fogo ferve a água, ou a água apaga o fogo."},{"id":"fogo-areia","de":["fogo","areia"],"texto":"A areia derrete e vira vidro.","revela":"surpresa-fogo"},{"id":"sol-lupa","de":["sol","lupa"],"texto":"A luz se junta num ponto e queima."},{"id":"pilha-curto","de":["pilha","fio"],"texto":"Em curto, o fio fica em brasa."},{"id":"motor-parede","de":["motor","parede"],"texto":"A pá raspa na parede e solta faísca."},{"id":"lampada-volta","de":["pilha","fio","lampada"],"texto":"Volta fechada, lâmpada acesa."},{"id":"agua-corrente","de":["agua","pilha","fio"],"texto":"A corrente atravessa a água, mas perde força."},{"id":"prego-fio","de":["prego","fio","pilha"],"texto":"Quatro voltas de fio com corrente, e o prego vira ímã.","revela":"surpresa-eletricidade"},{"id":"ima-ferro","de":["po-de-ferro","surpresa-eletricidade"],"texto":"O ímã levanta o pó de ferro."},{"id":"vento-catavento","de":["vento","cata-vento"],"texto":"O vento passa, e o cata-vento gira."},{"id":"vento-pluma","de":["vento","pluma"],"texto":"A pluma vai com o vento."},{"id":"pluma-terra","de":["pluma","terra"],"texto":"Na calmaria, a pluma desce e brota."},{"id":"vento-areia","de":["vento","areia"],"texto":"O vento desmancha a duna grão por grão."},{"id":"vento-vapor","de":["vento","vapor"],"texto":"O vento carrega o vapor e empurra a nuvem."},{"id":"vento-fogo","de":["vento","fogo"],"texto":"A chama vira faísca, e o vento a leva longe."},{"id":"vento-mar","de":["vento","agua-do-mar"],"texto":"A água vai embora no ar, e o sal fica.","revela":"surpresa-vento"},{"id":"sal-gelo","de":["surpresa-vento","surpresa-agua"],"texto":"O sal derrete o gelo."},{"id":"facho-espelho","de":["facho","espelho"],"texto":"A luz bate e volta com a mesma inclinação."},{"id":"facho-girassol","de":["facho","girassol"],"texto":"O girassol se vira para a luz e abre."},{"id":"facho-agua","de":["facho","agua"],"texto":"Água parada devolve a luz como um espelho."},{"id":"facho-vitral","de":["facho","vitral"],"texto":"Só uma cor atravessa o vitral."},{"id":"cor-tulipa","de":["cores","tulipa"],"texto":"A tulipa reconhece a cor dela e abre."},{"id":"facho-prisma","de":["facho","prisma"],"texto":"A luz branca se abre em vermelho, verde e azul."},{"id":"facho-concha","de":["facho","po-de-concha"],"texto":"O pó de concha guarda a luz e continua brilhando.","revela":"surpresa-luz"},{"id":"luar-flor","de":["surpresa-luz","girassol"],"texto":"O pó aceso abre a flor no escuro."},{"id":"metal-molde","de":["metal-derretido","molde"],"texto":"O metal enche o entalhe e endurece numa peça só."},{"id":"metal-sino","de":["metal","sino"],"texto":"A peça bate, e o sino toca."},{"id":"metal-prato","de":["metal","prato"],"texto":"O prato desce com o peso, e a corda ergue o outro lado."},{"id":"metal-solda","de":["metal-derretido","metal"],"texto":"O metal derretido gruda no frio, e os dois viram um."},{"id":"metal-calor","de":["metal","pedra-em-brasa"],"texto":"O calor entra por uma ponta do metal e sai pela outra."},{"id":"metal-boia","de":["metal","agua"],"texto":"Bloco cheio afunda, e casco oco boia."},{"id":"metal-agua","de":["metal-derretido","agua"],"texto":"O metal quente esfria de repente na água e vira aço.","revela":"surpresa-metal"},{"id":"aco-rocha","de":["surpresa-metal","rocha-rachada"],"texto":"O aço parte a rocha rachada."},{"id":"lava-dedo","de":["lava","esfriar"],"texto":"Onde o frio encosta, a lava vira pedra."},{"id":"lava-fogueira","de":["lava","fogueira"],"texto":"A lava encosta na lenha, e a lenha acende."},{"id":"lava-agua","de":["lava","agua"],"texto":"Pouca água na lava ferve na hora."},{"id":"lava-ar","de":["lava","esfriar","pedregulho"],"texto":"Esfriada no ar, a lava cresce na ponta do dedo e cai como pedregulho."},{"id":"lava-sino","de":["pedregulho","sino"],"texto":"O pedregulho bate, e o sino toca."},{"id":"lava-prato","de":["pedregulho","prato"],"texto":"O pedregulho pesa no prato e puxa a corda."},{"id":"lava-pressao","de":["lava","pedra-de-lava","pressao"],"texto":"Sem saída, a lava deixa a tampa em brasa e a atira para cima."},{"id":"lava-mar","de":["lava","agua"],"texto":"Pouca lava em muita água incha de bolhas, endurece e boia.","revela":"surpresa-lava"},{"id":"pomes-lava","de":["surpresa-lava","lava"],"texto":"A pedra que boia leva a lava por cima da água."},{"id":"agua-roda","de":["agua","roda"],"texto":"A água cai na pá, e a roda empurra a corrente."},{"id":"vapor-roda","de":["vapor","roda"],"texto":"O vapor sobe e empurra a roda."},{"id":"vento-roda","de":["vento","roda"],"texto":"O vento embala a roda."},{"id":"corrente-vento","de":["roda","ventilador","fio"],"texto":"A corrente vira vento. Trocou o lado do giro, trocou o lado do vento."},{"id":"facho-painel","de":["facho","painel"],"texto":"O painel transforma a luz em corrente."},{"id":"corrente-facho","de":["painel","holofote","fio"],"texto":"A corrente volta a ser luz do outro lado."},{"id":"lava-palha","de":["lava","palha"],"texto":"Coberta de lava, sem ar, a palha não pega fogo: vira carvão."},{"id":"surpresa-forca","de":["lava","esfriar","palha"],"texto":"Apertado na pedra que esfria, o carvão vira diamante.","revela":"surpresa-forca"},{"id":"joia-facho","de":["surpresa-forca","facho"],"texto":"O diamante espalha o facho em cores, para todos os lados."}]}/*fim do catálogo*/;
+const BESTIARIO=/*catálogo*/{"e":[{"id":"agua","g":"agua","nome":"Água","faz":"Corre para o ponto mais baixo.","fig":["m",3],"em":["agua:Rampa","agua:Canal","agua:Barragem","agua:Poços","agua:Duna","agua:Vapor","agua:Nuvem","agua:Duas águas","agua:Dois furos","agua:Passarela","agua:Trinca","agua:Ciclo","planta:Semente","planta:Boia","planta:Tronco","planta:Cipó","planta:Vazamento","planta:Capa","planta:Estufa","fogo:Atalho","fogo:Chuva","eletricidade:Lago","eletricidade:Bomba","eletricidade:Mergulho","eletricidade:Chaleira","eletricidade:Prego","vento:Pluma","vento:Sopro","vento:Rebanho","vento:Fagulha","vento:Maresia","vento:Geleira","vento:Temporal","luz:Lagoa","metal:Ponte","metal:Contrapeso","metal:Cabo","metal:Barco","metal:Marreta","metal:Gancho","metal:Boliche","metal:Carrilhão","lava:Crosta","lava:Comporta","lava:Jangada","lava:Bica","lava:Ilha","forca:Moinho","forca:Leque","forca:Soma","forca:Telefone sem fio","forca:Caldeira","forca:Viga","forca:Eclusa"],"vivo":1,"lv":"f:Água"},{"id":"parede","g":"agua","nome":"Parede","faz":"Segura, desvia e faz sombra.","fig":["m",1],"em":["agua:Rampa","agua:Canal","agua:Barragem","agua:Poços","agua:Duna","agua:Vapor","agua:Nuvem","agua:Duas águas","agua:Dois furos","agua:Passarela","agua:Trinca","agua:Ciclo","planta:Semente","planta:Janela","planta:Boia","planta:Tronco","planta:Cipó","planta:Poda","planta:Viagem","planta:Vazamento","planta:Lâmpada","planta:Capa","planta:Estufa","fogo:Pavio","fogo:Atalho","fogo:Chuva","fogo:Ampulheta","fogo:Curto","fogo:Motor","fogo:Atrito","fogo:Sol","fogo:Vidraça","fogo:Tudo junto","eletricidade:Volta","eletricidade:Giro","eletricidade:Lago","eletricidade:Bomba","eletricidade:Brilho","eletricidade:Varal","eletricidade:Dobro","eletricidade:Contramão","eletricidade:Mergulho","eletricidade:Chaleira","eletricidade:Pó de ferro","eletricidade:Ladrão","eletricidade:Prego","eletricidade:Cidade","vento:Brisa","vento:Pluma","vento:Sopro","vento:Duna","vento:Rebanho","vento:Fagulha","vento:Partilha","vento:Maresia","vento:Geleira","vento:Fôlego","vento:Temporal","luz:Reflexo","luz:Esquina","luz:Metade","luz:Lagoa","luz:Vitral","luz:Prisma","luz:Buquê","luz:Reunião","luz:Concha","luz:Cometa","luz:Eclipse","luz:Aurora","metal:Sino","metal:Ponte","metal:Roda","metal:Contrapeso","metal:Emenda","metal:Cabo","metal:Barco","metal:Marreta","metal:Gancho","metal:Boliche","metal:Carrilhão","lava:Língua","lava:Represa","lava:Crosta","lava:Pedregulho","lava:Tampa","lava:Cratera","lava:Comporta","lava:Chaminés","lava:Canhão","lava:Jangada","lava:Bica","lava:Ilha","forca:Moinho","forca:Leque","forca:Recado","forca:Soma","forca:Telefone sem fio","forca:Caldeira","forca:Viga","forca:Rodízio","forca:Ninho","forca:Gruta","forca:Eclusa"],"lv":"f:Parede"},{"id":"nascente","g":"agua","nome":"Nascente","faz":"Pinga água sem parar.","fig":["m",13],"em":["agua:Rampa","agua:Duna","agua:Vapor","agua:Nuvem","agua:Dois furos","agua:Passarela","agua:Ciclo","planta:Semente","planta:Janela","planta:Tronco","planta:Poda","planta:Viagem","planta:Vazamento","planta:Lâmpada","planta:Capa","planta:Estufa","eletricidade:Bomba","vento:Rebanho","metal:Ponte","lava:Crosta","lava:Comporta","lava:Bica","forca:Moinho","forca:Leque","forca:Soma","forca:Telefone sem fio","forca:Caldeira","forca:Viga"],"vivo":1,"lv":"f:Nascente"},{"id":"flor","g":"agua","nome":"Flor de vaso","faz":"Quer água, e queima com fogo.","fig":["d","flor"],"em":["agua:Rampa","agua:Poços","agua:Duna","agua:Vapor","agua:Nuvem","agua:Duas águas","agua:Passarela","agua:Trinca","agua:Ciclo","planta:Tronco","fogo:Atalho","fogo:Chuva","fogo:Ampulheta","fogo:Motor","fogo:Sol","eletricidade:Bomba","eletricidade:Chaleira","eletricidade:Prego","vento:Rebanho","vento:Maresia","vento:Geleira","vento:Temporal","metal:Ponte","metal:Contrapeso","metal:Cabo","metal:Gancho","lava:Crosta","lava:Comporta"],"lv":"o:flor"},{"id":"terra","g":"agua","nome":"Terra","faz":"Segura tudo, dá para cavar e é onde a semente brota.","fig":["m",24],"em":["agua:Canal","agua:Barragem","agua:Duas águas","planta:Semente","planta:Janela","planta:Boia","planta:Tronco","planta:Poda","planta:Viagem","planta:Vazamento","planta:Lâmpada","planta:Capa","planta:Estufa","vento:Pluma","vento:Sopro","vento:Fôlego","forca:Caldeira"],"lv":"m:24"},{"id":"cavar","g":"agua","nome":"Cavar","faz":"Abre caminho na terra.","fig":["f","Cavar"],"em":["agua:Canal","agua:Barragem","agua:Duas águas"],"lv":"f:Cavar"},{"id":"areia","g":"agua","nome":"Areia","faz":"Escorre, amontoa e afunda na água.","fig":["m",2],"em":["agua:Poços","agua:Duna","fogo:Ampulheta","fogo:Motor","fogo:Vidraça","fogo:Tudo junto","eletricidade:Giro","eletricidade:Lago","vento:Duna"],"vivo":1,"lv":"f:Areia"},{"id":"pedra-em-brasa","g":"agua","nome":"Pedra em brasa","faz":"Ferve a água que encosta nela.","fig":["m",22],"em":["agua:Vapor","agua:Nuvem","agua:Duas águas","agua:Ciclo","vento:Rebanho","metal:Cabo"],"lv":"m:22"},{"id":"vapor","g":"agua","nome":"Vapor","faz":"Sobe até achar um teto e vira nuvem.","fig":["d","nevoa"],"em":["agua:Vapor","agua:Nuvem","agua:Duas águas","agua:Ciclo","fogo:Atalho","fogo:Chuva","eletricidade:Chaleira","vento:Rebanho","vento:Maresia","vento:Geleira","vento:Temporal","metal:Cabo","metal:Marreta","metal:Boliche","metal:Carrilhão","forca:Caldeira"],"vivo":1},{"id":"nuvem","g":"agua","nome":"Nuvem","faz":"Corre pelo teto, escurece e chove.","fig":["d","nuvem"],"em":["agua:Vapor","agua:Nuvem","agua:Duas águas","agua:Ciclo","fogo:Atalho","fogo:Chuva","eletricidade:Chaleira","vento:Rebanho","vento:Maresia","vento:Temporal","metal:Cabo","forca:Caldeira"],"vivo":1},{"id":"pedra-fria","g":"agua","nome":"Pedra fria","faz":"Gela o que estiver em volta.","fig":["f","Pedra fria"],"em":["agua:Dois furos","agua:Passarela","agua:Trinca","agua:Ciclo"],"lv":"f:Pedra fria"},{"id":"rocha-rachada","g":"agua","nome":"Rocha rachada","faz":"Firme, mas com uma trinca por dentro.","fig":["m",23],"em":["agua:Trinca","agua:Ciclo","metal:Marreta","metal:Boliche","metal:Carrilhão"],"lv":"m:23"},{"id":"surpresa-agua","g":"agua","nome":"Surpresa da Água","faz":"Tapa furo, e cresce quando a água congela.","fig":["m",21],"em":["agua:Dois furos"],"oculto":"Gelo","lv":"m:21"},{"id":"semente","g":"planta","nome":"Semente","faz":"Boia, rola e brota em terra molhada.","fig":["f","Semente"],"em":["planta:Semente","planta:Boia","planta:Tronco","planta:Poda","planta:Viagem","planta:Vazamento","planta:Capa","planta:Estufa"],"lv":"f:Semente"},{"id":"planta","g":"planta","nome":"Planta","faz":"Bebe, cresce para a luz e abre flor.","fig":["d","planta"],"em":["planta:Semente","planta:Janela","planta:Boia","planta:Tronco","planta:Poda","planta:Viagem","planta:Vazamento","planta:Lâmpada","planta:Capa","planta:Estufa","forca:Caldeira"],"vivo":1},{"id":"sol","g":"planta","nome":"Raio de sol","faz":"Desce reto, e parede faz sombra.","fig":["d","sol"],"em":["planta:Semente","planta:Janela","planta:Boia","planta:Tronco","planta:Cipó","planta:Poda","planta:Viagem","planta:Vazamento","planta:Lâmpada","planta:Capa","planta:Estufa","fogo:Sol","fogo:Vidraça","fogo:Tudo junto","forca:Caldeira"],"vivo":1,"lv":"o:sol"},{"id":"cipo","g":"planta","nome":"Cipó","faz":"Você desenha como corda. Bebe água e cresce.","fig":["f","Cipó"],"em":["planta:Cipó","fogo:Pavio","fogo:Tudo junto"],"lv":"f:Cipó"},{"id":"cortar","g":"planta","nome":"Cortar","faz":"Corta caule e tronco.","fig":["f","Cortar"],"em":["planta:Poda","planta:Vazamento","planta:Capa","planta:Estufa"],"lv":"f:Cortar"},{"id":"surpresa-planta","g":"planta","nome":"Surpresa da Planta","faz":"Nasce da seiva do tronco. Tapa furo e encapa fio.","fig":["m",11],"em":["planta:Vazamento"],"oculto":"Borracha","lv":"f:Borracha"},{"id":"fogo","g":"fogo","nome":"Fogo","faz":"Sobe, espalha e queima o que encontra.","fig":["m",5],"em":["fogo:Pavio","fogo:Atalho","fogo:Chuva","fogo:Ampulheta","fogo:Curto","fogo:Atrito","fogo:Sol","fogo:Vidraça","fogo:Tudo junto","vento:Fagulha","lava:Língua","lava:Represa","lava:Tampa","lava:Cratera","lava:Chaminés","lava:Jangada","lava:Ilha","forca:Leque"],"vivo":1,"lv":"f:Fogo"},{"id":"fogueira","g":"fogo","nome":"Fogueira","faz":"Pega fogo e fica acesa.","fig":["m",17],"em":["fogo:Pavio","fogo:Curto","fogo:Atrito","fogo:Sol","fogo:Vidraça","fogo:Tudo junto","vento:Fagulha","lava:Língua","lava:Represa","lava:Tampa","lava:Cratera","lava:Chaminés","lava:Jangada","lava:Ilha","forca:Leque"],"lv":"o:fogueira"},{"id":"palha","g":"fogo","nome":"Palha","faz":"Queima depressa e leva o fogo adiante.","fig":["m",18],"em":["fogo:Pavio","fogo:Atalho","fogo:Chuva","fogo:Curto","fogo:Atrito","fogo:Sol","fogo:Vidraça","fogo:Tudo junto","vento:Fagulha","forca:Leque","forca:Ninho","forca:Gruta"],"lv":"m:18"},{"id":"brasa","g":"fogo","nome":"Brasa","faz":"Resto quente, que ainda acende.","fig":["m",6],"em":["fogo:Pavio","fogo:Atalho","fogo:Chuva","fogo:Curto","fogo:Atrito","fogo:Sol","fogo:Vidraça","fogo:Tudo junto","vento:Fagulha","forca:Leque"],"vivo":1},{"id":"fumaca","g":"fogo","nome":"Fumaça","faz":"Sobe do que queimou.","fig":["d","fumaca"],"em":["planta:Capa","planta:Estufa","fogo:Pavio","fogo:Atalho","fogo:Chuva","fogo:Ampulheta","fogo:Curto","fogo:Atrito","fogo:Sol","fogo:Vidraça","fogo:Tudo junto","eletricidade:Mergulho","eletricidade:Chaleira","eletricidade:Ladrão","vento:Fagulha","lava:Língua","lava:Represa","lava:Tampa","lava:Ilha","forca:Leque","forca:Gruta"],"vivo":1},{"id":"cinza","g":"fogo","nome":"Cinza","faz":"O que sobra do fogo.","fig":["m",15],"em":["fogo:Pavio","fogo:Atalho","fogo:Chuva","fogo:Curto","fogo:Atrito","fogo:Sol","fogo:Vidraça","fogo:Tudo junto","vento:Fagulha"]},{"id":"surpresa-fogo","g":"fogo","nome":"Surpresa do Fogo","faz":"Deixa a luz passar. Curvado, vira lupa.","fig":["m",16],"em":["fogo:Ampulheta"],"oculto":"Vidro","lv":"m:16"},{"id":"faisca","g":"fogo","nome":"Faísca","faz":"Salta, cai e acende palha.","fig":["d","faisca"],"em":[],"vivo":1},{"id":"lupa","g":"fogo","nome":"Lupa","faz":"Junta o sol num ponto só.","fig":["f","Lupa"],"em":["fogo:Sol","fogo:Vidraça","fogo:Tudo junto"],"lv":"f:Lupa"},{"id":"pilha","g":"eletricidade","nome":"Pilha","faz":"Empurra a corrente de uma ponta à outra.","fig":["f","Pilha"],"em":["planta:Lâmpada","planta:Capa","planta:Estufa","fogo:Curto","fogo:Motor","fogo:Atrito","fogo:Tudo junto","eletricidade:Volta","eletricidade:Giro","eletricidade:Lago","eletricidade:Bomba","eletricidade:Brilho","eletricidade:Varal","eletricidade:Dobro","eletricidade:Contramão","eletricidade:Mergulho","eletricidade:Chaleira","eletricidade:Pó de ferro","eletricidade:Ladrão","eletricidade:Prego","eletricidade:Cidade","metal:Emenda"],"lv":"f:Pilha"},{"id":"fio","g":"eletricidade","nome":"Fio","faz":"Leva a corrente por onde você desenhar.","fig":["m",9],"em":["planta:Lâmpada","planta:Capa","planta:Estufa","fogo:Curto","fogo:Motor","fogo:Atrito","fogo:Tudo junto","eletricidade:Volta","eletricidade:Giro","eletricidade:Lago","eletricidade:Bomba","eletricidade:Brilho","eletricidade:Varal","eletricidade:Dobro","eletricidade:Contramão","eletricidade:Mergulho","eletricidade:Chaleira","eletricidade:Pó de ferro","eletricidade:Ladrão","eletricidade:Prego","eletricidade:Cidade","metal:Emenda","forca:Viga","forca:Eclusa"],"lv":"f:Fio"},{"id":"lampada","g":"eletricidade","nome":"Lâmpada","faz":"Acende quando a volta se fecha.","fig":["f","Lâmpada"],"em":["planta:Lâmpada","planta:Capa","planta:Estufa","eletricidade:Volta","eletricidade:Brilho","eletricidade:Varal","eletricidade:Dobro","eletricidade:Contramão","eletricidade:Mergulho","eletricidade:Pó de ferro","eletricidade:Ladrão","eletricidade:Prego","eletricidade:Cidade","metal:Emenda","forca:Moinho","forca:Soma","forca:Telefone sem fio","forca:Caldeira","forca:Viga","forca:Rodízio","forca:Eclusa"],"lv":"f:Lâmpada"},{"id":"motor","g":"eletricidade","nome":"Motor","faz":"Gira com a corrente e arremessa o que cair nele.","fig":["f","Motor"],"em":["fogo:Motor","fogo:Atrito","eletricidade:Giro","eletricidade:Lago","eletricidade:Bomba"],"lv":"f:Motor"},{"id":"fio-encapado","g":"eletricidade","nome":"Fio encapado","faz":"Fio que não deixa a corrente escapar.","fig":["d","encapado"],"em":["planta:Capa","planta:Estufa","eletricidade:Mergulho","eletricidade:Ladrão","forca:Moinho","forca:Leque","forca:Recado","forca:Soma","forca:Telefone sem fio","forca:Caldeira","forca:Viga","forca:Rodízio","forca:Eclusa"],"lv":"m:10"},{"id":"po-de-ferro","g":"eletricidade","nome":"Pó de ferro","faz":"Cai como areia e conduz como fio.","fig":["f","Pó de ferro"],"em":["eletricidade:Pó de ferro","eletricidade:Ladrão","eletricidade:Prego","eletricidade:Cidade","forca:Eclusa"],"lv":"f:Pó de ferro"},{"id":"prego","g":"eletricidade","nome":"Prego","faz":"Ferro firme, por onde dá para passar o fio.","fig":["d","prego"],"em":["eletricidade:Prego","eletricidade:Cidade","forca:Eclusa"],"lv":"o:prego"},{"id":"surpresa-eletricidade","g":"eletricidade","nome":"Surpresa da Eletricidade","faz":"Fio com corrente enrolado no prego. Puxa o ferro de longe.","fig":["d","ima"],"em":["eletricidade:Prego"],"oculto":"Ímã","vivo":1},{"id":"vento","g":"vento","nome":"Vento","faz":"Anda reto, escorrega em rampa e leva o que é leve.","fig":["d","vento"],"em":["vento:Brisa","vento:Pluma","vento:Sopro","vento:Duna","vento:Rebanho","vento:Fagulha","vento:Partilha","vento:Maresia","vento:Geleira","vento:Fôlego","vento:Temporal","luz:Cometa","forca:Leque","forca:Telefone sem fio","forca:Rodízio"],"vivo":1},{"id":"respiradouro","g":"vento","nome":"Respiradouro","faz":"Fenda na rocha por onde o vento sai.","fig":["d","respiradouro"],"em":["vento:Brisa","vento:Pluma","vento:Duna","vento:Rebanho","vento:Fagulha","vento:Partilha","vento:Maresia","vento:Geleira","vento:Fôlego","vento:Temporal","luz:Cometa","forca:Leque","forca:Telefone sem fio","forca:Rodízio"],"vivo":1,"lv":"o:respiro"},{"id":"cata-vento","g":"vento","nome":"Cata-vento","faz":"Gira quando o vento passa por ele.","fig":["d","catavento"],"em":["vento:Brisa","vento:Duna","vento:Partilha","vento:Temporal"],"vivo":1,"lv":"o:cata"},{"id":"pluma","g":"vento","nome":"Pluma","faz":"Voa com o vento e brota na terra, onde o ar está parado.","fig":["d","pluma"],"em":["vento:Pluma","vento:Sopro","vento:Fôlego"],"vivo":1,"lv":"o:dente"},{"id":"soprar","g":"vento","nome":"Soprar","faz":"O dedo empurra o ar para onde vai.","fig":["f","Soprar"],"em":["vento:Sopro","vento:Fôlego"],"lv":"f:Soprar"},{"id":"agua-do-mar","g":"vento","nome":"Água do mar","faz":"Corre como a outra, mas planta não bebe.","fig":["d","mar"],"em":["agua:Duas águas","vento:Maresia","vento:Geleira","vento:Temporal"],"vivo":1,"lv":"c:4"},{"id":"surpresa-vento","g":"vento","nome":"Surpresa do Vento","faz":"O que o vento deixa quando seca o mar. Derrete gelo.","fig":["m",29],"em":["vento:Maresia"],"oculto":"Sal","lv":"m:29"},{"id":"facho","g":"luz","nome":"Facho de luz","faz":"Anda reto até encontrar alguma coisa.","fig":["d","facho"],"em":["luz:Reflexo","luz:Esquina","luz:Metade","luz:Lagoa","luz:Vitral","luz:Prisma","luz:Buquê","luz:Reunião","luz:Concha","luz:Cometa","luz:Eclipse","luz:Aurora","forca:Recado","forca:Ninho","forca:Gruta","forca:Eclusa"],"vivo":1,"lv":"o:facho"},{"id":"espelho","g":"luz","nome":"Espelho","faz":"Devolve a luz com a mesma inclinação.","fig":["f","Espelho"],"em":["luz:Reflexo","luz:Esquina","luz:Metade","luz:Vitral","luz:Buquê","luz:Reunião","luz:Concha","luz:Cometa","luz:Aurora","forca:Recado","forca:Eclusa"],"lv":"f:Espelho"},{"id":"girassol","g":"luz","nome":"Girassol","faz":"Abre com luz branca, venha de onde vier.","fig":["d","girassol"],"em":["luz:Reflexo","luz:Esquina","luz:Metade","luz:Lagoa","luz:Reunião","luz:Concha","luz:Cometa","luz:Eclipse","forca:Recado","forca:Gruta"],"lv":"o:corola:7"},{"id":"vitral","g":"luz","nome":"Vitral","faz":"Só deixa passar a cor dele.","fig":["d","vitral"],"em":["luz:Vitral"],"lv":["c:26|Vitral vermelho","c:27|Vitral verde","c:28|Vitral azul"]},{"id":"cores","g":"luz","nome":"Luz colorida","faz":"Vermelho tem um risco, verde tem dois e azul tem três.","fig":["d","cores"],"em":["luz:Vitral","luz:Prisma","luz:Buquê","luz:Reunião","luz:Aurora","forca:Ninho","forca:Gruta"],"vivo":1},{"id":"tulipa","g":"luz","nome":"Tulipa","faz":"Só abre com a sua cor.","fig":["d","tulipa"],"em":["luz:Vitral","luz:Prisma","luz:Buquê","luz:Aurora","forca:Ninho"],"lv":["o:corola:1|Tulipa vermelha","o:corola:2|Tulipa verde","o:corola:4|Tulipa azul"]},{"id":"prisma","g":"luz","nome":"Prisma","faz":"Abre a luz branca em três cores.","fig":["f","Prisma"],"em":["luz:Prisma","luz:Buquê","luz:Reunião","luz:Aurora"],"lv":"f:Prisma"},{"id":"po-de-concha","g":"luz","nome":"Pó de concha","faz":"Cai como areia, fino e claro.","fig":["m",31],"em":["luz:Concha","luz:Cometa","luz:Eclipse","luz:Aurora"],"lv":"f:Pó de concha"},{"id":"surpresa-luz","g":"luz","nome":"Surpresa da Luz","faz":"Guarda a luz que recebeu, da mesma cor, e brilha no escuro.","fig":["d","luar"],"em":["luz:Concha"],"oculto":"Pó de luar","vivo":1,"lv":"c:55"},{"id":"molde","g":"metal","nome":"Molde","faz":"Areia socada, que guarda o entalhe do dedo.","fig":["m",34],"em":["metal:Sino","metal:Ponte","metal:Roda","metal:Contrapeso","metal:Emenda","metal:Cabo","metal:Barco","metal:Marreta","metal:Gancho","metal:Boliche","metal:Carrilhão","forca:Viga"],"lv":"o:molde"},{"id":"entalhar","g":"metal","nome":"Entalhar","faz":"O dedo abre no molde a forma da peça.","fig":["f","Entalhar"],"em":["metal:Sino","metal:Ponte","metal:Roda","metal:Contrapeso","metal:Emenda","metal:Cabo","metal:Barco","metal:Marreta","metal:Gancho","metal:Boliche","metal:Carrilhão","forca:Viga"],"lv":"f:Entalhar"},{"id":"metal-derretido","g":"metal","nome":"Metal derretido","faz":"Corre como água e enche o entalhe.","fig":["f","Metal"],"em":["metal:Sino","metal:Ponte","metal:Roda","metal:Contrapeso","metal:Emenda","metal:Cabo","metal:Barco","metal:Marreta","metal:Gancho","metal:Boliche","metal:Carrilhão","forca:Viga"],"lv":"f:Metal|Metal derretido"},{"id":"metal","g":"metal","nome":"Metal","faz":"Uma peça só, com a forma e o peso que você deu.","fig":["d","peca"],"em":["metal:Sino","metal:Ponte","metal:Roda","metal:Contrapeso","metal:Emenda","metal:Cabo","metal:Barco","metal:Gancho","metal:Carrilhão","forca:Viga"],"vivo":1,"lv":"m:32"},{"id":"sino","g":"metal","nome":"Sino","faz":"Toca quando alguma coisa pesada bate nele.","fig":["d","sino"],"em":["metal:Sino","metal:Roda","metal:Marreta","metal:Boliche","metal:Carrilhão","lava:Pedregulho","lava:Canhão"],"vivo":1,"lv":"o:sino"},{"id":"prato","g":"metal","nome":"Prato de peso","faz":"Desce com o peso e puxa a corda.","fig":["d","prato"],"em":["metal:Contrapeso","metal:Gancho","lava:Comporta"],"lv":"o:prato"},{"id":"surpresa-metal","g":"metal","nome":"Surpresa do Metal","faz":"Metal que esfriou de repente. Duro que chega: parte rocha rachada.","fig":["d","aco"],"em":["metal:Marreta"],"oculto":"Aço","vivo":1,"lv":"m:35"},{"id":"lava","g":"lava","nome":"Lava","faz":"Corre grossa, acende o que queima e não para de sair.","fig":["m",38],"em":["lava:Língua","lava:Represa","lava:Crosta","lava:Pedregulho","lava:Tampa","lava:Cratera","lava:Comporta","lava:Chaminés","lava:Canhão","lava:Jangada","lava:Bica","lava:Ilha","forca:Caldeira","forca:Ninho","forca:Gruta"],"vivo":1,"lv":"m:38"},{"id":"esfriar","g":"lava","nome":"Esfriar","faz":"O dedo deixa um risco de frio, e a lava que encosta nele endurece.","fig":["f","Esfriar"],"em":["lava:Língua","lava:Represa","lava:Crosta","lava:Pedregulho","lava:Tampa","lava:Cratera","lava:Comporta","lava:Chaminés","lava:Canhão","lava:Jangada","lava:Bica","lava:Ilha","forca:Caldeira","forca:Ninho","forca:Gruta"],"lv":"f:Esfriar"},{"id":"pedra-de-lava","g":"lava","nome":"Pedra de lava","faz":"Lava que esfriou. Segura tudo, até mais lava.","fig":["m",39],"em":["lava:Língua","lava:Represa","lava:Crosta","lava:Pedregulho","lava:Tampa","lava:Cratera","lava:Comporta","lava:Chaminés","lava:Canhão","lava:Jangada","lava:Bica","lava:Ilha","forca:Caldeira","forca:Ninho","forca:Gruta"],"lv":"m:39"},{"id":"fenda","g":"lava","nome":"Fenda","faz":"Racha na rocha por onde a lava sai.","fig":["m",41],"em":["lava:Língua","lava:Represa","lava:Pedregulho","lava:Tampa","lava:Cratera","lava:Comporta","lava:Chaminés","lava:Canhão","lava:Jangada","lava:Bica","lava:Ilha","forca:Caldeira","forca:Ninho","forca:Gruta"],"lv":["o:goteira|Fenda que pinga","o:veio|Fenda que sobe"]},{"id":"pedregulho","g":"lava","nome":"Pedregulho","faz":"Lava que esfriou no ar. Cai, rola e pesa.","fig":["d","pedregulho"],"em":["lava:Pedregulho","lava:Tampa","lava:Comporta","lava:Canhão"]},{"id":"pressao","g":"lava","nome":"Pressão","faz":"Lava sem saída empurra até arrancar a tampa.","fig":["d","pressao"],"em":["lava:Canhão"],"vivo":1},{"id":"surpresa-lava","g":"lava","nome":"Surpresa da Lava","faz":"Lava que esfriou na água e inchou de bolhas. É pedra, e boia.","fig":["m",40],"em":["lava:Jangada"],"oculto":"Pedra-pomes","lv":"m:40"},{"id":"roda","g":"forca","nome":"Roda","faz":"Gira com água, vento ou vapor e empurra a corrente.","fig":["d","roda"],"em":["forca:Moinho","forca:Leque","forca:Soma","forca:Telefone sem fio","forca:Caldeira","forca:Viga","forca:Rodízio","forca:Eclusa"],"vivo":1,"lv":"p:6"},{"id":"ventilador","g":"forca","nome":"Ventilador","faz":"Vira a corrente em vento. Os polos decidem o lado.","fig":["d","ventilador"],"em":["forca:Leque","forca:Telefone sem fio"],"vivo":1,"lv":"p:9"},{"id":"painel","g":"forca","nome":"Painel de luz","faz":"Recebe um facho e empurra a corrente.","fig":["d","painel"],"em":["forca:Recado","forca:Eclusa"],"vivo":1,"lv":"p:7"},{"id":"holofote","g":"forca","nome":"Holofote","faz":"Vira a corrente em facho de luz.","fig":["d","holofote"],"em":["forca:Recado"],"vivo":1,"lv":"p:8"},{"id":"surpresa-forca","g":"forca","nome":"Surpresa da Força","faz":"Palha que a lava abafou virou carvão, e o carvão, preso na pedra que esfria, vira diamante. Rola, pesa e espalha a luz em cores.","fig":["d","joia"],"em":["forca:Ninho"],"oculto":"Diamante","vivo":1}],"r":[{"id":"areia-agua","de":["areia","agua"],"texto":"A areia afunda, e a água sobe em volta."},{"id":"agua-calor","de":["agua","pedra-em-brasa"],"texto":"A água ferve e vira vapor."},{"id":"vapor-nuvem","de":["vapor","nuvem"],"texto":"Vapor junto vira nuvem, e nuvem cheia chove."},{"id":"agua-frio","de":["agua","pedra-fria"],"texto":"A água endurece e vira gelo.","revela":"surpresa-agua"},{"id":"gelo-rocha","de":["surpresa-agua","rocha-rachada"],"texto":"O gelo cresce na trinca e parte a rocha."},{"id":"semente-terra","de":["semente","terra","agua"],"texto":"A semente brota."},{"id":"planta-sol","de":["planta","sol"],"texto":"A flor abre na luz."},{"id":"planta-corte","de":["planta","cortar"],"texto":"Da ponta cortada nascem duas."},{"id":"tronco-corte","de":["planta","cortar"],"texto":"O tronco solta seiva, que endurece e vira borracha.","revela":"surpresa-planta"},{"id":"cipo-agua","de":["cipo","agua"],"texto":"O cipó bebe e cresce."},{"id":"fogo-cipo","de":["fogo","cipo"],"texto":"O cipó seco vira pavio."},{"id":"fogo-palha","de":["fogo","palha"],"texto":"A palha pega fogo na hora."},{"id":"fogo-agua","de":["fogo","agua"],"texto":"O fogo ferve a água, ou a água apaga o fogo."},{"id":"fogo-areia","de":["fogo","areia"],"texto":"A areia derrete e vira vidro.","revela":"surpresa-fogo"},{"id":"sol-lupa","de":["sol","lupa"],"texto":"A luz se junta num ponto e queima."},{"id":"pilha-curto","de":["pilha","fio"],"texto":"Em curto, o fio fica em brasa."},{"id":"motor-parede","de":["motor","parede"],"texto":"A pá raspa na parede e solta faísca."},{"id":"lampada-volta","de":["pilha","fio","lampada"],"texto":"Volta fechada, lâmpada acesa."},{"id":"agua-corrente","de":["agua","pilha","fio"],"texto":"A corrente atravessa a água, mas perde força."},{"id":"prego-fio","de":["prego","fio","pilha"],"texto":"Quatro voltas de fio com corrente, e o prego vira ímã.","revela":"surpresa-eletricidade"},{"id":"ima-ferro","de":["po-de-ferro","surpresa-eletricidade"],"texto":"O ímã levanta o pó de ferro."},{"id":"vento-catavento","de":["vento","cata-vento"],"texto":"O vento passa, e o cata-vento gira."},{"id":"vento-pluma","de":["vento","pluma"],"texto":"A pluma vai com o vento."},{"id":"pluma-terra","de":["pluma","terra"],"texto":"Na calmaria, a pluma desce e brota."},{"id":"vento-areia","de":["vento","areia"],"texto":"O vento desmancha a duna grão por grão."},{"id":"vento-vapor","de":["vento","vapor"],"texto":"O vento carrega o vapor e empurra a nuvem."},{"id":"vento-fogo","de":["vento","fogo"],"texto":"A chama vira faísca, e o vento a leva longe."},{"id":"vento-mar","de":["vento","agua-do-mar"],"texto":"A água vai embora no ar, e o sal fica.","revela":"surpresa-vento"},{"id":"sal-gelo","de":["surpresa-vento","surpresa-agua"],"texto":"O sal derrete o gelo."},{"id":"facho-espelho","de":["facho","espelho"],"texto":"A luz bate e volta com a mesma inclinação."},{"id":"facho-girassol","de":["facho","girassol"],"texto":"O girassol se vira para a luz e abre."},{"id":"facho-agua","de":["facho","agua"],"texto":"Água parada devolve a luz como um espelho."},{"id":"facho-vitral","de":["facho","vitral"],"texto":"Só uma cor atravessa o vitral."},{"id":"cor-tulipa","de":["cores","tulipa"],"texto":"A tulipa reconhece a cor dela e abre."},{"id":"facho-prisma","de":["facho","prisma"],"texto":"A luz branca se abre em vermelho, verde e azul."},{"id":"facho-concha","de":["facho","po-de-concha"],"texto":"O pó de concha guarda a luz e continua brilhando.","revela":"surpresa-luz"},{"id":"luar-flor","de":["surpresa-luz","girassol"],"texto":"O pó aceso abre a flor no escuro."},{"id":"metal-molde","de":["metal-derretido","molde"],"texto":"O metal enche o entalhe e endurece numa peça só."},{"id":"metal-sino","de":["metal","sino"],"texto":"A peça bate, e o sino toca."},{"id":"metal-prato","de":["metal","prato"],"texto":"O prato desce com o peso, e a corda ergue o outro lado."},{"id":"metal-solda","de":["metal-derretido","metal"],"texto":"O metal derretido gruda no frio, e os dois viram um."},{"id":"metal-calor","de":["metal","pedra-em-brasa"],"texto":"O calor entra por uma ponta do metal e sai pela outra."},{"id":"metal-boia","de":["metal","agua"],"texto":"Bloco cheio afunda, e casco oco boia."},{"id":"metal-agua","de":["metal-derretido","agua"],"texto":"O metal quente esfria de repente na água e vira aço.","revela":"surpresa-metal"},{"id":"aco-rocha","de":["surpresa-metal","rocha-rachada"],"texto":"O aço parte a rocha rachada."},{"id":"lava-dedo","de":["lava","esfriar"],"texto":"Onde o frio encosta, a lava vira pedra."},{"id":"lava-fogueira","de":["lava","fogueira"],"texto":"A lava encosta na lenha, e a lenha acende."},{"id":"lava-agua","de":["lava","agua"],"texto":"Pouca água na lava ferve na hora."},{"id":"lava-ar","de":["lava","esfriar","pedregulho"],"texto":"Esfriada no ar, a lava cresce na ponta do dedo e cai como pedregulho."},{"id":"lava-sino","de":["pedregulho","sino"],"texto":"O pedregulho bate, e o sino toca."},{"id":"lava-prato","de":["pedregulho","prato"],"texto":"O pedregulho pesa no prato e puxa a corda."},{"id":"lava-pressao","de":["lava","pedra-de-lava","pressao"],"texto":"Sem saída, a lava deixa a tampa em brasa e a atira para cima."},{"id":"lava-mar","de":["lava","agua"],"texto":"Pouca lava em muita água incha de bolhas, endurece e boia.","revela":"surpresa-lava"},{"id":"pomes-lava","de":["surpresa-lava","lava"],"texto":"A pedra que boia leva a lava por cima da água."},{"id":"agua-roda","de":["agua","roda"],"texto":"A água cai na pá, e a roda empurra a corrente."},{"id":"vapor-roda","de":["vapor","roda"],"texto":"O vapor sobe e empurra a roda."},{"id":"vento-roda","de":["vento","roda"],"texto":"O vento embala a roda."},{"id":"corrente-vento","de":["roda","ventilador","fio"],"texto":"A corrente vira vento. Trocou o lado do giro, trocou o lado do vento."},{"id":"facho-painel","de":["facho","painel"],"texto":"O painel transforma a luz em corrente."},{"id":"corrente-facho","de":["painel","holofote","fio"],"texto":"A corrente volta a ser luz do outro lado."},{"id":"lava-palha","de":["lava","palha"],"texto":"Coberta de lava, sem ar, a palha não pega fogo: vira carvão."},{"id":"surpresa-forca","de":["lava","esfriar","palha"],"texto":"Apertado na pedra que esfria, o carvão vira diamante.","revela":"surpresa-forca"},{"id":"joia-facho","de":["surpresa-forca","facho"],"texto":"O diamante espalha o facho em cores, para todos os lados."}]}/*fim do catálogo*/;
 let mexeu=false,enfeite=true;             // no modo livre, a reação só conta depois de Limpar e do primeiro toque: a cena de abertura já reage sozinha
 const grupos=()=>abertos().map(c=>[c,BESTIARIO.e.filter(e=>e.g===c.id)]).filter(g=>g[1].length);
 const jogou=e=>e.em.some(l=>{const[c,n]=l.split(':');return!!placar.dados[c]?.[n]});   // quem já jogou antes de haver bestiário não começa do zero
@@ -4036,21 +4524,22 @@ function pintaFase(){
 /* ───────── página ───────── */
 const $=id=>document.getElementById(id),tela=$('tela'),ctx=tela.getContext('2d',{alpha:false}),palco=$('palco'),dica=$('dica');
 const MENOR=1.03;                         // pontos de tela por célula. O celular deitado, com a barra do navegador e a do aplicativo, chega a 1,13
-let apertado=false,semPalco=false;
+let apertado=false,semPalco=false,altoMin=0;   // altoMin: a altura que a criação que vai abrir precisa ter
 function alturaUsada(){                   // linhas ocupadas, contando do chão
   let i=0;while(i<N&&!mat[i])i++;let y=i/W|0;
   for(const n of nuvens)y=Math.min(y,n.y-altN(n)-2);for(let k=0;k<np;k++)y=Math.min(y,py[k]);
+  for(const o of objs)if(!o.c.length&&!OBJ[o.t].ceu)y=Math.min(y,o.y-22);
   return Math.ceil(H-Math.max(0,y));
 }
 const CENA=174,PE=50;                     // linhas de cena à vista no início e no pé das outras telas de menu
 function mede(){
   let r=palco.getBoundingClientRect();const joga=modo==='fase'||modo==='livre',pe=SEM_CENA.includes(modo);
-  semPalco=r.height<40;apertado=joga&&Math.min(r.width/W,r.height/200)<MENOR;document.body.toggleAttribute('data-apertado',apertado);for(const e of document.querySelectorAll('header,nav'))e.inert=apertado;   // pequeno demais para o dedo: pausa e pede para virar
+  semPalco=r.height<40;apertado=joga&&Math.min(r.width/W,r.height/200)<MENOR;document.body.toggleAttribute('data-apertado',apertado);for(const e of document.querySelectorAll('header,nav'))e.inert=apertado||folha!=='';   // pequeno demais para o dedo: pausa e pede para virar
   if(r.width<40||r.height<40){if(H)return;r={width:W,height:200}}   // sem espaço para a cena, ela ainda precisa existir
   const menu=modo==='menu';               // no início a cena aparece inteira: ela tem CENA linhas de altura, e o que sobra em cima é céu
   let w=Math.min(r.width,r.height*W/(menu?CENA:pe?PE:200)),h=Math.round(r.height/(w/W));
   h=Math.max(200,Math.min(340,h));
-  if(modo==='livre'&&H>h){const a=Math.max(h,Math.min(H,alturaUsada()));if(a>h){h=a;w=Math.min(r.width,r.height*W/h)}}   // girou: a criação encolhe em vez de perder o topo
+  if(modo==='livre'&&(H>h||altoMin>h)){const a=Math.max(h,altoMin||Math.min(H,alturaUsada()));if(a>h){h=a;w=Math.min(r.width,r.height*W/h)}}   // girou: a criação encolhe em vez de perder o topo
   if(joga&&H&&Math.abs(h-H)>=6)for(const id of[...dedos.keys()])larga(id);   // o que estava na ponta do dedo fica onde estava
   tela.style.width=w+'px';tela.style.height=Math.max(r.height,menu||pe?200*w/W:0)+'px';
   tela.className=(menu||pe)&&w<r.width-4?'solta':'';
@@ -4071,6 +4560,7 @@ function mede(){
   for(let k=0;k<np;k++)py[k]=Math.max(0,py[k]+H-velho.H);
   for(const n of nuvens)n.y=Math.max(4,n.y+H-velho.H);
   if(J)for(let x=0;x<W;x++)if(!(J.def.sois||(J.def.sol?[J.def.sol]:[])).some(s=>x>=s[0]&&x<=s[1]))for(let h=200;h<H;h++)set(x,h,PAREDE);
+  deObj=new Uint8Array(N);for(const q of objs){if(!OBJ[q.t].ceu)q.y+=H-velho.H;q.c=q.c.map(i=>i+o).filter(i=>i>=0&&i<N);for(const i of q.c)deObj[i]=q.id}
   sujo=true;raios=[];semOndas();
 }
 const pos=e=>{const r=tela.getBoundingClientRect();return[(e.clientX-r.left)/r.width*W,(e.clientY-r.top)/r.height*H]};
@@ -4129,7 +4619,7 @@ function amostra(f,c){
   }
   g.putImageData(im,0,0);
 }
-function escolhe(k){ferr=k;for(const b of pal.children)b.setAttribute('aria-pressed',b.id==='m'+k)}
+function escolhe(k){ferr=k;for(const b of pal.children)if(b.id!=='abremenu')b.setAttribute('aria-pressed',b.id==='m'+k)}
 
 /* telas: início, capítulo, fase e modo livre. O Voltar do aparelho sobe um nível, como o botão da página:
    cada nível é uma entrada no histórico, e a entrada diz que tela é. */
@@ -4139,6 +4629,9 @@ const abertos=()=>CAPITULOS.filter(c=>c.fases.length);
 let pronto=false;                         // na abertura o foco fica onde o navegador pôs
 /* Ícones em pontos, como o resto do jogo. O nome vem sempre escrito junto, e é ele que o leitor de tela lê. Dica é um balão: lâmpada aqui é material. */
 const ICONES={
+  envia:'.....##.....|....####....|...######...|.....##.....|.....##.....|.##..##..##.|.##..##..##.|.##......##.|.##......##.|.##########.|.##########.',
+  fecha:'##........##|.##......##.|..##....##..|...##..##...|....####....|.....##.....|....####....|...##..##...|..##....##..|.##......##.|##........##',
+  copia:'########....|#......#....|#..########.|#..#......#.|#..#......#.|#..#......#.|####......#.|...#......#.|...#......#.|...########.',
   volta:'....##......|...##.......|..##........|.###########|############|.###########|..##........|...##.......|....##......',
   avanca:'......##....|.......##...|........##..|###########.|############|###########.|........##..|.......##...|......##....',
   som:'.....#......|....##..#...|...###...#..|######.#..#.|######..#.#.|######..#.#.|######.#..#.|...###...#..|....##..#...|.....#......',
@@ -4163,6 +4656,7 @@ const limpaDiz=t=>rotula($('limpar'),t,t==='Limpar'?'lixo':'recomeca');
 function fala(t){$('fala').textContent=t}  // só para leitor de tela
 const SEM_CENA=['capitulo','capitulos','bestiario','opcoes','creditos'],TITULO={menu:'topo',capitulos:'capst',capitulo:'capt',bestiario:'bestt',opcoes:'opt',creditos:'credt'};
 function vai(m,x,semRegistro){
+  guardaLivre();fechaFolha(true);
   const cap=m==='capitulo'?x:m==='fase'?x.cap:null;
   if(!semRegistro)registra(m==='menu'?[]:cap?[{m:'capitulos'},{m:'capitulo',c:cap.id},...m==='fase'?[{m,c:cap.id,n:x.nome}]:[]]:m==='creditos'?[{m:'opcoes'},{m}]:[{m}]);
   if(modo==='opcoes'&&m!==modo)$('codigo').hidden=true;saiDoMenu();
@@ -4171,7 +4665,7 @@ function vai(m,x,semRegistro){
   if(m==='fase'){$('alvo').textContent=numero(x)+'. '+x.alvo;limpaDiz('Recomeçar');J={def:x};montaPaleta(mao(x))}
   else{
     J=null;$('alvo').textContent='Modo livre';limpaDiz('Limpar');
-    if(m==='livre')montaPaleta(FERR.map((_,k)=>k).slice(0,12));else if(m==='menu')pintaMenu();else if(m==='capitulos')pintaCapitulos();else if(cap)pintaCapitulo(cap);else if(m==='bestiario')pintaBestiario();else{vistas=[];if(m==='opcoes')pintaOpcoes()}
+    if(m==='livre')montaLivre();else if(m==='menu')pintaMenu();else if(m==='capitulos')pintaCapitulos();else if(cap)pintaCapitulo(cap);else if(m==='bestiario')pintaBestiario();else{vistas=[];if(m==='opcoes')pintaOpcoes()}
   }
   if(pronto)$(TITULO[m]||'alvo').focus({preventScroll:true});   // quem usa leitor de tela ou teclado começa pelo título da tela nova
   trilha();mexeu=false;enfeite=true;
@@ -4179,14 +4673,14 @@ function vai(m,x,semRegistro){
   mede();                                 // a área muda de tamanho entre as telas
   if(H)alocaCeu();
   if(m==='fase'){monta(x);if(x.aviso)diz(x.aviso,x.espera?0:7000)}
-  else{cena();if(m==='livre')diz('Desenhe com o dedo',3200)}
+  else if(m==='livre')entraLivre(x);else cena();
 }
 let volta=0,depois=null;                  // o histórico volta com atraso: até lá, guarda só a última tela pedida e a registra quando ele chegar
 function chegou(){clearTimeout(volta);volta=0;const p=depois;depois=null;if(p)registra(p);return!!p}
 function registra(pilha){                 // deixa o histórico com uma entrada por nível; onde o navegador não deixa, o jogo segue sem ele
   if(volta){depois=pilha;return}
   try{
-    if(pilha.length<nivel){const k=nivel-pilha.length;history.go(-k);volta=setTimeout(()=>{nivel=Math.max(0,nivel-k);chegou()},1500);return}
+    if(pilha.length<nivel){const k=nivel-pilha.length;depois=pilha;history.go(-k);volta=setTimeout(()=>{nivel=Math.max(0,nivel-k);chegou()},1500);return}
     if(nivel)history.replaceState({nivel,...pilha[nivel-1]},'');
     while(nivel<pilha.length){nivel++;history.pushState({nivel,...pilha[nivel-1]},'')}
   }catch{nivel=0}
@@ -4196,8 +4690,9 @@ function abreTela(t){                     // mostra a tela que uma entrada do hi
   nivel=t?.nivel||0;
   if(['livre','capitulos','bestiario','opcoes','creditos'].includes(t?.m))vai(t.m,null,true);else if(t?.m==='fase'&&f)vai('fase',f,true);else if(c)vai('capitulo',c,true);else{nivel=0;vai('menu',null,true)}
 }
-addEventListener('popstate',e=>{const t=e.state,m=t?.m||'menu';nivel=t?.nivel||0;
+addEventListener('popstate',e=>{if(!e.state&&/^#[cq]=/.test(location.hash)){recebe(true);return}const t=e.state,m=t?.m||'menu';nivel=t?.nivel||0;
   if(volta&&chegou())return;
+  if(folha&&modo==='livre'&&!t?.f)fechaFolha(true);
   if(m===modo&&(m!=='fase'&&m!=='capitulo'||t.c===capAtual?.id&&(m==='capitulo'||t.n===J?.def.nome)))return;   // já é a tela da vez: a volta veio do botão da página
   abreTela(t)});
 
@@ -4569,8 +5064,8 @@ $('livre').onclick=()=>vai('livre');
 $('ajuda').onclick=()=>diz(J.def.dica,9000);
 $('denovo').onclick=()=>vai('fase',J.def);
 $('proxima').onclick=()=>{const c=J.def.cap,f=c.fases[numero(J.def)];f?vai('fase',f):vai('capitulo',c)};
-$('limpar').onclick=()=>{if(J)vai('fase',J.def);else{limpa();mexeu=enfeite=false;diz(FERR[ferr].d,3200)}};
-$('cena').onclick=()=>{cena();enfeite=true;diz('Desenhe com o dedo',3200)};
+$('limpar').onclick=()=>{if(J)vai('fase',J.def);else{limpa();mexeu=enfeite=criada=minha=false;diz(FERR[ferr].d||'',3200)}};
+$('cena').onclick=()=>{fechaFolha();cena();enfeite=true;mexeu=criada=minha=false;diz('Desenhe com o dedo',3200)};
 $('sair').onclick=()=>$('voltar').click();
 const mostra=/[?&]quadros\b/.test(location.search);   // quadros por segundo no lugar do objetivo, só para medir: abra com ?quadros
 
@@ -5158,6 +5653,135 @@ let digitado='';addEventListener('keydown',e=>{ // quem joga pelo teclado escrev
 function saiDoMenu(){queda?.fim();apagaCeu(true);acordaCaverna()}
 addEventListener('resize',()=>{queda?.fim();apagaCeu(true)});
 $('abreop').onclick=()=>vai('opcoes');pintaMudo();$('abrecred').onclick=()=>vai('creditos');$('lista').innerHTML=CREDITOS;
+/* ───────── modo livre: menu, compartilhar e abrir o que chega por link ─────────
+   O menu sai do catálogo: o campo "livre" de cada elemento diz com que ferramenta ele se põe. "f:Nome" é uma ferramenta de FERR, "m:MATERIAL" um material,
+   "c:número" um estado dele em CODIGO, "o:objeto:cor" um objeto de OBJ, "p:PECA" uma peça de PECAS. Depois de | vem o nome, se for outro. O que é surpresa só aparece para quem já descobriu. */
+const vidro=v=>(x,y)=>x>8&&x<36&&y>3&&y<27?x<11||x>33||y<6||y>24?[126,108,142]:mist([60,50,90],CORES[v],((x+y)%12<v*2)?1:.72):0;
+const umaTulipa=k=>(x,y)=>Math.abs(x-22)<11&&FIGURAS.tulipa([9,22,35][k]+Math.round((x-22)*.62),11+Math.round((y-11)*.72));
+const fendaDe=s=>(x,y)=>{const Z=s?29-y:y;if(Z<9)return(x*3+y*5+(x*y>>1))%7<2?[230,110,40]:[96,70,84];const l=2.6+Math.sin(y*.6)*.7;return Math.abs(x-22)<l+(s&&Z>20?Z-20:0)&&Z<27?[255,170+Math.max(0,30-Math.abs(x-22)*12),70]:0};
+const FIG_L={'c:26':vidro(1),'c:27':vidro(2),'c:28':vidro(4),'o:corola:1':umaTulipa(0),'o:corola:2':umaTulipa(1),'o:corola:4':umaTulipa(2),'o:goteira':fendaDe(0),'o:veio':fendaDe(1)};
+let ACOES=null,grupoL='',usados=[];
+function acoes(){                         // a lista toda, montada uma vez; cada uma vira uma ferramenta no fim de FERR
+  if(ACOES)return ACOES;ACOES=[];
+  for(const e of BESTIARIO.e)for(const s of[].concat(e.lv||[])){
+    const[c,outro]=s.split('|'),[t,a,b]=c.split(':'),n=outro||e.oculto||e.nome;let k=-1;
+    if(t==='f')k=FERR.findIndex(f=>f.n===a);
+    else{
+      const f={n,livre:1,d:e.faz};
+      if(t==='o'){if(!OBJ[a])continue;f.o=a;if(b)f.com={cor:+b}}
+      else if(t==='p')f.p=+a;
+      else{const q=t==='c'?CODIGO.find(q=>q[0]===+a):doMaterial(+a)[0];if(!q)continue;f.m=q[1];f.d1=q[2];if(q[4])f.v1=q[4];if(f.m===METAL||f.m===ACO)f.forja=1;if(f.m===ENCAPADO){f.m=FIO;f.capa=1}}
+      f.fig=FIG_L[c]||(e.fig[0]==='d'?FIGURAS[e.fig[1]]:undefined);k=FERR.push(f)-1}
+    if(k>=0)ACOES.push({k,e,n})}
+  return ACOES;
+}
+const JA_TINHA='surpresa-planta';         // já estava na paleta do modo livre antes de haver menu: quem jogava então continua com ela
+const mostravel=a=>!a.e.oculto||conhece(a.e)||a.e.id===JA_TINHA&&meu.antiga===true;
+const gruposL=()=>abertos().map(c=>[c,acoes().filter(a=>a.e.g===c.id&&mostravel(a))]).filter(g=>g[1].length);
+const nomeL=k=>acoes().find(a=>a.k===k)?.n||FERR[k].n;
+const F_APAGA=11;
+function montaLivre(k){                   // a barra: Menu, as últimas usadas e Apagar. Cabe numa linha só, para a cena não mudar de altura
+  if(!usados.length)usados=[F_AREIA,F_AGUA,F_FOGO,F_PEDRA,F_PLANTA,F_FIO,F_PILHA,F_LAMPADA];
+  const deitado=innerWidth>=480&&innerHeight<=560&&innerWidth>innerHeight;let n=deitado?4:Math.max(3,Math.min(8,Math.floor((Math.min(innerWidth,640)-16)/61)-2));
+  if(k===undefined)k=ferr===F_APAGA||usados.includes(ferr)?ferr:usados[0];
+  if(k!==F_APAGA&&!usados.slice(0,n).includes(k))usados=[k,...usados.filter(q=>q!==k)].slice(0,8);
+  for(;;){
+    montaPaleta([...usados.slice(0,n),F_APAGA]);for(const b of pal.children){const q=+b.id.slice(1),t=b.querySelector('b');t.textContent=nomeL(q);b.className=t.textContent.split(' ').length>2?'longo':'';b.onclick=()=>{escolhe(q);diz(FERR[q].d||'',3200)}}
+    const m=document.createElement('button'),r=rotula(m,'Menu','capitulos');m.id='abremenu';m.setAttribute('aria-haspopup','dialog');r.outerHTML='<b>Menu</b>';m.onclick=()=>{pintaGaveta();abreFolha('gaveta')};pal.prepend(m);escolhe(k);
+    if(n>1&&!deitado&&(pal.lastChild.offsetTop>m.offsetTop+m.offsetHeight/2||pal.scrollWidth>pal.clientWidth+1)){n--;if(k!==F_APAGA&&usados.indexOf(k)>=n)usados=[k,...usados.filter(q=>q!==k)];continue}
+    return}
+}
+function pintaGaveta(){
+  const g=gruposL();if(!g.some(([c])=>c.id===grupoL))grupoL=g[0][0].id;
+  $('grupos').textContent='';$('acoes').textContent='';
+  for(const[c]of g){const b=document.createElement('button');b.textContent=c.nome;b.id='g-'+c.id;b.setAttribute('aria-pressed',c.id===grupoL);b.onclick=()=>{grupoL=c.id;pintaGaveta();$('g-'+c.id).focus({preventScroll:true})};$('grupos').append(b)}
+  for(const a of g.find(([c])=>c.id===grupoL)[1]){
+    const b=document.createElement('button'),c=document.createElement('canvas'),n=document.createElement('b'),f=FERR[a.k];n.textContent=a.n;b.append(c,n);b.id='a-'+a.k;b.setAttribute('aria-pressed',a.k===ferr);
+    if(f.livre&&!f.fig)retrato(a.e,c,true);else amostra(f,c);
+    b.onclick=()=>{fechaFolha();montaLivre(a.k);$('m'+a.k)?.focus({preventScroll:true});diz(f.d||a.e.faz,3200)};$('acoes').append(b)}
+  $('gaveta').scrollTop=0;
+}
+
+/* folhas: o que abre por cima da tela. Uma por vez; o Voltar do aparelho fecha a que estiver aberta */
+let folha='',deOnde=null;
+const embaixo=v=>{for(const e of document.querySelectorAll('header,nav,main,body>section:not(.folha)'))e.inert=v||apertado&&['HEADER','NAV'].includes(e.tagName)};
+function abreFolha(id){
+  if(folha)$(folha).hidden=true;else deOnde=document.activeElement;
+  folha=id;for(const k of[...dedos.keys()])larga(k);$('fundo').hidden=$(id).hidden=false;embaixo(true);dica.className='some';
+  if(modo==='livre')registra([{m:'livre'},{m:'livre',f:1}]);
+  $(id).querySelector('h2').focus({preventScroll:true});
+}
+function fechaFolha(historico){           // historico: quem fechou foi o Voltar do aparelho, e a entrada já saiu
+  if(!folha)return;$(folha).hidden=$('fundo').hidden=true;folha='';embaixo(false);if(!historico&&modo==='livre')registra([{m:'livre'}]);
+  if(deOnde?.isConnected)deOnde.focus({preventScroll:true});deOnde=null;
+}
+$('fundo').onclick=()=>{if(folha!=='troca')fechaFolha()};
+for(const b of document.querySelectorAll('.fecha'))b.onclick=()=>fechaFolha();
+addEventListener('keydown',e=>{if(e.key==='Escape'&&folha)folha==='troca'?$('ficatroca').click():fechaFolha()});
+let calaAviso=0;
+function avisa(t){const a=$('aviso');a.textContent=t;a.hidden=false;clearTimeout(calaAviso);calaAviso=setTimeout(()=>a.hidden=true,12000)}
+$('aviso').onclick=()=>$('aviso').hidden=true;
+
+/* o que a pessoa criou fica no aparelho, e volta quando ela volta */
+const GUARDA='elementos:livre';
+let meu={},criada=false,minha=false;      // criada: a cena da tela é uma criação, e não a de abertura. minha: a pessoa mexeu nela
+function leMeu(){
+  let d=null,antes=false;try{d=JSON.parse(localStorage.getItem(GUARDA)||'null');for(let k=0;k<localStorage.length;k++)antes||=/^(elementos|caixa-viva):/.test(localStorage.key(k))&&localStorage.key(k)!==GUARDA}catch{}
+  meu=d&&typeof d==='object'?{antiga:d.antiga===true,e:typeof d.e==='string'?d.e:'',m:d.m===true,r:d.r===true}:{antiga:antes,e:'',m:false,r:false};if(!d)poeMeu();
+}
+function poeMeu(){try{localStorage.setItem(GUARDA,JSON.stringify(meu))}catch{}}
+function guardaLivre(){                   // chamada ao sair do modo livre e quando a página some da vista
+  if(modo!=='livre'||!H)return;if(mexeu)criada=minha=true;let e='';
+  if(criada)try{const c=retrata();if(c)e='#c='+texto(serializa(c))}catch(q){if(q!==NAO_CABE)throw q;return}   // grande demais: fica a última que coube
+  meu.e=e.length<=GUARDA_MAX?e:'';meu.m=minha&&!!meu.e;meu.r=!enfeite;poeMeu();
+}
+addEventListener('pagehide',guardaLivre);document.addEventListener('visibilitychange',()=>{if(document.hidden)guardaLivre()});
+function entraLivre(nova){                // com nova, abre a criação que chegou; sem ela, a que estava guardada; sem nenhuma, a cena de abertura
+  criada=minha=false;
+  const poeL=c=>{altoMin=c.linhas;if(c.linhas>H)mede();altoMin=0;poeCena(c)};   // criação alta: a cena encolhe em vez de perder o topo
+  if(nova){poeL(nova);criada=true;diz('Esta é uma criação que mandaram para você. Pode mexer.',5000);return}
+  const g=meu.e?leElo(meu.e,GUARDA_MAX):null;
+  if(g?.cena){poeL(g.cena);criada=true;minha=meu.m;enfeite=!meu.r;diz('Sua última criação',3200)}else{cena();diz('Desenhe com o dedo',3200)}
+}
+function recebe(aberta){                        // o endereço trouxe uma criação? Ela sai do endereço, para que recarregar não a traga de novo
+  const s=location.hash;if(!/^#[cq]=/.test(s))return;
+  try{                                   // com a página aberta, trocar o # criou uma entrada nova no histórico, sem estado: ela passa a dizer a tela que está à vista
+    if(aberta&&!history.state)history.replaceState({nivel:++nivel,m:modo,...modo==='fase'?{c:capAtual.id,n:J.def.nome}:capAtual&&{c:capAtual.id}},'',location.pathname+location.search);
+    else history.replaceState(history.state,'',location.pathname+location.search)}catch{}
+  const{cena:c,erro}=leElo(s);
+  if(!c){avisa(erro===NOVO?'Esta criação foi feita numa versão mais nova do jogo. Recarregue a página para abrir.':'O link desta criação está incompleto ou estragado. Peça para mandarem de novo.');return}
+  if(modo==='livre')guardaLivre();
+  const joga=J&&J.tocou&&!J.fim,abre=()=>{fechaFolha();meu.e='';meu.m=false;poeMeu();vai('livre',c)};
+  if(!meu.m&&!joga){abre();return}
+  $('trocap').textContent=meu.m?'A sua criação, que está no modo livre, será trocada por ela.':'A fase que você está jogando volta ao começo.';rotula($('ficatroca'),meu.m?'Ficar com a minha':'Continuar a fase');
+  $('abretroca').onclick=abre;$('ficatroca').onclick=()=>fechaFolha();abreFolha('troca');
+}
+addEventListener('hashchange',()=>recebe(true));
+
+/* compartilhar */
+const QR_VERSAO=22;                       // acima disso cada quadradinho fica com menos de meio milímetro na tela de um celular, e a câmera erra
+let elo='';
+function desenhaQR(q){
+  const c=$('qr'),s=8,n=q.n+8,L=n*s;c.width=c.height=L;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,L,L);g.fillStyle='#1b1020';
+  for(let y=0;y<q.n;y++)for(let x=0;x<q.n;x++)if(q.m[y*q.n+x])g.fillRect((x+4)*s,(y+4)*s,s,s);
+  const k=ladoIcone(q.n)*s,o=(L-k)/2;g.fillStyle='#fff';g.fillRect(o,o,k,k);
+  const i=new Image();i.onload=()=>g.drawImage(i,o+s*.6,o+s*.6,k-s*1.2,k-s*1.2);i.src=document.querySelector('link[rel=icon]').href;   // o ícone do jogo, no meio
+}
+const ladoIcone=n=>{const k=Math.round(n*.19);return k%2?k:k-1};   // em quadradinhos, sempre ímpar. A correção de erros repõe o que ele cobre
+function compartilha(){
+  for(const k of[...dedos.keys()])larga(k);let c=null,b=null;
+  try{c=retrata();if(c)b=serializa(c)}catch(q){if(q!==NAO_CABE)throw q}
+  if(!c&&!b){let vazia=true;for(let i=0;i<N&&vazia;i++)vazia=!mat[i];if(vazia){diz('A cena está vazia. Crie alguma coisa primeiro.',3200);return}}
+  elo=b?SITE+'#c='+texto(b):'';if(elo.length-SITE.length>ELO_MAX)elo='';
+  const q=elo&&qrcode(SITE+'#q=',digitos(b),QR_VERSAO);$('qr').hidden=!q;if(q)desenhaQR(q);
+  $('envp').textContent=!elo?'Esta criação é grande demais para caber num link. Tire algumas coisas e tente de novo.':q?'Aponte a câmera de outro celular ou envie o link. Quem abrir vê a sua criação.':'Esta criação tem detalhes demais para um QR code que a câmera leia. Envie o link.'+(elo.length>ELO_LONGO?' Ele é comprido, e algum aplicativo pode cortá-lo.':'');
+  $('enviar').hidden=!elo||!navigator.share;$('copiar').hidden=!elo;rotula($('copiar'),'Copiar link');$('elo').hidden=true;$('elo').value=elo;abreFolha('envio');
+}
+$('compartilhar').onclick=compartilha;
+$('enviar').onclick=async()=>{try{await navigator.share({title:'Elementos',text:'Olhe o que eu criei no Elementos',url:elo})}catch(e){if(e?.name!=='AbortError')mostraElo()}};
+function mostraElo(){const e=$('elo');e.hidden=false;e.focus();e.select();$('envp').textContent='Não deu para copiar sozinho. Segure o dedo no link abaixo e escolha Copiar.'}
+$('copiar').onclick=async()=>{try{await navigator.clipboard.writeText(elo);rotula($('copiar'),'Link copiado');fala('Link copiado')}catch{mostraElo()}};
+let larguraL=0;addEventListener('resize',()=>{if(modo==='livre'&&larguraL!==innerWidth){larguraL=innerWidth;montaLivre()}});
 let par=0,ult=0,sobra=0,qd=0,qt=0;
 function mostraCena(tx,ty){
   if(LUME.vale)try{
@@ -5179,16 +5803,15 @@ function quadro(t){
   const v=tremor&&CLAROS===1?tremor--/7:tremor=0;mostraCena(Math.round((R()*2-1)*v),Math.round((R()*2-1)*v));if(J)mostraFase();escuta();
   if(mostra){qd++;if(t-qt>500){$('alvo').textContent=Math.round(qd*1000/(t-qt))+' quadros/s';qt=t;qd=0}}
 }
-const b64=u=>{let s='';for(let k=0;k<u.length;k+=8192)s+=String.fromCharCode(...u.subarray(k,k+8192));return btoa(s)},de64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 function inicia(s){
-  LUME.abre();placar.ler();placar.lerLivro();let t=null;try{t=history.state}catch{}
+  LUME.abre();placar.ler();placar.lerLivro();leMeu();let t=null;try{t=history.state}catch{}
   abreTela(t?.nivel?t:null);new ResizeObserver(mede).observe(palco);
   if(s&&s.modo==='fase'&&acha(s.cap,s.n))vai('fase',acha(s.cap,s.n));
-  else if(s&&s.modo==='livre'){vai('livre');if(s.h===H)try{limpa();mat.set(de64(s.m));dat.set(de64(s.d));own.set(de64(s.o));comps=s.c;escolhe(s.f);sujo=true}catch{cena()}}
-  pronto=true;requestAnimationFrame(quadro);
+  else if(s&&s.modo==='livre'){vai('livre');}
+  recebe();pronto=true;requestAnimationFrame(quadro);
 }
 const hot=window.claude?.hot;
-hot?.snapshot?.(()=>modo==='livre'?{modo,h:H,m:b64(mat),d:b64(dat),o:b64(own),c:comps,f:ferr}:{modo,cap:J?.def.cap.id,n:J&&J.def.nome});
+hot?.snapshot?.(()=>modo==='livre'?(guardaLivre(),{modo}):{modo,cap:J?.def.cap.id,n:J&&J.def.nome});
 if(hot?.ready)hot.ready(inicia);else inicia(hot?.data);
 
 // para brincar no console: jogo.carimba(1, 40, 40), jogo.passo()…
@@ -5261,7 +5884,7 @@ function cutucaImagem(x,y){                     // x e y em pontos da imagem; se
 }
 $('cenario').onclick=e=>{const r=$('faixa').getBoundingClientRect();if(e.detail&&r.width)cutucaImagem((e.clientX-r.left)/r.width*176,(e.clientY-r.top)/r.height*56);else cutucaImagem()};
 
-window.jogo={W,som,surpresas:{soltaLogo,tocaCeu,lugarDoCeu,get queda(){return queda},get ceu(){return astro},get sono(){return sono},adormece(ms=SONO){parado_=performance.now()-ms-1},get imagem(){return vistas[0]},cutuca:cutucaImagem},get cordel(){return cordel},poeVisual,lume:LUME,BESTIARIO,get net(){return net},get nuvens(){return nuvens},vai,placar,CAPITULOS,acha,conta,get J(){return J},get H(){return H},get mat(){return mat},get dat(){return dat},get comps(){return comps},get plantas(){return plantas},get imas(){return imas},gesto,get pontas(){return pontas},get sementes(){return sementes},abertas,get np(){return np},get vel(){return vel},get luz(){return{fachos,espelhos,corolas,jorros,get cores(){return luzM},get pontos(){return nL}}},get lava(){return{bocas,get geada(){return geada},get quanta(){return nLava},get pomes(){return nPomes}}},get metal(){return{pecas,formas,sinos,pratos,corpo,forja,tiraPeca}},get vento(){return{ax,ay,respiros,cataventos,dentes,plumas,brotos,sopros}},logo(cv){const v=vista(cv,{id:'logo'},176,40);return{largura:v.w,altura:v.h,pontos:v.u}},get ondas(){return{agitada,altura:oH,quantas:oN,linha:oY}},empurra,get pm(){return pm},get buf(){return buf},get emCurto(){return emCurto},get tk(){return tk},get flow(){return flow},get raios(){return raios},FERR,poe,passo,pinta,limpa,cena,carimba,escolhe,mede};
+window.jogo={livre:{get objs(){return objs},get sois(){return soisL},acoes,gruposL,montaLivre,poeObj,tiraObj,OBJ,TETO,retrata,serializa,desserializa,poeCena,texto,digitos,deTexto,deDigitos,leElo,CODIGO,FICHAS,SEM_CODIGO,LEITORES,VERSAO,SITE,ELO_MAX,QR_VERSAO,MATS,PECAS,ladoIcone,qrcode,guardaLivre,compartilha,get elo(){return elo},get meu(){return meu},get dedos(){return dedos},get ferr(){return ferr}},W,som,surpresas:{soltaLogo,tocaCeu,lugarDoCeu,get queda(){return queda},get ceu(){return astro},get sono(){return sono},adormece(ms=SONO){parado_=performance.now()-ms-1},get imagem(){return vistas[0]},cutuca:cutucaImagem},get cordel(){return cordel},poeVisual,lume:LUME,BESTIARIO,get net(){return net},get nuvens(){return nuvens},vai,placar,CAPITULOS,acha,conta,get J(){return J},get H(){return H},get mat(){return mat},get dat(){return dat},get comps(){return comps},get plantas(){return plantas},get imas(){return imas},gesto,get pontas(){return pontas},get sementes(){return sementes},abertas,get np(){return np},get vel(){return vel},get luz(){return{fachos,espelhos,corolas,jorros,get cores(){return luzM},get pontos(){return nL}}},get lava(){return{bocas,get geada(){return geada},get quanta(){return nLava},get pomes(){return nPomes}}},get metal(){return{pecas,formas,sinos,pratos,corpo,forja,tiraPeca}},get vento(){return{ax,ay,respiros,cataventos,dentes,plumas,brotos,sopros}},logo(cv){const v=vista(cv,{id:'logo'},176,40);return{largura:v.w,altura:v.h,pontos:v.u}},get ondas(){return{agitada,altura:oH,quantas:oN,linha:oY}},empurra,get pm(){return pm},get buf(){return buf},get emCurto(){return emCurto},get tk(){return tk},get flow(){return flow},get raios(){return raios},FERR,poe,passo,pinta,limpa,cena,carimba,escolhe,mede};
 }
 </script>
 </body>

@@ -66,7 +66,11 @@ export function abre({ largura = 400, altura = 570, semente = 1, parado = false,
     p.ev('pointerup', ...pts.at(-1), id);
   };
   p.usa = (nome) => {
-    const b = [...w.document.querySelectorAll('#paleta button')].find((b) => b.textContent === nome);
+    let b = [...w.document.querySelectorAll('#paleta button')].find((b) => b.textContent === nome);
+    if (!b && w.document.body.dataset.tela === 'livre') {   // no modo livre, o que não está na barra está no menu, no grupo dele
+      const g = jogo.livre.gruposL().find(([, l]) => l.some((a) => a.n === nome));
+      if (g) { p.botao('abremenu'); p.botao(`g-${g[0].id}`); b = [...w.document.querySelectorAll('#acoes button')].find((b) => b.textContent === nome); }
+    }
     if (!b) throw new Error(`não há ${nome} na paleta`);
     b.click();
   };

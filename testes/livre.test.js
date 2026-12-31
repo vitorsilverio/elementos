@@ -61,6 +61,7 @@ test('em série a tensão se divide', () => {
 
 function lagoa(encapa) {                    // circuito com uma prateleira de água entre os dois polos
   const p = livre();
+  p.jogo.placar.anota('e', ['surpresa-planta']);   // só entra no menu depois de descoberta
   p.usa('Fio'); p.traco([[30, 60], [146, 60], [146, 220], [30, 220], [30, 60]]);
   p.solta('Pilha', 88, 223); p.solta('Lâmpada', 60, 57);
   p.usa('Parede'); p.traco([[34, 200], [142, 200]]);
