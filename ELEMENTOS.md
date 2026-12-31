@@ -8,20 +8,20 @@ Esta página é escrita por `npm run catalogo`, que joga todas as fases. Para mu
 
 Usar um elemento antes da hora é permitido. Esta lista só lembra de fazer a fase que o apresenta.
 
-- **Fumaça**, de Fogo: só é apresentado em Pavio, mas já aparece em Planta (Capa, Estufa).
+- **Fumaça**, de Fogo: só é apresentado em Fumaceira, mas já aparece em Planta (Capa, Estufa); Fogo (Pavio, Atalho, Degelo, Chuva, Ampulheta, Curto, Fogão, Atrito, Esmeril, Sol, Vidraça, Tudo junto); Eletricidade (Mergulho, Chaleira, Ladrão); Vento (Dragão, Fagulha).
 
 ## Água
 
 | Elemento | Categoria | Apresentado em | Também aparece em | Situação |
 | --- | --- | --- | --- | --- |
 | Água | material | Rampa | Água (Canal, Barragem, Poços, Duna, Vapor, Nuvem, Duas águas, Dois furos, Passarela, Trinca, Ciclo); Planta (Semente, Jardim, Boia, Tronco, Cipó, Maré baixa, Vazamento, Capa, Estufa); Fogo (Atalho, Degelo, Chuva, Fogão, Esmeril); Eletricidade (Lago, Bomba, Mergulho, Chaleira, Prego); Vento (Pluma, Cachoeira, Sopro, Dragão, Rebanho, Fagulha, Abrigo, Maresia, Geleira, Temporal); Luz (Lagoa); Metal (Ponte, Contrapeso, Moeda, Calha, Cabo, Barco, Marreta, Gancho, Boliche, Carrilhão); Lava (Crosta, Comporta, Jangada, Bica, Ilha) | no jogo |
-| Parede | material | Rampa | Água (Canal, Barragem, Poços, Duna, Vapor, Nuvem, Duas águas, Dois furos, Passarela, Trinca, Ciclo); Planta (Semente, Jardim, Janela, Boia, Tronco, Cipó, Maré baixa, Poda, Viagem, Vazamento, Lâmpada, Capa, Estufa); Fogo (Pavio, Atalho, Degelo, Chuva, Ampulheta, Curto, Fogão, Motor, Atrito, Esmeril, Sol, Vidraça, Tudo junto); Eletricidade (Volta, Giro, Lago, Bomba, Brilho, Varal, Dobro, Contramão, Mergulho, Chaleira, Pó de ferro, Ladrão, Prego, Cidade); Vento (Brisa, Pluma, Cachoeira, Sopro, Dragão, Duna, Rebanho, Fagulha, Partilha, Abrigo, Maresia, Geleira, Fôlego, Temporal); Luz (Reflexo, Esquina, Metade, Meio-dia, Lagoa, Vitral, Dois vitrais, Prisma, Buquê, Reunião, Concha, Cometa, Eclipse, Aurora); Metal (Sino, Ponte, Roda, Contrapeso, Moeda, Emenda, Calha, Cabo, Espeto, Barco, Marreta, Gancho, Boliche, Carrilhão); Lava (Língua, Represa, Duas saídas, Crosta, Pedregulho, Tampa, Cratera, Comporta, Chaminés, Canhão, Rojão, Jangada, Bica, Ilha) | no jogo |
+| Parede | material | Rampa | Água (Canal, Barragem, Poços, Duna, Vapor, Nuvem, Duas águas, Dois furos, Passarela, Trinca, Ciclo); Planta (Semente, Jardim, Janela, Boia, Tronco, Cipó, Maré baixa, Poda, Viagem, Vazamento, Lâmpada, Capa, Estufa); Fogo (Pavio, Atalho, Degelo, Chuva, Ampulheta, Curto, Fogão, Motor, Atrito, Esmeril, Sol, Vidraça, Tudo junto); Eletricidade (Volta, Giro, Lago, Bomba, Brilho, Varal, Dobro, Contramão, Mergulho, Chaleira, Pó de ferro, Ladrão, Prego, Cidade); Vento (Brisa, Pluma, Cachoeira, Sopro, Dragão, Duna, Rebanho, Fagulha, Fumaceira, Partilha, Abrigo, Maresia, Geleira, Fôlego, Temporal); Luz (Reflexo, Esquina, Metade, Meio-dia, Lagoa, Vitral, Dois vitrais, Prisma, Buquê, Reunião, Concha, Cometa, Eclipse, Aurora); Metal (Sino, Ponte, Roda, Contrapeso, Moeda, Emenda, Calha, Cabo, Espeto, Barco, Marreta, Gancho, Boliche, Carrilhão); Lava (Língua, Represa, Duas saídas, Crosta, Pedregulho, Tampa, Cratera, Comporta, Chaminés, Canhão, Rojão, Jangada, Bica, Ilha) | no jogo |
 | Nascente | material | Rampa | Água (Duna, Vapor, Nuvem, Dois furos, Passarela, Ciclo); Planta (Semente, Jardim, Janela, Tronco, Poda, Viagem, Vazamento, Lâmpada, Capa, Estufa); Fogo (Fogão); Eletricidade (Bomba); Vento (Cachoeira, Rebanho); Metal (Ponte, Calha); Lava (Crosta, Comporta, Bica) | no jogo |
 | Flor de vaso | material | Rampa | Água (Poços, Duna, Vapor, Nuvem, Duas águas, Passarela, Trinca, Ciclo); Planta (Jardim, Tronco); Fogo (Atalho, Degelo, Chuva, Ampulheta, Motor, Sol); Eletricidade (Bomba, Chaleira, Prego); Vento (Cachoeira, Rebanho, Maresia, Geleira, Temporal); Metal (Ponte, Contrapeso, Moeda, Calha, Cabo, Gancho); Lava (Crosta, Comporta) | no jogo |
 | Terra | material | Canal | Água (Barragem, Duas águas); Planta (Semente, Jardim, Janela, Boia, Tronco, Maré baixa, Poda, Viagem, Vazamento, Lâmpada, Capa, Estufa); Vento (Pluma, Sopro, Abrigo, Fôlego) | no jogo |
 | Cavar | ferramenta | Canal | Água (Barragem, Duas águas) | no jogo |
 | Areia | material | Poços | Água (Duna); Fogo (Ampulheta, Motor, Vidraça, Tudo junto); Eletricidade (Giro, Lago); Vento (Duna) | no jogo |
-| Pedra em brasa | material | Vapor | Água (Nuvem, Duas águas, Ciclo); Fogo (Fogão); Vento (Rebanho); Metal (Cabo, Espeto) | no jogo |
+| Pedra em brasa | material | Vapor | Água (Nuvem, Duas águas, Ciclo); Fogo (Fogão); Vento (Rebanho, Fumaceira); Metal (Cabo, Espeto) | no jogo |
 | Vapor | efeito | Vapor | Água (Nuvem, Duas águas, Ciclo); Fogo (Atalho, Degelo, Chuva, Fogão); Eletricidade (Chaleira); Vento (Cachoeira, Rebanho, Maresia, Geleira, Temporal); Metal (Cabo, Marreta, Boliche, Carrilhão) | no jogo |
 | Nuvem | efeito | Vapor | Água (Nuvem, Duas águas, Ciclo); Fogo (Atalho, Degelo, Chuva, Fogão); Eletricidade (Chaleira); Vento (Cachoeira, Rebanho, Maresia, Temporal); Metal (Cabo) | no jogo |
 | Pedra fria | ferramenta | Dois furos | Água (Passarela, Trinca, Ciclo) | no jogo |
@@ -34,7 +34,7 @@ Usar um elemento antes da hora é permitido. Esta lista só lembra de fazer a fa
 | --- | --- | --- | --- | --- |
 | Semente | ferramenta | Semente | Planta (Boia, Tronco, Maré baixa, Poda, Viagem, Vazamento, Capa, Estufa) | no jogo |
 | Planta | material | Semente | Planta (Jardim, Janela, Boia, Tronco, Maré baixa, Poda, Viagem, Vazamento, Lâmpada, Capa, Estufa) | no jogo |
-| Raio de sol | efeito | Semente | Planta (Jardim, Janela, Boia, Tronco, Cipó, Maré baixa, Poda, Viagem, Vazamento, Lâmpada, Capa, Estufa); Fogo (Sol, Vidraça, Tudo junto); Luz (Meio-dia) | no jogo |
+| Raio de sol | efeito | Semente | Planta (Jardim, Janela, Boia, Tronco, Cipó, Maré baixa, Poda, Viagem, Vazamento, Lâmpada, Capa, Estufa); Fogo (Sol, Vidraça, Tudo junto); Vento (Fumaceira); Luz (Meio-dia) | no jogo |
 | Cipó | material | Cipó | Planta (Maré baixa); Fogo (Pavio, Fogão, Tudo junto) | no jogo |
 | Cortar | ferramenta | Poda | Planta (Vazamento, Capa, Estufa) | no jogo |
 | Surpresa da Planta | material | Vazamento | Planta (Capa, Estufa); Fogo (Atalho) | no jogo |
@@ -43,15 +43,15 @@ Usar um elemento antes da hora é permitido. Esta lista só lembra de fazer a fa
 
 | Elemento | Categoria | Apresentado em | Também aparece em | Situação |
 | --- | --- | --- | --- | --- |
-| Fogo | material | Pavio | Fogo (Atalho, Degelo, Chuva, Ampulheta, Curto, Fogão, Atrito, Esmeril, Sol, Vidraça, Tudo junto); Vento (Dragão, Fagulha); Metal (Espeto); Lava (Língua, Represa, Duas saídas, Tampa, Cratera, Chaminés, Rojão, Jangada, Ilha) | no jogo |
-| Fogueira | material | Pavio | Fogo (Curto, Fogão, Atrito, Esmeril, Sol, Vidraça, Tudo junto); Vento (Dragão, Fagulha); Metal (Espeto); Lava (Língua, Represa, Duas saídas, Tampa, Cratera, Chaminés, Rojão, Jangada, Ilha) | no jogo |
-| Palha | material | Pavio | Fogo (Atalho, Chuva, Curto, Atrito, Esmeril, Sol, Vidraça, Tudo junto); Vento (Dragão, Fagulha) | no jogo |
-| Brasa | efeito | Pavio | Fogo (Atalho, Chuva, Curto, Fogão, Atrito, Esmeril, Sol, Vidraça, Tudo junto); Vento (Dragão, Fagulha) | no jogo |
-| Fumaça | efeito | Pavio | Planta (Capa, Estufa); Fogo (Atalho, Degelo, Chuva, Ampulheta, Curto, Fogão, Atrito, Esmeril, Sol, Vidraça, Tudo junto); Eletricidade (Mergulho, Chaleira, Ladrão); Vento (Dragão, Fagulha); Metal (Espeto); Lava (Língua, Represa, Duas saídas, Tampa, Rojão, Ilha) | no jogo |
-| Cinza | material | Pavio | Fogo (Atalho, Chuva, Curto, Fogão, Atrito, Sol, Vidraça, Tudo junto); Vento (Dragão, Fagulha) | no jogo |
+| Fogo | material | Pavio | Fogo (Atalho, Degelo, Chuva, Ampulheta, Curto, Fogão, Atrito, Esmeril, Sol, Vidraça, Tudo junto); Vento (Dragão, Fagulha, Fumaceira); Metal (Espeto); Lava (Língua, Represa, Duas saídas, Tampa, Cratera, Chaminés, Rojão, Jangada, Ilha) | no jogo |
+| Fogueira | material | Pavio | Fogo (Curto, Fogão, Atrito, Esmeril, Sol, Vidraça, Tudo junto); Vento (Dragão, Fagulha, Fumaceira); Metal (Espeto); Lava (Língua, Represa, Duas saídas, Tampa, Cratera, Chaminés, Rojão, Jangada, Ilha) | no jogo |
+| Palha | material | Pavio | Fogo (Atalho, Chuva, Curto, Atrito, Esmeril, Sol, Vidraça, Tudo junto); Vento (Dragão, Fagulha, Fumaceira) | no jogo |
+| Brasa | efeito | Pavio | Fogo (Atalho, Chuva, Curto, Fogão, Atrito, Esmeril, Sol, Vidraça, Tudo junto); Vento (Dragão, Fagulha, Fumaceira) | no jogo |
+| Fumaça | efeito | Fumaceira, em Vento | Planta (Capa, Estufa); Fogo (Pavio, Atalho, Degelo, Chuva, Ampulheta, Curto, Fogão, Atrito, Esmeril, Sol, Vidraça, Tudo junto); Eletricidade (Mergulho, Chaleira, Ladrão); Vento (Dragão, Fagulha); Metal (Espeto); Lava (Língua, Represa, Duas saídas, Tampa, Rojão, Ilha) | no jogo |
+| Cinza | material | Pavio | Fogo (Atalho, Chuva, Curto, Fogão, Atrito, Sol, Vidraça, Tudo junto); Vento (Dragão, Fagulha, Fumaceira) | no jogo |
 | Surpresa do Fogo | material | Ampulheta | Fogo (Vidraça, Tudo junto); Luz (Vitral, Dois vitrais) | no jogo |
 | Faísca | efeito | Atrito |  | no jogo |
-| Lupa | ferramenta | Sol | Fogo (Vidraça, Tudo junto) | no jogo |
+| Lupa | ferramenta | Sol | Fogo (Vidraça, Tudo junto); Vento (Fumaceira) | no jogo |
 
 ## Eletricidade
 
@@ -70,8 +70,8 @@ Usar um elemento antes da hora é permitido. Esta lista só lembra de fazer a fa
 
 | Elemento | Categoria | Apresentado em | Também aparece em | Situação |
 | --- | --- | --- | --- | --- |
-| Vento | efeito | Brisa | Vento (Pluma, Cachoeira, Sopro, Dragão, Duna, Rebanho, Fagulha, Partilha, Abrigo, Maresia, Geleira, Fôlego, Temporal); Luz (Cometa) | no jogo |
-| Respiradouro | material | Brisa | Vento (Pluma, Cachoeira, Duna, Rebanho, Fagulha, Partilha, Abrigo, Maresia, Geleira, Fôlego, Temporal); Luz (Cometa) | no jogo |
+| Vento | efeito | Brisa | Vento (Pluma, Cachoeira, Sopro, Dragão, Duna, Rebanho, Fagulha, Fumaceira, Partilha, Abrigo, Maresia, Geleira, Fôlego, Temporal); Luz (Cometa) | no jogo |
+| Respiradouro | material | Brisa | Vento (Pluma, Cachoeira, Duna, Rebanho, Fagulha, Fumaceira, Partilha, Abrigo, Maresia, Geleira, Fôlego, Temporal); Luz (Cometa) | no jogo |
 | Cata-vento | componente | Brisa | Vento (Duna, Partilha, Temporal) | no jogo |
 | Pluma | material | Pluma | Vento (Sopro, Abrigo, Fôlego) | no jogo |
 | Soprar | ferramenta | Sopro | Vento (Dragão, Fôlego) | no jogo |

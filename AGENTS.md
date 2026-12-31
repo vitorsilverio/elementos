@@ -89,7 +89,7 @@ Escreva em português: código, comentários, commits e PRs.
 
 - Cada capítulo tem a sua lista (`AGUA_FASES`, `PLANTA_FASES`, `FOGO_FASES`, `ELETRICA_FASES`, `VENTO_FASES`, `LUZ_FASES`, `METAL_FASES`, `LAVA_FASES`), reunidas em `CAPITULOS`. A ordem do jogo é a ordem dessas listas: para reordenar, mude a posição e mais nada.
 - O recorde fica em `elementos:<id do capítulo>`, pelo nome da fase. Reordenar ou inserir fases não mexe nele; mudar id ou nome apaga. Pelo mesmo motivo, os testes chamam a fase pelo nome, nunca pelo número.
-- Fase que entrou depois fica em `NOVAS`, com `depois` (o nome da fase que vem antes dela), e o `testes/<capítulo>-novas.test.js` lista os erros que não podem vencer. Nela, `calma` é para quando a peça volta para a mão: a fase não acaba por falta de material. `tunel` é onde não cabe nuvem, e o vapor segue até sair.
+- Fase que entrou depois fica em `NOVAS`, com `depois` (o nome da fase que vem antes dela), e o `testes/<capítulo>-novas.test.js` lista os erros que não podem vencer. Nela, `calma` é para quando a peça volta para a mão: a fase não acaba por falta de material. `tunel` é onde não cabe nuvem, e o vapor segue até sair. `fumo` é quanta fumaça no caminho do sol basta para fazer sombra (`enfumaca`), e `J.fuma` é a brasa que não para de fumegar.
 - As medidas contam a partir do chão, numa área de 200 células de altura; acima disso é rocha.
 - `zona` é a moldura onde o dedo alcança (`zona2`, se houver duas), e `cota` é o material disponível.
 - Fase nova ou alterada precisa de uma solução em `testes/solucoes.js` e dos atalhos em `testes/<capítulo>-atalhos.test.js`.

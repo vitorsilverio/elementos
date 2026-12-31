@@ -221,6 +221,7 @@ Object.assign(fogo, {
 Object.assign(vento, {
   Cachoeira: (p) => { rampas(p, [[28, 33], [40, 39], [49, 49], [56, 63]]); return p.ate(4000); },
   'Dragão': (p) => { p.usa('Soprar'); for (let k = 0; k < 14 && !p.jogo.J.fim; k++) { p.t([[20, 56], [44, 72], [70, 96]], 5); p.quadros(20); p.t([[64, 92], [96, 92], [120, 76]], 5); p.quadros(30); } return p.ate(1000); },
+  Fumaceira: (p) => { p.usa('Parede'); p.t([[36, 102], [36, 156]]); return p.ate(3000); },
   Abrigo: (p) => { rampas(p, [[84, 62], [84, 94]]); return p.ate(5000); },
 });
 Object.assign(luz, {
