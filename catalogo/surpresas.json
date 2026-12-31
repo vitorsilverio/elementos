@@ -7,6 +7,7 @@
   {"id": "surpresa-vento", "nome": "Sal", "faz": "O que o vento deixa quando seca o mar. Derrete gelo."},
   {"id": "surpresa-luz", "nome": "Pó de luar", "faz": "Guarda a luz que recebeu, da mesma cor, e brilha no escuro."},
   {"id": "surpresa-metal", "nome": "Aço", "faz": "Metal que esfriou de repente. Duro que chega: parte rocha rachada."},
+  {"id": "surpresa-lava", "nome": "Pedra-pomes", "faz": "Lava que esfriou na água e inchou de bolhas. É pedra, e boia."},
   {"id": "visual-cordel", "nome": "Cordel", "faz": "Outro visual do jogo inteiro. Quem liga é o bloco de madeira entalhado, no fundo dos créditos. A dica é a marca dele no botão Créditos, em Opções. Depois de achado, Opções ganha um botão para trocar."},
   {"id": "logo-solto", "nome": "O logo se solta", "faz": "Três toques seguidos no logo, no início, ou a palavra elementos no teclado. Cada toque já balança o logo, e essa é a dica."},
   {"id": "ceu-desenha", "nome": "O céu desenha", "faz": "Tocar no céu vazio do início acende uma estrela e mostra as outras do desenho. Cada toque liga mais uma. No teclado, a palavra estrela."},
