@@ -916,8 +916,9 @@ function estampa(e){                      // põe na cena as células do espelho
   for(let k=0;k<=n;k++){const x=e.x0+(e.x1-e.x0)*k/n|0,y=e.y0+(e.y1-e.y0)*k/n|0;for(const[a,b]of[[0,0],[1,0],[0,1]]){const X=x+a,Z=y+b;if(X<0||X>=W||Z<0||Z>=H)continue;const i=Z*W+X;if(gas(mat[i])){poe(i,ESPELHO);e.c.push(i)}}}
 }
 function desestampa(e){for(const i of e.c)if(mat[i]===ESPELHO)poe(i,VAZIO);e.c=[]}
+const ensaio=()=>!!(J&&J.def.parte&&!J.solto);   // antes de Soltar, o holofote mostra fraquinho por onde a luz vai passar
 function ilumina(){
-  for(const f of fachos)if(f.dono)f.a=Math.max(J&&J.def.parte&&!J.solto?.22:0,Math.min(1,f.dono.on));else f.a+=((f.ciclo&&J&&J.t%(f.ciclo[0]+f.ciclo[1])>=f.ciclo[0]?0:1)-f.a)*(f.ciclo?.03:.06);
+  for(const f of fachos)if(f.dono)f.a=Math.max(ensaio()?.32:0,Math.min(1,f.dono.on));else f.a+=((f.ciclo&&J&&J.t%(f.ciclo[0]+f.ciclo[1])>=f.ciclo[0]?0:1)-f.a)*(f.ciclo?.03:.06);
   if(!fachos.length||tk%2)return;
   for(let k=0;k<nL;k++)luzM[luzL[k]]=0;nL=0;pousos.length=0;
   for(const o of corolas)o.q.fill(0);for(const e of espelhos)e.f=[];
@@ -960,7 +961,7 @@ function raioDeLuz(x,y,u,v,c,f,s,fora,voltas,prismas){
       else if(m===COMP){const p=comps[own[i]-1];if(p&&p.k!==PRISMA&&p.k!==LUPA){pousos.push(i,c);return}}
       else if(m===DIAMANTE&&corpo[i]){const p=pecas.find(p=>p.id===corpo[i]);if(p)for(const b of[1,2,4])if(c&b)p.sol[b]=(p.sol[b]||0)+f;pousos.push(i,c);return}
       else if(!gas(m)&&m!==AGUA&&m!==GELO&&m!==ESPELHO&&m!==FIO&&m!==ENCAPADO){pousos.push(i,c);return}
-      else if(m===GELO&&nos()){if(f>.3&&R()<.009){reage('facho-gelo');degelo+=.01;poe(i,AGUA,ri(2))}resto-=.9;if(resto<0){pousos.push(i,c);return}}   // nos desafios a luz só atravessa gelo fino, e o derrete   // fio é fino: a luz passa
+      else if(m===GELO&&nos()){if(f>.3&&R()<.009&&!ensaio()){reage('facho-gelo');degelo+=.01;poe(i,AGUA,ri(2))}resto-=.9;if(resto<0){pousos.push(i,c);return}}   // nos desafios a luz só atravessa gelo fino, e o derrete   // fio é fino: a luz passa
       if(!luzM[i]){luzL[nL++]=i;luzF[i]=f;luzS[i]=s+k}else if(f>luzF[i])luzF[i]=f;
       luzM[i]|=c;antes=m;
     }
@@ -3919,7 +3920,7 @@ const CADEIA_FASES=[
  licao:'Uma coisa empurra a outra. Montar antes é metade da graça.',aviso:'Monte o caminho primeiro. Depois toque em Soltar',ralo:[3,172],
  zona:[40,56,86,150],zona2:[124,64,170,112],cota:{[F_PEDRA]:460,[F_DESFAZ]:1},
  monta(){caverna();poco(150,168);for(let x=3;x<=38;x++)ret(x,146,x,158-Math.round((x-3)*.16),PAREDE);matacao(14,166);ret(25,155,27,163,LENHA,170);
-  ret(62,5,66,30,PAREDE);ret(98,5,102,104,PAREDE);gangorra(68,96,28,20,130,[143,118,146,141],184);
+  ret(50,5,54,30,PAREDE);ret(98,5,102,104,PAREDE);gangorra(56,96,28,20,130,[143,118,146,141],184);
   ret(104,118,108,150,PAREDE);ret(104,112,142,117,PAREDE);ret(143,112,146,117,PAREDE);enche(109,118,142,136);
   ret(118,5,142,44,PAREDE);fixa(GERADOR,120,68);lousa(3,96,31,102);fixa(LAMPADA,10,124);
   cabo([8,105],[5,105],[5,2],[146,2],[146,47],[141,47]);cabo([31,105],[36,105],[36,9],[114,9],[114,47],[119,47])},
@@ -4105,7 +4106,7 @@ function regras(){                        // chamada no fim de cada passo
   if(tk%6)return;
   const mal=d.perde&&d.perde();
   if(mal){acaba('perdeu',mal);return}
-  J.ok=(!d.parte||J.solto)&&d.ganha()?J.ok+1:0;   // na Reação em cadeia só conta depois de Soltar
+  J.ok=!ensaio()&&d.ganha()?J.ok+1:0;   // na Reação em cadeia só conta depois de Soltar
   if(J.ok>=(J.fog?4:8)){acaba('ganhou');return}
   // sem material e sem nada acontecendo: avisa que é hora de recomeçar
   if(d.cap.id==='luz'){                   // espelho e prisma voltam para a mão: só acaba o que se despeja
