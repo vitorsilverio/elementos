@@ -13,7 +13,7 @@ Cada capítulo explora um elemento, e cada fase é um problema para resolver com
 1. **Água:** fases para conduzir, juntar e transformar a água. Também ensinam a jogar.
 2. **Planta:** fases para plantar, guiar o caule pela luz, podar e fazer florescer.
 3. **Fogo:** fases sobre o que o fogo faz com os outros materiais e sobre como criá-lo sem ter fogo.
-4. **Eletricidade:** em breve.
+4. **Eletricidade:** fases para levar a corrente aonde ela precisa chegar, e descobrir o que ela faz pelo caminho.
 
 O que cada capítulo apresenta está em [`ELEMENTOS.md`](ELEMENTOS.md), sem estragar as surpresas.
 

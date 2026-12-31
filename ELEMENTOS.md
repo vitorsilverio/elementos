@@ -14,13 +14,13 @@ Usar um elemento antes da hora é permitido. Esta lista só lembra de fazer a fa
 
 | Elemento | Categoria | Apresentado em | Também aparece em | Situação |
 | --- | --- | --- | --- | --- |
-| Água | material | Rampa | Água (Canal, Poços, Duna, Vapor, Nuvem, Dois furos, Trinca, Ciclo); Planta (Semente, Boia, Tronco, Cipó, Vazamento, Capa, Estufa); Fogo (Atalho, Chuva) | no jogo |
-| Parede | material | Rampa | Água (Canal, Poços, Duna, Vapor, Nuvem, Dois furos, Trinca, Ciclo); Planta (Semente, Janela, Boia, Tronco, Cipó, Poda, Viagem, Vazamento, Lâmpada, Capa, Estufa); Fogo (Pavio, Atalho, Chuva, Ampulheta, Curto, Motor, Atrito, Sol, Vidraça, Tudo junto) | no jogo |
+| Água | material | Rampa | Água (Canal, Poços, Duna, Vapor, Nuvem, Dois furos, Trinca, Ciclo); Planta (Semente, Boia, Tronco, Cipó, Vazamento, Capa, Estufa); Fogo (Atalho, Chuva); Eletricidade (Lago, Mergulho, Prego) | no jogo |
+| Parede | material | Rampa | Água (Canal, Poços, Duna, Vapor, Nuvem, Dois furos, Trinca, Ciclo); Planta (Semente, Janela, Boia, Tronco, Cipó, Poda, Viagem, Vazamento, Lâmpada, Capa, Estufa); Fogo (Pavio, Atalho, Chuva, Ampulheta, Curto, Motor, Atrito, Sol, Vidraça, Tudo junto); Eletricidade (Volta, Giro, Lago, Brilho, Dobro, Mergulho, Pó de ferro, Prego, Cidade) | no jogo |
 | Nascente | material | Rampa | Água (Duna, Vapor, Nuvem, Dois furos, Ciclo); Planta (Semente, Janela, Tronco, Poda, Viagem, Vazamento, Lâmpada, Capa, Estufa) | no jogo |
-| Flor de vaso | material | Rampa | Água (Poços, Duna, Vapor, Nuvem, Trinca, Ciclo); Planta (Tronco); Fogo (Atalho, Chuva, Ampulheta, Motor, Sol) | no jogo |
+| Flor de vaso | material | Rampa | Água (Poços, Duna, Vapor, Nuvem, Trinca, Ciclo); Planta (Tronco); Fogo (Atalho, Chuva, Ampulheta, Motor, Sol); Eletricidade (Prego) | no jogo |
 | Terra | material | Canal | Planta (Semente, Janela, Boia, Tronco, Poda, Viagem, Vazamento, Lâmpada, Capa, Estufa) | no jogo |
 | Cavar | ferramenta | Canal |  | no jogo |
-| Areia | material | Poços | Água (Duna); Fogo (Ampulheta, Motor, Vidraça, Tudo junto) | no jogo |
+| Areia | material | Poços | Água (Duna); Fogo (Ampulheta, Motor, Vidraça, Tudo junto); Eletricidade (Giro, Lago) | no jogo |
 | Pedra em brasa | material | Vapor | Água (Nuvem, Ciclo) | no jogo |
 | Vapor | efeito | Vapor | Água (Nuvem, Ciclo); Fogo (Atalho, Chuva) | no jogo |
 | Nuvem | efeito | Vapor | Água (Nuvem, Ciclo); Fogo (Atalho, Chuva) | no jogo |
@@ -47,7 +47,7 @@ Usar um elemento antes da hora é permitido. Esta lista só lembra de fazer a fa
 | Fogueira | material | Pavio | Fogo (Curto, Atrito, Sol, Vidraça, Tudo junto) | no jogo |
 | Palha | material | Pavio | Fogo (Atalho, Chuva, Curto, Atrito, Sol, Vidraça, Tudo junto) | no jogo |
 | Brasa | efeito | Pavio | Fogo (Atalho, Chuva, Curto, Atrito, Sol, Vidraça, Tudo junto) | no jogo |
-| Fumaça | efeito | Pavio | Planta (Capa, Estufa); Fogo (Atalho, Chuva, Ampulheta, Curto, Atrito, Sol, Vidraça, Tudo junto) | no jogo |
+| Fumaça | efeito | Pavio | Planta (Capa, Estufa); Fogo (Atalho, Chuva, Ampulheta, Curto, Atrito, Sol, Vidraça, Tudo junto); Eletricidade (Mergulho) | no jogo |
 | Cinza | material | Pavio | Fogo (Atalho, Chuva, Curto, Atrito, Sol, Vidraça, Tudo junto) | no jogo |
 | Surpresa do Fogo | material | Ampulheta | Fogo (Vidraça, Tudo junto) | no jogo |
 | Faísca | efeito | Atrito |  | no jogo |
@@ -57,12 +57,14 @@ Usar um elemento antes da hora é permitido. Esta lista só lembra de fazer a fa
 
 | Elemento | Categoria | Apresentado em | Também aparece em | Situação |
 | --- | --- | --- | --- | --- |
-| Pilha | componente | Lâmpada, em Planta | Planta (Capa, Estufa); Fogo (Curto, Motor, Atrito, Tudo junto) | no jogo |
-| Fio | material | Lâmpada, em Planta | Planta (Capa, Estufa); Fogo (Curto, Motor, Atrito, Tudo junto) | no jogo |
-| Lâmpada | componente | Lâmpada, em Planta | Planta (Capa, Estufa) | no jogo |
-| Motor | componente | Motor, em Fogo | Fogo (Atrito) | no jogo |
-| Fio encapado | material | Capa, em Planta | Planta (Estufa) | no jogo |
-| Surpresa da Eletricidade | material |  |  | em obra |
+| Pilha | componente | Lâmpada, em Planta | Planta (Capa, Estufa); Fogo (Curto, Motor, Atrito, Tudo junto); Eletricidade (Volta, Giro, Lago, Brilho, Dobro, Mergulho, Pó de ferro, Prego, Cidade) | no jogo |
+| Fio | material | Lâmpada, em Planta | Planta (Capa, Estufa); Fogo (Curto, Motor, Atrito, Tudo junto); Eletricidade (Volta, Giro, Lago, Brilho, Dobro, Mergulho, Pó de ferro, Prego, Cidade) | no jogo |
+| Lâmpada | componente | Lâmpada, em Planta | Planta (Capa, Estufa); Eletricidade (Volta, Brilho, Dobro, Mergulho, Pó de ferro, Prego, Cidade) | no jogo |
+| Motor | componente | Motor, em Fogo | Fogo (Atrito); Eletricidade (Giro, Lago) | no jogo |
+| Fio encapado | material | Capa, em Planta | Planta (Estufa); Eletricidade (Mergulho) | no jogo |
+| Pó de ferro | material | Pó de ferro | Eletricidade (Prego, Cidade) | no jogo |
+| Prego | material | Prego | Eletricidade (Cidade) | no jogo |
+| Surpresa da Eletricidade | material | Prego | Eletricidade (Cidade) | no jogo |
 
 ## Vento
 

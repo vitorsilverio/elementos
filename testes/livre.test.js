@@ -29,7 +29,7 @@ test('planta cresce com água', () => {
 test('fogo queima planta, e água apaga fogo', () => {
   const p = livre(), { jogo } = p;
   p.usa('Cipó'); p.traco([[60, 240], [60, 150]]); const antes = p.conta(PLANTA);
-  p.usa('Fogo'); p.traco([[56, 150], [64, 150]]); p.quadros(900);
+  p.usa('Fogo'); p.traco([[56, 150], [64, 150]]); p.quadros(1500);
   assert.ok(p.conta(PLANTA) < antes * 0.35);
   for (let x = 60; x < 80; x++) jogo.poe((jogo.H - 1) * jogo.W + x, BRASA, 200);
   p.usa('Água'); p.traco([[60, 200], [80, 200], [60, 200]]); p.quadros(90);

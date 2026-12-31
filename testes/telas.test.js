@@ -125,13 +125,13 @@ test('a cena do início aparece inteira, em pé, deitado e no computador', () =>
 test('Ver capítulos mostra só os que existem, na ordem, com o quanto falta', () => {
   const { w, jogo } = comSalvo(), d = w.document;
   jogo.vai('menu'); d.getElementById('vercap').click();
-  assert.deepEqual([...d.querySelectorAll('#cartoes button')].map((b) => b.textContent), ['Água9 fases', 'Planta11 fases', 'Fogo3 de 10 fases']);
+  assert.deepEqual([...d.querySelectorAll('#cartoes button')].map((b) => b.textContent), ['Água9 fases', 'Planta11 fases', 'Fogo3 de 10 fases', 'Eletricidade9 fases']);
   jogo.vai('menu'); assert.equal(texto({ w }, 'jogar'), 'ContinuarÁgua, fase 1');
   d.getElementById('jogar').click();
   assert.equal(jogo.J.def, jogo.acha('agua', 'Rampa'));
   for (const f of jogo.CAPITULOS.flatMap((c) => [...c.fases])) jogo.placar.grava(f, { tempo: 9, material: 9 });
   jogo.vai('capitulos');
-  assert.deepEqual([...d.querySelectorAll('#cartoes span')].map((b) => b.textContent), ['Completo', 'Completo', 'Completo']);
+  assert.deepEqual([...d.querySelectorAll('#cartoes span')].map((b) => b.textContent), ['Completo', 'Completo', 'Completo', 'Completo']);
   jogo.vai('menu');
   assert.equal(texto({ w }, 'jogar'), 'Jogar de novo');
 });
