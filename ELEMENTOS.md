@@ -20,6 +20,7 @@ Usar um elemento antes da hora é permitido. Esta lista só lembra de fazer a fa
 | Nuvem | efeito | Vapor | Água (Nuvem, Duas águas, Ciclo); Fogo (Atalho, Chuva); Eletricidade (Chaleira); Vento (Rebanho, Maresia, Temporal); Metal (Cabo); Força (Caldeira); Duplas (Salmoura); Reação em cadeia (Faísca) | no jogo |
 | Pedra fria | ferramenta | Dois furos | Água (Passarela, Trinca, Ciclo) | no jogo |
 | Surpresa da Água | material | Dois furos | Água (Passarela, Trinca, Ciclo); Vento (Geleira, Temporal); Metal (Cabo); Duplas (Porta de gelo, Florada); Reação em cadeia (Cubo de gelo) | no jogo |
+| Água do mar | material | Duas águas | Vento (Maresia, Geleira, Temporal); Duplas (Salmoura) | no jogo |
 
 ## Planta
 
@@ -69,7 +70,6 @@ Usar um elemento antes da hora é permitido. Esta lista só lembra de fazer a fa
 | Cata-vento | componente | Brisa | Vento (Duna, Partilha, Temporal) | no jogo |
 | Pluma | material | Pluma | Vento (Sopro, Fôlego) | no jogo |
 | Soprar | ferramenta | Sopro | Vento (Fôlego) | no jogo |
-| Água do mar | material | Duas águas, em Água | Vento (Maresia, Geleira, Temporal); Duplas (Salmoura) | no jogo |
 | Surpresa do Vento | material | Maresia | Vento (Geleira, Temporal); Duplas (Salmoura) | no jogo |
 
 ## Luz
