@@ -1034,7 +1034,7 @@ function pegaEspelho(p){
   const X=Math.round(p.x),Z=Math.round(p.y);
   if(!m){
     for(let k=espelhos.length-1;k>=0;k--){const e=espelhos[k];if(!e.fixo&&tamanho(e)<CURTO&&![...dedos.values()].some(o=>o.esp===e))tiraEspelho(e)}   // toque que se perdeu
-    if(sobraEspelho()<CURTO)return false;let a=p.x,b=p.y;
+    if(sobraEspelho()<CURTO){if(J&&naBorda(p.x,p.y)[2]>3)J.fora=16;return false}let a=p.x,b=p.y;
     if(J&&!naZona(X,Z)){const n=naBorda(p.x,p.y);if(n[2]>3)J.fora=16;if(n[2]>FOLGA)return false;a=n[0];b=n[1]}   // começou um pouco fora: vale a borda da moldura
     if(!vaoLivre(a,b)){let ok=false;for(let r=1;r<8&&!ok;r++)for(let k=0;k<12&&!ok;k++){const x=a+Math.cos(k*.524)*r,y=b+Math.sin(k*.524)*r;if(vaoLivre(x,y)&&naZona(Math.round(x),Math.round(y))){a=x;b=y;ok=true}}if(!ok){if(J)J.fora=16;return false}}
     m={x0:a,y0:b,x1:a,y1:b,fixo:false,c:[]};l=1;espelhos.push(m);
@@ -2658,6 +2658,7 @@ function aperta(id,x,y){
   const f=FERR[ferr],p={x,y,ux:x,uy:y,dx:x,dy:y,feitos:[]};
   if(J&&(J.fim||ferr<0))return;
   if(J){if(!J.tocou){J.tocou=true;apresenta(J.def)}}else mexeu=true;
+  const longe=J&&!naZona(Math.round(x),Math.round(y));if(longe&&(f.corta||f.sopro||f.semente))J.fora=16;   // tesoura e sopro só agem quando o dedo anda: o toque parado também precisa de resposta
   if(f.desfaz&&pecas.length){const o=pecaPerto(x,y);if(o){tiraPeca(o);return}}   // a peça volta para a mão de onde estiver, também fora da moldura
   if(f.semente){
     const X=Math.round(x),Z=Math.round(y);if(J.cota[ferr]<=0)return;
@@ -2666,8 +2667,8 @@ function aperta(id,x,y){
     const i=Math.floor(y)*W+Math.floor(x);let o=i>=0&&i<N?own[i]:0;
     if(J&&!o)o=1+comps.findIndex(c=>c&&!c.fixo&&x>c.x-5&&x<c.x+30&&y>c.y-6&&y<c.y+26);
     if(o&&!comps[o-1].fixo){               // tocar numa peça a pega de volta
-      p.peca=comps[o-1].k;retira(o-1);if(J)J.cota[ferr]++;
-    }else if(o||J&&J.cota[ferr]<=0)return;
+      p.peca=comps[o-1].k;p.tirou=true;retira(o-1);if(J)J.cota[ferr]++;
+    }else if(o||J&&J.cota[ferr]<=0){if(longe)J.fora=16;return}
     else p.peca=f.p;
   }
   if(f.espelho&&!pegaEspelho(p))return;
@@ -2682,7 +2683,8 @@ function arrasta(id,x,y){
 function larga(id){const p=dedos.get(id);if(!p)return;dedos.delete(id);if(p.esp){largaEspelho(p);return}if(p.peca===undefined){if(CORDA[FERR[ferr].m]!==undefined)traco(p,true);if(J&&imas.length&&FERR[ferr].m===FIO)J.tentou=(J.tentou||0)+1;return}
   const[x,y]=encaixe(p),q=PECAS[p.peca];
   if(J){
-    if(!naZona(x,y)||!naZona(x+q.w-1,y+q.h-1)||bate(p.peca,x,y))return;
+    if(!naZona(x,y)||!naZona(x+q.w-1,y+q.h-1)){if(!p.tirou)J.fora=16;return}   // quem arrasta para fora a peça que já estava na cena quer guardá-la
+    if(bate(p.peca,x,y)){if(!p.tirou)som.toca('nao');return}
     J.cota[ferr]--;
   }
   carimba(p.peca,x,y);
