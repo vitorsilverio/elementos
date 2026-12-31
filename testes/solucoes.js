@@ -173,4 +173,25 @@ const metal = {
   'Carrilhão': (p) => { entalha(p, disco(56, 142, 11), bloco(100, 130, 126, 146), [[113, 164], [113, 146]]); despeja(p, 56, 146); despeja(p, 113, 142); molha(p, 113, 172); return p.ate(3000); },
 };
 
-export const SOLUCOES = { agua, planta, eletricidade, fogo, vento, luz, metal };
+// o dedo frio: `anda` arrasta devagar, para a lava acompanhar (v é quantas células por quadro); `frio` segura num ponto
+export const anda = (p, pts, v = 0.3) => {
+  const l = [pts[0]]; for (let k = 1; k < pts.length; k++) { const [a, b] = pts[k - 1], [c, d] = pts[k], n = Math.ceil(Math.hypot(c - a, d - b) / 10); for (let q = 1; q <= n; q++) l.push([a + ((c - a) * q) / n, b + ((d - b) * q) / n]); }
+  p.usa('Esfriar'); p.t(l, v);
+};
+export const frio = (p, x, h, n) => { p.usa('Esfriar'); p.segura(x, h, n); };
+const lava = {
+  'Língua': (p) => { p.quadros(300); anda(p, [[48, 114], [122, 90]], 1); return p.ate(2000); },
+  Represa: (p) => { anda(p, [[112, 56], [112, 104]], 1); return p.ate(3000); },
+  Crosta: (p) => { anda(p, [[46, 58], [134, 58]], 1); return p.ate(3000); },
+  Pedregulho: (p) => { for (let k = 0; k < 5 && !p.jogo.J.fim; k++) { frio(p, 88, 130, 240); p.quadros(200); } return p.ate(300); },
+  Tampa: (p) => { for (let k = 0; k < 5 && !p.jogo.J.fim; k++) { frio(p, 88, 130, 240); p.quadros(500); } return p.ate(2500); },
+  Cratera: (p) => { for (let k = 0; k < 3 && !p.jogo.J.fim; k++) { anda(p, [[57, 62], [57, 92]], 1); anda(p, [[87, 62], [88, 80], [100, 80]], 1); p.ate(900); } return p.ate(100); },
+  Comporta: (p) => { for (let k = 0; k < 4 && p.jogo.metal.pratos[0].d < 18; k++) { frio(p, 32, 130, 260); p.quadros(260); } anda(p, [[82, 39], [142, 39]], 1); return p.ate(4000); },
+  'Chaminés': (p) => { frio(p, 44, 86, 260); frio(p, 88, 98, 260); return p.ate(3000); },
+  'Canhão': (p) => { for (let k = 0; k < 4 && !p.jogo.J.fim; k++) { frio(p, 88, 68, 160); p.quadros(500); } return p.ate(500); },
+  Jangada: (p) => { p.quadros(300); anda(p, [[24, 110], [66, 92]], 1); return p.ate(5000); },
+  Bica: (p) => { p.quadros(300); anda(p, [[34, 116], [68, 103]], 1); return p.ate(5000); },
+  Ilha: (p) => { for (let k = 0; k < 4 && !p.jogo.J.fim; k++) { anda(p, [[45, 54], [45, 86]], 1); anda(p, [[75, 54], [76, 80]], 1); p.ate(900); } return p.ate(100); },
+};
+
+export const SOLUCOES = { agua, planta, eletricidade, fogo, vento, luz, metal, lava };

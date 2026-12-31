@@ -58,5 +58,11 @@
   {"id": "sino", "nome": "Sino", "categoria": "componente", "capitulo": "metal", "apresentado": "Sino", "situacao": "no jogo", "codigo": "SINO", "faz": "Toca quando alguma coisa pesada bate nele.", "figura": "sino"},
   {"id": "prato", "nome": "Prato de peso", "categoria": "componente", "capitulo": "metal", "apresentado": "Contrapeso", "situacao": "no jogo", "codigo": "PRATO", "faz": "Desce com o peso e puxa a corda.", "figura": "prato"},
   {"id": "surpresa-metal", "nome": "Surpresa do Metal", "categoria": "material", "capitulo": "metal", "apresentado": "Marreta", "situacao": "no jogo", "codigo": "ACO", "surpresa": true, "figura": "aco"},
-  {"id": "lava", "nome": "Lava", "categoria": "material", "capitulo": "lava", "apresentado": null, "situacao": "na fila"}
+  {"id": "lava", "nome": "Lava", "categoria": "material", "capitulo": "lava", "apresentado": "Língua", "situacao": "no jogo", "codigo": "LAVA", "faz": "Corre grossa, acende o que queima e não para de sair.", "figura": "m:LAVA"},
+  {"id": "esfriar", "nome": "Esfriar", "categoria": "ferramenta", "capitulo": "lava", "apresentado": "Língua", "situacao": "no jogo", "codigo": "ferr:Esfriar", "faz": "O dedo deixa um risco de frio, e a lava que encosta nele endurece.", "figura": "f:Esfriar"},
+  {"id": "pedra-de-lava", "nome": "Pedra de lava", "categoria": "material", "capitulo": "lava", "apresentado": "Língua", "situacao": "no jogo", "codigo": "BASALTO", "faz": "Lava que esfriou. Segura tudo, até mais lava.", "figura": "m:BASALTO"},
+  {"id": "fenda", "nome": "Fenda", "categoria": "material", "capitulo": "lava", "apresentado": "Língua", "situacao": "no jogo", "codigo": "FENDA", "faz": "Racha na rocha por onde a lava sai.", "figura": "m:FENDA"},
+  {"id": "pedregulho", "nome": "Pedregulho", "categoria": "material", "capitulo": "lava", "apresentado": "Pedregulho", "situacao": "no jogo", "codigo": "lava:pedregulho", "faz": "Lava que esfriou no ar. Cai, rola e pesa.", "figura": "pedregulho"},
+  {"id": "pressao", "nome": "Pressão", "categoria": "efeito", "capitulo": "lava", "apresentado": "Canhão", "situacao": "no jogo", "codigo": "lava:pressao", "faz": "Lava sem saída empurra até arrancar a tampa.", "figura": "pressao"},
+  {"id": "surpresa-lava", "nome": "Surpresa da Lava", "categoria": "material", "capitulo": "lava", "apresentado": "Jangada", "situacao": "no jogo", "codigo": "POMES", "surpresa": true, "figura": "m:POMES"}
 ]
