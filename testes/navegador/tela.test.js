@@ -1,17 +1,15 @@
 // O que o jsdom não vê: tamanho, posição, botão coberto, giro e contraste, no Chrome de verdade.
 // Defeito conhecido fica em CONHECIDOS e não derruba o teste. Corrigiu, apague a linha: daí em diante o teste cobra.
-import test, { after, before } from 'node:test';
+import { after, before } from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
-import { TAMANHOS, abre, assenta, desliga, fase, fim, liga, mede, telas } from './pagina.js';
+import { emPartes, TAMANHOS, abre, assenta, desliga, fase, fim, liga, mede, telas } from './pagina.js';
 
 const CONHECIDOS = {
 };
 const AXE = createRequire(import.meta.url).resolve('axe-core/axe.min.js');
 const EM_PE = TAMANHOS['celular em pé'];
-const [PARTE, PARTES] = (process.env.TELA_PARTE || '1/1').split('/').map(Number);   // no GitHub, três máquinas dividem estes testes
-let quantos = 0;
-const teste = (nome, f) => (quantos++ % PARTES === PARTE - 1 ? test(nome, { todo: CONHECIDOS[nome] }, f) : null);
+const teste = emPartes((nome) => ({ todo: CONHECIDOS[nome] }));
 
 before(liga);
 after(desliga);
