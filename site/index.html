@@ -77,6 +77,7 @@ nav canvas{width:44px;height:30px;border-radius:9px;image-rendering:pixelated;ba
 nav button b{padding:2px 9px;border-radius:11px;font-weight:700}nav button canvas{box-shadow:0 0 0 2px var(--borda)}nav button[aria-pressed=true] canvas{box-shadow:0 0 0 2px var(--tinta),0 0 0 6px var(--luz)}nav button[aria-pressed=true] b{background:var(--luz);color:var(--tinta)}
 button:focus-visible{outline:3px solid #fff6e4;outline-offset:2px;box-shadow:0 0 0 2px var(--tinta)}nav button:focus-visible{outline-offset:-1px}
 :is([data-tela=capitulo],[data-tela=capitulos],[data-tela=bestiario],[data-tela=opcoes],[data-tela=creditos]) #palco{order:9;flex:none;height:clamp(96px,20vh,190px)}
+#codigo{position:fixed;left:8px;bottom:4px;z-index:3;margin:0;padding:3px 8px;border-radius:8px;background:var(--nicho);color:var(--claro);font-size:12px;pointer-events:none}#codigo[hidden]{display:none}
 #lume{position:fixed;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none;display:none}[data-lume] #lume{display:block}[data-lume] #tela{opacity:0}[data-lume] main{background:none}[data-lume] #topo{background:none!important}
 #alvo,h1,#capp,#bestp,#calado,.volume,#fichas h2{text-shadow:0 1px 3px #150a22,0 0 10px #150a22}
 @media(max-width:340px){#fim button{padding:4px;gap:4px}header{gap:3px;padding:4px}header button{padding:2px;min-width:46px}}
@@ -133,6 +134,7 @@ nav,[data-tela=fase] nav{position:absolute;right:0;top:0;bottom:0;width:var(--di
 <div class="volume"><label for="v-efeitos">Efeitos</label><output id="t-efeitos" for="v-efeitos" aria-hidden="true"></output><input id="v-efeitos" type="range" min="0" max="100" step="5"></div>
 <p id="calado" hidden>O som está desligado. Mexa em um dos volumes ou toque no alto-falante para ligar.</p>
 <button id="abrecred" class="porta" data-i="estrela">Créditos</button></section>
+<p id="codigo" hidden></p>
 <section id="creditos"><h1 id="credt" tabindex="-1">Créditos</h1><dl id="lista"></dl></section>
 <section id="capitulos"><h1 id="capst" tabindex="-1">Capítulos</h1><div id="cartoes"></div></section>
 <section id="bestiario"><h1 id="bestt" tabindex="-1">Bestiário</h1><p id="bestp"></p><div id="fichas"></div></section>
@@ -1260,7 +1262,8 @@ vec2 un(vec2 c){return(c+uWH*vec2(1.,.5))/(uWH*vec2(3.,2.));}
 void main(){
   vec2 p=vec2(gl_FragCoord.x,uTam.y-gl_FragCoord.y)/uDpr,c=(p-uCena.xy)/uCena.z,k=clamp(c,vec2(0),uWH);
   if(uLugar<.5&&c.y<0.&&c.y>-14.)k.y=c.y;                // o alto da cena some aos poucos na pedra
-  float longe=length(c-k),some=uLugar<.5?smoothstep(-14.,0.,c.y):1.;bool fora=longe>0.;if(!fora)c.y=max(c.y,.5);
+  float longe=length(c-k),some=uLugar<.5?smoothstep(-14.,0.,c.y):1.;bool fora=longe>.01;   // nunca zero exato: a conta da placa pode sobrar um resto
+  if(!fora)c=k;if(!fora)c.y=max(c.y,.5);
   vec3 L=pow(luz(c),vec3(.74))*1.45*exp(-longe*.022),r,R=vec3(0);
   if(fora&&(uLugar<.5||c.y>uWH.y-5.)||some<1.){              // em volta da fase é tudo pedra: os botões ficam em cima dela
     vec3 a=vec3(.54,.46,.61)*(.88+.24*h21(floor(c)));vec2 f=fract(c);float b=min(min(f.x,1.-f.x),min(f.y,1.-f.y)),pt=mix(1.,smoothstep(0.,.16,b)*.22+.78,smoothstep(1.6,3.,uCena.z*uDpr));
@@ -1320,7 +1323,7 @@ void main(){
   gl_FragColor=vec4(pow(max(r,0.),vec3(.88)),1);
 }`;
   const TX=['tM','tA','tO','tK','tL','tN','tB','tG','tU'],tela=document.getElementById('lume');
-  let gl=null,progs,tex,fbos,desistiu=false,escala=1.5,feito=0;
+  let gl=null,progs,tex,fbos,codigo='',escala=1.5,feito=0,dentro=false,visto='',conta=0,perdas=0,muitoLento=0,pede=null;const lido=new Uint8Array(4);
   // memória das camadas, do tamanho da cena
   let n=0,obj,capa,m,k,l,guarda,DL,DE,base;
   function abreGL(){
@@ -1330,7 +1333,7 @@ void main(){
     try{
       g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);g.enableVertexAttribArray(0);g.vertexAttribPointer(0,2,g.FLOAT,false,0,0);
       prog('fundo',FUNDO);prog('borra',BORRA);prog('cena',CENA_);
-    }catch(e){gl=null;console.warn('Lume desligado:',e.message)}
+    }catch(e){gl=null;falha('S',e)}
   }
   function prog(nome,f){
     const p=gl.createProgram(),c=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(o)||'shader');gl.attachShader(p,o)};
@@ -1338,16 +1341,17 @@ void main(){
     gl.bindAttribLocation(p,0,'p');gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p)||'programa');progs[nome]={p,u:{}};
   }
   function textura(nome,w,h,lin,d){
-    let t=tex[nome];if(!t)t=tex[nome]={t:gl.createTexture(),w:0,h:0};gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,t.t);
+    let t=tex[nome];if(t&&(t.w!==w||t.h!==h)){gl.deleteTexture(t.t);t=null}if(!t)t=tex[nome]={t:gl.createTexture(),w:0,h:0};   // tamanho novo, textura nova: há placa que não aceita redimensionar a que já está em uso
+    gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,t.t);
     if(t.w!==w||t.h!==h){t.w=w;t.h=h;const f=lin?gl.LINEAR:gl.NEAREST;for(const[a,b]of[[gl.TEXTURE_MIN_FILTER,f],[gl.TEXTURE_MAG_FILTER,f],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,a,b);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,w,h,0,gl.RGBA,gl.UNSIGNED_BYTE,d||null)}
     else if(d)gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,w,h,gl.RGBA,gl.UNSIGNED_BYTE,d);
     return t;
   }
   function passe(nome,un,para,w,h,troca){       // desenha um retângulo inteiro com o programa, na tela ou numa textura
-    if(para){const t=textura(para,w,h,true);let f=fbos[para];if(!f||f.t!==t.t||f.w!==w||f.h!==h){f=fbos[para]=f||{f:gl.createFramebuffer()};f.t=t.t;f.w=w;f.h=h;gl.bindFramebuffer(gl.FRAMEBUFFER,f.f);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,t.t,0)}else gl.bindFramebuffer(gl.FRAMEBUFFER,f.f)}
+    if(para){const t=textura(para,w,h,true);let f=fbos[para];if(!f||f.t!==t.t||f.w!==w||f.h!==h){f=fbos[para]=f||{f:gl.createFramebuffer()};f.t=t.t;f.w=w;f.h=h;gl.bindFramebuffer(gl.FRAMEBUFFER,f.f);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,t.t,0);const q=gl.checkFramebufferStatus(gl.FRAMEBUFFER);if(q!==gl.FRAMEBUFFER_COMPLETE)throw Error('alvo '+para+' '+q)}else gl.bindFramebuffer(gl.FRAMEBUFFER,f.f)}
     else gl.bindFramebuffer(gl.FRAMEBUFFER,null);
     gl.viewport(0,0,w,h);const o=progs[nome],u=q=>q in o.u?o.u[q]:o.u[q]=gl.getUniformLocation(o.p,q);gl.useProgram(o.p);
-    TX.forEach((q,i)=>{const a=u(q);if(a===null)return;const t=tex[q==='tU'?troca:q];gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,t?t.t:null);gl.uniform1i(a,i)});
+    let i=-1;TX.forEach(q=>{const a=u(q);if(a===null)return;i++;const t=tex[q==='tU'?troca:q];gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,t?t.t:null);gl.uniform1i(a,i)});
     un.uTam=[w,h];un.uWH=[W,H];for(const q in un){const v=un[q],a=u(q);if(a===null)continue;if(typeof v==='number')gl.uniform1f(a,v);else gl['uniform'+v.length+'fv'](a,v)}
     gl.drawArrays(gl.TRIANGLES,0,3);
   }
@@ -1369,21 +1373,21 @@ void main(){
     for(const[a,b]of J.sois.length?J.sois:J.def.sol?[J.def.sol]:[])for(let x=a+3;x<=b;x+=6)for(let y=4,z=solY[x];y<z;y+=8)emite(x,y,.030,.024,.012);
     for(const q of J.pocos||[])for(let x=q[0]+4;x<=q[2];x+=12)p(x,q[1]+5,.10,Q);if(J.tanque)for(let x=J.tanque[0]+4;x<=J.tanque[2];x+=12)p(x,J.tanque[3]+5,.10,Q);
   }
-  const vale=()=>gl!==null&&!desistiu;
+  const vale=()=>gl!==null&&!codigo;
   return{
     get vale(){return vale()},get escala(){return escala},CLASSE,
     comeca(){                                   // depois de espalhar a luz: guarda a de verdade e deixa uma chapada para o desenho
       if(!vale())return false;
       if(n!==N){n=N;obj=new Uint32Array(N);capa=new Uint32Array(N);m=new Uint32Array(N);k=new Uint32Array(N);const q=LW*LH,a=()=>[0,1,2].map(()=>new Float32Array(q));l=new Uint8Array(q*4);DL=a();DE=a();guarda={luz:null,chapa:a()};for(const c of guarda.chapa)c.fill(.42)}
-      guarda.luz=[Lr,Lg,Lb];[Lr,Lg,Lb]=guarda.chapa;base=buf;obj.fill(0);capa.fill(0);return true;
+      dentro=true;guarda.e=[Er,Eg,Eb];guarda.luz=[Lr,Lg,Lb];[Lr,Lg,Lb]=guarda.chapa;base=buf;obj.fill(0);capa.fill(0);return true;
     },
     camada(q){buf=q===0?base:q===1?obj:capa},   // 0 células, 1 o que recebe luz, 2 o que é luz ou aviso
     avisos(){                                   // daqui em diante emite() acende uma luz só do desenho: sol, janelas da cidade, ímã
-      guarda.e=[Er,Eg,Eb];[Er,Eg,Eb]=DE;for(const d of DE)d.fill(0);buf=capa;luzes()},
+      [Er,Eg,Eb]=DE;for(const d of DE)d.fill(0);buf=capa;luzes()},
     acaba(){
-      buf=base;[Lr,Lg,Lb]=DL;espalha(1);espalha(0);[Lr,Lg,Lb]=guarda.luz;[Er,Eg,Eb]=guarda.e;
+      buf=base;[Lr,Lg,Lb]=DL;espalha(1);espalha(0);[Lr,Lg,Lb]=guarda.luz;[Er,Eg,Eb]=guarda.e;dentro=false;
     },
-    desenha(tremeX,tremeY){
+    desenha(tremeX,tremeY,prova){
       const r=palco.ownerDocument.defaultView,w=r.innerWidth,h=r.innerHeight,c=document.getElementById('tela').getBoundingClientRect(),e=Math.min(r.devicePixelRatio||1,escala),A=Math.max(1,Math.round(w*e)),B=Math.max(1,Math.round(h*e));
       if(tela.width!==A||tela.height!==B){tela.width=A;tela.height=B}
       // células: classe e o que ela precisa contar ao programa; máscara: pedra, água, fogo e fumaça
@@ -1406,6 +1410,11 @@ void main(){
       for(let q=0;q<np;q++){const x=px[q]|0,y=py[q]|0;if(x<0||y<0||x>=W||y>=H)continue;if(pm[q]===FAGULHA)k[y*W+x]|=0xff0000;else if(pm[q]===AGUA)k[y*W+x]|=0xff00}
       for(const o of raios)for(const i of o)k[i]|=0xff0000;
       ambiente();const R1=v=>255*Math.sqrt(Math.min(1,v/3.2))|0;for(let i=0,j=0;i<LW*LH;i++,j+=4){l[j]=R1(Lr[i]+DL[0][i]+amb[0][i]);l[j+1]=R1(Lg[i]+DL[1][i]+amb[1][i]);l[j+2]=R1(Lb[i]+DL[2][i]+amb[2][i]);l[j+3]=255*Math.min(1,Va[i])}
+      const marcas=[],antes=prova&&c.width>9&&[base.slice(),obj.slice(),capa.slice()];
+      if(antes)for(let q=0;q<12;q++){            // quadradinhos de cor conhecida, metade na camada das células e metade na de cima
+        const x=12+((W-25)*(q%4)/3|0),y=8+((H-17)*(q>>2)/2|0),X=c.left+(x+.5)*c.width/W,V=c.top+(y+.5)*c.width/W;if(X<2||V<2||X>w-3||V>h-3)continue;
+        for(let v=-1;v<2;v++)for(let u=-1;u<2;u++){const i=(y+v)*W+x+u;obj[i]=0;if(q%2)capa[i]=0xffff00ff;else{capa[i]=0;base[i]=0xff00ff00;m[i]=16}}marcas.push([X,V,q%2])
+      }
       const by=u=>new Uint8Array(u.buffer,u.byteOffset,u.byteLength);
       textura('tM',W,H,false,by(m));textura('tA',W,H,false,by(base));textura('tO',W,H,false,by(obj));textura('tK',W,H,false,by(capa));textura('k0',W,H,true,by(k));textura('tL',LW,LH,true,l);
       if(feito!==H){feito=H;passe('fundo',{},'tN',W*3>>1,H)}
@@ -1413,20 +1422,48 @@ void main(){
       const vista=c.width>0,s=vista?c.width/W:Math.max(w/W,h/200),z=J&&J.def.zona,menu=modo==='menu',X0=vista?c.left:0,Y0=vista?c.top:h-(H-46)*s;   // sem lugar para a cena, só a caverna aparece
       guarda.festa=(guarda.festa||0)+((J&&J.fim==='ganhou'?1:0)-(guarda.festa||0))*.03;guarda.acao=(guarda.acao||0)+((z&&!J.def.zona2&&dedos.size?1:0)-(guarda.acao||0))*.15;
       passe('cena',{uDpr:A/w,uCena:[X0+tremeX*s,Y0+tremeY*s,s],uT:CLAROS===1?tk/60%600:3,uFesta:guarda.festa,uAcao:guarda.acao,uLugar:J||modo==='livre'?0:1,uCeu:menu?H-150:-1e3,uZona:z?[z[0],H-1-z[3],z[2]+1,H-z[1]]:[0,0,0,0]},null,A,B);
+      if(antes){[base,obj,capa].forEach((u,q)=>u.set(antes[q]));prova(marcas,A/w)}
     },
     abre(){
       abreGL();if(!tela)return;
-      tela.addEventListener('webglcontextlost',e=>{e.preventDefault();gl=null;marca()});tela.addEventListener('webglcontextrestored',()=>{abreGL();marca()});marca();
+      tela.addEventListener('webglcontextlost',e=>{e.preventDefault();gl=null;if(++perdas>1)falha('P');marca()});tela.addEventListener('webglcontextrestored',()=>{if(!codigo)abreGL();marca()});marca();
     },
-    mede:mede_,desiste(){desistiu=true;marca()}
+    mede:mede_,falha,confere,nova,examina,get pede(){return pede},get codigo(){return codigo},desiste(){falha('D')}
   };
   function marca(){document.body.toggleAttribute('data-lume',vale())}
   // aparelho que não acompanha: primeiro menos pontos, depois a pintura simples
   function mede_(dt){
-    if(!vale()||document.hidden||dt>400){nq=lentos=total=0;return}
+    if(!vale()||document.hidden){nq=lentos=total=muitoLento=0;return}
+    if(dt>120){if(dt<4000&&++muitoLento>5)falha('L',dt);return}   // seis quadros muito lentos perto um do outro: não espera mais
     total+=dt;if(dt>26)lentos++;if(++nq<90)return;
-    if(lentos>45&&total/nq>25){if(escala>.8)escala=escala>1.2?1:.75;else{desistiu=true;marca()}}
-    nq=lentos=total=0;
+    if(lentos>45&&total/nq>25){if(escala>.8)escala=escala>1.2?1:.75;else falha('L',total/nq)}
+    nq=lentos=total=muitoLento=0;
+  }
+  // Nada na pintura pode impedir a fase de abrir: qualquer falha volta à pintura simples na hora, com um código curto na tela.
+  // C a cena não sai onde devia, S programa recusado, E erro na pintura, G erro da placa, V quadro vazio, L lento, P placa perdida, D desligado
+  function falha(letra,q){
+    if(dentro){dentro=false;buf=base;[Lr,Lg,Lb]=guarda.luz;[Er,Eg,Eb]=guarda.e}
+    if(codigo)return;
+    codigo='Lume '+letra+(typeof q==='number'?Math.round(q):'')+'-'+H+'-'+(tela?tela.width+'x'+tela.height:0)+'-'+Math.round((window.devicePixelRatio||1)*100);
+    if(q?.message)console.warn(codigo,q.message);marca();if(letra!=='D')avisaLume();
+  }
+  // Ao entrar numa tela, e a cada mudança de tamanho, pinta antes um quadro de prova, que ninguém vê: as cores conhecidas têm que sair onde estão na cena
+  function nova(){const agora=modo+(J?J.def.nome:'')+H+'|'+innerWidth+'x'+innerHeight+'|'+escala;if(agora===visto)return false;visto=agora;conta=0;return true}
+  function examina(marcas,z){
+    let ruins=0;for(const[x,y,cima]of marcas){pede=cima?[229,0,229,255]:[0,229,0,255];gl.readPixels(x*z|0,tela.height-1-(y*z|0),1,1,gl.RGBA,gl.UNSIGNED_BYTE,lido);const[r,g,b]=lido;if(cima?!(r>140&&b>140&&g<100):!(g>110&&g>r+40&&g>b+40))ruins++}
+    pede=null;if(marcas.length>3&&ruins>marcas.length/3)falha('C',ruins*100+marcas.length);
+  }
+  function confere(t0){
+    if(++conta!==1&&conta!==3&&conta!==20)return;
+    const g=gl,p=lido,c=document.getElementById('tela').getBoundingClientRect(),w=innerWidth,h=innerHeight,z=tela.width/w,cores=new Set,cheia=c.width>9&&c.height>9;let claro=0,vivo=0;
+    for(let k=0;k<30;k++){
+      const x=cheia?c.left+c.width*(.03+.94*(k%5)/4):w*(.1+.2*(k%5)),y=cheia?c.top+c.height*(.03+.94*(k/5|0)/5):h*(.1+.16*(k/5|0));if(x<1||y<1||x>=w-1||y>=h-1)continue;
+      g.readPixels(x*z|0,tela.height-1-(y*z|0),1,1,g.RGBA,g.UNSIGNED_BYTE,p);cores.add(p[0]>>2<<12|p[1]>>2<<6|p[2]>>2);claro=Math.max(claro,p[0]+p[1]+p[2]);vivo++
+    }
+    const ms=performance.now()-t0;              // ler de volta espera a placa acabar: é o tempo verdadeiro do quadro
+    if(g.isContextLost()){falha('P');return}const e=g.getError();if(e){falha('G',e);return}
+    if(vivo>9&&(cores.size<4||claro<60))falha('V',cores.size);
+    else if(conta>1&&ms>100)falha('L',ms);else if(conta>1&&ms>30&&escala>.8)escala=escala>1.2?1:.75;
   }
 })();
 
@@ -2738,6 +2775,7 @@ const SEM_CENA=['capitulo','capitulos','bestiario','opcoes','creditos'],TITULO={
 function vai(m,x,semRegistro){
   const cap=m==='capitulo'?x:m==='fase'?x.cap:null;
   if(!semRegistro)registra(m==='menu'?[]:cap?[{m:'capitulos'},{m:'capitulo',c:cap.id},...m==='fase'?[{m,c:cap.id,n:x.nome}]:[]]:m==='creditos'?[{m:'opcoes'},{m}]:[{m}]);
+  if(modo==='opcoes'&&m!==modo)$('codigo').hidden=true;
   modo=m;capAtual=cap;fala('');document.body.dataset.tela=m;$('fim').hidden=true;fimVisto='';clearTimeout(some);dica.className='some';
   for(const b of[$('voltar'),$('sair')])rotula(b,m==='fase'?'Fases':m==='capitulo'?'Capítulos':m==='creditos'?'Opções':'Início');
   if(m==='fase'){$('alvo').textContent=numero(x)+'. '+x.alvo;limpaDiz('Recomeçar');J={def:x};montaPaleta(Object.keys(x.cota).map(Number))}
@@ -3249,12 +3287,21 @@ function pintaMudo(){
 function pintaOpcoes(){
   const v=som.volumes();
   for(const[k,vazio]of[['musica','Sem música'],['efeitos','Sem efeitos']]){const n=Math.round(v[k]*100),i=$('v-'+k),t=n?n+'%':vazio;i.value=n;i.style.setProperty('--v',n+'%');i.setAttribute('aria-valuetext',t);$('t-'+k).textContent=t}
-  $('calado').hidden=!v.mudo;pintaMudo();
+  $('calado').hidden=!v.mudo;pintaMudo();if(LUME.codigo)$('codigo').hidden=false;
 }
 for(const k of['musica','efeitos'])$('v-'+k).oninput=e=>{som.muda({[k]:e.target.value/100,mudo:false});if(k==='efeitos')som.amostra();pintaOpcoes()};
 for(const b of document.querySelectorAll('.mudo'))b.onclick=()=>{const v=som.volumes(),zero=!v.musica&&!v.efeitos;som.muda(zero?{musica:.6,efeitos:.8,mudo:false}:{mudo:!v.mudo});if(modo==='opcoes')pintaOpcoes();else pintaMudo()};
 $('abreop').onclick=()=>vai('opcoes');pintaMudo();$('abrecred').onclick=()=>vai('creditos');$('lista').innerHTML=CREDITOS;
 let par=0,ult=0,sobra=0,qd=0,qt=0;
+function mostraCena(tx,ty){
+  if(LUME.vale)try{
+    pinta();if(!(J||modo==='livre'||(par^=1)))return;
+    if(LUME.nova())LUME.desenha(0,0,LUME.examina);
+    const t0=performance.now();if(LUME.vale){LUME.desenha(tx,ty);LUME.confere(t0)}if(LUME.vale)return;
+  }catch(e){LUME.falha('E',e)}
+  pinta();ctx.putImageData(img,tx,ty);     // a pintura simples, no mesmo quadro
+}
+function avisaLume(){$('codigo').hidden=false;$('codigo').textContent=LUME.codigo;setTimeout(()=>$('codigo').hidden=modo!=='opcoes',12000)}
 function quadro(t){
   requestAnimationFrame(quadro);
   if(fogos.length&&SEM_CENA.includes(modo)&&tk%240===239)alimenta();LUME.mede(t-ult);const dt=Math.min(100,t-ult);ult=t;sobra+=dt;
@@ -3263,7 +3310,7 @@ function quadro(t){
   if(sobra<15.6)return;                   // telas de 90/120 Hz continuam a 60 passos por segundo
   const n=Math.min(2,Math.max(1,Math.round(sobra/16.67)));sobra=Math.max(0,Math.min(10,sobra-n*16.67));
   if(!(J&&J.def.espera&&!J.tocou))for(let k=0;k<n;k++){for(const p of dedos.values())if(p.peca===undefined&&![FIO,VAZIO].includes(FERR[ferr].m)&&!FERR[ferr].corta)traco(p);passo()}
-  pinta();const v=tremor&&CLAROS===1?tremor--/7:tremor=0;const tx=Math.round((R()*2-1)*v),ty=Math.round((R()*2-1)*v);if(LUME.vale){if(J||modo==='livre'||(par^=1))LUME.desenha(tx,ty)}else ctx.putImageData(img,tx,ty);if(J)mostraFase();escuta();
+  const v=tremor&&CLAROS===1?tremor--/7:tremor=0;mostraCena(Math.round((R()*2-1)*v),Math.round((R()*2-1)*v));if(J)mostraFase();escuta();
   if(mostra){qd++;if(t-qt>500){$('alvo').textContent=Math.round(qd*1000/(t-qt))+' quadros/s';qt=t;qd=0}}
 }
 const b64=u=>{let s='';for(let k=0;k<u.length;k+=8192)s+=String.fromCharCode(...u.subarray(k,k+8192));return btoa(s)},de64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));

@@ -34,3 +34,31 @@ test('o pé das telas de menu reage ao toque e não vira botão', () => {
     p.quadros(60); assert.equal(p.w.document.body.dataset.tela, m); assert.deepEqual(p.erros, [], m);
   }
 });
+
+// Defeito que apareceu num celular: com o Lume, as fases não abriam. A pintura pode falhar como for; a fase abre, na pintura simples e com um código na tela.
+const defeitos = {
+  'E: o desenho dá erro': { drawArrays() { throw Error('placa'); } },
+  'C: o quadro sai vazio': { readPixels: (x, y, l, a, f, t, d) => d.fill(0) },
+  'C: só aparece a caverna, sem a cena': { readPixels: (x, y, l, a, f, t, d) => d.set([40 + x % 30, 30 + y % 20, 60, 255]) },
+  'G: a placa acusa erro': { getError: () => 1282 },
+  'P: a placa se perde': { isContextLost: () => true },
+  'S: o programa não compila': { getShaderParameter: () => false, getShaderInfoLog: () => 'não' },
+};
+for (const [nome, ruim] of Object.entries(defeitos)) for (const quando of ['no menu', 'ao entrar na fase']) {
+  if (quando !== 'no menu' && nome[0] === 'S') continue;
+  test(`${nome}, ${quando}: a fase abre`, () => {
+    const placa = quando === 'no menu' ? ruim : {}, p = abre({ lume: true, placa }), { jogo, w } = p, d = w.document;
+    p.quadros(30); d.getElementById('vercap').click(); p.quadros(30); d.querySelector('#cartoes button').click(); p.quadros(30);
+    if (quando !== 'no menu') { assert.ok(jogo.lume.vale); Object.assign(placa, ruim); }
+    d.querySelector('#fases button').click(); p.quadros(30);
+    assert.equal(d.body.dataset.tela, 'fase'); assert.ok(!d.body.hasAttribute('data-lume')); assert.match(jogo.lume.codigo, RegExp(`^Lume ${nome[0]}`));
+    assert.equal(d.getElementById('codigo').hidden, false); assert.equal(d.getElementById('codigo').textContent, jogo.lume.codigo);
+    const antes = p.simples, tk = jogo.tk; p.quadros(20); assert.ok(p.simples >= antes + 19, 'a cena parou de ser pintada'); assert.ok(jogo.tk >= tk + 19, 'a fase parou');
+    const z = jogo.J.def.zona, Y = (h) => jogo.H - 1 - h, pedras = p.conta(1); p.traco([[z[0] + 5, Y(z[1] + 9)], [z[2] - 5, Y(z[1] + 9)]]); assert.ok(p.conta(1) > pedras, 'o dedo não desenha'); assert.deepEqual(p.erros, []);
+  });
+}
+test('quadros de meio segundo: em poucos segundos o jogo desiste do Lume', () => {
+  const p = abre({ lume: true }); Object.defineProperty(p.w.document, 'hidden', { value: false });
+  p.jogo.vai('fase', p.jogo.acha('agua', 1)); p.quadros(10, 500);
+  assert.match(p.jogo.lume.codigo, /^Lume L/); assert.ok(!p.w.document.body.hasAttribute('data-lume'));
+});
