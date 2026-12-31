@@ -22,6 +22,15 @@ const ENGANOS = {
     Chaleira: (p) => errado(p, [[64, 80], [100, 84]]),
     'Ladrão': (p) => { p.usa('Borracha'); p.t([[58, 72], [78, 72]]); p.quadros(120); },
   },
+  planta: {
+    Jardim: (p) => { p.usa('Parede'); p.t([[146, 118], [132, 108]]); p.quadros(300); apaga(p, [[148, 120], [130, 106]]); },
+    'Maré baixa': (p) => { p.usa('Cipó'); p.t([[52, 70], [52, 82], [60, 84]]); p.quadros(300); },
+  },
+  fogo: {
+    Degelo: (p) => { p.usa('Fogo'); p.segura(57, 103, 30); p.quadros(300); },
+    'Fogão': (p) => { p.usa('Parede'); p.t([[118, 110], [128, 112]]); p.quadros(200); },
+    Esmeril: (p) => { p.usa('Parede'); p.t([[72, 107], [90, 107]]); p.quadros(300); p.usa('Apagar'); for (const e of [-3, 0, 3]) p.t([[68, 107 + e], [94, 107 + e]], 2); },
+  },
 };
 for (const [cap, l] of Object.entries(ENGANOS)) for (const [n, erra] of Object.entries(l)) for (const semente of [2, 9]) test(`${cap} ${n}: errar, desfazer e ainda vencer (sorteio ${semente})`, () => {
   const p = veloz(fase(cap, n, { semente })); erra(p);

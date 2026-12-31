@@ -3633,7 +3633,7 @@ eletricidade:[
 planta:[
 {nome:'Jardim',depois:'Semente',cristais:[[3,40,1,0],[172,60,-1,1],[172,150,-1,0]],alvo:'Regue a flor de vaso e faça a outra abrir no sol',dica:'A flor de vaso só quer água. E a planta da terra divide o que sobra.',
  licao:'Água que transborda de um jardim rega o próximo.',sois:[[60,84]],ralo:[3,172],sede:40,
- zona:[86,88,152,150],cota:{[F_PEDRA]:330},
+ calma:1,zona:[86,88,152,150],cota:{[F_PEDRA]:330,[F_DESFAZ]:1},
  monta(){caverna(null,this.sois);poco(5,48);poco(132,171);
   canteiro(72,100,80);ret(80,5,92,70,PAREDE);ret(101,81,103,82,VAZIO,0);lin([[103,76],[106,72]],PAREDE,1);
   lousa(142,150,172,157);mina(139,141,152,3);ret(139,153,142,157,PAREDE);
@@ -3642,7 +3642,7 @@ planta:[
 
 {nome:'Maré baixa',depois:'Cipó',cristais:[[3,60,1,1],[172,60,-1,0],[88,6,1,0]],alvo:'Leve a semente até a terra do fundo e faça a flor abrir',dica:'A semente boia, e a terra está lá embaixo. Quem beberia essa água?',
  licao:'A água que ergue a semente também a põe no chão.',sois:[[70,106]],
- zona:[34,40,142,112],cota:{[F_PLANTA]:300},
+ zona:[34,40,142,112],cota:{[F_PLANTA]:420},
  monta(){caverna(null,this.sois);
   canteiro(66,110,44);ret(72,5,104,34,PAREDE);ret(58,24,62,72,PAREDE);ret(114,24,118,72,PAREDE);ret(63,34,65,47,PAREDE);ret(111,34,113,47,PAREDE);
   enche(63,45,113,55);sementes.push({x:88,y:Y(56),vx:0,vy:0,t:0,n:0});J.janela=[70,106]},
@@ -3657,7 +3657,7 @@ fogo:[
   lin([[84,60],[30,44]],PAREDE,3);lin([[84,60],[136,44]],PAREDE,3);ret(83,60,88,84,PAREDE);lousa(134,34,172,41);flor(154,42)},
  ganha:bebida,perde:()=>!florViva()&&'A flor queimou'},
 
-{nome:'Fogão',depois:'Curto',cristais:[[3,60,1,0],[172,40,-1,1],[172,150,-1,0]],alvo:'Acenda a fogueira com a pedra em brasa',dica:'A pedra em brasa acende o cipó, mas a queda d’água apaga. Primeiro, um telhado.',
+{nome:'Fogão',depois:'Curto',cristais:[[3,60,1,0],[172,40,-1,1],[172,150,-1,0]],alvo:'Acenda a fogueira com a pedra em brasa',dica:'A pedra em brasa acende o que está seco. No meio do caminho cai água. Que tal um telhado?',
  licao:'Pedra em brasa acende o que está seco.',ralo:[54,112],
  zona:[14,40,140,132],cota:{[F_PLANTA]:320,[F_PEDRA]:170},
  monta(){caverna();poco(54,112);
@@ -3673,45 +3673,6 @@ fogo:[
   lin([[66,44],[56,44],[56,79],[69,79]],FIO,1);lin([[93,44],[104,44],[104,79],[91,79]],FIO,1);
   lousa(120,62,172,69);tufo(126,70,138,77);corda([[138,72],[146,76]]);fogueira(156,70);ret(112,110,117,194,PAREDE);enche(3,3,172,14)},
  ganha:()=>J.acesa}
-],
-vento:[
-{nome:'Cachoeira',depois:'Pluma',cristais:[[3,30,1,1],[172,150,-1,0],[88,6,1,0]],alvo:'Regue a flor do outro lado do vão',dica:'A cachoeira cai reto. E se o vento passasse por ela mais acima?',
- licao:'Água que cai também vai com o vento.',sede:40,ralo:[3,172],
- zona:[22,30,58,112],cota:{[F_PEDRA]:460,[F_DESFAZ]:1},
- monta(){caverna();poco(5,171);boca(12,48);fenda(70,150);
-  lousa(3,162,66,169);mina(67,70,164,3);ret(67,165,70,169,PAREDE);
-  ret(104,5,112,70,PAREDE);lousa(104,70,172,77);flor(134,78)},
- ganha:bebida},
-
-{nome:'Dragão',depois:'Sopro',cristais:[[3,60,1,0],[172,60,-1,1],[88,6,1,0]],alvo:'Acenda a fogueira com o seu sopro',dica:'Sopre a chama da tocha, e ela vai junto. A parede no meio pede um sopro mais para cima.',
- licao:'Sopro também leva o fogo.',aviso:'Arraste o dedo para soprar',ralo:[3,172],
- zona:[10,50,140,140],cota:{[F_SOPRO]:1800},
- monta(){caverna();lousa(3,44,52,50);tocha(36,51);ret(76,5,82,76,PAREDE);lousa(108,56,172,62);fogueira(140,63);tufo(110,63,124,70);tufo(154,63,166,70);enche(3,3,75,14);enche(83,3,172,14)},
- ganha:()=>J.acesa},
-
-{nome:'Quebra-vento',depois:'Partilha',cristais:[[3,40,1,1],[172,20,-1,0],[88,6,1,0]],alvo:'Plante duas plumas na terra',dica:'O vento varre a terra e não deixa nada pousar. Onde o ar ficaria parado?',
- licao:'Atrás de uma parede o ar descansa.',plumas:2,
- zona:[56,72,152,150],cota:{[F_PEDRA]:420,[F_DESFAZ]:1},
- monta(){caverna();boca(12,90);fenda(74,120);lousa(3,64,40,70);dente(28,71);
-  canteiro(96,150,72);ret(110,5,136,62,PAREDE);enche(3,3,109,14);enche(137,3,172,14);J.festa=[122,78]},
- ganha:plantou}
-],
-luz:[
-{nome:'Meio-dia',depois:'Metade',cristais:[[3,60,1,1],[172,60,-1,0],[88,6,1,0]],alvo:'Leve o sol aos dois girassóis',dica:'Ao meio-dia o sol desce reto. Dois espelhos encostados, como um telhado, mandam metade para cada lado.',
- licao:'Raio de sol é luz também: bate no espelho e volta.',sois:[[77,99]],
- zona:[48,60,128,176],cota:{[F_ESPELHO]:50,[F_DESFAZ]:1},
- monta(){caverna(null,this.sois);facho(88,195,-90,19);lousa(3,90,34,96);corola(22,97);lousa(142,90,172,96);corola(154,97)},
- ganha:comLuz},
-
-{nome:'Dois vitrais',depois:'Vitral',cristais:[[3,40,1,0],[172,60,-1,1],[88,6,1,0]],alvo:'Abra a tulipa vermelha',dica:'O que já passou pelo verde não passa pelo vermelho. Procure um caminho todo da mesma cor.',
- licao:'Um vitral atrás do outro, de outra cor, apaga a luz.',
- zona:[12,66,44,140],zona2:[60,66,118,186],cota:{[F_ESPELHO]:70,[F_DESFAZ]:1},
- monta(){caverna();facho(4,100,0,9);
-  ret(48,5,56,194,PAREDE);vitral(50,114,54,138,1);vitral(50,90,54,110,2);
-  ret(122,5,130,194,PAREDE);vitral(124,82,128,110,1);vitral(124,114,128,150,4);
-  for(const[a,b]of[[114,138],[90,110]]){ret(48,a,49,b,VAZIO,0);ret(55,a,56,b,VAZIO,0)}for(const[a,b]of[[82,110],[114,150]]){ret(122,a,123,b,VAZIO,0);ret(129,a,130,b,VAZIO,0)}
-  lousa(142,16,172,23);corola(156,24,1)},
- ganha:comLuz}
 ]
 };
 
