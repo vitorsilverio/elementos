@@ -4336,7 +4336,7 @@ const NADA_FASES=[
  licao:'Mexer cedo no caminho custa menos que consertar depois.',sede:70,ralo:[80,172],
  zona:[20,66,150,140],cota:{[F_PEDRA]:90,[F_DESFAZ]:1},
  monta(){caverna();poco(80,171);lousa(3,150,40,157);mina(41,43,152,3);ret(41,153,44,157,PAREDE);
-  lin([[38,94],[82,90]],PAREDE,4);lin([[98,89],[116,87]],PAREDE,4);lin([[132,86],[160,83]],PAREDE,4);lin([[3,70],[38,56]],PAREDE,4);lousa(44,22,72,29);flor(58,30)},
+  lin([[38,94],[82,90]],PAREDE,4);ret(38,95,40,102,PAREDE);lin([[98,89],[116,87]],PAREDE,4);lin([[132,86],[160,83]],PAREDE,4);lin([[3,70],[38,56]],PAREDE,4);lousa(44,22,72,29);flor(58,30)},
  ganha:bebida},
 
 {nome:'Dois copos',cristais:[[3,150,1,0],[172,150,-1,1],[172,30,-1,0]],alvo:'Encha os dois tanques até a linha',dica:'A parede só dá para um lado de cada vez. O que se apaga volta para a mão.',
@@ -4353,12 +4353,12 @@ const NADA_FASES=[
 
 {nome:'Fósforo',cristais:[[3,150,1,1],[88,192,1,0],[172,20,-1,0]],alvo:'Acenda a fogueira',dica:'O fogo corre para os dois lados da corda. Numa ponta está a fogueira, na outra está a tampa do lago.',
  licao:'O caminho mais curto no papel nem sempre é o mais curto na corda.',
- zona:[36,54,122,128],cota:{[F_FOGO]:34},
- monta(){caverna();lousa(128,146,172,150);ret(128,150,131,176,PAREDE);ret(140,146,145,151,PALHA);enche(132,152,172,170);
-  lousa(122,12,172,20);fogueira(148,21);
-  corda([[143,146],[143,140],[166,140],[166,62],[44,62],[44,82],[116,82],[116,102],[44,102],[44,122],[16,122],[16,34],[112,34],[140,30]]);
-  for(const[a,b,h]of[[46,160,59],[50,112,79],[50,112,99],[20,40,119],[20,112,31]])ret(a,h-1,b,h,PAREDE)},
- ganha:()=>J.acesa,perde:()=>conta(AGUA,130,20,166,40)>90&&'O lago caiu na fogueira antes do fogo'},
+ zona:[36,54,88,128],cota:{[F_FOGO]:34},
+ monta(){caverna();lousa(128,146,172,150);ret(128,150,131,176,PAREDE);ret(163,146,168,150,PALHA);ret(163,151,168,151,LIMALHA);enche(132,152,172,170);
+  lousa(130,12,172,20);fogueira(148,21);
+  lin([[172,66],[152,50]],PAREDE,3);corda([[166,146],[166,134],[124,134],[124,62],[44,62],[44,82],[108,82],[108,102],[44,102],[44,122],[16,122],[16,34],[112,34],[140,30]]);
+  for(const[a,b,h]of[[46,122,59],[50,105,79],[47,105,99],[20,40,119],[20,112,31],[127,158,131]])ret(a,h-1,b,h,PAREDE)},
+ ganha:()=>J.acesa,perde:()=>conta(AGUA,130,20,166,40)>60&&'O lago caiu na fogueira antes do fogo'},
 
 {nome:'Um espelho',cristais:[[3,60,1,1],[172,120,-1,0],[88,192,1,0]],alvo:'Abra o girassol',dica:'Os outros espelhos já estão no lugar. Comece pelo girassol e ande para trás.',
  licao:'Um espelho no lugar certo acorda todos os outros.',
@@ -4373,7 +4373,7 @@ const NADA_FASES=[
  licao:'O frio trabalhou duas vezes, sem gastar nada.',sede:60,ralo:[3,172],
  zona:[60,112,112,172],zona2:[112,56,170,118],cota:{[F_FRIA]:1},
  monta(){caverna();poco(20,60);lousa(3,112,98,120);trinca(70,121,96,160);const v=(x,h)=>{for(let k=0;k<=12;k++)ret(x-1-(k*.7|0),h-12+k,x+1+(k*.7|0),h-12+k,VAZIO,0);ret(x-1,h-36,x+1,h-12,VAZIO,0)};v(83,160);enche(3,121,69,150);enche(72,122,95,158);
-  lousa(88,54,150,62);ret(88,63,92,100,PAREDE);trinca(124,63,150,100);v(137,100);lousa(148,24,172,30);flor(161,31)},
+  lousa(88,54,150,62);ret(88,63,92,94,PAREDE);trinca(124,63,150,100);v(137,100);ret(124,89,136,100,VAZIO,0);lousa(148,24,172,30);flor(161,31)},
  ganha:bebida},
 
 {nome:'Luz emprestada',cristais:[[3,150,1,0],[172,160,-1,1],[88,192,1,0]],alvo:'Acenda a lâmpada',dica:'O fio só fecha uma falha de cada vez. O que fica feito depois que a primeira volta abre?',
@@ -4388,13 +4388,13 @@ const NADA_FASES=[
 
 {nome:'Dois palmos',cristais:[[3,180,1,1],[172,180,-1,0],[88,192,1,0]],solo:1,alvo:'Leve o tatu até a toca',dica:'A mão só dá para furar duas paredes finas. Ele desce por buraco raso, e não volta a subir.',
  licao:'O caminho mais longo era o mais barato.',
- zona:[10,40,166,166],cota:{[F_CAVAR]:190},
+ zona:[10,40,166,166],cota:{[F_CAVAR]:84},
  monta(){caverna();ret(3,5,172,192,PAREDE);
   const sala=(x0,x1,h,a=17)=>{for(let x=x0;x<=x1;x++)ret(x,h,x,h+a-Math.round(1+Math.sin(x*.3+h)),VAZIO,0)},furo=(x,h)=>ret(x-8,h-12,x+8,h-1,VAZIO,0),tampa=(x0,x1,h)=>terra(x0,h,x1,h+17);
-  sala(10,166,148);tampa(56,65,148);tampa(116,125,148);furo(26,148);furo(152,148);
-  sala(10,60,122);sala(61,112,122);sala(113,166,122);tampa(52,61,122);tampa(105,127,122);furo(94,122);furo(156,122);
-  sala(66,140,96);sala(141,166,96);tampa(124,145,96);furo(75,96);
-  sala(66,130,70);tatu(90,148);abriga(118,70)},
+  sala(10,166,148);tampa(56,65,148);tampa(116,125,148);furo(26,148);furo(154,148);
+  sala(10,166,122);tampa(52,61,122);tampa(100,111,122);tampa(130,144,122);furo(90,122);furo(121,122);
+  sala(58,134,96);tampa(99,112,96);furo(69,96);
+  sala(58,130,70);tatu(90,148);abriga(118,70)},
  ganha:emCasa},
 
 {nome:'Uma semente',cristais:[[3,150,1,0],[172,120,-1,1],[88,192,1,0]],solo:1,alvo:'Leve o tatu até a toca',dica:'O caule engrossa e aguenta peso. De onde ele precisa sair para passar por cima do buraco?',

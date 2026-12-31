@@ -31,6 +31,18 @@ export function semPressa(cap, parte = [1, 1]) {
   }
 }
 
+// Quem pensa no meio: 15 segundos parado a cada troca de ferramenta e 5 a cada traço (nos primeiros dez), e a mesma solução ainda vence.
+export function comPausa(cap, parte = [1, 1]) {
+  for (const [n, faz] of fatia(Object.entries(SOLUCOES[cap]), parte)) {
+    test(`${cap} ${n} espera entre um passo e outro`, () => {
+      const p = fase(cap, n, { semente: 8 }), { usa, t } = p; let trocas = 0, tracos = 0;
+      p.usa = (f) => { if (trocas++ && trocas < 8) p.quadros(900); return usa(f); };
+      p.t = (...a) => { if (tracos++ && tracos < 11) p.quadros(300); return t(...a); };
+      assert.equal(faz(p), 'ganhou', p.jogo.J.motivo);
+    });
+  }
+}
+
 // Mão tremida: cada ponto do traço erra até 3 células (uns 7 px no celular) para qualquer lado.
 function treme(p, q) {
   const { t, segura, peca } = p, erro = () => { q = (q * 1103515245 + 12345) & 0x7fffffff; return (q / 0x7fffffff) * 6 - 3; };

@@ -277,7 +277,7 @@ const nada = {
     return p.ate(4000);
   },
   'Um espelho': (p) => { p.usa('Espelho'); p.t([[86, 94], [98, 106]]); return p.ate(1500); },
-  'Fósforo': (p) => { p.usa('Fogo'); p.t([[60, 102], [62, 102]]); return p.ate(4000); },
+  'Fósforo': (p) => { p.usa('Fogo'); p.t([[60, 102], [64, 102]]); return p.ate(4000); },
   'Duas trincas': (p) => { p.usa('Pedra fria'); p.peca(83, 160); p.quadros(1800); p.t([[83, 160], [100, 130], [137, 98]]); return p.ate(4000); },
   'Luz emprestada': (p) => { p.usa('Fio'); p.t([[58, 50], [40, 38]]); p.quadros(2500); p.usa('Apagar'); p.t([[56, 49], [42, 40]], 20); p.usa('Fio'); p.t([[58, 50], [84, 62]]); return p.ate(1500); },
   'Dois palmos': (p) => { p.usa('Cavar'); p.t([[67, 152], [54, 152]], 10); p.t([[50, 126], [63, 126]], 10); return p.ate(6000); },
