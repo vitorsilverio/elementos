@@ -106,7 +106,7 @@ const visiveis = (d, raiz) => [...d.querySelectorAll(`${raiz} button`)].map((b) 
 test('o início tem Iniciar ou Continuar e as portas das outras telas, sem os capítulos', () => {
   const nova = abre(), d = nova.w.document;
   nova.jogo.vai('menu');
-  assert.deepEqual(visiveis(d, '#menu'), ['IniciarÁgua, fase 1', '', 'Ver capítulos', 'Bestiário', 'Opções', 'Modo livre']);
+  assert.deepEqual(visiveis(d, '#menu'), ['IniciarÁgua, fase 1', 'Com som', 'Ver capítulos', 'Bestiário', 'Opções', 'Modo livre']);
   const salvo = comSalvo(); salvo.jogo.vai('menu'); assert.match(texto(salvo, 'jogar'), /^Continuar/);
   for (const b of d.querySelectorAll('#portas button')) { b.click(); assert.notEqual(d.body.dataset.tela, 'menu', b.textContent); nova.jogo.vai('menu'); }   // porta que não abre nada não entra
 });
@@ -229,4 +229,15 @@ test('o aviso de tela pequena tem saída', () => {
   const p = fase('agua', 'Rampa', { largura: 320, altura: 120 }), d = p.w.document;
   p.quadros(2); assert.ok(d.body.hasAttribute('data-apertado')); assert.equal(d.getElementById('sair').textContent, 'Fases');
   d.getElementById('sair').click(); assert.equal(d.body.dataset.tela, 'capitulo'); assert.ok(!d.body.hasAttribute('data-apertado'));
+});
+
+test('todo botão fixo tem um ícone e o nome escrito, e o leitor de tela lê só o nome', () => {
+  const p = comSalvo(), d = p.w.document;
+  for (const m of ['menu', 'capitulos', 'opcoes', 'creditos', 'livre']) {
+    p.jogo.vai(m);
+    for (const b of d.querySelectorAll('[data-i]')) {
+      assert.equal(b.querySelectorAll('svg[aria-hidden=true] path').length, 1, b.id); assert.ok(b.textContent.trim(), b.id);
+      assert.equal(b.getAttribute('aria-label'), null, b.id); assert.ok(b.querySelector('path').getAttribute('d').length > 20, b.id);
+    }
+  }
 });
