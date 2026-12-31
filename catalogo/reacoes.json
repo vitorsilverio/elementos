@@ -70,5 +70,14 @@
   {"id": "pedra-sino", "de": ["matacao", "sino"], "texto": "O matacão bate, e o sino toca."},
   {"id": "pedra-rocha", "de": ["matacao", "rocha-rachada"], "texto": "O matacão que cai de alto parte a rocha rachada."},
   {"id": "terra-agua", "de": ["terra", "agua"], "texto": "A água entra na terra e faz lama."},
-  {"id": "terra-fogo", "de": ["terra", "fogo"], "texto": "O fogo coze a terra, e ela vira tijolo.", "revela": "surpresa-terra"}
+  {"id": "terra-fogo", "de": ["terra", "fogo"], "texto": "O fogo coze a terra, e ela vira tijolo.", "revela": "surpresa-terra"},
+  {"id": "planta-facho", "de": ["planta", "facho"], "texto": "A planta cresce por dentro da luz, para o lado de onde ela vem."},
+  {"id": "chuva-facho", "de": ["nuvem", "facho"], "texto": "A luz na chuva abre um arco-íris."},
+  {"id": "facho-gelo", "de": ["facho", "surpresa-agua"], "texto": "A luz parada no gelo abre caminho por dentro dele."},
+  {"id": "ima-metal", "de": ["surpresa-eletricidade", "metal"], "texto": "O ímã puxa a peça de metal inteira."},
+  {"id": "sino-vidro", "de": ["sino", "surpresa-fogo"], "texto": "O sino toca forte, e o vidro perto dele se parte."},
+  {"id": "vento-lava", "de": ["vento", "lava"], "texto": "O vento esfria a beira da lava, e ela vira pedra."},
+  {"id": "lava-ferro", "de": ["lava", "po-de-ferro"], "texto": "A lava derrete o pó de ferro, e ele corre como metal."},
+  {"id": "sal-corrente", "de": ["surpresa-vento", "agua", "pilha"], "texto": "Com sal, a água leva muito mais corrente."},
+  {"id": "vento-barco", "de": ["vento", "metal", "agua"], "texto": "O vento empurra o casco que boia."}
 ]
