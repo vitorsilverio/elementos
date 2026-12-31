@@ -10,6 +10,7 @@ const NAVEGADOR = process.env.NAVEGADOR || 'chrome';
 // Largura e altura da página em px de CSS, já sem as barras do navegador.
 export const TAMANHOS = {
   'celular estreito em pé': [320, 568],       // também é um celular grande com a tela ampliada nas configurações
+  'celular em pé dentro de outro aplicativo': [320, 551],
   'celular em pé': [360, 640],
   'celular alto em pé': [412, 780],
   'celular estreito deitado': [568, 256],
@@ -63,6 +64,7 @@ export async function telas(p) {
     { nome: 'bestiário, ficha aberta', vai: () => p.evaluate(() => { jogo.placar.anota('e', ['agua']); jogo.vai('bestiario'); document.getElementById('b-agua').click(); }) },
     { nome: 'dica', vai: async () => { await fase(p, cap, 1); await p.evaluate(() => document.getElementById('ajuda').click()); } },
     { nome: 'vitória', vai: () => fim(p, cap, 1, 'ganhou') },
+    { nome: 'fecho do jogo', vai: () => fim(p, 'tudo', 10, 'ganhou') },
     { nome: 'derrota', vai: () => fim(p, cap, 1, 'perdeu') },
   ];
 }
@@ -78,7 +80,7 @@ export async function fim(p, cap, n, qual) {
   await p.evaluate((qual) => {
     const { J, placar } = jogo;
     if (qual === 'ganhou') placar.grava(J.def, { tempo: 12, material: 40 });
-    J.fim = qual; J.motivo = 'Acabou o material'; J.depois = 200;
+    J.fim = qual; J.motivo = 'Acabou o material'; J.depois = 500;
   }, qual);
   if (!(await pausada(p))) await p.waitForSelector('#fim:not([hidden])', { state: 'attached' });
 }

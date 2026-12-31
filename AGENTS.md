@@ -5,7 +5,7 @@ Escreva em português: código, comentários, commits e PRs.
 ## O jogo
 
 - **Capítulos por mecânica.** Cada capítulo explora um elemento, e cada fase é um problema a resolver com ele. O jogo não tem um objetivo único.
-- **Transformação escondida.** Todo capítulo esconde um material que vira outro, e esse outro vira ferramenta, sem ninguém explicar antes. No capítulo do Fogo, a areia vira vidro, e o vidro vira lupa. No da Água, a água vira gelo, que tapa furo e parte rocha trincada. No da Planta, a seiva do tronco cortado vira borracha, que tapa furo e encapa fio. No do Vento, o mar que seca deixa sal, que derrete gelo. No da Luz, o pó de concha que passa num facho guarda a luz e a leva aonde facho nenhum chega. No do Metal, o metal quente que a água esfria de repente vira aço, que parte rocha rachada. No da Lava, a lava que encontra muita água incha de bolhas e vira pedra-pomes, que boia, carrega e tapa furo na linha da água. Não conte isso no README, em PR nem em texto do jogo antes da fase.
+- **Transformação escondida.** Todo capítulo esconde um material que vira outro, e esse outro vira ferramenta, sem ninguém explicar antes. No capítulo do Fogo, a areia vira vidro, e o vidro vira lupa. No da Água, a água vira gelo, que tapa furo e parte rocha trincada. No da Planta, a seiva do tronco cortado vira borracha, que tapa furo e encapa fio. No do Vento, o mar que seca deixa sal, que derrete gelo. No da Luz, o pó de concha que passa num facho guarda a luz e a leva aonde facho nenhum chega. No do Metal, o metal quente que a água esfria de repente vira aço, que parte rocha rachada. No da Lava, a lava que encontra muita água incha de bolhas e vira pedra-pomes, que boia, carrega e tapa furo na linha da água. No último, a palha coberta de lava vira carvão, e o carvão preso na pedra que esfria vira diamante, que espalha a luz. Não conte isso no README, em PR nem em texto do jogo antes da fase.
 - **Causa e efeito se veem.** Se é preciso explicar por que algo aconteceu, o desenho está errado.
 - **Capítulo do tamanho que precisar.** Cada capítulo tem as fases necessárias para apresentar, praticar e combinar os seus elementos. Não há número fixo, e não se enche com fase repetida.
 - **Use à vontade e anote para apresentar depois.** Todo material, ferramenta, componente e efeito está em `catalogo/elementos.json`, com o capítulo a que pertence e a fase que o apresenta: uma fase simples, em que ele é o centro. Usar antes da hora é permitido. `npm run catalogo` joga as fases e escreve `ELEMENTOS.md`, com a lista "Falta apresentar"; a mesma lista sai no resumo dos testes de cada PR e não reprova nada. Elemento novo entra no catálogo no mesmo PR. O que envolve transformação escondida leva o nome "Surpresa", e o detalhe fica em `catalogo/surpresas.json`.
@@ -75,6 +75,12 @@ Escreva em português: código, comentários, commits e PRs.
 - **Pedra de lava (`BASALTO`):** encostada em algo firme, é chão. No ar, cai inteira quando o dedo solta (`desprende`, `forja` com `pedra`). Em cima de lava funda, boia como crosta. Tampa sem outra saída acumula pressão, fica em brasa e voa (`estoura`).
 - **Lava e água (`encontro`):** quem está em maior número vence. Pouca água ferve; muita transforma a lava (`POMES`). `ferve` na fase desliga a transformação, para ela não aparecer antes da hora; `mar` é um nível só, dos dois lados do que sair da água: repõe o que ferveu e escoa o que a lava empurrou; `balsa` é a espessura do que boia.
 - **No capítulo da Lava**, Apagar tira a pedra e devolve o material, e nada acaba por falta dele.
+- **Tudo reage** é o último capítulo, e nele valem as regras de todos: `nos('agua', 'vento')` diz se o capítulo é um desses ou este. Regra de capítulo nova usa `nos`, para chegar aqui também.
+- **Máquinas que passam a força adiante** (peças de 6 a 9, sempre presas): a roda (`GERADOR`) vira água, vapor ou vento em corrente, e o lado do giro decide os polos; o painel (`PAINEL`) vira luz em corrente; o holofote e o ventilador viram corrente em facho e em vento. `converte` faz a conta e `pintaMaquina` desenha. Fonte parada quase não conduz, e a água não vaza corrente nos terminais delas. `ventila(...).vira = -1` troca os polos no cenário.
+- **O fio do cenário** no fundo da caverna tapa o `ralo`. Fosso em que cai água precisa de `bueiro: [x0, h0, x1, h1]`, um ralo que não fica no chão; senão ele enche, e a fase pode vencer sozinha. `fosso` desfaz a peça que parou lá dentro, e `lago` repõe a água de um lago.
+- **Ninho (`ninho`):** palha que a lava cobre vira `CARVAO`, sem chama (`carvoa`). Carvão com pedra de lava em volta é apertado (`aperta_`) e vira a surpresa (`lapida`): peça redonda, de metal na física, que espalha por todos os lados as cores da luz que recebe (`espalhaLuz`). Parada fora do `berco`, some, e o ninho recomeça sozinho.
+- **Mira:** `mira` ajeita o espelho também para o painel e para os pontos de `mira: [[x, h]]` da fase.
+- **Fecho (`fecho`):** vencida a última fase, `espetaculo` toca o sino e faz a caverna brotar antes do cartão, que diz quantas fases faltam ou leva aos créditos. `fecho` lista as áreas onde nada brota.
 - **Listas por material** têm `MATS` posições (`QUIETO`, `FECHA`, `DURO`, `LUT` e as duas de `escuta`). Material novo só precisa de um código menor que isso.
 - **Só no capítulo da Eletricidade:** a ponta solta do fio pisca (`pontas`), o motor arremessa para o lado em que gira, e a ferramenta Apagar tira só o fio da pessoa e devolve o material (`desfaz`, fora do gasto e da barra). O fio desenhado tem verniz: o pó de ferro não encosta nele.
 - **Pó de ferro (`LIMALHA`) e prego (`PREGO`):** o pó cai como areia e conduz como fio. O fio passa por cima do prego. Com `VOLTAS` voltas e corrente no fio, o prego puxa o pó (`imas`, `magnetiza`, `puxao`); com menos, o pó só se arrepia.
@@ -83,7 +89,7 @@ Escreva em português: código, comentários, commits e PRs.
 
 ## Fases
 
-- Cada capítulo tem a sua lista (`AGUA_FASES`, `PLANTA_FASES`, `FOGO_FASES`, `ELETRICA_FASES`, `VENTO_FASES`, `LUZ_FASES`, `METAL_FASES`, `LAVA_FASES`), reunidas em `CAPITULOS`. A ordem do jogo é a ordem dessas listas: para reordenar, mude a posição e mais nada.
+- Cada capítulo tem a sua lista (`AGUA_FASES`, `PLANTA_FASES`, `FOGO_FASES`, `ELETRICA_FASES`, `VENTO_FASES`, `LUZ_FASES`, `METAL_FASES`, `LAVA_FASES`, `TUDO_FASES`), reunidas em `CAPITULOS`. A ordem do jogo é a ordem dessas listas: para reordenar, mude a posição e mais nada.
 - O recorde fica em `elementos:<id do capítulo>`, pelo nome da fase. Reordenar ou inserir fases não mexe nele; mudar id ou nome apaga. Pelo mesmo motivo, os testes chamam a fase pelo nome, nunca pelo número.
 - As medidas contam a partir do chão, numa área de 200 células de altura; acima disso é rocha.
 - `zona` é a moldura onde o dedo alcança (`zona2`, se houver duas), e `cota` é o material disponível.
@@ -95,7 +101,7 @@ Escreva em português: código, comentários, commits e PRs.
 
 ## Tela
 
-- **Verificações no navegador:** `npm run test:tela` abre o jogo no Chrome da máquina, em dez tamanhos, e roda em todo PR. Defeito conhecido fica em `CONHECIDOS`, em `testes/navegador/tela.test.js`; quem corrige apaga a linha.
+- **Verificações no navegador:** `npm run test:tela` abre o jogo no Chrome da máquina, em onze tamanhos, e roda em todo PR. Defeito conhecido fica em `CONHECIDOS`, em `testes/navegador/tela.test.js`; quem corrige apaga a linha.
 - **Revisão completa:** os agentes `responsividade`, `acessibilidade` e `experiencia-de-jogo` (`.claude/agents`) olham, medem e relatam, sem mexer no jogo. Chame-os a cada capítulo ou tela nova. Sem Chrome na máquina, use o fluxo Revisão de tela, na aba Actions.
 
 ## Mudanças

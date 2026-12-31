@@ -1418,7 +1418,7 @@ function aperta_(){
   const g=++ger;for(let i=0;i<N;i++)if(mat[i]===CARVAO&&lbl[i]!==g){
     const l=[i];lbl[i]=g;let pedra=0,sx=0,sy=0;for(let a=0;a<l.length;a++){const j=l[a],x=j%W;sx+=x;sy+=j/W|0;for(let v=-1;v<=1;v++)for(let u=-1;u<=1;u++){if(x+u<0||x+u>=W)continue;const n=j+v*W+u;if(n<0||n>=N||lbl[n]===g)continue;if(mat[n]===CARVAO){lbl[n]=g;l.push(n)}else if(mat[n]===BASALTO&&!corpo[n]){lbl[n]=g;pedra++}}}
     sx/=l.length;sy/=l.length;let o=apertos.find(o=>Math.hypot(o.x-sx,o.y-sy)<9);
-    if(l.length<18||pedra<9){if(o)o.t=Math.max(0,o.t-1);continue}
+    if(l.length<18||pedra<6){if(o)o.t=Math.max(0,o.t-1);continue}
     if(!o)apertos.push(o={x:sx,y:sy,t:0});o.t++;for(const j of l)dat[j]=Math.max(dat[j],Math.min(255,60+o.t/FORMA_JOIA*195));
     if(o.t>=FORMA_JOIA){apertos.splice(apertos.indexOf(o),1);lapida(l,sx,sy);return}
   }
@@ -3763,7 +3763,7 @@ const TUDO_FASES=[
 {nome:'Tudo reage',fecho:[[76,40,120,90],[118,0,175,84],[94,140,175,200]],mira:[[103,60]],bueiro:[149,11,163,13],berco:[80,46,122,96],cristais:[[3,60,1,0],[3,100,1,1],[172,150,-1,0]],alvo:'Acorde a caverna: abra as três tulipas',dica:'A água acende o holofote. A lava faz a pedra. O espelho junta as duas pontas.',
  licao:'Água, planta, fogo, corrente, vento, luz, metal e lava: tudo reage.',ralo:[3,172],
  zona:[24,112,136,188],zona2:[130,42,162,64],cota:{[F_PEDRA]:160,[F_ESPELHO]:40,[F_ESFRIA]:900,[F_DESFAZ]:1},
- monta(){caverna();poco(30,42);poco(60,74);lousa(3,44,19,50);lousa(3,92,15,98);lousa(37,66,53,72);ret(147,5,172,15,PAREDE);ret(149,11,163,15,VAZIO,0);lousa(0,150,26,156);goteira(8,11,188);
+ monta(){caverna();poco(30,42);poco(60,74);poco(92,112);lousa(3,44,19,50);lousa(3,92,15,98);lousa(37,66,53,72);ret(147,5,172,15,PAREDE);ret(149,11,163,15,VAZIO,0);lousa(0,150,26,156);goteira(8,11,188);
   const alto=x=>Math.round(134-(x-44)*.45);for(let x=44;x<=84;x++)if(x<66||x>72)ret(x,alto(x)-5,x,alto(x),PAREDE);ret(42,128,45,142,PAREDE);ninho(46,124,62,139);
   for(let x=78;x<=116;x++)if(x!==103&&x!==104){const h=Math.round(52+(x-103)**2*(x<103?.03:.08));ret(x,h-5,x,h,PAREDE)}sino(127,132);
   lousa(155,66,172,72);mina(151,154,69,4);ret(118,5,146,15,PAREDE);fixa(GERADOR,120,39);

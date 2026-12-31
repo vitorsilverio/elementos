@@ -181,7 +181,7 @@ export const anda = (p, pts, v = 0.3) => {
 // esfria a língua de lava até a pedra parar no berço; se ela se perde, a palha volta e a pessoa esfria de novo
 const lapida = (p, pts) => {
   const { jogo } = p, [a, b, c, d] = jogo.J.def.berco, la = () => jogo.metal.pecas.some((q) => q.joia && q.x > a && q.x < c && jogo.H - q.y > b && jogo.H - q.y < d);
-  for (let k = 0; k < 9 && !jogo.J.fim; k++) { anda(p, pts, 1); for (let n = 0; n < 12 && !jogo.J.fim && !la(); n++) p.quadros(40); if (la()) { p.quadros(200); if (la()) return; } }
+  for (let k = 0; k < 9 && !jogo.J.fim; k++) { const [x, h] = pts.at(-1); anda(p, k ? [...pts, [x + 6, h + 2]] : pts, 1); for (let n = 0; n < 12 && !jogo.J.fim && !la(); n++) p.quadros(40); if (la()) { p.quadros(200); if (la()) return; } }
 };
 export const frio = (p, x, h, n) => { p.usa('Esfriar'); p.segura(x, h, n); };
 const lava = {
