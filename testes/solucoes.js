@@ -296,7 +296,7 @@ const grande = {
   Sexteto: (p) => { for (let k = 0; k < 6 && p.jogo.metal.pratos[0].d < 10; k++) { frio(p, 18, 120, 240); p.quadros(300); } rampas(p, [[86, 138], [108, 122]]); return p.ate(4000); },
   Trio: (p) => { p.usa('Cipó'); p.t([[96, 46], [96, 90], [94, 120]]); p.quadros(2500); p.t([[43, 70], [28, 64], [14, 60]]); return p.ate(2500); },
   Quarteto: (p) => { rampas(p, [[28, 66], [48, 50]]); p.usa('Fio'); p.t([[29, 115], [34, 120], [34, 146], [26, 149]]); return p.ate(6000); },
-  Quinteto: (p) => { reflete(p, [96, 176], [1, 0], [96, 149], 14, passa(86, 164, 106, 164)); reflete(p, [96, 149], [0, -1], [150, 149], 14, passa(120, 142, 120, 156)); rampas(p, [[54, 88], [34, 72]]); p.usa('Semente'); p.segura(27, 56, 2); return p.ate(8000); },
+  Quinteto: (p) => { reflete(p, [96, 176], [1, 0], [96, 149], 14, passa(86, 164, 106, 164)); reflete(p, [96, 149], [0, -1], [150, 149], 14, passa(120, 142, 120, 156)); p.usa('Semente'); p.segura(24, 50, 2); p.quadros(60); rampas(p, [[54, 88], [34, 72]]); for (let k = 0; k < 2; k++) { p.quadros(900); if (p.jogo.plantas.length || p.jogo.J.fim) break; p.usa('Semente'); p.segura(24, 50, 2); } return p.ate(8000); },
   'Tudo reage': (p) => {
     for (let h = 72; h > 50; h -= 4) cava(p, [[78, h], [116, h]]);
     rampas(p, [[159, 61], [139, 50]]); p.quadros(300); espelho(p, [103, 175], [-1, 0], [103, 60], 12, passa(97, 75, 109, 75));
