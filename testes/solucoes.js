@@ -208,4 +208,14 @@ Object.assign(eletricidade, {
   'Ladrão': (p) => { p.usa('Borracha'); p.t([[58, 72], [118, 72]]); return p.ate(2000); },
 });
 
+Object.assign(planta, {
+  Jardim: (p) => { p.usa('Parede'); p.t([[150, 126], [98, 100]]); return p.ate(5000); },
+  'Maré baixa': (p) => { p.usa('Cipó'); p.t([[52, 60], [52, 78], [68, 76], [68, 50]]); p.t([[124, 60], [124, 78], [108, 76], [108, 50]]); return p.ate(9000); },
+});
+Object.assign(fogo, {
+  Degelo: (p) => { p.usa('Fogo'); for (let k = 0; k < 6 && !p.jogo.J.fim; k++) { p.segura(117, 103, 30); p.quadros(80); } return p.ate(3000); },
+  'Fogão': (p) => { p.usa('Parede'); p.t([[12, 92], [54, 110]]); p.quadros(200); p.usa('Cipó'); p.t([[34, 45], [50, 70], [90, 90], [124, 86], [146, 84]]); return p.ate(3000); },
+  Esmeril: (p) => { p.usa('Parede'); p.t([[72, 103], [90, 103]]); return p.ate(3000); },
+});
+
 export const SOLUCOES = { agua, planta, eletricidade, fogo, vento, luz, metal, lava };

@@ -12,6 +12,7 @@
   {"id": "fogo-cipo", "de": ["fogo", "cipo"], "texto": "O cipó seco vira pavio."},
   {"id": "fogo-palha", "de": ["fogo", "palha"], "texto": "A palha pega fogo na hora."},
   {"id": "fogo-agua", "de": ["fogo", "agua"], "texto": "O fogo ferve a água, ou a água apaga o fogo."},
+  {"id": "brasa-seco", "de": ["pedra-em-brasa", "cipo"], "texto": "A pedra em brasa acende o que está seco."},
   {"id": "fogo-areia", "de": ["fogo", "areia"], "texto": "A areia derrete e vira vidro.", "revela": "surpresa-fogo"},
   {"id": "sol-lupa", "de": ["sol", "lupa"], "texto": "A luz se junta num ponto e queima."},
   {"id": "pilha-curto", "de": ["pilha", "fio"], "texto": "Em curto, o fio fica em brasa."},
