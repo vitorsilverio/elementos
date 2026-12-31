@@ -917,7 +917,7 @@ function estampa(e){                      // põe na cena as células do espelho
 }
 function desestampa(e){for(const i of e.c)if(mat[i]===ESPELHO)poe(i,VAZIO);e.c=[]}
 function ilumina(){
-  for(const f of fachos)if(f.dono)f.a=Math.min(1,f.dono.on);else f.a+=((f.ciclo&&J&&J.t%(f.ciclo[0]+f.ciclo[1])>=f.ciclo[0]?0:1)-f.a)*(f.ciclo?.03:.06);
+  for(const f of fachos)if(f.dono)f.a=Math.max(J&&J.def.parte&&!J.solto?.22:0,Math.min(1,f.dono.on));else f.a+=((f.ciclo&&J&&J.t%(f.ciclo[0]+f.ciclo[1])>=f.ciclo[0]?0:1)-f.a)*(f.ciclo?.03:.06);
   if(!fachos.length||tk%2)return;
   for(let k=0;k<nL;k++)luzM[luzL[k]]=0;nL=0;pousos.length=0;
   for(const o of corolas)o.q.fill(0);for(const e of espelhos)e.f=[];
@@ -1337,6 +1337,7 @@ function pesa(o){
   const ids=new Set();for(let x=o.x0;x<=o.x1;x++)for(const k of[1,2]){const i=(o.y+o.d-k)*W+x;if(corpo[i])ids.add(corpo[i])}
   for(const p of pecas)if(ids.has(p.id))p.noPrato=tk;else if(p.noPrato&&tk-p.noPrato>8)p.noPrato=0;   // a corda amortece o balanço
   o.carga=pecas.reduce((s,p)=>s+(ids.has(p.id)&&!p.fixo?p.m:0),0);if(tk%4)return;
+  if(J&&J.def.parte)for(let x=o.x0;x<=o.x1;x++)for(let k=1;k<50&&mat[(o.y+o.d-k)*W+x]===AREIA;k++)o.carga+=.5;   // na Reação em cadeia a areia amontoada também pesa
   const alvo=o.carga>=o.peso?o.curso:o.carga/o.peso*o.curso*.32|0;if(alvo===o.d)return;
   const s=alvo>o.d?1:-1,y=o.y+o.d;
   if(s>0){for(let x=o.x0;x<=o.x1;x++)if(!gas(mat[(y+3)*W+x])&&mat[(y+3)*W+x]!==AGUA)return;for(let x=o.x0;x<=o.x1;x++){poe(y*W+x,VAZIO);poe((y+3)*W+x,PRATO,ri(256))}}
@@ -2675,6 +2676,7 @@ function ponto(cx,cy,m){
       if(!a&&!b&&geada.length)geada=geada.filter(g=>Math.hypot(g.x-cx,g.y-cy)>4);
       if((o===FIO||o===ENCAPADO)&&ordem[i]){const o=bobina(x,y);if(o){desenrola(o);continue}poe(i,noPrego(x,y)?PREGO:VAZIO,noPrego(x,y)?60:0);ordem[i]=0;sujo=true;if(J.cota[F_FIO]!==undefined)J.cota[F_FIO]++}
       else if(o===ESPELHO){const e=espelhos.find(e=>!e.fixo&&e.c.includes(i));if(e)tiraEspelho(e)}
+      else if(o===PLANTA&&ordem[i]&&J.def.parte&&J.cota[F_PLANTA]!==undefined){poe(i,VAZIO);ordem[i]=0;J.cota[F_PLANTA]++}
       else if(o===PAREDE&&ordem[i]&&J.cota[F_PEDRA]!==undefined){poe(i,VAZIO);ordem[i]=0;J.cota[F_PEDRA]++}   // e a parede que ela desenhou
       continue}
     if(J&&(m===VAZIO?o!==(FERR[ferr].entalha?MOLDE:TERRA):o>=LENHA&&o!==PALHA))continue;
@@ -3378,7 +3380,7 @@ const VENTO_FASES=[
 
 {nome:'Pluma',cristais:[[3,40,1,0],[172,20,-1,1],[88,6,1,0]],alvo:'Plante duas plumas na terra',dica:'A pluma vai com o vento e desce devagar quando sai dele.',
  licao:'O vento leva a semente, e a calmaria planta.',plumas:2,
- zona:[44,56,160,160],cota:{[F_PEDRA]:760,[F_DESFAZ]:1},
+ zona:[44,56,160,160],cota:{[F_PEDRA]:960,[F_DESFAZ]:1},
  monta(){caverna();boca(12,84);lousa(3,58,40,64);dente(28,65);
   ret(82,5,89,96,PAREDE);canteiro(122,168,48);ret(138,5,150,38,PAREDE);enche(3,3,81,14);enche(90,3,172,14);J.festa=[145,54]},
  ganha:plantou},
@@ -3414,7 +3416,7 @@ const VENTO_FASES=[
 
 {nome:'Partilha',cristais:[[3,40,1,0],[172,100,-1,1],[172,24,-1,0]],alvo:'Faça girar os dois cata-ventos',dica:'Um vento só para dois. O que divide um feixe ao meio?',
  licao:'Quem bate de frente se divide: metade para cada lado.',
- zona:[40,56,152,146],cota:{[F_PEDRA]:760,[F_DESFAZ]:1},
+ zona:[40,56,152,146],cota:{[F_PEDRA]:960,[F_DESFAZ]:1},
  monta(){caverna();boca(12,100,1,0,20);fenda(70,130);
   ret(108,152,112,194,PAREDE);ret(146,152,150,194,PAREDE);cata(129,172,17,true);
   ret(108,5,112,48,PAREDE);ret(146,5,150,48,PAREDE);cata(129,28,17,true)},
@@ -3429,7 +3431,7 @@ const VENTO_FASES=[
 
 {nome:'Geleira',cristais:[[3,150,1,0],[172,120,-1,1],[172,30,-1,0]],alvo:'Solte o lago em cima da flor',dica:'O que o vento deixa quando leva o mar? Mande isso para cima do gelo.',
  licao:'Sal derrete gelo.',sede:60,ralo:[3,172],aberto:1,
- zona:[20,90,112,176],cota:{[F_PEDRA]:760,[F_DESFAZ]:1},
+ zona:[20,90,112,176],cota:{[F_PEDRA]:960,[F_DESFAZ]:1},
  monta(){caverna(null,[[60,120]]);boca(12,146);lousa(3,76,97,84);ret(28,70,92,84,VAZIO,0);bacia(28,92,84,7);
   ret(98,46,101,84,PAREDE);ret(126,46,129,104,PAREDE);ret(98,44,129,49,PAREDE);ret(108,44,118,49,GELO,0);enche(102,50,125,76);
   lousa(96,12,132,18);flor(113,19)},
@@ -3923,6 +3925,56 @@ const CADEIA_FASES=[
   cabo([8,105],[5,105],[5,2],[146,2],[146,47],[141,47]);cabo([31,105],[36,105],[36,9],[114,9],[114,47],[119,47])},
  parte(){ret(25,155,27,163,VAZIO,0);empurra1()},
  ganha:acesas},
+
+{nome:'Três sinos',cristais:[[3,60,1,0],[172,90,-1,1],[88,6,1,0]],alvo:'Toque os três sinos com uma pedra só',dica:'Depois de cada sino, a pedra cai. Quem a leva de volta para o outro lado?',
+ licao:'Cada batida já escolhe o caminho da próxima.',ralo:[3,172],
+ zona:[40,24,136,150],cota:{[F_PEDRA]:960,[F_DESFAZ]:1},
+ monta(){caverna();for(let x=3;x<=38;x++)ret(x,146,x,158-Math.round((x-3)*.16),PAREDE);matacao(14,166);ret(25,155,27,163,LENHA,170);
+  sino(100,126);sino(26,84);sino(150,44)},
+ parte(){ret(25,155,27,163,VAZIO,0);empurra1()},
+ ganha:tocaram},
+
+{nome:'Vidraça',cristais:[[3,60,1,0],[172,60,-1,1],[88,192,1,0]],alvo:'Abra o girassol',dica:'Comece pelo fim. O girassol quer luz, a luz quer corrente, a corrente quer água.',
+ licao:'Pedra, som, vidro, água, corrente, luz: seis empurrões.',ralo:[3,172],
+ zona:[26,62,84,146],zona2:[114,58,170,94],cota:{[F_PEDRA]:420,[F_ESPELHO]:40,[F_DESFAZ]:1},
+ monta(){caverna();poco(150,168);for(let x=3;x<=38;x++)ret(x,150,x,162-Math.round((x-3)*.16),PAREDE);matacao(14,170);ret(25,159,27,167,LENHA,170);
+  sino(100,94);ret(116,100,120,150,PAREDE);ret(160,100,172,150,PAREDE);ret(121,100,159,104,VIDRO,150);enche(121,105,159,138);
+  ret(118,5,142,30,PAREDE);fixa(GERADOR,120,54);lousa(22,18,54,24);holofote(28,44,90);
+  cabo([27,27],[16,27],[16,2],[146,2],[146,33],[141,33]);cabo([49,27],[58,27],[58,9],[114,9],[114,33],[119,33]);
+  lousa(66,36,92,42);corola(80,43)},
+ parte(){ret(25,159,27,167,VAZIO,0);empurra1()},
+ ganha:comLuz},
+
+{nome:'Estopim',cristais:[[3,96,1,0],[172,40,-1,1],[88,192,1,0]],alvo:'Regue a flor',dica:'O fogo come a tábua, e a pedra cai. Até onde ela precisa ir?',
+ licao:'O fogo abriu a porta de um lago sem chegar perto dele.',ralo:[3,172],sede:40,
+ zona:[14,46,92,134],cota:{[F_PLANTA]:230,[F_PEDRA]:380,[F_DESFAZ]:1},
+ monta(){caverna();lousa(3,36,34,42);ret(19,43,21,52,LENHA,140);ret(18,51,22,53,LENHA,160);
+  ret(44,136,48,154,PAREDE);ret(72,136,76,154,PAREDE);ret(49,142,71,143,PALHA);corda([[60,141],[60,124]]);matacao(60,153);
+  ret(94,5,97,30,PAREDE);ret(128,5,131,104,PAREDE);gangorra(99,126,26,18,130,[160,116,163,141],184);
+  ret(134,110,163,115,PAREDE);ret(130,110,134,146,PAREDE);enche(135,116,159,137);lousa(150,56,172,62);flor(164,63)},
+ parte(){J.tochas.push([20,54]);empurra1(0)},
+ ganha:bebida},
+
+{nome:'Regata',bueiro:[3,123,43,127],cristais:[[3,40,1,0],[172,170,-1,1],[88,192,1,0]],alvo:'Acenda a lâmpada do outro lado',dica:'O barco precisa de vento a favor. O lado em que a água cai na roda e a ligação dos fios mandam nisso.',
+ licao:'Uma torneira aberta empurrou um barco.',mar:[33,135,61],
+ zona:[8,138,96,172],zona2:[6,98,46,115],cota:{[F_PEDRA]:520,[F_FIO]:260,[F_DESFAZ]:1},
+ monta(){caverna();fenda(150,180);lousa(3,116,46,122);ret(44,116,47,134,PAREDE);fixa(GERADOR,10,146);lousa(70,178,110,184);
+  ret(3,5,32,72,PAREDE);ventila(6,92);enche(33,5,135,57);casco(43,57,39,60);ret(136,5,172,84,PAREDE);
+  cabo([9,125],[7,125],[7,113],[10,113]);cabo([31,125],[33,125],[33,113]);ret(9,111,13,113,FIO);ret(29,111,33,113,FIO);
+  cabo([5,75],[4,75],[4,96],[29,96]);ret(29,96,33,99,FIO);cabo([27,75],[29,75],[29,69],[1,69],[1,100],[9,100]);ret(9,99,13,101,FIO);
+  ret(133,64,139,66,FIO);ret(133,70,139,73,FIO);fixa(PILHA,144,94);cabo([140,64],[142,64],[142,88],[142,88]);lousa(140,118,168,124);fixa(LAMPADA,143,146);cabo([169,88],[171,88],[171,127],[164,127]);cabo([138,73],[138,127],[141,127])},
+ parte(){mina(67,69,179,3)},
+ ganha:acesas},
+
+{nome:'Peso leve',cristais:[[3,40,1,0],[172,100,-1,1],[88,192,1,0]],alvo:'Abra o girassol',dica:'Um grão de areia não pesa quase nada. Quantos cabem no prato?',
+ licao:'Muita coisa leve, no lugar certo, abre uma porta pesada.',ralo:[3,172],
+ zona:[40,58,92,152],zona2:[96,42,146,112],cota:{[F_PEDRA]:560,[F_ESPELHO]:40,[F_DESFAZ]:1},
+ monta(){caverna();for(let x=3;x<=38;x++)ret(x,150,x,162-Math.round((x-3)*.16),PAREDE);matacao(14,170);ret(25,159,27,167,LENHA,170);
+  sino(76,122);ret(94,134,97,172,PAREDE);ret(121,134,124,172,PAREDE);ret(98,134,120,137,VIDRO,150);for(let h=138;h<=166;h++)for(let x=98;x<=120;x++)set(x,h,AREIA,(h*6+x*.4+ri(16))&255);
+  ret(130,5,133,56,PAREDE);ret(162,5,172,60,PAREDE);gangorra(134,161,28,20,110,[58,37,74,40],188);ret(40,36,57,42,PAREDE);ret(75,36,92,42,PAREDE);
+  facho(4,70,0,11);corola(66,7)},
+ parte(){ret(25,159,27,167,VAZIO,0);empurra1()},
+ ganha:comLuz}
 ];
 
 /* A ordem do jogo é a ordem desta lista, e a das fases é a ordem dentro de cada capítulo: dá para trocar à vontade.
@@ -3952,7 +4004,7 @@ function soltaTudo(){
     for(const[x0,h0,x1,h1]of g.espelhos){const e={x0,y0:Y(h0),x1,y1:Y(h1),fixo:false,c:[]};espelhos.push(e);estampa(e)}
     sujo=true;const k=+[...pal.children].find(b=>b.getAttribute('aria-pressed')==='true')?.id.slice(1);if(k>=0)ferr=k;pintaSoltar();som.toca('peca');return}
   for(const id of[...dedos.keys()])larga(id);
-  const feito=[],alto=y=>H-1-y;for(let i=0;i<N;i++)if(ordem[i]&&(mat[i]===PAREDE||mat[i]===FIO))feito.push([i%W,alto(i/W|0),mat[i],dat[i],ordem[i]]);
+  const feito=[],alto=y=>H-1-y;for(let i=0;i<N;i++)if(ordem[i]&&(mat[i]===PAREDE||mat[i]===FIO||mat[i]===PLANTA))feito.push([i%W,alto(i/W|0),mat[i],dat[i],ordem[i]]);
   if(!J.tocou){J.tocou=true;apresenta(J.def)}
   J.solto={feito,cota:{...J.cota},vezes:(J.vezes||0)+1,espelhos:espelhos.filter(e=>!e.fixo).map(e=>[e.x0,alto(e.y0),e.x1,alto(e.y1)])};
   J.def.parte();pintaSoltar();som.toca('peca');
@@ -4001,7 +4053,7 @@ function regras(){                        // chamada no fim de cada passo
   const d=J.def;
   if(J.tocou&&!J.fim)J.t++;
   for(const[x,h]of J.tochas)for(let k=0;k<2;k++){const i=Y(h)*W+x-1+ri(3);if(gas(mat[i]))poe(i,FOGO,14+ri(16))}
-  if(J.acesa)for(let k=0;k<3;k++){const i=Y(J.fog[1]+ri(3))*W+J.fog[0]-7+ri(15);if(gas(mat[i]))poe(i,FOGO,12+ri(18))}
+  if(J.acesa&&J.fog)for(let k=0;k<3;k++){const i=Y(J.fog[1]+ri(3))*W+J.fog[0]-7+ri(15);if(gas(mat[i]))poe(i,FOGO,12+ri(18))}
   sol();
   if(d.sol&&!J.fim)for(const c of comps)if(c&&c.k===LUPA)lente(c.x,c.y,true);
   if(J.forma&&conta(AREIA,...J.forma)<J.areia0*.15){    // a areia da forma virou uma lente
@@ -4022,7 +4074,7 @@ function regras(){                        // chamada no fim de cada passo
   if(tk%6)return;
   const mal=d.perde&&d.perde();
   if(mal){acaba('perdeu',mal);return}
-  J.ok=d.ganha()?J.ok+1:0;
+  J.ok=(!d.parte||J.solto)&&d.ganha()?J.ok+1:0;   // na Reação em cadeia só conta depois de Soltar
   if(J.ok>=(J.fog?4:8)){acaba('ganhou');return}
   // sem material e sem nada acontecendo: avisa que é hora de recomeçar
   if(d.cap.id==='luz'){                   // espelho e prisma voltam para a mão: só acaba o que se despeja
