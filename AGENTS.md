@@ -40,11 +40,14 @@ Escreva em português: código, comentários, commits e PRs.
 - **Tronco não é terra:** material parecido se distingue pelo desenho, não só pela cor. Tronco tem veios ao longo do caule, luz em cima e sombra embaixo; terra é granulada e mais escura. O verde vira casca aos poucos, de baixo para cima: a idade e o lado do eixo vão em `vel`, que o caule não usa para mais nada.
 - **Semente:** cai, rola em rampa, boia em água funda e brota na terra. Flor bem regada solta uma. A fonte embaixo da jardineira é `NASCENTE` com `dat` 5: não pinga, só a raiz alcança.
 - **Nos capítulos da Água e da Planta** (`limo`): rocha molhada cria musgo, e parede de água se espalha mais depressa. Os outros capítulos ficam como estavam.
+- **Só no capítulo da Eletricidade:** a ponta solta do fio pisca (`pontas`), o motor arremessa para o lado em que gira, e a ferramenta Apagar tira só o fio da pessoa e devolve o material (`desfaz`, fora do gasto e da barra). O fio desenhado tem verniz: o pó de ferro não encosta nele.
+- **Pó de ferro (`LIMALHA`) e prego (`PREGO`):** o pó cai como areia e conduz como fio. O fio passa por cima do prego. Com `VOLTAS` voltas e corrente no fio, o prego puxa o pó (`imas`, `magnetiza`, `puxao`); com menos, o pó só se arrepia.
+- **Enrolar o fio:** quase todo mundo desenha uma serrinha torta por cima do prego. Cada vez que o dedo troca de lado (`volteia`), o fio se arruma numa volta justa (`enrola`), e o que sobrou do traço some e volta para o material. O caminho contado é o do dedo, não o da linha, que vem atrás e corta a ponta dos dentes. Por dentro as voltas são uma peça só: não há curto nem fio partido. Falta de corrente e falta de voltas têm sinais diferentes: piscam as pontas soltas, ou pisca o lugar das voltas. O gesto desenhado (`gesto`) só aparece para quem já tentou várias vezes. `testes/ima.test.js` cobra a serrinha larga, média, apertada e baixa.
 - **Fio:** linha de duas células que segue o dedo com uma folga, para tremor não engrossar. Encostou, conduz; com vão visível, não conduz. O dedo cobre a ponta: ao começar e ao soltar, a linha gruda no terminal ou na ponta solta a até 12 células, e em outro fio a até 7 (`ima`). Se o dedo passa da moldura, o fio corre pela borda em vez de se partir (`naBorda`). `testes/dedo.js` imita um dedo de verdade.
 
 ## Fases
 
-- Cada capítulo tem a sua lista (`AGUA_FASES`, `PLANTA_FASES`, `FOGO_FASES`), reunidas em `CAPITULOS`. A ordem do jogo é a ordem dessas listas: para reordenar, mude a posição e mais nada.
+- Cada capítulo tem a sua lista (`AGUA_FASES`, `PLANTA_FASES`, `FOGO_FASES`, `ELETRICA_FASES`), reunidas em `CAPITULOS`. A ordem do jogo é a ordem dessas listas: para reordenar, mude a posição e mais nada.
 - O recorde fica em `elementos:<id do capítulo>`, pelo nome da fase. Reordenar ou inserir fases não mexe nele; mudar id ou nome apaga. Pelo mesmo motivo, os testes chamam a fase pelo nome, nunca pelo número.
 - As medidas contam a partir do chão, numa área de 200 células de altura; acima disso é rocha.
 - `zona` é a moldura onde o dedo alcança (`zona2`, se houver duas), e `cota` é o material disponível.

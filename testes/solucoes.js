@@ -64,4 +64,27 @@ const planta = {
   },
 };
 
-export const SOLUCOES = { agua, planta, fogo };
+const voltas = (p, x0, x1, h, n, ida, volta) => {      // enrola o fio no prego: n voltas, saindo e chegando onde a fase pede
+  const pts = [...ida], d = (x1 - x0) / n;
+  for (let k = 0; k < n; k++) { const x = x0 + k * d; pts.push([x, h + 7], [x + d * .25, h - 7], [x + d * .55, h - 7], [x + d * .8, h + 7]); }
+  p.usa('Fio'); p.t([...pts, ...volta], 14);
+};
+const eletricidade = {
+  Volta: (p) => { p.usa('Fio'); p.t([[70, 56], [80, 70], [96, 82]]); return p.ate(2000); },
+  Giro: (p) => { p.usa('Fio'); p.t([[62, 44], [68, 50], [101, 50], [101, 58]]); p.t([[113, 44], [122, 40], [122, 14], [53, 14], [53, 56], [74, 58]]); return p.ate(4000); },
+  Lago: (p) => { p.usa('Água'); for (let k = 0; k < 14 && !p.jogo.J.fim; k++) { p.segura(88, 100, 30); p.quadros(30); } return p.ate(4000); },
+  Brilho: (p) => {
+    p.usa('Fio'); p.t([[74, 34], [20, 34], [20, 92], [30, 92]]); p.t([[20, 60], [106, 60], [106, 92], [121, 92]]);
+    p.t([[102, 34], [160, 34], [160, 92], [146, 92]]); p.t([[160, 92], [160, 130], [64, 130], [64, 92], [54, 92]]); return p.ate(3000);
+  },
+  Dobro: (p) => { p.usa('Pilha'); p.peca(84, 34); return p.ate(2000); },
+  Mergulho: (p) => { p.usa('Fio'); p.t([[43, 72], [60, 76], [66, 30], [110, 30], [114, 76], [133, 76]]); p.usa('Borracha'); p.t([[52, 74], [60, 74], [66, 30], [110, 30], [114, 74], [122, 74]]); return p.ate(3000); },
+  'Pó de ferro': (p) => { p.usa('Parede'); p.t([[60, 46], [116, 46]]); p.usa('Pó de ferro'); for (let x = 64; x <= 112; x += 6) p.segura(x, 70, 16); return p.ate(3000); },
+  Prego: (p) => { voltas(p, 70, 108, 96, 5, [[50, 102]], [[118, 110], [126, 102]]); return p.ate(4000); },
+  Cidade: (p) => {
+    voltas(p, 80, 118, 78, 5, [[73, 82]], [[124, 86], [127, 82]]); p.quadros(200);
+    p.usa('Fio'); p.t([[47, 118], [54, 120], [54, 146], [169, 146], [169, 117]]); p.t([[106, 146], [106, 120], [99, 118]]); p.t([[158, 146], [158, 120], [151, 118]]); return p.ate(4000);
+  },
+};
+
+export const SOLUCOES = { agua, planta, eletricidade, fogo };

@@ -16,5 +16,8 @@
   {"id": "sol-lupa", "de": ["sol", "lupa"], "texto": "A luz se junta num ponto e queima."},
   {"id": "pilha-curto", "de": ["pilha", "fio"], "texto": "Em curto, o fio fica em brasa."},
   {"id": "motor-parede", "de": ["motor", "parede"], "texto": "A pá raspa na parede e solta faísca."},
-  {"id": "lampada-volta", "de": ["pilha", "fio", "lampada"], "texto": "Volta fechada, lâmpada acesa."}
+  {"id": "lampada-volta", "de": ["pilha", "fio", "lampada"], "texto": "Volta fechada, lâmpada acesa."},
+  {"id": "agua-corrente", "de": ["agua", "pilha", "fio"], "texto": "A corrente atravessa a água, mas perde força."},
+  {"id": "prego-fio", "de": ["prego", "fio", "pilha"], "texto": "Quatro voltas de fio com corrente, e o prego vira ímã.", "revela": "surpresa-eletricidade"},
+  {"id": "ima-ferro", "de": ["po-de-ferro", "surpresa-eletricidade"], "texto": "O ímã levanta o pó de ferro."}
 ]
