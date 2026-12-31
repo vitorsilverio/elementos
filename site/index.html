@@ -3670,11 +3670,11 @@ const holofote=(x,h,graus,w=9)=>{const c=fixa(HOLOFOTE,x,h),a=graus*Math.PI/180;
 const ventila=(x,h)=>{const c=fixa(VENTILADOR,x,h),o=respiro(x+22,h-5,1,0,14,1.05);o.dono=c;o.a=0;return c};
 const cabo=(...pts)=>lin(pts,ENCAPADO,1);    // fio de borracha do cenário: aqui a água corre por toda parte
 const acesas=()=>comps.every(c=>!c||c.k!==LAMPADA||c.on>.8);
-const palheiro=(x0,h0,x1,h1)=>{for(let h=h0;h<=h1;h++)for(let x=x0;x<=x1;x++)if(mat[Y(h)*W+x]===VAZIO&&(h<h1-1||(x*7+h*3)%5<3))set(x,h,PALHA)},ninho=(...l)=>{J.ninho=l;palheiro(...l)};   // palha que volta a nascer se tudo se perdeu
+const palheiro=(x0,h0,x1,h1)=>{for(let x=x0;x<=x1;x++)for(let h=h1;h>=h0&&mat[Y(h)*W+x]!==PAREDE;h--)if(mat[Y(h)*W+x]===VAZIO&&(h<h1-1||(x*7+h*3)%5<3))set(x,h,PALHA)},ninho=(...l)=>{J.ninho=l;palheiro(...l)};   // palha que volta a nascer se tudo se perdeu
 function cuidaNinho(){
   const[a,b,c,d]=J.ninho,q=J.def.berco,p=pecas.find(p=>p.joia);   // pedra que parou fora do berço some, e a palha volta
   if(p&&p.dorme&&q&&tk%30===0){const h=H-1-p.y;if(p.x<q[0]||p.x>q[2]||h<q[1]||h>q[3]){if(++p.longe>5){fagulhas(p.x,p.y,12,.8);tiraPeca(p)}}else p.longe=0}
-  if(tk%30||pecas.some(p=>p.joia)||nCarvao||conta(PALHA,a,b,c,d)){if(tk%30===0)J.semPalha=0;return}
+  if(tk%30||pecas.some(p=>p.joia)||nCarvao||conta(PALHA,a,b,c,d)>20){if(tk%30===0)J.semPalha=0;return}
   if((J.semPalha=(J.semPalha||0)+1)<7)return;
   for(let h=b;h<=d;h++)for(let x=a;x<=c;x++){const i=Y(h)*W+x,m=mat[i];if(m===BASALTO&&!corpo[i]){poe(i,VAZIO);devolve(1)}else if(m===LAVA)poe(i,VAZIO)}   // a pedra velha se desfaz e o ninho recomeça
   palheiro(a,b,c,d);
@@ -3760,12 +3760,12 @@ const TUDO_FASES=[
   lousa(150,119,172,125);corola(160,126);lousa(148,79,172,85);corola(158,86);lousa(139,153,151,159);corola(144,160)},
  ganha:comLuz},
 
-{nome:'Tudo reage',mira:[[103,60]],bueiro:[149,11,163,13],berco:[80,46,122,96],cristais:[[3,60,1,0],[3,100,1,1],[172,150,-1,0]],alvo:'Acorde a caverna: abra as três tulipas',dica:'A água acende o holofote. A lava faz a pedra. O espelho junta as duas pontas.',
+{nome:'Tudo reage',fecho:[[76,40,120,90],[118,0,175,84],[94,140,175,200]],mira:[[103,60]],bueiro:[149,11,163,13],berco:[80,46,122,96],cristais:[[3,60,1,0],[3,100,1,1],[172,150,-1,0]],alvo:'Acorde a caverna: abra as três tulipas',dica:'A água acende o holofote. A lava faz a pedra. O espelho junta as duas pontas.',
  licao:'Água, planta, fogo, corrente, vento, luz, metal e lava: tudo reage.',ralo:[3,172],
  zona:[24,112,136,188],zona2:[130,42,162,64],cota:{[F_PEDRA]:160,[F_ESPELHO]:40,[F_ESFRIA]:900,[F_DESFAZ]:1},
- monta(){caverna();poco(30,42);poco(60,74);ret(147,5,172,15,PAREDE);ret(149,11,163,15,VAZIO,0);lousa(0,150,26,156);goteira(8,11,188);
+ monta(){caverna();poco(30,42);poco(60,74);lousa(3,44,19,50);lousa(3,92,15,98);lousa(37,66,53,72);ret(147,5,172,15,PAREDE);ret(149,11,163,15,VAZIO,0);lousa(0,150,26,156);goteira(8,11,188);
   const alto=x=>Math.round(134-(x-44)*.45);for(let x=44;x<=84;x++)if(x<66||x>72)ret(x,alto(x)-5,x,alto(x),PAREDE);ret(42,128,45,142,PAREDE);ninho(46,124,62,139);
-  for(let x=78;x<=116;x++)if(x!==103&&x!==104){const h=Math.round(52+(x-103)**2*(x<103?.03:.08));ret(x,h-5,x,h,PAREDE)}sino(124,118);J.festa=[104,60];
+  for(let x=78;x<=116;x++)if(x!==103&&x!==104){const h=Math.round(52+(x-103)**2*(x<103?.03:.08));ret(x,h-5,x,h,PAREDE)}sino(127,132);
   lousa(155,66,172,72);mina(151,154,69,4);ret(118,5,146,15,PAREDE);fixa(GERADOR,120,39);
   lousa(142,155,172,161);holofote(148,181,180);cabo([141,18],[147,18],[147,8],[168,8],[168,158],[145,158],[145,164],[147,164]);cabo([119,18],[116,18],[116,2],[171,2],[171,164],[169,164]);
   lousa(152,80,166,86);corola(159,87,4);lousa(151,112,166,118);corola(159,119,1);lousa(72,73,83,79);corola(77,80,2);
@@ -3818,6 +3818,17 @@ function lente(x,y,quente){               // raios convergem a FOCO células da 
   if(quente&&certo)for(let b=-1;b<=1;b++)for(let a=-1;a<=1;a++){const i=(alvo.y+b)*W+alvo.x+a;if(i>=0&&i<N&&R()<.05){if(queima(mat[i])){reage('sol-lupa');acende(i)}else if(mat[i]===AREIA){reage('fogo-areia');poe(i,VIDRO,150)}}}
   return{cx,yb,raiosL,alvo,certo};
 }
+/* O fecho do jogo: vencida a última fase, os sinos tocam sozinhos e a caverna inteira brota e floresce antes do cartão. */
+const FECHO=420;
+function espetaculo(t){
+  if(t%70===12&&t<230)for(const s of sinos){s.tocou++;s.pausa=30;s.va+=.05;s.onda=1}
+  if(t<250&&t%5===0&&plantas.length<26)for(let k=0;k<30;k++){                  // uma muda nova em qualquer pedra com espaço em cima e longe da lava
+    const x=6+ri(W-12);let y=2+ri(H-8);while(y<H-2&&gas(mat[y*W+x]))y++;if(mat[y*W+x]!==PAREDE||J.def.fecho.some(([a,b,c,e])=>x>=a&&x<=c&&H-1-y>=b&&H-1-y<=e)||corolas.some(o=>Math.abs(o.x-x)<11&&Math.abs(o.y-y)<20)||plantas.some(p=>Math.abs(p.x-x)<7&&Math.abs(p.y-y)<24))continue;
+    let livre=true;for(let v=1;v<24&&livre;v++)for(let u=-2;u<=2;u++)if(y-v<4||!gas(mat[(y-v)*W+x+u]))livre=false;
+    for(let v=-22;v<4&&livre;v+=2)for(let u=-10;u<=10;u+=2){const X=x+u,Z=y+v;if(X>=0&&X<W&&Z>=0&&Z<H&&mat[Z*W+X]===LAVA)livre=false}
+    if(!livre)continue;const p=planta(x,y-1);p.agua=10+ri(18);p.fecho=t;fagulhas(x,y-2,4,.8);break}
+  for(const p of plantas)if(p.fecho){const r=p.ramos[0];if(r.viva&&p.agua>0&&t%2===0){if(avanca(p,r))p.agua--;else if(r.viva)p.agua=0}if(r.viva&&p.agua<1&&!r.flor)floresce(p,r)}
+}
 function regras(){                        // chamada no fim de cada passo
   const d=J.def;
   if(J.tocou&&!J.fim)J.t++;
@@ -3837,7 +3848,7 @@ function regras(){                        // chamada no fim de cada passo
   if(d.bueiro){const[a,b,c,e]=d.bueiro;for(let h=b;h<=e;h++)for(let x=a;x<=c;x++){const i=Y(h)*W+x;if(mat[i]===AGUA||mat[i]===LAVA||mat[i]===POMES)poe(i,VAZIO)}}   // ralo que não fica no chão
   if(d.lago)for(let x=d.lago[0];x<=d.lago[1];x+=1+ri(6)){const i=Y(d.lago[2])*W+x;if(gas(mat[i])&&!gas(mat[i+W]))poe(i,AGUA,ri(2))}   // o lago não seca: a pessoa pode tentar de novo
   if(J.fora)J.fora--;
-  if(J.fim){J.depois++;if(J.fim==='ganhou'&&J.depois<70&&J.depois%5===1){const l=abertas(),[x,h]=J.festa||J.fog||(corolas.length?(o=>[o.x|0,H-1-o.y+HASTE])(corolas[ri(corolas.length)]):0)||(l.length?(f=>[f.x|0,H-5-f.y|0])(l[ri(l.length)].flor):J.flor?[(J.flor[0]+J.flor[2])/2|0,J.flor[3]]:J.tanque?[(J.tanque[0]+J.tanque[2])/2|0,J.tanque[3]]:J.janela?[(J.janela[0]+J.janela[1])/2|0,100]:comps.length?(c=>[c.x+10,H-1-c.y+4])(comps[ri(comps.length)]):[W>>1,100]);fagulhas(x-12+ri(25),Y(h+4),5,1.3)}return}
+  if(J.fim){J.depois++;if(d.fecho&&J.fim==='ganhou')espetaculo(J.depois);if(J.fim==='ganhou'&&J.depois<70&&J.depois%5===1){const l=abertas(),[x,h]=J.festa||J.fog||(corolas.length?(o=>[o.x|0,H-1-o.y+HASTE])(corolas[ri(corolas.length)]):0)||(l.length?(f=>[f.x|0,H-5-f.y|0])(l[ri(l.length)].flor):J.flor?[(J.flor[0]+J.flor[2])/2|0,J.flor[3]]:J.tanque?[(J.tanque[0]+J.tanque[2])/2|0,J.tanque[3]]:J.janela?[(J.janela[0]+J.janela[1])/2|0,100]:comps.length?(c=>[c.x+10,H-1-c.y+4])(comps[ri(comps.length)]):[W>>1,100]);fagulhas(x-12+ri(25),Y(h+4),5,1.3)}return}
   if(tk%6)return;
   const mal=d.perde&&d.perde();
   if(mal){acaba('perdeu',mal);return}
@@ -4450,15 +4461,17 @@ const relogio=s=>(s/60|0)+':'+String(s%60).padStart(2,'0');
 function foco(){                          // altura do que a fase pedia, contada do chão
   const l=abertas();return J.fog?J.fog[1]:l.length&&J.def.sois?H-l[0].flor.y:J.flor?J.flor[1]:J.tanque?J.tanque[1]:100;
 }
+const faltam=()=>CAPITULOS.flatMap(c=>c.fases).filter(f=>!placar.de(f)).length,acabou=()=>!faltam();
 function mostraFase(){                    // barras de material e cartão do fim
   for(const b of pal.children){const k=+b.id.slice(1);if(FERR[k].desfaz)continue;const q=Math.max(0,J.cota[k]/J.def.cota[k]);b.lastChild.style.setProperty('--q',q);b.className=q?'':'fim';
     const n=FERR[k].n+(q?`, resta ${Math.max(1,Math.ceil(q*10))*10}%`:', acabou');if(b.getAttribute('aria-label')!==n){b.setAttribute('aria-label',n);if(!q&&!J.fim)fala(n)}}
-  if(!J.fim||J.fim===fimVisto||J.depois<(J.fim==='ganhou'?95:35))return;
+  if(!J.fim||J.fim===fimVisto||J.depois<(J.fim==='ganhou'?J.def.fecho?FECHO:95:35))return;
   fimVisto=J.fim;const f=J.def,ultima=numero(f)===f.cap.fases.length,g=J.fim==='ganhou',m=g&&placar.de(f);
-  $('fimt').textContent=g?(ultima?`Capítulo ${f.cap.nome} completo!`:'Fase resolvida!'):J.motivo;
+  $('fimt').textContent=g?f.fecho?'Tudo reagiu!':(ultima?`Capítulo ${f.cap.nome} completo!`:'Fase resolvida!'):J.motivo;
   $('fiml').textContent=g?J.def.licao:'';
   $('fimr').textContent=g?`${relogio(Math.round(J.t/60))} e ${gasto()}% do material. Recorde: ${relogio(m.tempo)} e ${m.material}%`+(J.novo?', agora':''):'';
-  rotula($('denovo'),g?'De novo':'Recomeçar');$('proxima').hidden=!g;rotula($('proxima'),ultima?'Ver as fases':'Próxima fase');
+  rotula($('denovo'),g?'De novo':'Recomeçar');$('proxima').hidden=!g;rotula($('proxima'),f.fecho?acabou()?'Créditos':'Ver capítulos':ultima?'Ver as fases':'Próxima fase');
+  if(g&&f.fecho){const n=faltam();$('fiml').textContent=f.licao+(n?` ${n===1?'Falta 1 fase':`Faltam ${n} fases`} para completar o jogo.`:' Você completou o jogo inteiro. Obrigado por jogar!')}
   dica.className='some';$('fim').className=foco()<100?'alto':'';$('fim').hidden=false;   // o cartão fica na metade em que o alvo não está
   fala(['fimt','fiml','fimr'].map(k=>$(k).textContent).filter(Boolean).join('. '));$(g?'proxima':'denovo').focus({preventScroll:true});
 }
@@ -4467,7 +4480,7 @@ $('vercap').onclick=()=>vai('capitulos');$('abrebest').onclick=()=>vai('bestiari
 $('livre').onclick=()=>vai('livre');
 $('ajuda').onclick=()=>diz(J.def.dica,9000);
 $('denovo').onclick=()=>vai('fase',J.def);
-$('proxima').onclick=()=>{const c=J.def.cap,f=c.fases[numero(J.def)];f?vai('fase',f):vai('capitulo',c)};
+$('proxima').onclick=()=>{const c=J.def.cap,f=c.fases[numero(J.def)];f?vai('fase',f):J.def.fecho?vai(acabou()?'creditos':'capitulos'):vai('capitulo',c)};
 $('limpar').onclick=()=>{if(J)vai('fase',J.def);else{limpa();mexeu=enfeite=false;diz(FERR[ferr].d,3200)}};
 $('cena').onclick=()=>{cena();enfeite=true;diz('Desenhe com o dedo',3200)};
 $('sair').onclick=()=>$('voltar').click();
