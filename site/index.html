@@ -595,6 +595,12 @@ function cai(i,x,y,m){                    // queda livre com aceleração
   }
   vel[i]=0;return false;
 }
+/* vapor e fumaça passam pelo fio, que é fino demais para segurar ar: devolve a célula livre do outro lado, ou -1. Água e areia continuam pousando nele */
+function furaFio(i,x,a,v){                // a: para que lado; v: -W sobe, 0 vai de lado
+  if(v+a===0)return-1;let j=i+v+a,X=x+a;
+  for(let k=0;k<5;k++){if(j<0||X<0||X>=W)return-1;const m=mat[j];if(m!==FIO&&m!==ENCAPADO)return k&&(m===VAZIO||m===FUMACA)?j:-1;j+=v||a;if(!v)X+=a}
+  return-1;
+}
 function passo(){                        // limo: no capítulo da Água, a rocha molhada cria musgo, e a água corre mais solta
   tk++;venta();temConcha=false;nLava=nPomes=nCarvao=0;const limo=nos('agua','planta','vento'),corre=limo||nos('metal','lava');barrenta=solo();const t8=tk&255;
   for(let y=H-1;y>=0;y--){
@@ -662,12 +668,13 @@ function passo(){                        // limo: no capítulo da Água, a rocha
           if(y<10||(tk+x&3)===0&&--dat[i]===0){condensa(i,x,y);continue}
           if(R()<.55){
             const a=R()<.6?0:R()<.5?1:-1,nx=x+a;if(nx<0||nx>=W)continue;
-            const u=mat[i-W+a];
-            if(u===VAZIO||u===FUMACA||u===FOGO)troca(i,i-W+a);
+            const u=mat[i-W+a],fio=u===FIO||u===ENCAPADO?furaFio(i,x,a,-W):-1;
+            if(fio>=0)troca(i,fio);
+            else if(u===VAZIO||u===FUMACA||u===FOGO)troca(i,i-W+a);
             else if(u===AGUA&&R()<.3)troca(i,i-W+a);
             else if(u===GELO){if(R()<.2)poe(i-W+a,AGUA,ri(2))}
             else if((!a||!limo)&&!gas(u)&&!solto(u)&&R()<.05)condensa(i,x,y);
-            else{const b=R()<.5?1:-1;if(x+b>=0&&x+b<W&&mat[i+b]===VAZIO)troca(i,i+b)}
+            else{const b=R()<.5?1:-1;if(x+b>=0&&x+b<W){if(mat[i+b]===VAZIO)troca(i,i+b);else if(mat[i+b]===FIO||mat[i+b]===ENCAPADO){const j=furaFio(i,x,b,0);if(j>=0)troca(i,j)}}}
           }
           continue;
         }
@@ -677,7 +684,8 @@ function passo(){                        // limo: no capítulo da Água, a rocha
         if(R()<.7&&y>0){
           const a=ri(3)-1,nx=x+a;if(nx<0||nx>=W)continue;
           const u=mat[i-W+a];
-          if(u===VAZIO)troca(i,i-W+a);else if(mat[i+a]===VAZIO)troca(i,i+a);
+          const fio=u===FIO||u===ENCAPADO?furaFio(i,x,a,-W):-1;
+          if(fio>=0)troca(i,fio);else if(u===VAZIO)troca(i,i-W+a);else if(mat[i+a]===VAZIO)troca(i,i+a);
         }
       }else if(m===VIDRO){                // vidro quente derrete a areia vizinha e esfria
         if(dat[i]){
