@@ -77,7 +77,7 @@ Escreva em português: código, comentários, commits e PRs.
 - Fase nova ou alterada precisa de uma solução em `testes/solucoes.js` e dos atalhos em `testes/<capítulo>-atalhos.test.js`.
 - Onde a pessoa ganha água e a flor tem sede, a `sede` é maior que a cota de água: senão basta derramar tudo do lado certo. `testes/derramar.js` tenta isso em toda fase que dá um material de despejar.
 - Se uma mudança deixa o tempo antigo impossível, ponha `refeita: 1` na fase: ela continua resolvida, e o tempo antigo só sai quando a pessoa vence de novo.
-- A simulação sorteia: confira com várias sementes.
+- A simulação sorteia: confira com várias sementes. Fase que falhou só em alguns sorteios entra em `testes/sorteios-<capítulo>.test.js`, que repete a solução com mão tremida em muitos deles.
 
 ## Tela
 
