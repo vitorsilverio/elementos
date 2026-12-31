@@ -543,7 +543,7 @@ function cai(i,x,y,m){                    // queda livre com aceleração
   vel[i]=0;return false;
 }
 function passo(){                        // limo: no capítulo da Água, a rocha molhada cria musgo, e a água corre mais solta
-  tk++;venta();temConcha=false;const limo=J!==null&&(J.def.cap.id==='agua'||J.def.cap.id==='planta'||J.def.cap.id==='vento');const t8=tk&255;
+  tk++;venta();temConcha=false;const limo=J!==null&&(J.def.cap.id==='agua'||J.def.cap.id==='planta'||J.def.cap.id==='vento'),corre=limo||J!==null&&J.def.cap.id==='metal';const t8=tk&255;
   for(let y=H-1;y>=0;y--){
     const ltr=(tk+y)&1;
     for(let q=0;q<W;q++){
@@ -564,7 +564,7 @@ function passo(){                        // limo: no capítulo da Água, a rocha
         }
       }else if(m===AGUA){
         if(limo&&y<H-1&&mat[i+W]===PAREDE&&vel[i+W]<200&&R()<.05)vel[i+W]++;
-        if(limo&&!vel[i]&&y>0&&mat[i-W]===AGUA){   // com água em cima, a parede de água se espalha em vez de ficar em pé
+        if(corre&&!vel[i]&&y>0&&mat[i-W]===AGUA){   // com água em cima, a parede de água se espalha em vez de ficar em pé
           const a=x>0&&gas(mat[i-1])?-1:x<W-1&&gas(mat[i+1])?1:0;
           if(a&&R()<.6){let j=i,nx=x;for(let k=0;k<5;k++){nx+=a;if(nx<0||nx>=W||!gas(mat[j+a]))break;j+=a}dat[i]=dat[i]&2|(a>0?1:0);troca(i,j);continue}
         }
@@ -1076,7 +1076,7 @@ function imprime(p){                      // carimba a peça onde ela está agor
   for(let n=0;n<novas.length;n++){const i=novas[n];if(corpo[i]!==p.id){if(!gas(mat[i]))tirados.push(mat[i],dat[i],i);poe(i,m);corpo[i]=p.id}else mat[i]=m;dat[i]=Math.min(255,p.q[k[n]]*255)}
   p.c=novas;p.k=k;
   if(tirados.length){                     // debaixo d'água, o líquido passa para trás dela; na superfície, sobe dos lados, e não para dentro do casco
-    let e=W,d=0;for(const i of novas){const x=i%W;if(x<e)e=x;if(x>d)d=x}const fundas=livres.filter(i=>i>=W&&mat[i-W]===AGUA);
+    let e=W,d=0;for(const i of novas){const x=i%W;if(x<e)e=x;if(x>d)d=x}const fundas=livres.filter(i=>i>=W&&mat[i-W]===AGUA||i+W<N&&mat[i+W]===AGUA);
     for(let n=0;n<tirados.length;n+=3){let j=fundas.pop();if(j===undefined)j=aoLado(tirados[n+2]/W|0,e,d);if(j<0){j=tirados[n+2];while(j>=0&&!gas(mat[j]))j-=W}if(j>=0)poe(j,tirados[n],tirados[n+1])}}
   if(comps.length)limou=true;
 }
@@ -1176,9 +1176,10 @@ function move(p){
   if(andou>.004||Math.hypot(p.x-(p.ix??-9),p.y-(p.iy??-9))+Math.abs(p.a-(p.ia??0))*p.r>.12){p.ix=p.x;p.iy=p.y;p.ia=p.a;imprime(p)}
   p.quieta=(encosta||agua)&&Math.hypot(p.x-(p.qx??-9),p.y-(p.qy??-9))+Math.abs(p.a-(p.qa??0))*p.r<.6?p.quieta+1:0;if(!p.quieta){p.qx=p.x;p.qy=p.y;p.qa=p.a}
   if(p.quieta>40&&!agua){p.dorme=true;p.vx=p.vy=p.w=0;p.marca=assinatura(p)}
-  p.boiando=agua&&!chao&&Math.abs(p.vy)<.25?(p.boiando||0)+1:0;if(p.boiando===40)reage('metal-boia');
+  p.boiando=agua&&!chao&&Math.abs(p.vy)<.08?(p.boiando||0)+1:0;if(p.boiando===40)reage('metal-boia');
   const z=J&&J.def.ralo;if(z&&p.y>H-4-p.r&&p.c.some(i=>i>=N-3*W&&i%W>=z[0]&&i%W<=z[1])&&p.x>z[0]-2&&p.x<z[1]+2)tiraPeca(p);
 }
+const pecaPerto=(x,y)=>{x=Math.floor(x);y=Math.floor(y);for(let r=0;r<=6;r++)for(let v=-r;v<=r;v++)for(let u=-r;u<=r;u++){const X=x+u,Z=y+v;if(Math.max(Math.abs(u),Math.abs(v))!==r||X<0||X>=W||Z<0||Z>=H||!corpo[Z*W+X])continue;const p=pecas.find(p=>p.id===corpo[Z*W+X]);if(p&&p.pago)return p}return null};
 const agarrada=p=>p.c.some(i=>[i-1,i+1,i-W,i+W].some(j=>j>=0&&j<N&&mat[j]===MOLDE));
 /* calor que anda dentro da peça. q vai de 0 a 1 em cada célula dela: brilha acima de um terço, e derrete gelo, ferve água e acende palha onde encosta */
 function esquenta(p){
@@ -1259,12 +1260,12 @@ function pesa(o){
   const ids=new Set();for(let x=o.x0;x<=o.x1;x++)for(const k of[1,2]){const i=(o.y+o.d-k)*W+x;if(corpo[i])ids.add(corpo[i])}
   for(const p of pecas)if(ids.has(p.id))p.noPrato=tk;else if(p.noPrato&&tk-p.noPrato>8)p.noPrato=0;   // a corda amortece o balanço
   o.carga=pecas.reduce((s,p)=>s+(ids.has(p.id)&&!p.fixo?p.m:0),0);if(tk%4)return;
-  const alvo=o.carga>=o.peso?o.curso:Math.min(o.curso*.45,o.carga/o.peso*o.curso*.5)|0;if(alvo===o.d)return;
+  const alvo=o.carga>=o.peso?o.curso:o.carga/o.peso*o.curso*.32|0;if(alvo===o.d)return;
   const s=alvo>o.d?1:-1,y=o.y+o.d;
   if(s>0){for(let x=o.x0;x<=o.x1;x++)if(!gas(mat[(y+3)*W+x])&&mat[(y+3)*W+x]!==AGUA)return;for(let x=o.x0;x<=o.x1;x++){poe(y*W+x,VAZIO);poe((y+3)*W+x,PRATO,ri(256))}}
   else{for(let x=o.x0;x<=o.x1;x++)if(!gas(mat[(y-1)*W+x])&&!corpo[(y-1)*W+x])return;if(ids.size)return;for(let x=o.x0;x<=o.x1;x++){poe((y-1)*W+x,PRATO,ri(256));poe((y+2)*W+x,VAZIO)}}
   o.d+=s;if(o.d>=o.curso)reage('metal-prato');
-  if(o.porta){const[a,b,c,e]=o.porta,q=Math.round(o.d/o.curso*(e-b+1));for(let v=b;v<=e;v++)for(let x=a;x<=c;x++){const i=v*W+x,sobe=v>e-q;if(sobe&&mat[i]===PRATO)poe(i,VAZIO);else if(!sobe&&(gas(mat[i])||mat[i]===AGUA))poe(i,PRATO,ri(256))}}
+  if(o.porta){const[a,b,c,e]=o.porta,q=o.d;for(let v=b;v<=e;v++)for(let x=a;x<=c;x++){const i=v*W+x,sobe=v>e-q;if(sobe&&mat[i]===PRATO)poe(i,VAZIO);else if(!sobe&&(gas(mat[i])||mat[i]===AGUA))poe(i,PRATO,ri(256))}}
 }
 function metalurgia(){
   if(tk%4===0&&temFundido){temFundido=false;funde()}
@@ -1981,7 +1982,7 @@ function ponto(cx,cy,m){
       case LIMALHA:if(gas(o)&&R()<.3*jato)poe(i,LIMALHA,ri(256));break;
       case AREIA:if(gas(o)&&R()<.3*jato)poe(i,AREIA,(tom+ri(22))&255);break;
       case AGUA:if(gas(o)&&R()<.4*jato)poe(i,AGUA,ri(2));break;
-      case FUNDIDO:if(gas(o)&&R()<.4*jato){poe(i,FUNDIDO,255);temFundido=true}break;
+      case FUNDIDO:if(!formas.some(q=>!q.aberto&&x>=q.x0&&x<=q.x1&&y>=q.y0&&y<=q.y1)){if(!a&&!b)J.fora=16}else if(gas(o)&&R()<.4*jato){poe(i,FUNDIDO,255);temFundido=true}break;   // só dentro de um molde inteiro
       case CONCHA:if(gas(o)&&R()<.3*jato)poe(i,CONCHA);break;
       case FOGO:if(queima(o)){if(R()<.3*jato)acende(i)}else if(o===VAZIO&&R()<.3*jato)poe(i,FOGO,14+ri(16));break;
       case PLANTA:if((gas(o)||o===AGUA)&&R()<.7)poe(i,PLANTA,ri(170));break;
@@ -2111,6 +2112,7 @@ function aperta(id,x,y){
   const f=FERR[ferr],p={x,y,ux:x,uy:y,dx:x,dy:y,feitos:[]};
   if(J&&(J.fim||ferr<0))return;
   if(J){if(!J.tocou){J.tocou=true;apresenta(J.def)}}else mexeu=true;
+  if(f.desfaz&&pecas.length){const o=pecaPerto(x,y);if(o){tiraPeca(o);return}}   // a peça volta para a mão de onde estiver, também fora da moldura
   if(f.semente){
     const X=Math.round(x),Z=Math.round(y);if(J.cota[ferr]<=0)return;
     if(!naZona(X,Z)||!passaP(X,Z)){J.fora=16;return}J.cota[ferr]--;sementes.push({x:X,y:Z,vx:0,vy:0,t:0,n:0});return}
@@ -2794,6 +2796,7 @@ const LUZ_FASES=[
 /* ── capítulo Metal: entalhar o molde, encher, esperar esfriar. A forma e o peso da peça decidem o que ela faz ── */
 const molde=(x0,h0,x1,h1)=>{const o={x0,y0:Y(h1),x1,y1:Y(h0),aberto:false,vazio:0,racha:0,molda:new Uint8Array((x1-x0+1)*(h1-h0+1)),fixas:new Set()};   // só o que estava vazio vira molde
   for(let y=o.y0;y<=o.y1;y++)for(let x=x0;x<=x1;x++){const i=y*W+x;if(corpo[i])o.fixas.add(i);else if(mat[i]===VAZIO){poe(i,MOLDE,ri(256));o.molda[(y-o.y0)*(x1-x0+1)+x-x0]=1}}formas.push(o)};
+// a moldura do dedo fica um pouco para dentro do molde: assim o entalhe nunca vaza por baixo nem pelos lados
 const caixote=(x0,h0,x1,h1)=>{ret(x0-5,h0,x0-1,194,PAREDE);ret(x1+1,h0,x1+5,194,PAREDE);molde(x0,h0,x1,h1)};   // molde preso entre duas hastes de pedra que descem do teto
 const sino=(x,h)=>{SINO_.forEach((w,k)=>ret(x-w,h-k,x+w,h-k,SINO));sinos.push({x,y:Y(h),tocou:0,ang:0,va:0,pausa:0,onda:0});J.festa??=[x,h]};   // h é o alto do sino
 const viga=(x0,h0,x1,h1)=>{const l=[];for(let h=h0;h<=h1;h++)for(let x=x0;x<=x1;x++)l.push(Y(h)*W+x);for(const i of l)poe(i,VAZIO);return forja(l,{fixo:true,pago:0})};   // metal do cenário, preso na rocha
@@ -2802,75 +2805,75 @@ const tocaram=()=>sinos.every(s=>s.tocou>0);
 const METAL_FASES=[
 {nome:'Sino',cristais:[[3,60,1,0],[172,40,-1,1],[172,120,-1,0]],alvo:'Toque o sino',dica:'Entalhe um buraco no molde, bem em cima do sino. Depois encha de metal e espere esfriar.',
  licao:'O metal derretido toma a forma do molde. Frio, vira uma peça só.',aviso:'Entalhe o molde com o dedo e depois encha de metal',
- zona:[46,112,130,156],cota:{[F_ENTALHE]:700,[F_METAL]:520,[F_DESFAZ]:1},
+ zona:[51,115,125,150],cota:{[F_ENTALHE]:700,[F_METAL]:520,[F_DESFAZ]:1},
  monta(){caverna();caixote(48,112,128,150);lousa(84,5,136,22);sino(110,52)},
  ganha:tocaram},
 
 {nome:'Ponte',cristais:[[3,40,1,0],[172,150,-1,1],[172,24,-1,0]],alvo:'Leve a água até a flor',dica:'A peça cai deitada, do jeito que você entalhou. Ela precisa alcançar as duas pedras.',
  licao:'Peça curta cai no buraco. Peça comprida vira ponte.',sede:60,ralo:[56,118],
- zona:[34,102,142,140],cota:{[F_ENTALHE]:900,[F_METAL]:620,[F_DESFAZ]:1},
+ zona:[39,105,137,134],cota:{[F_ENTALHE]:900,[F_METAL]:620,[F_DESFAZ]:1},
  monta(){caverna();poco(58,116);caixote(36,102,140,134);ret(3,5,56,66,PAREDE);ret(118,5,172,58,PAREDE);
   lousa(3,86,22,92);mina(16,19,85,3);flor(156,59)},
  ganha:bebida},
 
 {nome:'Roda',cristais:[[3,40,1,1],[172,150,-1,0],[88,6,1,0]],alvo:'Toque o sino lá embaixo',dica:'Barra deitada na rampa fica parada. Que forma rola?',
  licao:'O que é redondo não para na ladeira.',
- zona:[14,122,72,168],cota:{[F_ENTALHE]:800,[F_METAL]:620,[F_DESFAZ]:1},
+ zona:[19,125,67,162],cota:{[F_ENTALHE]:800,[F_METAL]:620,[F_DESFAZ]:1},
  monta(){caverna();caixote(16,122,70,162);for(let x=3;x<=128;x++)ret(x,5,x,Math.round(96-(x-3)*.54),PAREDE);ret(129,5,172,28,PAREDE);sino(152,46)},
  ganha:tocaram},
 
 {nome:'Contrapeso',cristais:[[3,150,1,0],[172,60,-1,1],[88,6,1,0]],alvo:'Abra a comporta e regue a flor',dica:'O prato desce com o peso e puxa a comporta. Metal é pesado: quanto mais, mais.',
  licao:'O peso de um lado ergue o outro.',sede:60,ralo:[3,96],
- zona:[24,106,84,146],cota:{[F_ENTALHE]:1300,[F_METAL]:1100,[F_DESFAZ]:1},
+ zona:[29,109,79,140],cota:{[F_ENTALHE]:1300,[F_METAL]:1100,[F_DESFAZ]:1},
  monta(){caverna();poco(6,92);caixote(26,106,82,140);
-  lousa(124,96,172,104);enche(130,104,172,126);gangorra(30,78,66,22,640,[125,105,128,128],178);ret(125,129,128,136,PAREDE);
+  lousa(124,96,172,104);enche(130,104,172,126);gangorra(30,78,66,22,640,[125,97,128,128],178);ret(125,129,128,136,PAREDE);
   lousa(100,24,138,30);flor(118,31)},
  ganha:bebida},
 
 {nome:'Emenda',cristais:[[3,60,1,0],[172,60,-1,0],[88,6,1,1]],alvo:'Acenda a lâmpada',dica:'A barra quebrou no meio. O metal derretido gruda no frio e, quando endurece, vira tudo uma peça só.',
  licao:'Metal derretido emenda metal, e a corrente passa.',
- zona:[52,70,124,132],cota:{[F_ENTALHE]:900,[F_METAL]:820,[F_DESFAZ]:1},
+ zona:[52,70,124,126],cota:{[F_ENTALHE]:900,[F_METAL]:820,[F_DESFAZ]:1},
  monta(){caverna();ret(48,66,51,126,PAREDE);ret(125,66,128,126,PAREDE);ret(48,62,128,66,PAREDE);
   viga(36,112,60,117);viga(116,112,140,117);ret(80,90,96,126,PAREDE);molde(52,67,124,126);
   lousa(14,22,62,28);fixa(PILHA,24,37);lousa(112,22,160,28);fixa(LAMPADA,124,50);
-  lin([[22,32],[10,32],[10,114],[35,114]],FIO,1);lin([[49,32],[122,32]],FIO,1);lin([[145,32],[166,32],[166,114],[141,114]],FIO,1)},
+  lin([[22,32],[10,32],[10,114],[34,114]],FIO,1);lin([[49,32],[122,32]],FIO,1);lin([[145,32],[166,32],[166,114],[141,114]],FIO,1)},
  ganha:()=>luz(0)},
 
 {nome:'Cabo',cristais:[[172,150,-1,0],[172,24,-1,1],[88,6,1,0]],alvo:'Regue a flor',dica:'O gelo está longe da brasa. O que leva o calor de um lado ao outro?',
  licao:'O calor anda por dentro do metal.',sede:45,ralo:[44,112],
- zona:[14,104,138,140],cota:{[F_ENTALHE]:1000,[F_METAL]:820,[F_DESFAZ]:1},
+ zona:[19,107,133,134],cota:{[F_ENTALHE]:1000,[F_METAL]:820,[F_DESFAZ]:1},
  monta(){caverna();poco(46,102);caixote(16,104,136,134);ret(3,5,44,50,PAREDE);brasas(8,51,38,66);ret(104,5,136,46,PAREDE);
   ret(106,47,128,66,GELO,0);ret(104,47,105,56,PAREDE);ret(137,5,172,24,PAREDE);flor(156,25)},
  ganha:bebida},
 
 {nome:'Barco',cristais:[[3,150,1,0],[172,150,-1,1],[172,60,-1,0]],alvo:'Faça uma peça de metal boiar',dica:'Bloco cheio afunda. O que faz um navio de ferro boiar?',
  licao:'Casco oco empurra mais água do que pesa.',
- zona:[32,102,144,150],cota:{[F_ENTALHE]:1300,[F_METAL]:1000,[F_DESFAZ]:1},
+ zona:[37,105,139,144],cota:{[F_ENTALHE]:1300,[F_METAL]:1000,[F_DESFAZ]:1},
  monta(){caverna();caixote(34,102,142,144);ret(3,5,20,80,PAREDE);ret(155,5,172,80,PAREDE);enche(21,5,154,70);J.festa=[88,76]},
- ganha:()=>pecas.some(p=>p.pago&&p.boiando>90)},
+ ganha:()=>pecas.some(p=>p.pago&&p.boiando>200)},
 
 {nome:'Marreta',cristais:[[3,40,1,0],[172,60,-1,1],[172,150,-1,0]],alvo:'Toque o sino debaixo da rocha rachada',dica:'O metal que esfria devagar fica mole demais para partir rocha. E se ele esfriar de repente?',
  licao:'Quente e mergulhado na água, o metal vira aço.',aberto:1,
- zona:[52,104,124,160],cota:{[F_ENTALHE]:900,[F_METAL]:700,[F_AGUA]:900,[F_DESFAZ]:1},
+ zona:[57,107,119,160],cota:{[F_ENTALHE]:900,[F_METAL]:700,[F_AGUA]:900,[F_DESFAZ]:1},
  monta(){caverna();caixote(54,104,122,142);ret(3,62,58,72,PAREDE);ret(118,62,172,72,PAREDE);trinca(59,62,117,72);lousa(64,5,112,14);sino(88,46)},
  ganha:tocaram},
 
 {nome:'Gancho',cristais:[[3,150,1,0],[172,60,-1,1],[88,6,1,0]],alvo:'Abra a comporta e regue a flor',dica:'Em cima de um apoio tão fino, tudo tomba. A não ser que o peso fique mais baixo que o apoio.',
  licao:'Quem tem o peso embaixo não tomba.',sede:60,ralo:[3,96],
- zona:[18,112,86,164],cota:{[F_ENTALHE]:1300,[F_METAL]:1100,[F_DESFAZ]:1},
+ zona:[23,115,81,158],cota:{[F_ENTALHE]:1300,[F_METAL]:1100,[F_DESFAZ]:1},
  monta(){caverna();poco(6,92);caixote(20,112,84,158);lousa(124,96,172,104);enche(130,104,172,126);
-  gangorra(51,53,86,20,420,[125,105,128,128],182);ret(125,129,128,136,PAREDE);lousa(100,24,138,30);flor(118,31)},
+  gangorra(51,53,86,20,420,[125,97,128,128],182);ret(125,129,128,136,PAREDE);lousa(100,24,138,30);flor(118,31)},
  ganha:bebida},
 
 {nome:'Boliche',cristais:[[3,30,1,0],[172,150,-1,1],[88,6,1,0]],alvo:'Toque o sino atrás da rocha rachada',dica:'Precisa rolar e precisa ser dura.',
  licao:'Forma e têmpera: a peça certa para o serviço.',aberto:1,ralo:[105,117],
- zona:[12,126,72,180],cota:{[F_ENTALHE]:900,[F_METAL]:700,[F_AGUA]:900,[F_DESFAZ]:1},
+ zona:[17,129,67,182],cota:{[F_ENTALHE]:900,[F_METAL]:700,[F_AGUA]:900,[F_DESFAZ]:1},
  monta(){caverna();caixote(14,126,70,164);for(let x=3;x<=118;x++)ret(x,5,x,Math.round(100-(x-3)*.62),PAREDE);ret(119,5,172,28,PAREDE);ret(109,0,113,34,VAZIO,0);trinca(128,29,136,60);ret(126,61,172,70,PAREDE);sino(156,47)},
  ganha:tocaram},
 
 {nome:'Carrilhão',cristais:[[3,30,1,1],[172,30,-1,0],[88,6,1,0]],alvo:'Toque os dois sinos',dica:'São duas peças diferentes: uma que rola e uma que parte rocha. Dá para fazer as duas de uma vez.',
  licao:'Uma boa oficina faz a peça que o problema pede.',aberto:1,
- zona:[34,122,142,178],cota:{[F_ENTALHE]:1500,[F_METAL]:1150,[F_AGUA]:900,[F_DESFAZ]:1},
+ zona:[39,125,137,178],cota:{[F_ENTALHE]:1500,[F_METAL]:1150,[F_AGUA]:900,[F_DESFAZ]:1},
  monta(){caverna();caixote(36,122,140,160);for(let x=40;x<=84;x++)ret(x,5,x,Math.round(56+(x-40)*.6),PAREDE);ret(3,5,39,28,PAREDE);ret(40,5,84,28,PAREDE);sino(20,47);
   ret(85,5,92,92,PAREDE);trinca(93,82,136,92);ret(137,82,172,92,PAREDE);lousa(93,5,136,16);sino(114,50)},
  ganha:tocaram}
