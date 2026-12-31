@@ -274,6 +274,7 @@ const largN=n=>5+2.5*Math.sqrt(Math.min(n.m,70)),altN=n=>Math.min(3+1.05*Math.sq
 const passaN=(x,y)=>{x|=0;y|=0;return x>=0&&x<W&&y>=0&&y<H&&(gas(mat[y*W+x])||mat[y*W+x]===AGUA)};
 const livreN=(x0,y0,x1,y1)=>{const n=Math.max(1,Math.ceil(Math.max(Math.abs(x1-x0),Math.abs(y1-y0))/2));for(let k=0;k<=n;k++)if(!passaN(x0+(x1-x0)*k/n,y0+(y1-y0)*k/n))return false;return true};
 function condensa(i,x,y){                 // o vapor entra na nuvem mais próxima ou começa outra
+  if(J&&J.def.tunel&&x>=J.def.tunel[0]&&x<=J.def.tunel[1]&&H-1-y<=J.def.tunel[2]){dat[i]=200;return}   // no túnel que a pessoa cava não cabe nuvem: o vapor segue até sair
   poe(i,VAZIO);let b=null,db=1e9;if(J&&J.def.aberto)return;   // teto aberto: o vapor vai embora
   for(const n of nuvens){const d=Math.max(0,Math.abs(n.x-x)-largN(n))+Math.abs(n.y-y)*.8;if(d<db&&d<34&&livreN(x,y,n.x,n.y)){b=n;db=d}}
   const q=J?1:.5;                          // no modo livre metade se perde no ar, senão o curto nunca seca
@@ -3679,11 +3680,11 @@ agua:[
 
 {nome:'Duas águas',depois:'Nuvem',cristais:[[3,60,1,1],[172,150,-1,0],[172,40,-1,1]],alvo:'Regue a flor',dica:'Esta água é do mar, e a flor não bebe dela. E se ela virasse chuva?',
  licao:'O mar sobe em nuvem e desce em água doce.',aviso:'Cave a terra com o dedo',sede:36,ralo:[146,170],
- zona:[44,21,110,132],cota:{[F_CAVAR]:950},
+ tunel:[50,104,134],zona:[44,21,110,132],cota:{[F_CAVAR]:950},
  monta(){caverna();poco(146,170);
   lousa(3,84,52,91);mar(3,92,52,124);ret(3,5,103,18,PAREDE);terra(53,19,102,134);
-  brasas(104,5,136,12);ret(137,5,141,24,PAREDE);
-  lousa(103,66,142,72);ret(139,73,142,76,PAREDE);flor(120,73);
+  ret(104,5,115,18,PAREDE);brasas(116,5,136,14);ret(137,5,141,26,PAREDE);
+  for(let x=103;x<=142;x++)ret(x,46+Math.round((x-103)*.55),x,72,PAREDE);ret(139,73,142,76,PAREDE);flor(120,73);
   lin([[104,186],[172,158]],PAREDE,3);ret(100,140,104,194,PAREDE)},
  ganha:bebida},
 
