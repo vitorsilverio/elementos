@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { abre, fase } from './pagina.js';
 
 const DESPEJA = { 0: 'Areia', 1: 'Água', 3: 'Fogo', 17: 'Pó de ferro', 22: 'Pó de concha', 24: 'Metal', 27: 'Terra' };
-const E_A_IDEIA = ['Poços', 'Duna', 'Vidraça', 'Lago', 'Lagoa', 'Eclipse', 'Lama', 'Monte', 'Degelo'];
+const E_A_IDEIA = ['Poços', 'Duna', 'Vidraça', 'Lago', 'Lagoa', 'Eclipse', 'Degelo', 'Lama', 'Monte'];
 
 export function derramar(parte, partes) {
   const casos = abre().jogo.CAPITULOS.flatMap((c) => [...c.fases].flatMap((f) => Object.keys(f.cota)
