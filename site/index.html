@@ -96,7 +96,7 @@ button:focus-visible{outline:3px solid #fff6e4;outline-offset:2px;box-shadow:0 0
 @media(prefers-reduced-motion:reduce){#ceu line{animation:none}#sono,[data-sono] #sono,#palco,#ceu svg{transition:none!important}}
 #nanquim{position:fixed;inset:0;z-index:5;display:none;background:#1b1013;pointer-events:none}
 @media(max-width:340px){#fim button{padding:4px}header{gap:3px;padding:4px}header button{padding:2px;min-width:46px}}
-@media(max-width:479px){#fases{display:flex;flex-wrap:wrap}#fases button{flex:1 1 calc(50% - 5px);min-width:min-content}#fases:after{content:"";flex:1 1 calc(50% - 5px)}
+@media(max-width:479px){#fases{display:flex;flex-wrap:wrap}#fases button{flex:1 1 calc(50% - 5px);min-width:min-content;grid-template-columns:auto minmax(min-content,1fr);column-gap:8px;padding:8px 10px}#fases:after{content:"";flex:1 1 calc(50% - 5px)}
 nav,[data-tela=livre] nav{display:flex;flex-wrap:wrap;justify-content:center;padding:8px}nav button{flex:1 1 40px;min-width:min-content}[data-tela=fase] nav button{flex:0 1 92px;min-width:min-content;white-space:normal}}
 @media(max-height:640px){#menu{gap:10px;padding:12px 16px 6px}h1{font-size:28px}#jogar{min-height:54px;padding:5px 20px;font-size:19px}#cartoes button{padding-bottom:8px}#capitulo,#capitulos{gap:10px}#fases{gap:8px}#fases button{min-height:54px}}
 @media(max-height:520px) and (orientation:portrait),(max-height:520px) and (max-width:479px){[data-tela=livre] nav{grid-template-columns:repeat(12,minmax(0,1fr));padding:4px 8px}[data-tela=livre] nav{flex-wrap:nowrap}[data-tela=livre] nav button{overflow:hidden;flex:1 1 0;min-width:0}[data-tela=livre] nav canvas{width:36px;height:24px}header{padding:2px 16px}}
@@ -399,7 +399,7 @@ function avanca(p,r){                     // a ponta anda uma célula; devolve s
   if(claro&&++r.sol>26){floresce(p,r);return false}
   if(y<6){r.dorme=60;return false}
   const quer=Math.atan2(dy,dx),dif=((quer-r.a+3*Math.PI)%(2*Math.PI))-Math.PI,vai=r.a+Math.max(-.16,Math.min(.16,dif));
-  const cabe=(a,q)=>{for(let k=1;k<=q;k++){const X=x+Math.cos(a)*k,Z=y+Math.sin(a)*k;if(!passaP(X,Z)&&mat[(Z|0)*W+(X|0)]!==CAULE)return false}return !!l||passaP(x+Math.cos(a)*4,y+Math.sin(a)*4)};   // rumo à luz, passa até por trás do próprio caule
+  const cabe=(a,q)=>{for(let k=1;k<=q;k++){const X=x+Math.cos(a)*k,Z=y+Math.sin(a)*k;if(!passaP(X,Z)&&mat[(Z|0)*W+(X|0)]!==CAULE&&mat[(Z|0)*W+(X|0)]!==PLANTA)return false}return !!l||passaP(x+Math.cos(a)*4,y+Math.sin(a)*4)};   // rumo à luz, passa até por trás do próprio caule e entre o cipó
   let a=vai;
   if(!cabe(a,4)){a=null;for(let k=1;k<=15&&a===null;k++)for(const s of dif>=0?[1,-1]:[-1,1]){const t=quer+s*k*.2;if(Math.sin(t)<(l?.97:-.35)&&cabe(t,3)){a=t;break}}   // contorna o que estiver na frente
     if(a===null){r.dorme=40;return false}}
@@ -3640,12 +3640,12 @@ planta:[
   lousa(96,34,126,40);flor(110,41);muda(78,80);J.janela=[60,84]},
  ganha:()=>bebida()&&florNo(60,84)},
 
-{nome:'Maré baixa',depois:'Cipó',cristais:[[3,60,1,1],[172,60,-1,0],[88,6,1,0]],alvo:'Leve a semente até a terra do fundo e faça a flor abrir',dica:'A semente boia, e a terra está lá embaixo. Quem beberia essa água?',
+{nome:'Maré baixa',depois:'Cipó',cristais:[[3,60,1,1],[172,60,-1,0],[88,6,1,0]],alvo:'Leve a semente até a terra do fundo e faça a flor abrir',dica:'A semente boia no meio, e a terra está lá embaixo. Quem beberia essa água?',
  licao:'A água que ergue a semente também a põe no chão.',sois:[[70,106]],
  zona:[34,40,142,112],cota:{[F_PLANTA]:420},
  monta(){caverna(null,this.sois);
   canteiro(66,110,44);ret(72,5,104,34,PAREDE);ret(58,24,62,72,PAREDE);ret(114,24,118,72,PAREDE);ret(63,34,65,47,PAREDE);ret(111,34,113,47,PAREDE);
-  enche(63,45,113,55);sementes.push({x:88,y:Y(56),vx:0,vy:0,t:0,n:0});J.janela=[70,106]},
+  for(const x of[77,97])ret(x,47,x+2,66,PAREDE);enche(63,45,113,55);sementes.push({x:88,y:Y(56),vx:0,vy:0,t:0,n:0});J.janela=[70,106]},
  ganha:()=>florNo(70,106)}
 ],
 fogo:[
