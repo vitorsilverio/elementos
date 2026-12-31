@@ -207,7 +207,7 @@ const forca = {
   'Telefone sem fio': (p) => { rampas(p, [[52, 154], [29, 140]], [[96, 118], [112, 108], [128, 92], [138, 74]]); return p.ate(3000); },
   Caldeira: (p) => { p.quadros(300); anda(p, [[24, 102], [48, 66]], 1); return p.ate(6000); },
   Viga: (p) => { entalha(p, [[44, 120], [130, 120]], [[88, 144], [88, 120]]); despeja(p, 88, 133); return p.ate(3000); },
-  Revezamento: (p) => { rampas(p, [[34, 164], [56, 158], [78, 142], [97, 122]], [[34, 38], [58, 44], [78, 56], [97, 73]]); return p.ate(3000); },
+  Rodízio: (p) => { rampas(p, [[34, 164], [56, 158], [78, 142], [97, 122]], [[34, 38], [58, 44], [78, 56], [97, 73]]); return p.ate(3000); },
   Eclusa: (p) => { espelho(p, [146, 158], [1, 0], [146, 140], 11, () => p.jogo.comps.some((c) => c && c.k === 7 && c.sol > 6)); voltas(p, 70, 108, 96, 5, [[50, 102]], [[118, 110], [126, 102]]); return p.ate(4000); },
   Ninho: (p) => { p.quadros(300); lapida(p, [[36, 136], [72, 114]]); return p.ate(3000); },
   Gruta: (p) => { rampas(p, [[84, 66], [93, 57], [105, 57], [115, 65]]); p.quadros(200); lapida(p, [[28, 144], [60, 122]]); return p.ate(3500); },

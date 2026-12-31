@@ -11,6 +11,6 @@ atalhos('forca', [
   ['Telefone sem fio', 'vento que passa por cima da roda', (p) => risca(p, 'Parede', [[52, 154], [29, 140]])],
   ['Telefone sem fio', 'rampa sem vento', (p) => risca(p, 'Parede', [[96, 118], [112, 108], [128, 92], [138, 74]])],
   ['Caldeira', 'língua que cai antes da caldeira', (p) => { p.quadros(300); anda(p, [[24, 102], [34, 88]], 1); }],
-  ['Revezamento', 'só o vento de cima', (p) => risca(p, 'Parede', [[34, 164], [56, 158], [78, 142], [97, 122]])],
-  ['Revezamento', 'só o vento de baixo', (p) => risca(p, 'Parede', [[34, 38], [58, 44], [78, 56], [97, 73]])],
+  ['Rodízio', 'só o vento de cima', (p) => risca(p, 'Parede', [[34, 164], [56, 158], [78, 142], [97, 122]])],
+  ['Rodízio', 'só o vento de baixo', (p) => risca(p, 'Parede', [[34, 38], [58, 44], [78, 56], [97, 73]])],
 ], [1, 2]);
