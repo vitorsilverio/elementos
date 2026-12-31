@@ -18,10 +18,10 @@
 | m-tailwind.mp3 | Tailwind (tailwind.ogg), Alexander Zhelanov | https://www.freecol.org/ (FreeCol 1.1.0, mesma pasta) | CC BY 4.0, no mesmo README.md | volume nivelado, MP3 |
 | m-settlers.mp3 | Settlers' Routine (settlers-routine.ogg), Alexander Zhelanov | https://www.freecol.org/ (FreeCol 1.1.0, mesma pasta) | CC BY 4.0, no mesmo README.md | volume nivelado, MP3 |
 | m-corrida.mp3 | First Step, Andrzej "Akimaze" Kilijański | https://akimaze.com (arquivo distribuído com o Castle Game Engine) | CC BY 4.0, no license.txt que acompanha a música | sem os primeiros 12,9 s, volume, MP3 |
-| m-manha.mp3, m-orvalho.mp3, m-catavento.mp3, m-girassol.mp3, m-eclipse.mp3, vitoria.mp3, tenta.mp3, recorde.mp3 | Música original do jogo, composta por Claude, da Anthropic | feitas para o Elementos | a do jogo | instrumentos gravados: VSCO 2 Community Edition, Versilian Studios, CC0 1.0, https://versilian-studios.com/vsco-community/; kalimba sintetizada |
+| m-manha.mp3, m-orvalho.mp3, m-catavento.mp3, m-girassol.mp3, m-eclipse.mp3, m-oficina.mp3, m-brasa.mp3, vitoria.mp3, tenta.mp3, recorde.mp3 | Música original do jogo, composta por Claude, da Anthropic | feitas para o Elementos | a do jogo | instrumentos gravados: VSCO 2 Community Edition, Versilian Studios, CC0 1.0, https://versilian-studios.com/vsco-community/; na Oficina, também o bloco de madeira da VCSL (Versilian Community Sample Library), do mesmo estúdio, CC0 1.0; kalimba sintetizada |
 
 CC BY 4.0: https://creativecommons.org/licenses/by/4.0/deed.pt-br. CC0 1.0: https://creativecommons.org/publicdomain/zero/1.0/deed.pt-br.
 
-Os demais efeitos, entre eles motor, lâmpada, ímã, vento, cata-vento, espelho, luz, flores, pó de concha e lua, são sintetizados pelo próprio jogo e seguem a licença do código.
+Os demais efeitos, entre eles motor, lâmpada, ímã, vento, cata-vento, espelho, luz, flores, pó de concha, lua, sino, areia do molde, metal derretido, peças e corda, são sintetizados pelo próprio jogo e seguem a licença do código.
 
 Como os arquivos chegaram: as gravações do Freesound vieram da prévia em alta qualidade de cada som, que o Freesound entrega sem conta e que tem a mesma licença. Foram obtidas por pacotes públicos que apontam o endereço de cada som; a licença foi conferida na página de cada um. O mar veio da coleção “Beach Ocean Waves”, do OpenGameArt, que recortou a gravação do Freesound com a mesma licença. As músicas do FreeCol e a First Step vieram dos pacotes oficiais do Ubuntu, e a licença foi lida no arquivo que os autores puseram ao lado delas.

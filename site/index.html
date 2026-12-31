@@ -3813,6 +3813,13 @@ const FISICA=(()=>{
     // pó de concha: lascas finas e leves, que chiam mais do que batem, com uma ou outra que tine; quatro segundos que se emendam
     concha(sr){const n=4*sr,y=new Float32Array(n);let t=0;while(t<4){const g=R()<.05,f=g?3400+2600*R():2200+5200*R(),v=g?.35*R():R()**2*.8,d=g?.012:.0006+.0016*R(),a=t*sr|0,q=R()*6;for(let k=0;k<d*7*sr;k++){const e=v*Math.exp(-k/sr/d)*Math.min(1,k/14);y[(a+k)%n]+=e*(g?Math.sin(T*f*k/sr):Math.sin(T*f*k/sr+q)*(.4+.6*R()))}t-=Math.log(1-R()*.999)*.0032}
       return pico(y,.55)},
+    // sino: as parciais de um sino de verdade (zumbido, fundamental, terça, quinta, nominal), cada uma em par quase igual, que é o que o faz ondular
+    sino(sr){const y=new Float32Array(4.6*sr),f=196;estalo(y,sr,.002,.5,.0016);modo(y,sr,.002,1650,.012,.3);
+      for(const[r,t,v]of[[.5,2.6,.34],[1,1.7,.5],[1.19,1.25,.42],[1.5,.8,.2],[2,1.05,.46],[2.52,.5,.16],[2.67,.45,.16],[3.01,.42,.2],[4.17,.24,.14],[5.43,.15,.09],[6.8,.1,.05]]){modo(y,sr,.002,f*r-.35,t,v*.55);modo(y,sr,.002,f*r+.4+.0006*f*r,t*.94,v*.45)}
+      for(let k=0;k<9000;k++)y[y.length-1-k]*=k/9000;return pico(y,.36)},
+    // barra de metal solta que bate na pedra: as parciais de barra livre, abafadas pelo apoio, e o baque
+    bate(sr){const y=new Float32Array(.7*sr);estalo(y,sr,.002,.6,.0012);modo(y,sr,.002,118,.035,.6);for(const[r,t,v]of[[1,.12,.5],[2.756,.085,.42],[5.404,.05,.26],[8.933,.028,.14],[1.62,.06,.2]])modo(y,sr,.002,430*r,t,v);estalo(y,sr,.052,.16,.0009);modo(y,sr,.052,1185,.04,.12);
+      for(let k=0;k<900;k++)y[y.length-1-k]*=k/900;return pico(graves(y,sr,7500),.36)},
     // nó do dedo na rocha: grave, seco e sem eco, duas vezes
     nao(sr){const y=new Float32Array(.26*sr);for(const[t,v]of[[.002,1],[.115,.6]]){estalo(y,sr,t,v*.5,.0016);modo(y,sr,t,285,.026,v);modo(y,sr,t,455,.017,v*.7);modo(y,sr,t,790,.008,v*.45)}return pico(graves(y,sr,2600),.42)}
   };
@@ -3827,7 +3834,7 @@ const som=(()=>{
   let pasta='sons/',ctx=null,saida,gE,gM,branco,vozes=0,lista=[],vez=0,faixa=null,espera=0,pausa=[25,45],quieta=0;
   const bufs={},lacos={},ultimo={};
   const LACO={agua:12,chuva:12,fogo:18,mata:26,corrente:8,mar:20};           // segundos de cada laço; o arquivo tem 0,2 s de sobra nas pontas
-  const GANHO={agua:.6,chuva:.75,fogo:.85,mata:.75,vapor:.10,areia:.17,motor:.2,corrente:.42,limalha:.5,vento:.31,sopro:.42,catavento:.3,mar:.6,concha:.45,taca:.07};
+  const GANHO={agua:.6,chuva:.75,fogo:.85,mata:.75,vapor:.10,areia:.17,motor:.2,corrente:.42,limalha:.5,vento:.31,sopro:.42,catavento:.3,mar:.6,concha:.45,taca:.07,fundido:.42,rola:.4,corda:.75};
   function acorda(){                      // chamar no primeiro toque; pode chamar de novo à vontade
     const A=globalThis.AudioContext||globalThis.webkitAudioContext;if(!A)return false;
     if(!ctx){
@@ -3889,6 +3896,14 @@ const som=(()=>{
       l.gira=v=>{const p=(n,x)=>n.setTargetAtTime(x,ctx.currentTime,.2);p(w.frequency,1.5+11.5*v);p(x.frequency,1.5+11.5*v);p(a.frequency,620+620*v)};l.gira(.4);return[r,w,x]}
   };
   Object.assign(CORPO,{
+    // metal derretido: um ronco grave com chiado de brasa por cima
+    fundido(g){const r=ruidoVivo(),a=filtro('lowpass',190,1),b=filtro('bandpass',3100,.6),t=ctx.createGain(),u=ctx.createGain();t.gain.value=1;u.gain.value=.16;r.connect(a).connect(t).connect(g);r.connect(b).connect(u).connect(g);return[r,vaiEvem(u.gain,9.1,.07),vaiEvem(u.gain,3.7,.06),vaiEvem(t.gain,2.3,.3)]},
+    // peça que rola: o ronco do contato e uma batida por volta; mais depressa, mais agudo
+    rola(g,l){const r=ruidoVivo(),a=filtro('bandpass',190,1.1),b=filtro('bandpass',760,5),t=ctx.createGain(),u=ctx.createGain();t.gain.value=.75;u.gain.value=.22;r.connect(a).connect(t);r.connect(b).connect(u).connect(t);t.connect(g);const w=vaiEvem(t.gain,3,.4);
+      l.gira=v=>{const p=(n,x)=>n.setTargetAtTime(x,ctx.currentTime,.12);p(a.frequency,130+190*v);p(b.frequency,620+420*v);p(w.frequency,1.5+7*v)};l.gira(.3);return[r,w]},
+    // corda sob peso: prende e solta umas vinte vezes por segundo, e cada soltada faz a fibra gemer
+    corda(g){const o=ctx.createOscillator(),a=filtro('bandpass',880,7),b=filtro('bandpass',1530,9),t=ctx.createGain(),r=ruidoVivo(),c=filtro('bandpass',1200,.8),u=ctx.createGain();o.type='sawtooth';o.frequency.value=23;t.gain.value=.8;u.gain.value=.1;o.connect(a).connect(t);o.connect(b).connect(t);r.connect(c).connect(u).connect(t);t.connect(g);o.start();
+      return[o,r,vaiEvem(o.frequency,1.3,7),vaiEvem(o.frequency,3.1,4),vaiEvem(a.frequency,.9,140),vaiEvem(t.gain,2.3,.3)]},
     concha(g){const s=ctx.createBufferSource();s.buffer=calcula('concha');s.loop=true;s.connect(g);s.start();return[s]},
     // dedo molhado na borda de uma taça: quanto maior o espelho, mais grave
     taca(g,l){const a=ctx.createOscillator(),b=ctx.createOscillator(),c=ctx.createOscillator(),t=ctx.createGain(),u=ctx.createGain();t.gain.value=.7;u.gain.value=.12;b.detune.value=5;a.connect(t);b.connect(t);c.connect(u).connect(t);t.connect(g);for(const o of[a,b,c])o.start();
@@ -3935,9 +3950,14 @@ const som=(()=>{
     // a lua tapa: a luz se fecha, do agudo para o grave. Destapa: o caminho de volta
     escurece(){sopro(0,1.5,.12,1500,170,'lowpass',.6);[[440,293.7],[554.4,370]].forEach(([a,b],k)=>desliza(a,b,0,1.7,.065-.018*k))},
     clareia(){sopro(0,1.4,.09,220,1700,'lowpass',.6);[[293.7,440],[370,554.4]].forEach(([a,b],k)=>desliza(a,b,0,1.6,.065-.018*k));nota(880,.9,1.2,.035)},
+    // Metal
+    entalha({v=1}={}){sopro(0,.13,.42*v,1500+R()*500,650,'bandpass',.9);sopro(.03,.07,.16*v,3800,2400,'bandpass',1.2)},
+    endurece(){nota(110,0,.4,.3,'sine',82);nota(1244.5,.05,1,.06);nota(3432,.05,.4,.022);nota(6700,.05,.16,.01)},   // um toque só, que tine
+    quebra(){sopro(0,.5,.42,420,120,'lowpass',.8);nota(92,0,.22,.2,'sine',55);for(let k=0;k<8;k++)sopro(.02+k*.045+R()*.03,.1,.36-.034*k,1900-k*130,800,'bandpass',1.1)},
+    tibum({v=1,tom=1}={}){sopro(0,.5,.55*v,900*tom,220,'lowpass',.7);sopro(.03,.42,.26*v,2600*tom,900,'bandpass',.6);for(let k=0;k<4;k++)nota((260+R()*160)*tom,.12+k*.085+R()*.04,.09,.08*v,'sine',(520+R()*260)*tom)},
     cava(){sopro(0,.14,.5,900+R()*400,450,'bandpass',.9)}
   };
-  const FOLGA={cresce:.42,pingo:.22,cava:.11,faisca:.2,amostra:.25,chia:.5,acende:.8,apaga:.5,nao:.6,luz:1.2,flor:.25,semente:.1,corta:.12,volta:.09,ima:1,reflexo:.06,corola:.2,escurece:2,clareia:2};   // intervalo mínimo entre dois iguais
+  const FOLGA={cresce:.42,pingo:.22,cava:.11,faisca:.2,amostra:.25,chia:.5,acende:.8,apaga:.5,nao:.6,luz:1.2,flor:.25,semente:.1,corta:.12,volta:.09,ima:1,reflexo:.06,corola:.2,escurece:2,clareia:2,entalha:.13,quebra:.6,endurece:.8,sino:.3,bate:.09,tibum:.35};   // intervalo mínimo entre dois iguais
   function toca(n,{v=1,tom=1}={}){
     if(!ctx||ctx.state!=='running'||pref.mudo||!pref.efeitos)return;
     const t=ctx.currentTime;if(t-(ultimo[n]??-9)<(FOLGA[n]||.04)||vozes>13)return;ultimo[n]=t;
@@ -3975,7 +3995,7 @@ function escuta(){
   if(!joga){som.cala();ouvido=null;return}
   const novo=new Uint16Array(MATS),tem=new Uint32Array(MATS),a=ouvido&&ouvido.J===J&&ouvido.m.length===N?ouvido:null;
   let gotas=0;for(let i=0;i<N;i++){const m=mat[i];if(!m)continue;tem[m]++;if(a&&a.m[i]!==m){novo[m]++;if(m===AGUA&&i+W<N&&gas(mat[i+W]))gotas++}}   // gota é a água com ar embaixo; a que só se ajeita na poça não pinga
-  const agora={J,m:mat.slice(),comps:comps.filter(Boolean).length,onde:comps.map(c=>c?c.k+','+c.x+','+c.y:'').join(),luz:0,plantas:plantas.length,caule:0,flores:abertas().length,terra:tem[TERRA],sem:sementes.length,cai:caidas.length,fora:J?J.fora:0,fim:J?J.fim:'',tremor,fogo:tem[FOGO]+tem[BRASA],nuvem:0,voltas:0,imas:0,acesa:J?!!J.acesa:false,plantou:brotos.length,sal:tem[SAL],degelo,esp:0,lua:'',claro:{},corolas:corolas.map(o=>o.a)};
+  const agora={J,m:mat.slice(),comps:comps.filter(Boolean).length,onde:comps.map(c=>c?c.k+','+c.x+','+c.y:'').join(),luz:0,plantas:plantas.length,caule:0,flores:abertas().length,terra:tem[TERRA],sem:sementes.length,cai:caidas.length,fora:J?J.fora:0,fim:J?J.fim:'',tremor,fogo:tem[FOGO]+tem[BRASA],nuvem:0,voltas:0,imas:0,acesa:J?!!J.acesa:false,plantou:brotos.length,sal:tem[SAL],degelo,esp:0,lua:'',molde:tem[MOLDE],abertos:0,frias:0,toques:0,peca:new Map(),desce:pratos.map(o=>o.d),claro:{},corolas:corolas.map(o=>o.a)};
   let giro=0,corrente=0;
   for(const c of comps)if(c){if(c.k===MOTOR)giro=Math.max(giro,Math.abs(c.on));if(c.k===LAMPADA)agora.luz+=(c.on>.3)+(c.on>.8);if(c.k===PILHA&&Math.abs(c.i)>.05)corrente=1}
   if(a){agora.cede=agora.luz>=a.teto?0:a.cede+1;agora.teto=agora.cede>15?agora.luz:Math.max(agora.luz,a.teto)}else agora.teto=agora.luz,agora.cede=0;   // lâmpada que treme num curto não acende de novo a cada piscada
@@ -4002,6 +4022,13 @@ function escuta(){
   for(const f of fachos)if(f.ciclo&&J)agora.lua+=J.t%(f.ciclo[0]+f.ciclo[1])<f.ciclo[0]?1:0;
   if(fachos.length)chegaLuz(agora,a);
   som.nivel('concha',f(novo[CONCHA]-2,70)*(.35+.65*frescor));
+  // Metal: derramar e rolar são contínuos e só soam enquanto alguma coisa anda
+  let roda=0;for(const o of formas)agora.abertos+=o.aberto;for(const s of sinos)agora.toques+=s.tocou;
+  for(const p of pecas){if(p.pago)agora.frias++;if(p.fixo||p.dorme)continue;
+    let apoia=false,molha=false;for(let k=0;k<p.c.length;k+=2){const j=p.c[k]+W;if(j>=N){apoia=true;continue}if(corpo[j]===p.id)continue;if(mat[j]===AGUA)molha=true;else if(DURO[mat[j]]===1)apoia=true}
+    const anda=Math.abs(p.w)*p.r;agora.peca.set(p.id,{tine:p.tine||0,v:Math.hypot(p.vx,p.vy)+anda*.5,molha:molha||!!a?.peca.get(p.id)?.molha});if(apoia&&Math.abs(p.w)>.012)roda=Math.max(roda,Math.min(1,anda/1.6))}
+  som.nivel('fundido',f(novo[FUNDIDO]-3,90));som.nivel('rola',roda>.12?.3+.7*roda:0,roda);
+  som.nivel('corda',a&&pratos.some((o,k)=>o.d!==a.desce[k])?1:0);
   som.nivel('mata',J&&J.def.cap.id==='planta'?.6:0);
   if(a){
     if(agora.comps&&agora.comps>=a.comps&&agora.onde!==a.onde)som.toca('peca');
@@ -4013,12 +4040,17 @@ function escuta(){
     if(agora.caule>a.caule||novo[PLANTA]>1)som.toca('cresce');
     if(agora.plantas>a.plantas)som.toca('brota');if(agora.flores>a.flores)som.toca('flor');
     if(agora.sem>a.sem)som.toca('semente');if(agora.cai>a.cai&&dedos.size)som.toca('corta');
-    if(dedos.size&&(agora.terra<a.terra||FERR[ferr].m===VAZIO&&!FERR[ferr].terra))som.toca('cava');if(agora.fora>a.fora)som.toca('nao');
+    if(dedos.size&&(agora.terra<a.terra||FERR[ferr].m===VAZIO&&!FERR[ferr].terra&&!FERR[ferr].entalha))som.toca('cava');if(agora.fora>a.fora)som.toca('nao');
     if(agora.voltas>a.voltas)som.toca('volta',{v:.75,tom:[1,1.125,1.25,1.5][Math.min(3,agora.voltas-1)]});   // sobe a cada volta; a quarta avisa que chegou
     if(agora.imas>a.imas)som.toca('ima',{v:.75});if(agora.plantou>a.plantou)som.toca('brota');
     for(const c in agora.claro)if(agora.claro[c]===tk&&!(tk-a.claro[c]<80))som.toca('reflexo',{v:c[0]==='e'||c==='a'?.7:1,tom:TOM_LUZ[c]||(c[1]%2?2.52:2)});
     if(agora.lua!==a.lua&&agora.lua.length===a.lua.length)som.toca(agora.lua>a.lua?'clareia':'escurece');
     corolas.forEach((o,k)=>{if(o.a>=.3&&a.corolas[k]<.3){som.toca(o.po?'luarflor':'corola',{v:abriram.has(o)?.45:1,tom:o.cor===7?0:TOM_LUZ[o.cor]});abriram.add(o)}});   // a que reabre, como no eclipse, soa mais baixo
+    if(dedos.size&&FERR[ferr].entalha&&agora.molde<a.molde)som.toca('entalha',{v:.6+Math.random()*.4});
+    if(agora.abertos>a.abertos)som.toca('quebra');else if(agora.frias>a.frias)som.toca('endurece');   // a peça endurece bem antes de o molde se abrir
+    if(agora.toques>a.toques)sinos.forEach((s,k)=>{if(s.pausa>20)som.toca('sino',{v:Math.min(1,.55+Math.abs(s.va)*8),tom:k?1.335:1})});
+    for(const[id,p]of agora.peca){const e=a.peca.get(id);if(!e)continue;const m=pecas.find(p=>p.id===id).m,tom=Math.max(.72,Math.min(1.5,Math.cbrt(330/m))),v=Math.min(1,.2+Math.max(p.v,e.v)/3.4);
+      if(p.tine>e.tine||p.tine>6&&e.tine>0&&p.tine>=e.tine-3)som.toca('bate',{v,tom});if(p.molha&&!e.molha&&Math.max(p.v,e.v)>.5)som.toca('tibum',{v,tom})}
     surpresas(novo,agora,a);
     if(agora.fim!==a.fim){if(agora.fim==='ganhou'){som.toca('vitoria');if(J.novo)setTimeout(()=>som.toca('recorde'),1700)}else if(agora.fim==='perdeu')som.toca('tenta')}
   }
@@ -4034,7 +4066,7 @@ function chegaLuz(agora,a){
   for(const k of[1,2,4])if(n[k]>8)c[k]=tk;if(raso>1)c.a=tk;
 }
 /* as transformações escondidas: sintetizadas, para não aparecerem na tela de créditos */
-Object.assign(som.FOLGA,{vidro:.45,frio:.7,racha:1,gruda:.9,sal:.8,derrete:.45,luar:6,luarflor:.6});
+Object.assign(som.FOLGA,{vidro:.45,frio:.7,racha:1,gruda:.9,sal:.8,derrete:.45,luar:6,luarflor:.6,acera:1.5});
 Object.assign(som.FEITO,{
   vidro(){const f=1568*(1+Math.random()*.5);som.nota(f,0,.9,.035);som.nota(f*2.76,0,.4,.014)},
   frio(){const f=2100+Math.random()*900;som.nota(f,0,.22,.03,'triangle');som.nota(f*1.5,.035,.16,.018,'triangle');som.sopro(0,.05,.04,6500,5200,'bandpass',3)},
@@ -4043,19 +4075,22 @@ Object.assign(som.FEITO,{
   sal(){for(let k=0;k<4;k++)som.nota(3300+Math.random()*2600,k*.028+Math.random()*.02,.035,.016,'triangle')},
   luar(){[1174.7,1480,1760,2349].forEach((f,k)=>som.desliza(f,f*1.003,k*.16,1.9,.017-.002*k));som.sopro(0,1.6,.018,5200,7600,'bandpass',2)},
   luarflor(){[293.7,370,440,587.3,740].forEach((f,k)=>{som.desliza(f,f,k*.13,2.4,.036-.004*k);som.nota(f*4,.25+k*.13,.7,.012)})},
+  acera(){som.sopro(0,1.5,.26,6200,1500,'bandpass',.5);som.sopro(0,.5,.2,900,300,'lowpass');[1568,2349,3136,4699].forEach((f,k)=>som.nota(f,.3+k*.07,1.5-.2*k,.045-.009*k))},
   derrete(){for(let k=0;k<3;k++)som.sopro(k*.04+Math.random()*.02,.03,.12,3800-700*k,2200,'bandpass',2.5);som.nota(620+Math.random()*160,.12,.12,.05,'sine',980)}
 });
 function surpresas(novo,agora,a){
+  agora.acos=pecas.reduce((n,p)=>n+(p.aco&&p.pago>0),0);if(agora.acos>(a.acos??0))som.toca('acera');
   if(temConcha){let g=0;for(let i=0;i<N;i++)if(mat[i]===CONCHA&&dat[i]>103)g++;agora.luar=g>5?tk:a.luar||-9e3;if(agora.luar===tk&&tk-(a.luar||-9e3)>600)som.toca('luar')}
   if(agora.sal>a.sal)som.toca('sal');if(agora.degelo>a.degelo)som.toca('derrete');
   if(novo[VIDRO]>1)som.toca('vidro');if(novo[GELO]>0)som.toca('frio');
   if(agora.tremor>a.tremor)som.toca('racha');if(novo[BORRACHA]>0&&novo[SEIVA]>=0&&a.plantas)som.toca('gruda');
 }
 /* que música toca onde. Fase que corre contra o relógio (espera: só começa no primeiro toque; ou pressa) pede a agitada, sem respiro entre as voltas */
-const TRILHA={inicio:['m-caixinha'],agua:['m-orvalho','m-chuvoso'],planta:['m-manha','m-caixinha'],fogo:['m-manha','m-orvalho'],eletricidade:['m-caixinha','m-orvalho'],vento:['m-catavento','m-tailwind'],luz:['m-girassol','m-eclipse'],livre:['m-orvalho','m-manha','m-caixinha'],pressa:['m-corrida']};
+const TRILHA={inicio:['m-caixinha'],agua:['m-orvalho','m-chuvoso'],planta:['m-manha','m-caixinha'],fogo:['m-manha','m-orvalho'],eletricidade:['m-caixinha','m-orvalho'],vento:['m-catavento','m-tailwind'],luz:['m-girassol','m-eclipse'],metal:['m-oficina','m-brasa'],livre:['m-orvalho','m-manha','m-caixinha'],pressa:['m-corrida']};
 // dentro de um capítulo comprido, a música cresce com as fases; a que já toca segue sem corte se também estiver na lista nova
 const TRILHA_FASE={vento:{}};for(const n of['Rebanho','Fagulha','Partilha','Maresia'])TRILHA_FASE.vento[n]=['m-tailwind','m-settlers'];for(const n of['Geleira','Fôlego','Temporal'])TRILHA_FASE.vento[n]=['m-settlers','m-catavento'];
 TRILHA_FASE.luz={};for(const n of['Concha','Cometa','Eclipse','Aurora'])TRILHA_FASE.luz[n]=['m-eclipse','m-girassol'];   // na metade escura do capítulo, a mais escura vem primeiro
+TRILHA_FASE.metal={};for(const n of['Cabo','Barco','Marreta','Gancho','Boliche','Carrilhão'])TRILHA_FASE.metal[n]=['m-brasa','m-oficina'];   // nas fases em que se espera e se observa mais, a mais lenta vem primeiro
 function trilha(){                        // chamar no fim de vai()
   const pressa=modo==='fase'&&!!(J.def.espera||J.def.pressa);
   som.musica(pressa?TRILHA.pressa:modo==='fase'&&TRILHA_FASE[capAtual.id]?.[J.def.nome]||TRILHA[modo==='livre'?'livre':capAtual?capAtual.id:'inicio']||TRILHA.livre,pressa?[0,0]:[25,45]);
@@ -4067,12 +4102,12 @@ const CREDITOS=(()=>{
   return[
     ['Direção e produção','Vítor Silvério Rodrigues'],
     ['Programação, arte, fases e efeitos feitos no jogo','Claude, da Anthropic'],
-    ['Música','“Manhã”<small>Claude, da Anthropic</small>','“Orvalho”<small>Claude, da Anthropic</small>','“Cata-vento”<small>Claude, da Anthropic</small>','“Girassol”<small>Claude, da Anthropic</small>','“Eclipse”<small>Claude, da Anthropic</small>',
+    ['Música','“Manhã”<small>Claude, da Anthropic</small>','“Orvalho”<small>Claude, da Anthropic</small>','“Cata-vento”<small>Claude, da Anthropic</small>','“Girassol”<small>Claude, da Anthropic</small>','“Eclipse”<small>Claude, da Anthropic</small>','“Oficina”<small>Claude, da Anthropic</small>','“Brasa”<small>Claude, da Anthropic</small>',
       `“Music Box”, de Stian Grenborgen<small>Do jogo ${FC}, ${BY}. Convertida para MP3.</small>`,
       `“Rainy Day”, de Alexander Zhelanov<small>Do jogo ${FC}, ${BY}. Cortada, com volume ajustado, e convertida para MP3.</small>`,
       ...['Tailwind','Settlers’ Routine'].map(n=>`“${n}”, de Alexander Zhelanov<small>Do jogo ${FC}, ${BY}. Com volume nivelado e convertida para MP3.</small>`),
       `“First Step”, de Andrzej “Akimaze” Kilijański<small>${a('https://akimaze.com','akimaze.com')}, ${BY}. Sem a abertura, com volume ajustado, e convertida para MP3.</small>`],
-    ['Instrumentos gravados',`VSCO 2 Community Edition<small>${a('https://versilian-studios.com/vsco-community/','Versilian Studios')}, CC0</small>`],
+    ['Instrumentos gravados',`VSCO 2 Community Edition e VCSL<small>${a('https://versilian-studios.com/vsco-community/','Versilian Studios')}, CC0</small>`],
     ['Sons gravados',livre('Riacho','Nox_Sound',548373),livre('Chuva','soundrecorder7',167034),livre('Fogo','ahriik',508110),livre('Mata','Nox_Sound',570492),livre('Pingo','beskhu',273870),livre('Mar','jasinski',18363),
       livre('Faísca','elliott.klein',189630),livre('Lâmpada zumbindo','Nox_Sound',553075),`Botões e peças: Kenney<small>${a('https://kenney.nl/assets/interface-sounds','Interface Sounds')}, CC0</small>`],
     ['Letra',`Comic Neue, de Craig Rozynski e Hrant Papazian<small>${a('https://github.com/crozynski/comicneue','SIL Open Font License 1.1')}</small>`]
