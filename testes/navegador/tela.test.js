@@ -3,7 +3,7 @@
 import test, { after, before } from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
-import { TAMANHOS, abre, assenta, desliga, fase, liga, mede, telas } from './pagina.js';
+import { TAMANHOS, abre, assenta, desliga, fase, fim, liga, mede, telas } from './pagina.js';
 
 const CONHECIDOS = {
   'o foco do teclado aparece em todos os botões': 'o contorno é escuro e some nos botões escuros',
@@ -84,6 +84,37 @@ teste('nada sai pela borda, de 312 a 412 px de largura, com letra normal e grand
       }
     }
     assert.deepEqual(achados, {});
+  } finally { await p.fecha(); }
+});
+
+// A caixa do texto que quebra em duas linhas ocupa a sobra toda e engana: vale o texto que se vê, medido com Range.
+teste('o ícone fica junto do nome, e os dois no meio do botão', async () => {
+  const p = await abre([312, 640]), achados = {}; let medidos = 0;
+  const lista = [['início', () => p.evaluate(() => jogo.vai('menu'))], ['opções', () => p.evaluate(() => jogo.vai('opcoes'))], ['fase vencida', () => fim(p, 'agua', 1, 'ganhou')], ['última fase', async () => { const [c, n] = await p.evaluate(() => { const c = jogo.CAPITULOS.filter((c) => c.fases.length).at(-1); return [c.id, c.fases.length]; }); await fim(p, c, n, 'ganhou'); }], ['fase perdida', () => fim(p, 'agua', 1, 'perdeu')]];
+  try {
+    for (const largura of [312, 320, 360, 412]) for (const letra of [1, 1.3, 1.5]) {
+      await p.gira([largura, 640]);
+      for (const [nome, vai] of lista) {
+        await vai(); await assenta(p);
+        const l = await p.evaluate((letra) => {
+          const todos = [...document.body.querySelectorAll('*')].filter((e) => !e.closest('svg,script')), t = todos.map((e) => parseFloat(getComputedStyle(e).fontSize));
+          if (letra > 1) todos.forEach((e, k) => { e.style.fontSize = t[k] * letra + 'px'; });
+          const une = (rs) => ({ e: Math.min(...rs.map((r) => r.left)), d: Math.max(...rs.map((r) => r.right)), c: Math.min(...rs.map((r) => r.top)), b: Math.max(...rs.map((r) => r.bottom)) });
+          const l = [...document.querySelectorAll('#portas button,.porta,#jogar,#fim button')].filter((b) => b.checkVisibility()).map((b) => {
+            const q = document.createRange(); q.selectNodeContents(b.querySelector('span'));
+            const x = une([...q.getClientRects()].filter((r) => r.width)), i = une([b.querySelector('.ic').getBoundingClientRect()]), u = une([{ left: x.e, right: x.d, top: x.c, bottom: x.b }, { left: i.e, right: i.d, top: i.c, bottom: i.b }]), B = b.getBoundingClientRect();
+            const longe = Math.max(x.e - i.d, i.e - x.d, x.c - i.b, i.c - x.b), torto = Math.max(Math.abs((u.e + u.d - B.left - B.right) / 2), Math.abs((u.c + u.b - B.top - B.bottom) / 2));
+            const cima = i.b <= x.c + 4, coluna = Math.abs((i.e + i.d - x.e - x.d) / 2);
+            return { nome: b.id, ruim: longe > 14 ? `ícone a ${Math.round(longe)} px do nome` : torto > 3 ? `fora do meio ${Math.round(torto)} px` : cima && coluna > 2 ? `ícone torto ${Math.round(coluna)} px` : '' };
+          });
+          if (letra > 1) for (const e of todos) e.style.fontSize = '';
+          return l;
+        }, letra);
+        medidos += l.length; assert.ok(l.length, nome);
+        for (const { nome: b, ruim } of l) if (ruim) (achados[`${b}: ${ruim}`] ??= []).push(`${nome} em ${largura}, letra ${letra * 100}%`);
+      }
+    }
+    assert.deepEqual(achados, {}); assert.ok(medidos > 100);
   } finally { await p.fecha(); }
 });
 
