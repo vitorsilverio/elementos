@@ -2321,6 +2321,10 @@ const FERR=[
   {n:'Entalhar',m:VAZIO,entalha:1},{n:'Metal',m:FUNDIDO}];
 const F_AREIA=0,F_AGUA=1,F_PLANTA=2,F_FOGO=3,F_PEDRA=4,F_FIO=7,F_MOTOR=9,F_LUPA=12,F_CAVAR=13,F_FRIA=14,F_SEMENTE=15,F_CORTAR=16,F_LIMALHA=17,F_DESFAZ=18,F_SOPRO=19,F_ESPELHO=20,F_PRISMA=21,F_CONCHA=22,F_ENTALHE=23,F_METAL=24,F_BORRACHA=10,F_LAMPADA=8,F_PILHA=6;
 let ferr=0,tom=0;
+function naAreia(i){                       // a chama do dedo desce até a areia logo abaixo: no celular, ele passa sempre um pouco acima dela
+  let q=i;for(let k=1;k<9;k++){const j=i+k*W,o=j<N?mat[j]:PAREDE;if(o===AREIA)return q;if(!gas(o))return i;if(o===VAZIO)q=j}
+  return i;
+}
 function ponto(cx,cy,m){
   const rr=m===FIO?1.2:m===VAZIO?(J?FERR[ferr].entalha?RASGO:3.4:6.5):m===PAREDE||m===BORRACHA?2.6:m===PLANTA?1.4:m===NASCENTE?1:4.6;
   const n=Math.ceil(rr),capa=m===BORRACHA&&haFio(cx,cy,3,4e9)>=0;
@@ -2343,7 +2347,7 @@ function ponto(cx,cy,m){
       case AGUA:if(gas(o)&&R()<.4*jato)poe(i,AGUA,ri(2));break;
       case FUNDIDO:if(!formas.some(q=>!q.aberto&&x>=q.x0&&x<=q.x1&&y>=q.y0&&y<=q.y1)){if(!a&&!b)J.fora=16}else if(gas(o)&&R()<.4*jato){poe(i,FUNDIDO,255);temFundido=true}break;   // só dentro de um molde inteiro
       case CONCHA:if(gas(o)&&R()<.3*jato)poe(i,CONCHA);break;
-      case FOGO:if(queima(o)){if(R()<.3*jato)acende(i)}else if(o===VAZIO&&R()<.3*jato)poe(i,FOGO,14+ri(16));break;
+      case FOGO:if(queima(o)){if(R()<.3*jato)acende(i)}else if(o===VAZIO&&R()<.3*jato){const q=J?naAreia(i):i;poe(q,FOGO,14+ri(16));if(q!==i)J.cota[ferr]--}break;
       case PLANTA:if((gas(o)||o===AGUA)&&R()<.7)poe(i,PLANTA,ri(170));break;
       case PAREDE:if(o!==FIO&&o!==ENCAPADO&&o!==COMP&&o!==PAREDE){poe(i,PAREDE,ri(256));ordem[i]=1}break;
       case NASCENTE:if(o!==COMP&&o!==FIO&&o!==ENCAPADO&&o!==NASCENTE)poe(i,NASCENTE,0);break;
@@ -2728,7 +2732,7 @@ const PLANTA_FASES=[
 
 {nome:'Boia',cristais:[[3,120,1,1],[172,50,-1,0],[172,150,-1,1]],alvo:'Tire a semente do poço e faça a flor abrir',dica:'Semente boia. Mas o poço transborda pelo lado mais baixo.',
  licao:'A semente viaja com a água até achar terra.',sois:[[122,148]],ralo:[3,172],
- zona:[8,44,64,120],cota:{[F_AGUA]:1300,[F_PEDRA]:110},
+ zona:[8,44,64,120],cota:{[F_AGUA]:1700,[F_PEDRA]:110},
  monta(){caverna(null,this.sois);poco(5,16);poco(60,70);poco(100,114);
   ret(20,5,24,52,PAREDE);ret(52,5,56,62,PAREDE);ret(25,5,51,34,PAREDE);lin([[56,60],[70,52]],PAREDE,2);
   canteiro(72,94,46);ret(76,5,90,36,PAREDE);sementes.push({x:38,y:Y(36),vx:0,vy:0,t:0,n:0})},
