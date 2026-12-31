@@ -69,7 +69,6 @@ Usar um elemento antes da hora é permitido. Esta lista só lembra de fazer a fa
 | Cata-vento | componente | Brisa | Vento (Duna, Partilha, Temporal) | no jogo |
 | Pluma | material | Pluma | Vento (Sopro, Fôlego) | no jogo |
 | Soprar | ferramenta | Sopro | Vento (Fôlego) | no jogo |
-| Água do mar | material | Duas águas, em Água | Vento (Maresia, Geleira, Temporal); Duplas (Salmoura) | no jogo |
 | Surpresa do Vento | material | Maresia | Vento (Geleira, Temporal); Duplas (Salmoura) | no jogo |
 
 ## Luz
