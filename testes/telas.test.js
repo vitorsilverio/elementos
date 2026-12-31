@@ -125,7 +125,7 @@ test('a cena do início aparece inteira, em pé, deitado e no computador', () =>
 test('Ver capítulos mostra só os que existem, na ordem, com o quanto falta', () => {
   const { w, jogo } = comSalvo(), d = w.document;
   jogo.vai('menu'); d.getElementById('vercap').click();
-  assert.deepEqual([...d.querySelectorAll('#cartoes button')].map((b) => b.textContent), ['Água9 fases', 'Planta11 fases', 'Fogo3 de 10 fases', 'Eletricidade9 fases', 'Vento11 fases', 'Luz12 fases', 'Metal11 fases', 'Lava12 fases']);
+  assert.deepEqual([...d.querySelectorAll('#cartoes button')].map((b) => b.textContent), [...jogo.CAPITULOS].map((c) => `${c.nome}${c.id === 'fogo' ? '3 de ' : ''}${c.fases.length} fases`));
   jogo.vai('menu'); assert.equal(texto({ w }, 'jogar'), 'ContinuarÁgua, fase 1');
   d.getElementById('jogar').click();
   assert.equal(jogo.J.def, jogo.acha('agua', 'Rampa'));
@@ -178,7 +178,7 @@ test('tocar em Voltar e logo em outra fase: a volta atrasada não tira ninguém 
   w.history.go = (n) => setTimeout(() => go(n), 120);
   w.addEventListener('popstate', () => chegou++);
   toca('jogar'); assert.equal(jogo.J.def.nome, 'Rampa');
-  toca('voltar'); toca('agua3');              // antes de o histórico andar
+  toca('voltar'); toca('agua4');              // antes de o histórico andar
   assert.equal(jogo.J.def.nome, 'Poços');
   await ate(() => chegou === 1, 'a volta atrasada'); await espera('fase');
   assert.equal(jogo.J.def.nome, 'Poços');
@@ -197,7 +197,7 @@ test('sem histórico do navegador, os botões da página continuam funcionando',
   const { w, jogo } = fase('agua', 'Rampa'), d = w.document;
   w.history.pushState = w.history.replaceState = w.history.go = () => { throw new Error('bloqueado'); };
   d.getElementById('voltar').click(); assert.equal(d.body.dataset.tela, 'capitulo');
-  d.getElementById('agua3').click(); assert.equal(jogo.J.def.nome, 'Poços');
+  d.getElementById('agua4').click(); assert.equal(jogo.J.def.nome, 'Poços');
   d.getElementById('voltar').click(); d.getElementById('voltar').click(); assert.equal(d.body.dataset.tela, 'capitulos');
   d.getElementById('voltar').click(); assert.equal(d.body.dataset.tela, 'menu');
 });
