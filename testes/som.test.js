@@ -16,7 +16,7 @@ function comAudio(opcoes, { falha = false } = {}) {
     createBuffer(_, n) { return { getChannelData: () => new w.Float32Array(n), copyToChannel() {} }; }
     decodeAudioData(b, ok) { ok({}); } resume() { return Promise.resolve(); } suspend() { return Promise.resolve(); }
   };
-  for (const n of ['DynamicsCompressor', 'Gain', 'BiquadFilter', 'Oscillator', 'BufferSource', 'MediaElementSource']) w.AudioContext.prototype[`create${n}`] = no;
+  for (const n of ['DynamicsCompressor', 'Gain', 'BiquadFilter', 'Oscillator', 'BufferSource', 'MediaElementSource', 'WaveShaper']) w.AudioContext.prototype[`create${n}`] = no;
   Object.defineProperty(w.document, 'hidden', { value: false });
   w.fetch = (u) => { pedidos.push(u); return falha ? Promise.reject(new Error('sem rede')) : Promise.resolve({ ok: true, arrayBuffer: () => Promise.resolve(new ArrayBuffer(8)) }); };
   w.Audio = class { constructor(u) { pedidos.push(u); } play() { if (falha) setTimeout(() => this.onerror?.(), 0); return Promise.resolve(); } pause() {} removeAttribute() {} load() {} };
@@ -57,7 +57,8 @@ test('Opções muda os dois volumes, guarda, e o botão de silenciar volta como 
 
 test('todo som contínuo toca de algum lugar: do jogo ou de um arquivo que existe', async () => {
   const p = comAudio(), { som } = p.jogo; p.toca(); await new Promise((r) => setTimeout(r, 5)); const nomes = [...HTML.match(/const GANHO=\{([^}]*)\}/)[1].matchAll(/(\w+):/g)].map((m) => m[1]);
-  assert.ok(nomes.length >= 20); p.pedidos.length = 0; for (const n of nomes) som.nivel(n, 0.5, 0.5);
+  assert.ok(nomes.length >= 20); assert.deepEqual([...HTML.matchAll(/som\.nivel\('([a-z]+)'/g)].map((m) => m[1]).filter((n) => !nomes.includes(n)), [], 'som pedido sem volume');
+  p.pedidos.length = 0; for (const n of nomes) som.nivel(n, 0.5, 0.5);
   assert.deepEqual(p.pedidos.filter((u) => !existsSync(new URL(u.replace('sons/', ''), PASTA))), []); assert.deepEqual(p.erros, []);
 });
 

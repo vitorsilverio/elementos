@@ -52,5 +52,14 @@
   {"id": "lava-prato", "de": ["pedregulho", "prato"], "texto": "O pedregulho pesa no prato e puxa a corda."},
   {"id": "lava-pressao", "de": ["lava", "pedra-de-lava", "pressao"], "texto": "Sem saída, a lava deixa a tampa em brasa e a atira para cima."},
   {"id": "lava-mar", "de": ["lava", "agua"], "texto": "Pouca lava em muita água incha de bolhas, endurece e boia.", "revela": "surpresa-lava"},
-  {"id": "pomes-lava", "de": ["surpresa-lava", "lava"], "texto": "A pedra que boia leva a lava por cima da água."}
+  {"id": "pomes-lava", "de": ["surpresa-lava", "lava"], "texto": "A pedra que boia leva a lava por cima da água."},
+  {"id": "agua-roda", "de": ["agua", "roda"], "texto": "A água cai na pá, e a roda empurra a corrente."},
+  {"id": "vapor-roda", "de": ["vapor", "roda"], "texto": "O vapor sobe e empurra a roda."},
+  {"id": "vento-roda", "de": ["vento", "roda"], "texto": "O vento embala a roda."},
+  {"id": "corrente-vento", "de": ["roda", "ventilador", "fio"], "texto": "A corrente vira vento. Trocou o lado do giro, trocou o lado do vento."},
+  {"id": "facho-painel", "de": ["facho", "painel"], "texto": "O painel transforma a luz em corrente."},
+  {"id": "corrente-facho", "de": ["painel", "holofote", "fio"], "texto": "A corrente volta a ser luz do outro lado."},
+  {"id": "lava-palha", "de": ["lava", "palha"], "texto": "Coberta de lava, sem ar, a palha não pega fogo: vira carvão."},
+  {"id": "surpresa-forca", "de": ["lava", "esfriar", "palha"], "texto": "Apertado na pedra que esfria, o carvão vira diamante.", "revela": "surpresa-forca"},
+  {"id": "joia-facho", "de": ["surpresa-forca", "facho"], "texto": "O diamante espalha o facho em cores, para todos os lados."}
 ]

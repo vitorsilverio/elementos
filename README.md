@@ -19,6 +19,10 @@ Cada capítulo explora um elemento, e cada fase é um problema para resolver com
 7. **Metal:** fases para entalhar um molde, enchê-lo de metal derretido e fazer a peça que o problema pede.
 8. **Lava:** fases para esfriar a lava com o dedo e fazer dela chão, barragem, pedregulho e o que mais o problema pedir.
 
+Depois vêm os desafios, que misturam os elementos:
+
+9. **Força:** uma força vira outra, e cada máquina passa a vez para a seguinte.
+
 O que cada capítulo apresenta está em [`ELEMENTOS.md`](ELEMENTOS.md), sem estragar as surpresas.
 
 A **modo livre** deixa todos os materiais à mão, sem objetivo.
@@ -41,7 +45,7 @@ npm test
 npm run test:tela   # precisa do Google Chrome instalado
 ```
 
-Os testes jogam as fases num DOM simulado: conferem que cada uma tem solução, que nenhuma se resolve sozinha e que os atalhos óbvios não funcionam. `testes/solucoes.js` contém as respostas. Os de tela abrem o jogo no Chrome em dez tamanhos e conferem se tudo aparece, dá para tocar e sobrevive ao giro do celular.
+Os testes jogam as fases num DOM simulado: conferem que cada uma tem solução, que nenhuma se resolve sozinha e que os atalhos óbvios não funcionam. `testes/solucoes.js` contém as respostas. Os de tela abrem o jogo no Chrome em onze tamanhos e conferem se tudo aparece, dá para tocar e sobrevive ao giro do celular.
 
 Cada merge no `main` publica o site no GitHub Pages.
 
