@@ -1092,7 +1092,7 @@ function enrola(p,o,x,l){
   const px=o.a+k*VAO,sai=v=>v<0?[px+2,o.y-2]:[px,o.y+6];
   if(!arruma&&p.fora){                    // o fio chega esticado até onde a volta começa
     const[X,Z]=sai(-l),x0=Math.round(p.fora[1]-.5),y0=Math.round(p.fora[2]-.5),n=Math.max(1,Math.abs(X-x0),Math.abs(Z-y0));for(let q=0;q<=n;q++)crava(Math.round(x0+(X-x0)*q/n),Math.round(y0+(Z-y0)*q/n),FIO,p)}
-  const[X,Z]=sai(l);p.saiu=p.feitos.length;p.longe=0;crava(X,Z,FIO,p);p.bx=X+.5;p.by=Z+.5;p.pend=[X,Z];p.ante=null;p.junto=false;p.salto=[];sujo=true;som.toca('peca',{v:.5});
+  const[X,Z]=sai(l);p.saiu=p.feitos.length;p.longe=0;crava(X,Z,FIO,p);p.bx=X+.5;p.by=Z+.5;p.pend=[X,Z];p.ante=null;p.junto=false;p.salto=[];sujo=true;
 }
 function desenrola(o){                    // Apagar em cima do prego solta tudo o que estava enrolado
   for(let y=o.y;y<o.y+o.h;y++)for(let x=o.a;x<o.a+o.voltas*VAO+2;x++){const i=y*W+x;if(mat[i]!==FIO||!ordem[i])continue;const r=noPrego(x,y);poe(i,r?PREGO:VAZIO,r?(o.y+5-y)*30+7:0);ordem[i]=0;if(J&&J.cota[F_FIO]!==undefined)J.cota[F_FIO]++}
@@ -3098,6 +3098,18 @@ const FISICA=(()=>{
       modo(y,sr,.05,3150,.07,.035);modo(y,sr,.05,5230,.045,.02);
       for(let k=0;k<z.length;k++){const t=k/sr,e=Math.min(1,Math.max(0,(t-.04)/.09))*Math.exp(-Math.max(0,t-.16)/.17);let s=0;for(let h=1;h<=14;h++)s+=Math.sin(T*120*h*t)/h**.75;z[k]=s*e*.05}
       for(let k=0;k<y.length;k++)y[k]+=z[k];for(let k=0;k<600;k++)y[y.length-1-k]*=k/600;return pico(y,.5)},
+    // fio esticado que dá a volta no prego: raspa um instante, bate no ferro e vibra. Cada volta sai um pouco mais aguda (tom)
+    volta(sr){const y=new Float32Array(.5*sr);for(let k=0,n=.045*sr|0;k<n;k++)y[k]=(R()*2-1)*.1*Math.sin(Math.PI*k/n)*(.6+.4*Math.sin(T*95*k/sr));
+      estalo(y,sr,.045,.5,.0009);for(const[f,t,v]of[[2870,.006,.35],[4630,.004,.22]])modo(y,sr,.045,f,t,v);
+      for(let n=1;n<8;n++)modo(y,sr,.045,294*n*Math.sqrt(1+.0012*n*n),.13/n**.75,.5*Math.abs(Math.sin(n*.9))/n**.6);
+      for(let k=0;k<400;k++)y[y.length-1-k]*=k/400;return pico(graves(y,sr,6500),.5)},
+    // o ferro que gruda: um puxão que cresce, a batida seca e o prego que tine
+    ima(sr){const y=new Float32Array(.95*sr),n=.3*sr|0;let f=0;for(let k=0;k<n;k++){const q=k/n;f+=(70+75*q*q)/sr;y[k]=.42*q**2.4*(Math.sin(T*f)+.45*Math.sin(T*2*f)+.25*Math.sin(T*3*f)+.15*Math.sin(T*5*f))*Math.min(1,(n-k)/200)}
+      const t=.3;estalo(y,sr,t,.8,.0013);for(const[f,d,v]of[[182,.05,.7],[640,.03,.45],[1510,.11,.2],[2790,.09,.14],[4380,.05,.09]])modo(y,sr,t,f,d,v);modo(y,sr,t+.034,900,.012,.25);estalo(y,sr,t+.034,.25,.001);
+      for(let k=0;k<900;k++)y[y.length-1-k]*=k/900;return pico(y,.55)},
+    // grãos de ferro que se batem: centenas de toques minúsculos; quatro segundos que se emendam sozinhos
+    limalha(sr){const n=4*sr,y=new Float32Array(n);let t=0;while(t<4){const f=2600+5200*R(),v=R()**2.6,d=.0009+.0032*R(),a=t*sr|0,c=2+R()*3;for(let k=0;k<d*8*sr;k++)y[(a+k)%n]+=v*(Math.sin(T*f*k/sr)+.5*Math.sin(T*f*1.53*k/sr))*Math.exp(-k/sr/d)*Math.min(1,k/c);t-=Math.log(1-R()*.999)*.011}
+      return pico(y,.6)},
     // nó do dedo na rocha: grave, seco e sem eco, duas vezes
     nao(sr){const y=new Float32Array(.26*sr);for(const[t,v]of[[.002,1],[.115,.6]]){estalo(y,sr,t,v*.5,.0016);modo(y,sr,t,285,.026,v);modo(y,sr,t,455,.017,v*.7);modo(y,sr,t,790,.008,v*.45)}return pico(graves(y,sr,2600),.42)}
   };
@@ -3111,8 +3123,8 @@ const som=(()=>{
   try{const p=JSON.parse(localStorage.getItem(CHAVE)||'{}');for(const k of['musica','efeitos'])if(Number.isFinite(p[k])&&p[k]>=0&&p[k]<=1)pref[k]=p[k];pref.mudo=p.mudo===true}catch{}
   let pasta='sons/',ctx=null,saida,gE,gM,branco,vozes=0,lista=[],vez=0,faixa=null,espera=0,pausa=[25,45],quieta=0;
   const bufs={},lacos={},ultimo={};
-  const LACO={agua:12,chuva:12,fogo:18,mata:26,corrente:8};           // segundos de cada laço; o arquivo tem 0,2 s de sobra nas pontas
-  const GANHO={agua:.6,chuva:.75,fogo:.85,mata:.75,vapor:.10,areia:.17,motor:.2,corrente:.42};
+  const LACO={agua:12,chuva:12,fogo:18,mata:26,corrente:8,mar:20};           // segundos de cada laço; o arquivo tem 0,2 s de sobra nas pontas
+  const GANHO={agua:.6,chuva:.75,fogo:.85,mata:.75,vapor:.10,areia:.17,motor:.2,corrente:.42,limalha:.5,vento:.31,sopro:.42,catavento:.3,mar:.6};
   function acorda(){                      // chamar no primeiro toque; pode chamar de novo à vontade
     const A=globalThis.AudioContext||globalThis.webkitAudioContext;if(!A)return false;
     if(!ctx){
@@ -3161,7 +3173,17 @@ const som=(()=>{
     motor(g,l){const a=ctx.createOscillator(),k=ctx.createOscillator(),fa=filtro('bandpass',760,.7),ga=ctx.createGain(),gk=ctx.createGain(),r=ruidoVivo(),fr=filtro('bandpass',620,.55),gr=ctx.createGain(),t=ctx.createGain();
       a.type='sawtooth';k.type='sawtooth';ga.gain.value=.5;gk.gain.value=.1;gr.gain.value=.75;t.gain.value=.75;a.connect(fa).connect(ga).connect(t);k.connect(fa);k.connect(gk);r.connect(fr).connect(gr).connect(t);t.connect(g);a.start();k.start();
       const w=vaiEvem(gr.gain,12,.5),b=vaiEvem(t.gain,4,.1);
-      l.gira=v=>{const q=ctx.currentTime,p=(n,x)=>n.setTargetAtTime(x,q,.25);p(a.frequency,60+95*v);p(k.frequency,(60+95*v)*3.02);p(fa.frequency,460+520*v);p(fr.frequency,380+480*v);p(w.frequency,3*(1.6+5*v));p(b.frequency,1.6+5*v)};l.gira(.4);return[a,k,r,w,b]}
+      l.gira=v=>{const q=ctx.currentTime,p=(n,x)=>n.setTargetAtTime(x,q,.25);p(a.frequency,60+95*v);p(k.frequency,(60+95*v)*3.02);p(fa.frequency,460+520*v);p(fr.frequency,380+480*v);p(w.frequency,3*(1.6+5*v));p(b.frequency,1.6+5*v)};l.gira(.4);return[a,k,r,w,b]},
+    limalha(g){const s=ctx.createBufferSource();s.buffer=calcula('limalha');s.loop=true;s.connect(g);s.start();return[s]},
+    // vento: o mesmo ar em três alturas, que vão e vêm fora de compasso; mais forte, mais agudo. Um assobio de fresta, bem baixo
+    vento(g,l){const r=ruidoVivo(),a=filtro('bandpass',420,.75),b=filtro('bandpass',900,1.1),s=filtro('bandpass',760,14),c=filtro('lowpass',2600),ga=ctx.createGain(),gb=ctx.createGain(),gs=ctx.createGain();
+      ga.gain.value=.8;gb.gain.value=.35;gs.gain.value=.5;r.connect(a).connect(ga).connect(c);r.connect(b).connect(gb).connect(c);r.connect(s).connect(gs).connect(c);c.connect(g);
+      const o=[vaiEvem(a.frequency,.11,90),vaiEvem(ga.gain,.23,.22),vaiEvem(b.frequency,.17,190),vaiEvem(gb.gain,.31,.16),vaiEvem(s.frequency,.083,120),vaiEvem(gs.gain,.19,.4)];
+      l.gira=v=>{const p=(n,x)=>n.setTargetAtTime(x,ctx.currentTime,.4);p(a.frequency,300+230*v);p(b.frequency,650+480*v);p(s.frequency,560+330*v)};l.gira(.7);return[r,...o]},
+    sopro(g){const r=ruidoVivo(),a=filtro('bandpass',1150,.6),b=filtro('lowpass',3400);r.connect(a).connect(b).connect(g);return[r,vaiEvem(a.frequency,3.1,170)]},     // sopro de boca, atrás do dedo
+    // cata-vento de papel: o ar que cada pá corta. Quatro pás, então quatro batidas por volta
+    catavento(g,l){const r=ruidoVivo(),a=filtro('bandpass',900,.8),t=ctx.createGain(),u=ctx.createGain();t.gain.value=.55;u.gain.value=.55;r.connect(a).connect(t).connect(u).connect(g);const w=vaiEvem(t.gain,8,.45),x=vaiEvem(u.gain,8,.45);
+      l.gira=v=>{const p=(n,x)=>n.setTargetAtTime(x,ctx.currentTime,.2);p(w.frequency,1.5+11.5*v);p(x.frequency,1.5+11.5*v);p(a.frequency,620+620*v)};l.gira(.4);return[r,w,x]}
   };
   function nivel(n,v,gira){
     if(!ctx)return;v=v>0&&!pref.mudo&&pref.efeitos?Math.min(1,v):0;let l=lacos[n];
@@ -3199,7 +3221,7 @@ const som=(()=>{
     corta(){sopro(0,.06,.5,5200,3800,'bandpass',1.4);sopro(.085,.09,.6,3600,2200,'bandpass',1.4)},
     cava(){sopro(0,.14,.5,900+R()*400,450,'bandpass',.9)}
   };
-  const FOLGA={cresce:.42,pingo:.22,cava:.11,faisca:.2,amostra:.25,chia:.5,acende:.8,apaga:.5,nao:.6,luz:1.2,flor:.25,semente:.1,corta:.12};   // intervalo mínimo entre dois iguais
+  const FOLGA={cresce:.42,pingo:.22,cava:.11,faisca:.2,amostra:.25,chia:.5,acende:.8,apaga:.5,nao:.6,luz:1.2,flor:.25,semente:.1,corta:.12,volta:.09,ima:1};   // intervalo mínimo entre dois iguais
   function toca(n,{v=1,tom=1}={}){
     if(!ctx||ctx.state!=='running'||pref.mudo||!pref.efeitos)return;
     const t=ctx.currentTime;if(t-(ultimo[n]??-9)<(FOLGA[n]||.04)||vozes>13)return;ultimo[n]=t;
@@ -3230,14 +3252,14 @@ const som=(()=>{
 })();
 /* ───────── escuta: olha a cena dez vezes por segundo e diz ao som o que está acontecendo ─────────
    Só lê. Não sorteia nem mexe em mat: com ou sem som, o jogo é o mesmo. */
-let ouvido=null,passoSom=0;
+let ouvido=null,passoSom=0,frescor=0;
 function escuta(){
   if(!som.ctx||++passoSom%6)return;
   const joga=(modo==='fase'||modo==='livre')&&!apertado;
   if(!joga){som.cala();ouvido=null;return}
   const novo=new Uint16Array(32),tem=new Uint32Array(32),a=ouvido&&ouvido.J===J&&ouvido.m.length===N?ouvido:null;
-  for(let i=0;i<N;i++){const m=mat[i];if(!m)continue;tem[m]++;if(a&&a.m[i]!==m)novo[m]++}
-  const agora={J,m:mat.slice(),comps:comps.filter(Boolean).length,onde:comps.map(c=>c?c.k+','+c.x+','+c.y:'').join(),luz:0,plantas:plantas.length,caule:0,flores:abertas().length,terra:tem[TERRA],sem:sementes.length,cai:caidas.length,fora:J?J.fora:0,fim:J?J.fim:'',tremor,fogo:tem[FOGO]+tem[BRASA],nuvem:0};
+  let gotas=0;for(let i=0;i<N;i++){const m=mat[i];if(!m)continue;tem[m]++;if(a&&a.m[i]!==m){novo[m]++;if(m===AGUA&&i+W<N&&gas(mat[i+W]))gotas++}}   // gota é a água com ar embaixo; a que só se ajeita na poça não pinga
+  const agora={J,m:mat.slice(),comps:comps.filter(Boolean).length,onde:comps.map(c=>c?c.k+','+c.x+','+c.y:'').join(),luz:0,plantas:plantas.length,caule:0,flores:abertas().length,terra:tem[TERRA],sem:sementes.length,cai:caidas.length,fora:J?J.fora:0,fim:J?J.fim:'',tremor,fogo:tem[FOGO]+tem[BRASA],nuvem:0,voltas:0,imas:0,acesa:J?!!J.acesa:false,plantou:brotos.length,sal:tem[SAL],degelo};
   let giro=0,corrente=0;
   for(const c of comps)if(c){if(c.k===MOTOR)giro=Math.max(giro,Math.abs(c.on));if(c.k===LAMPADA)agora.luz+=(c.on>.3)+(c.on>.8);if(c.k===PILHA&&Math.abs(c.i)>.05)corrente=1}
   if(a){agora.cede=agora.luz>=a.teto?0:a.cede+1;agora.teto=agora.cede>15?agora.luz:Math.max(agora.luz,a.teto)}else agora.teto=agora.luz,agora.cede=0;   // lâmpada que treme num curto não acende de novo a cada piscada
@@ -3245,45 +3267,60 @@ function escuta(){
   for(const p of plantas)for(const r of p.ramos){agora.caule+=r.p.length;if(r.talho&&r.talho.resta)agora.cai++}
   // contínuos: a força vem de quanta coisa mudou de lugar, não de quanta existe
   const f=(v,cheio)=>v<=0?0:Math.min(1,Math.pow(v/cheio,.55));
-  som.nivel('agua',f(novo[AGUA]-5,160));som.nivel('areia',f(novo[AREIA]+novo[CINZA]+novo[LIMALHA]-3,120));
+  som.nivel('agua',f(novo[AGUA]-5,160));
+  for(const o of imas){agora.voltas+=o.voltas;agora.imas+=o.f>.5&&o.voltas>=VOLTAS}
+  const corre=agora.imas>0;                // com o ímã ligado, o pó que anda é o que ele puxa
+  som.nivel('areia',f(novo[AREIA]+novo[CINZA]+(corre?0:novo[LIMALHA])-3,120));som.nivel('limalha',corre?f(novo[LIMALHA]-1,60):0);
   som.nivel('fogo',f(agora.fogo-2,140));som.nivel('vapor',f(novo[VAPOR]-3,120));
   som.nivel('chuva',agora.nuvem?Math.min(1,.35+agora.nuvem*.5):0);
   som.nivel('motor',giro>.18?Math.min(1,giro):0,giro);som.nivel('corrente',corrente?.7:0);
+  // vento: entra inteiro, assenta em segundos e volta a crescer quando a pessoa mexe na cena, para não cansar
+  let ar=0,giros=0,salgada=0;for(const o of respiros)ar=Math.max(ar,o.f*o.a);for(const c of cataventos)giros=Math.max(giros,c.v);
+  frescor=!a||dedos.size?1:frescor*.982;ar=Math.min(1,ar);
+  som.nivel('vento',ar>.08?ar*(.45+.55*frescor):0,ar*(.6+.4*frescor));som.nivel('catavento',giros>.06?Math.min(1,.25+giros):0,giros);
+  som.nivel('sopro',sopros.length?Math.min(1,.4+sopros.length*.06):0);
+  if(respiros.length)for(let i=0;i<N;i+=3)salgada+=mat[i]===AGUA&&(dat[i]&2)>0;som.nivel('mar',salgada>30?.55:0);
   som.nivel('mata',J&&J.def.cap.id==='planta'?.6:0);
   if(a){
     if(agora.comps&&agora.comps>=a.comps&&agora.onde!==a.onde)som.toca('peca');
     if(agora.teto>a.teto)som.toca('luz');   // acendeu, ou passou de fraca a forte
-   
-    if(agora.fogo>6&&a.fogo<=1)som.toca('acende');if(agora.fogo<=1&&a.fogo>14)som.toca('apaga');
-    if(novo[AGUA]>0&&novo[AGUA]<=5&&Math.random()<.35)som.toca('pingo',{v:.3+Math.random()*.4,tom:.75+Math.random()*.6});
+    if(agora.fogo>6&&a.fogo<=1||agora.acesa&&!a.acesa)som.toca('acende');if(agora.fogo<=1&&a.fogo>14)som.toca('apaga');
+    if(gotas>0&&novo[AGUA]<=8&&Math.random()<.35)som.toca('pingo',{v:.3+Math.random()*.4,tom:.75+Math.random()*.6});
     if((raios.length||emCurto)&&Math.random()<.35)som.toca('faisca',{v:.5+Math.random()*.4,tom:.93+Math.random()*.14});
     if(novo[FOGO]+novo[BRASA]>0&&novo[VAPOR]>12)som.toca('chia');
     if(agora.caule>a.caule||novo[PLANTA]>1)som.toca('cresce');
     if(agora.plantas>a.plantas)som.toca('brota');if(agora.flores>a.flores)som.toca('flor');
     if(agora.sem>a.sem)som.toca('semente');if(agora.cai>a.cai&&dedos.size)som.toca('corta');
     if(dedos.size&&(agora.terra<a.terra||FERR[ferr].m===VAZIO&&!FERR[ferr].terra))som.toca('cava');if(agora.fora>a.fora)som.toca('nao');
+    if(agora.voltas>a.voltas)som.toca('volta',{v:.75,tom:[1,1.125,1.25,1.5][Math.min(3,agora.voltas-1)]});   // sobe a cada volta; a quarta avisa que chegou
+    if(agora.imas>a.imas)som.toca('ima',{v:.75});if(agora.plantou>a.plantou)som.toca('brota');
     surpresas(novo,agora,a);
     if(agora.fim!==a.fim){if(agora.fim==='ganhou'){som.toca('vitoria');if(J.novo)setTimeout(()=>som.toca('recorde'),1700)}else if(agora.fim==='perdeu')som.toca('tenta')}
   }
   ouvido=agora;
 }
 /* as transformações escondidas: sintetizadas, para não aparecerem na tela de créditos */
-Object.assign(som.FOLGA,{vidro:.45,frio:.7,racha:1,gruda:.9});
+Object.assign(som.FOLGA,{vidro:.45,frio:.7,racha:1,gruda:.9,sal:.8,derrete:.45});
 Object.assign(som.FEITO,{
   vidro(){const f=1568*(1+Math.random()*.5);som.nota(f,0,.9,.035);som.nota(f*2.76,0,.4,.014)},
   frio(){const f=2100+Math.random()*900;som.nota(f,0,.22,.03,'triangle');som.nota(f*1.5,.035,.16,.018,'triangle');som.sopro(0,.05,.04,6500,5200,'bandpass',3)},
   racha(){for(let k=0;k<7;k++)som.sopro(k*.035+Math.random()*.03,.09,.3-.03*k,1800-k*160,500,'bandpass',1.2);som.nota(74,0,.6,.35,'sine',42)},
-  gruda(){som.nota(190,0,.14,.1,'sine',320)}
+  gruda(){som.nota(190,0,.14,.1,'sine',320)},
+  sal(){for(let k=0;k<4;k++)som.nota(3300+Math.random()*2600,k*.028+Math.random()*.02,.035,.016,'triangle')},
+  derrete(){for(let k=0;k<3;k++)som.sopro(k*.04+Math.random()*.02,.03,.12,3800-700*k,2200,'bandpass',2.5);som.nota(620+Math.random()*160,.12,.12,.05,'sine',980)}
 });
 function surpresas(novo,agora,a){
+  if(agora.sal>a.sal)som.toca('sal');if(agora.degelo>a.degelo)som.toca('derrete');
   if(novo[VIDRO]>1)som.toca('vidro');if(novo[GELO]>0)som.toca('frio');
   if(agora.tremor>a.tremor)som.toca('racha');if(novo[BORRACHA]>0&&novo[SEIVA]>=0&&a.plantas)som.toca('gruda');
 }
 /* que música toca onde. Fase que corre contra o relógio (espera: só começa no primeiro toque; ou pressa) pede a agitada, sem respiro entre as voltas */
-const TRILHA={inicio:['m-caixinha'],agua:['m-orvalho','m-chuvoso'],planta:['m-manha','m-caixinha'],fogo:['m-manha','m-orvalho'],eletricidade:['m-caixinha','m-orvalho'],livre:['m-orvalho','m-manha','m-caixinha'],pressa:['m-corrida']};
+const TRILHA={inicio:['m-caixinha'],agua:['m-orvalho','m-chuvoso'],planta:['m-manha','m-caixinha'],fogo:['m-manha','m-orvalho'],eletricidade:['m-caixinha','m-orvalho'],vento:['m-catavento','m-tailwind'],livre:['m-orvalho','m-manha','m-caixinha'],pressa:['m-corrida']};
+// dentro de um capítulo comprido, a música cresce com as fases; a que já toca segue sem corte se também estiver na lista nova
+const TRILHA_FASE={vento:{}};for(const n of['Rebanho','Fagulha','Partilha','Maresia'])TRILHA_FASE.vento[n]=['m-tailwind','m-settlers'];for(const n of['Geleira','Fôlego','Temporal'])TRILHA_FASE.vento[n]=['m-settlers','m-catavento'];
 function trilha(){                        // chamar no fim de vai()
   const pressa=modo==='fase'&&!!(J.def.espera||J.def.pressa);
-  som.musica(pressa?TRILHA.pressa:TRILHA[modo==='livre'?'livre':capAtual?capAtual.id:'inicio']||TRILHA.livre,pressa?[0,0]:[25,45]);
+  som.musica(pressa?TRILHA.pressa:modo==='fase'&&TRILHA_FASE[capAtual.id]?.[J.def.nome]||TRILHA[modo==='livre'?'livre':capAtual?capAtual.id:'inicio']||TRILHA.livre,pressa?[0,0]:[25,45]);
 }
 /* Tela de créditos: texto fixo, igual a sons/CREDITOS.md. A CC BY pede autor, título, origem, licença e o que mudou */
 const CREDITOS=(()=>{
@@ -3292,12 +3329,13 @@ const CREDITOS=(()=>{
   return[
     ['Direção e produção','Vítor Silvério Rodrigues'],
     ['Programação, arte, fases e efeitos feitos no jogo','Claude, da Anthropic'],
-    ['Música','“Manhã”<small>Claude, da Anthropic</small>','“Orvalho”<small>Claude, da Anthropic</small>',
+    ['Música','“Manhã”<small>Claude, da Anthropic</small>','“Orvalho”<small>Claude, da Anthropic</small>','“Cata-vento”<small>Claude, da Anthropic</small>',
       `“Music Box”, de Stian Grenborgen<small>Do jogo ${FC}, ${BY}. Convertida para MP3.</small>`,
       `“Rainy Day”, de Alexander Zhelanov<small>Do jogo ${FC}, ${BY}. Cortada, com volume ajustado, e convertida para MP3.</small>`,
+      ...['Tailwind','Settlers’ Routine'].map(n=>`“${n}”, de Alexander Zhelanov<small>Do jogo ${FC}, ${BY}. Com volume nivelado e convertida para MP3.</small>`),
       `“First Step”, de Andrzej “Akimaze” Kilijański<small>${a('https://akimaze.com','akimaze.com')}, ${BY}. Sem a abertura, com volume ajustado, e convertida para MP3.</small>`],
     ['Instrumentos gravados',`VSCO 2 Community Edition<small>${a('https://versilian-studios.com/vsco-community/','Versilian Studios')}, CC0</small>`],
-    ['Sons gravados',livre('Riacho','Nox_Sound',548373),livre('Chuva','soundrecorder7',167034),livre('Fogo','ahriik',508110),livre('Mata','Nox_Sound',570492),livre('Pingo','beskhu',273870),
+    ['Sons gravados',livre('Riacho','Nox_Sound',548373),livre('Chuva','soundrecorder7',167034),livre('Fogo','ahriik',508110),livre('Mata','Nox_Sound',570492),livre('Pingo','beskhu',273870),livre('Mar','jasinski',18363),
       livre('Faísca','elliott.klein',189630),livre('Lâmpada zumbindo','Nox_Sound',553075),`Botões e peças: Kenney<small>${a('https://kenney.nl/assets/interface-sounds','Interface Sounds')}, CC0</small>`],
     ['Letra',`Comic Neue, de Craig Rozynski e Hrant Papazian<small>${a('https://github.com/crozynski/comicneue','SIL Open Font License 1.1')}</small>`]
   ].map(([t,...v])=>`<dt>${t}</dt>`+v.map(x=>`<dd>${x}</dd>`).join('')).join('');
