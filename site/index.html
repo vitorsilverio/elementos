@@ -3974,7 +3974,38 @@ const CADEIA_FASES=[
   ret(130,5,133,56,PAREDE);ret(162,5,172,60,PAREDE);gangorra(134,161,28,20,110,[58,37,74,40],188);ret(40,36,57,42,PAREDE);ret(75,36,92,42,PAREDE);
   facho(4,70,0,11);corola(66,7)},
  parte(){ret(25,159,27,167,VAZIO,0);empurra1()},
- ganha:comLuz}
+ ganha:comLuz},
+
+{nome:'Cubo de gelo',cristais:[[3,96,1,0],[172,40,-1,1],[88,192,1,0]],alvo:'Toque o sino',dica:'A pedra dorme em cima do gelo. Quem pode esquentá-lo daqui de baixo?',
+ licao:'Água virou corrente, corrente virou luz, luz virou calor.',ralo:[3,172],
+ zona:[12,42,92,146],zona2:[114,68,164,130],cota:{[F_PEDRA]:560,[F_ESPELHO]:40,[F_DESFAZ]:1},
+ monta(){caverna();poco(126,168);lousa(154,170,172,176);
+  ret(96,5,120,40,PAREDE);fixa(GERADOR,98,64);lousa(8,18,40,24);holofote(14,44,90);
+  cabo([13,27],[4,27],[4,2],[123,2],[123,43],[119,43]);cabo([35,27],[44,27],[44,9],[92,9],[92,43],[97,43]);
+  ret(69,142,73,160,PAREDE);ret(96,126,100,160,PAREDE);ret(74,134,95,140,GELO);matacao(84,150);sino(52,44)},
+ parte(){mina(150,152,172,3);empurra1(0)},
+ ganha:tocaram},
+
+{nome:'Faísca',bueiro:[33,8,41,12],cristais:[[3,150,1,0],[172,100,-1,1],[88,192,1,0]],alvo:'Toque o sino',dica:'O vento só leva a chama se soprar para o lado certo. E a tábua só cai se o fogo chegar nela.',
+ licao:'Uma torneira acendeu um incêndio.',ralo:[3,172],
+ zona:[8,98,62,146],zona2:[104,44,166,116],cota:{[F_PEDRA]:480,[F_PLANTA]:200,[F_DESFAZ]:1},
+ monta(){caverna();poco(33,41);poco(84,97);poco(126,150);lousa(50,166,80,172);ret(8,5,32,70,PAREDE);fixa(GERADOR,10,94);ret(42,5,68,40,PAREDE);ventila(45,60);
+  cabo([9,73],[6,73],[6,2],[70,2],[70,43],[66,43]);cabo([31,73],[37,73],[37,43],[44,43]);ret(42,61,96,66,PAREDE);
+  ret(74,5,82,36,PAREDE);tocha(78,37);lousa(100,34,122,40);tufo(103,41,112,48);
+  ret(112,122,116,140,PAREDE);ret(140,122,144,140,PAREDE);ret(117,128,139,129,PALHA);corda([[128,127],[128,112]]);matacao(128,139);sino(160,42)},
+ parte(){mina(47,49,167,3);empurra1(0)},
+ ganha:tocaram},
+
+{nome:'Um empurrão',bueiro:[109,8,114,30],cristais:[[3,40,1,0],[172,150,-1,1],[88,6,1,0]],alvo:'Acenda a lâmpada e regue a flor',dica:'A mesma pedra começa duas histórias. Para onde ela vai depois do sino?',
+ licao:'Um toque, e a caverna inteira trabalhou.',ralo:[3,172],sede:40,
+ zona:[38,36,92,148],zona2:[110,66,146,118],cota:{[F_PEDRA]:760,[F_DESFAZ]:1},
+ monta(){caverna();poco(146,166);poco(30,44);for(let x=3;x<=38;x++)ret(x,150,x,162-Math.round((x-3)*.16),PAREDE);matacao(14,170);ret(25,159,27,167,LENHA,170);sino(84,120);
+  ret(108,122,112,156,PAREDE);ret(150,122,172,156,PAREDE);ret(113,122,149,126,VIDRO,150);enche(113,127,149,148);
+  ret(116,5,140,40,PAREDE);fixa(GERADOR,118,64);lousa(148,76,172,82);fixa(LAMPADA,149,104);
+  cabo([117,43],[114,43],[114,2],[170,2],[170,72],[174,72],[174,85],[170,85]);cabo([139,43],[144,43],[144,85],[148,85]);
+  ret(3,68,38,73,PAREDE);ret(35,68,38,69,PAREDE);enche(4,74,34,92);lousa(48,20,72,26);flor(60,27);ret(74,5,77,34,PAREDE);ret(105,5,108,74,PAREDE);gangorra(78,104,28,20,130,[35,70,38,96],188)},
+ parte(){ret(25,159,27,167,VAZIO,0);empurra1()},
+ ganha:()=>{if(acesas())J.luzes=(J.luzes||0)+1;return J.luzes>3&&bebida()}}
 ];
 
 /* A ordem do jogo é a ordem desta lista, e a das fases é a ordem dentro de cada capítulo: dá para trocar à vontade.
