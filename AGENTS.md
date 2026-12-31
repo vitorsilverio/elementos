@@ -39,6 +39,9 @@ Escreva em português: código, comentários, commits e PRs.
 - **Luz:** `emite()` antes de `espalha()` ilumina e também conta para a planta, que cresce para a luz. Luz que é só enfeite vai em `luzes()`, no `LUME`, e não mexe no jogo.
 - O alvo da fase é linha cheia com setas, e fica verde; até onde o dedo alcança são só quatro cantos.
 - **O outro visual:** `catalogo/surpresas.json` diz qual é e como se acha. É só pintura também: `CORDEL_` é o programa da placa de vídeo, `xilo()` é a versão sem ela, `logoCordel` desenha as mesmas `LETRAS`, e o CSS troca as cores em `[data-cordel]`. Material novo sai certo pela `CLASSE` e pela `LUT`; capítulo novo precisa da cor do papel em `PAPEL`. Título, descrição de PR e texto do jogo não contam que ele existe antes de a pessoa achar.
+- **Nomes para quem joga:** Clássico e Cartoon. Lume e Cordel são nomes do código, e `testes/visual.test.js` procura os dois em tudo o que se lê ou se ouve no jogo.
+- **A prateleira dos créditos (`OBJETOS`):** todos os objetos têm o mesmo brilho, nome neutro e reação própria, e nenhum tem estado que outro não tenha. O laço só existe enquanto algo se mexe.
+- **As imagens dos capítulos (`VIVAS`):** reagem ao clique, nunca ao começo do toque, para não prender a rolagem. Capítulo novo sem entrada cai em `GERAL`. A reação é desenhada por cima de `VISTAS`, no mesmo quadro, e não pode adiantar a transformação escondida do capítulo.
 - **As surpresas dos menus** são só enfeite: nada delas recebe toque, mexe na cena ou desenha com a tela parada, e com menos movimento viram imagem parada. O bloco delas fica depois de `poeVisual`, e `testes/surpresas.test.js` cobra isso.
 
 ## Materiais

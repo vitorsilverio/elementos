@@ -64,3 +64,35 @@ test('pelo teclado também se acha, e nada disso aparece para o leitor de tela a
   const p = menu(); for (const id of ['sono', 'solto', 'ceu']) assert.equal(p.$(id).getAttribute('aria-hidden'), 'true');
   escreve(p, 'estrela'); assert.ok(p.s.ceu.pronto); p.jogo.vai('opcoes'); escreve(p, 'elementos'); assert.equal(p.s.queda, null); p.jogo.vai('menu'); escreve(p, 'Elementos'); assert.ok(p.s.queda);
 });
+
+/* as imagens das telas dos capítulos */
+const imagem = (p, id) => { p.jogo.vai('capitulo', p.jogo.CAPITULOS.find((c) => c.id === id)); p.quadros(30); return p.s.imagem; };
+const visivel = (o) => { const p = menu(o); Object.defineProperty(p.w.document, 'hidden', { value: false }); return p; };
+const foto = (v) => Buffer.from(v.u.buffer.slice(0)).toString('base64');
+
+test('a imagem de todo capítulo é um botão com nome, reage ao toque e depois sossega', () => {
+  const p = visivel(), ids = p.jogo.CAPITULOS.map((c) => c.id);
+  for (const id of ids) {
+    let v = imagem(p, id); assert.equal(p.$('cenario').tagName, 'BUTTON'); assert.ok(p.$('cenario').getAttribute('aria-label').includes(p.jogo.CAPITULOS.find((c) => c.id === id).nome));
+    v.t = 100; p.s.cutuca(50, 30); p.quadros(10); const com = foto(v), n = v.t;
+    v = imagem(p, id); v.t = 100; while (v.t < n) p.quadros(1); assert.notEqual(foto(v), com, `${id}: não reagiu`);
+    p.s.cutuca(50, 30); p.quadros(900); assert.equal(v.po.length, 0); assert.ok(!v.raio && !v.tine && !v.bolha); assert.deepEqual(p.erros, []);
+  }
+});
+
+test('quem insiste nas imagens acha o que há nelas, pelo dedo e pelo teclado', () => {
+  const p = visivel(); let v = imagem(p, 'agua');
+  for (let k = 0; k < 3; k++) p.s.cutuca(40, 40); assert.ok(v.sombra); p.quadros(150); assert.equal(v.salto, undefined); p.s.cutuca(); assert.ok(v.salto); assert.match(p.dita(), /baleia/i); p.quadros(400); assert.equal(v.salto, null);
+  v = imagem(p, 'fogo'); p.s.cutuca(60, 30); p.quadros(300); assert.ok(!v.bicho); for (let k = 0; k < 7; k++) { p.s.cutuca(60, 30); p.quadros(8); } assert.ok(v.bicho); assert.match(p.dita(), /drag/i); p.quadros(600); assert.equal(v.bicho, null);
+  v = imagem(p, 'eletricidade'); p.s.cutuca(5, 5); assert.ok(!v.escuro); p.s.cutuca(88, 23); assert.ok(v.escuro); p.quadros(120); p.s.cutuca(88, 5); assert.ok(!v.gato); p.s.cutuca(); assert.ok(v.gato); assert.match(p.dita(), /gato/i); p.quadros(700); assert.equal(v.gato, null); assert.ok(!v.escuro);
+  v = imagem(p, 'vento'); p.s.cutuca(5, 5); assert.ok(!v.voo); for (let k = 0; k < 6; k++) p.s.cutuca(); assert.ok(v.voo); p.quadros(1000); assert.ok(!v.voo); assert.equal(v.sobe, 0);
+  assert.deepEqual(p.erros, []);
+});
+
+test('a imagem não prende a rolagem, e com menos movimento a reação é um quadro parado', async () => {
+  const p = visivel(), b = p.$('cenario'); let v = imagem(p, 'planta');
+  for (const n of ['pointerdown', 'touchstart']) { const e = new p.w.Event(n, { bubbles: true, cancelable: true }); b.dispatchEvent(e); assert.ok(!e.defaultPrevented, n); } assert.equal(v.po, undefined);
+  b.click(); assert.ok(v.po.length);
+  const q = visivel({ parado: true }); for (const { id } of q.jogo.CAPITULOS) { v = imagem(q, id); const antes = foto(v), t = v.t; for (let k = 0; k < 8; k++) q.s.cutuca(); assert.notEqual(foto(v), antes, id); assert.ok(v.t <= t + 420, 'anda sozinha'); const n = v.t; q.quadros(60); assert.equal(v.t, n, 'parada, não desenha'); }
+  assert.deepEqual(q.erros, []);
+});
