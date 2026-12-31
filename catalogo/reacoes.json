@@ -35,5 +35,13 @@
   {"id": "cor-tulipa", "de": ["cores", "tulipa"], "texto": "A tulipa reconhece a cor dela e abre."},
   {"id": "facho-prisma", "de": ["facho", "prisma"], "texto": "A luz branca se abre em vermelho, verde e azul."},
   {"id": "facho-concha", "de": ["facho", "po-de-concha"], "texto": "O pó de concha guarda a luz e continua brilhando.", "revela": "surpresa-luz"},
-  {"id": "luar-flor", "de": ["surpresa-luz", "girassol"], "texto": "O pó aceso abre a flor no escuro."}
+  {"id": "luar-flor", "de": ["surpresa-luz", "girassol"], "texto": "O pó aceso abre a flor no escuro."},
+  {"id": "metal-molde", "de": ["metal-derretido", "molde"], "texto": "O metal enche o entalhe e endurece numa peça só."},
+  {"id": "metal-sino", "de": ["metal", "sino"], "texto": "A peça bate, e o sino toca."},
+  {"id": "metal-prato", "de": ["metal", "prato"], "texto": "O prato desce com o peso, e a corda ergue o outro lado."},
+  {"id": "metal-solda", "de": ["metal-derretido", "metal"], "texto": "O metal derretido gruda no frio, e os dois viram um."},
+  {"id": "metal-calor", "de": ["metal", "pedra-em-brasa"], "texto": "O calor entra por uma ponta do metal e sai pela outra."},
+  {"id": "metal-boia", "de": ["metal", "agua"], "texto": "Bloco cheio afunda, e casco oco boia."},
+  {"id": "metal-agua", "de": ["metal-derretido", "agua"], "texto": "O metal quente esfria de repente na água e vira aço.", "revela": "surpresa-metal"},
+  {"id": "aco-rocha", "de": ["surpresa-metal", "rocha-rachada"], "texto": "O aço parte a rocha rachada."}
 ]

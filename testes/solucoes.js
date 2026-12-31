@@ -154,4 +154,23 @@ const luz = {
   Aurora: (p) => { p.usa('Prisma'); p.peca(46, 150); espelho(p, [92, 142], VERM, [63, 41], 8, abriu(1)); return p.ate(3000); },
 };
 
-export const SOLUCOES = { agua, planta, eletricidade, fogo, vento, luz };
+export const entalha = (p, ...l) => { p.usa('Entalhar'); for (const r of l) p.t(r); };
+export const despeja = (p, x, h) => { p.usa('Metal'); for (let k = 0, antes = -1; k < 40 && p.jogo.J.cota[24] > 0 && p.jogo.J.cota[24] !== antes; k++) { antes = p.jogo.J.cota[24]; p.segura(x, h, 10); } };   // segura o dedo até encher
+export const molha = (p, x, h) => { p.usa('Água'); for (let k = 0; k < 10; k++) p.segura(x, h, 20); };
+export const disco = (x, h, r) => { const l = []; for (let q = r - 2; q > 0; q -= 3.5) for (let a = 0; a <= 6.4; a += 0.4) l.push([x + Math.cos(a) * q, h + Math.sin(a) * q]); return [...l, [x, h]]; };
+export const bloco = (x0, h0, x1, h1) => { const l = []; let s = false; for (let h = h1 - 2; h >= h0 + 2; h -= 3.5) { l.push(...(s ? [[x1 - 2, h], [x0 + 2, h]] : [[x0 + 2, h], [x1 - 2, h]])); s = !s; } return l; };
+const metal = {
+  Sino: (p) => { entalha(p, [[98, 132], [122, 132]], [[110, 152], [110, 132]]); despeja(p, 110, 140); return p.ate(1500); },
+  Ponte: (p) => { entalha(p, [[44, 112], [130, 112]], [[88, 136], [88, 112]]); despeja(p, 88, 125); return p.ate(4000); },
+  Roda: (p) => { entalha(p, disco(42, 142, 11)); despeja(p, 42, 146); return p.ate(2500); },
+  Contrapeso: (p) => { entalha(p, bloco(32, 112, 76, 134)); despeja(p, 54, 130); return p.ate(4000); },
+  Emenda: (p) => { entalha(p, [[60, 114], [68, 112], [72, 86], [78, 78], [98, 78], [104, 86], [108, 112], [116, 114]], [[70, 130], [70, 112]]); despeja(p, 70, 122); return p.ate(2500); },
+  Cabo: (p) => { entalha(p, [[22, 112], [126, 112]], [[70, 136], [70, 112]]); despeja(p, 70, 125); return p.ate(5000); },
+  Barco: (p) => { entalha(p, [[60, 138], [60, 110], [116, 110], [116, 138]]); despeja(p, 60, 132); despeja(p, 116, 132); return p.ate(4000); },
+  Marreta: (p) => { entalha(p, bloco(76, 112, 100, 126), [[88, 146], [88, 120]]); despeja(p, 88, 124); molha(p, 88, 152); return p.ate(2500); },
+  Gancho: (p) => { entalha(p, [[32, 118], [32, 150], [72, 150], [72, 118]], [[36, 118], [36, 146], [68, 146], [68, 118]], [[52, 162], [52, 150]]); despeja(p, 52, 150); return p.ate(4000); },
+  Boliche: (p) => { entalha(p, disco(40, 144, 11), [[40, 168], [40, 150]]); despeja(p, 40, 148); molha(p, 40, 174); return p.ate(2500); },
+  'Carrilhão': (p) => { entalha(p, disco(56, 142, 11), bloco(100, 130, 126, 146), [[113, 164], [113, 146]]); despeja(p, 56, 146); despeja(p, 113, 142); molha(p, 113, 172); return p.ate(3000); },
+};
+
+export const SOLUCOES = { agua, planta, eletricidade, fogo, vento, luz, metal };

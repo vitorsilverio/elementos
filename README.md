@@ -2,7 +2,7 @@
 
 # Elementos
 
-Um jogo de quebra-cabeça em que areia, água, fogo, planta, eletricidade, vento e luz reagem entre si. Você desenha com o dedo, e cada material se comporta do seu jeito.
+Um jogo de quebra-cabeça em que areia, água, fogo, planta, eletricidade, vento, luz e metal reagem entre si. Você desenha com o dedo, e cada material se comporta do seu jeito.
 
 **Jogar:** https://elementos.vitorsilverio.dev
 
@@ -16,6 +16,7 @@ Cada capítulo explora um elemento, e cada fase é um problema para resolver com
 4. **Eletricidade:** fases para levar a corrente aonde ela precisa chegar, e descobrir o que ela faz pelo caminho.
 5. **Vento:** fases para desviar, dividir e aproveitar o vento, e ver o que ele carrega.
 6. **Luz:** fases para desviar, dividir e colorir fachos com espelho, vitral e prisma.
+7. **Metal:** fases para entalhar um molde, enchê-lo de metal derretido e fazer a peça que o problema pede.
 
 O que cada capítulo apresenta está em [`ELEMENTOS.md`](ELEMENTOS.md), sem estragar as surpresas.
 

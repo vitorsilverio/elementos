@@ -5,5 +5,6 @@
   {"id": "surpresa-fogo", "nome": "Vidro", "faz": "Deixa a luz passar. Curvado, vira lupa."},
   {"id": "surpresa-eletricidade", "nome": "Ímã", "faz": "Fio com corrente enrolado no prego. Puxa o ferro de longe."},
   {"id": "surpresa-vento", "nome": "Sal", "faz": "O que o vento deixa quando seca o mar. Derrete gelo."},
-  {"id": "surpresa-luz", "nome": "Pó de luar", "faz": "Guarda a luz que recebeu, da mesma cor, e brilha no escuro."}
+  {"id": "surpresa-luz", "nome": "Pó de luar", "faz": "Guarda a luz que recebeu, da mesma cor, e brilha no escuro."},
+  {"id": "surpresa-metal", "nome": "Aço", "faz": "Metal que esfriou de repente. Duro que chega: parte rocha rachada."}
 ]

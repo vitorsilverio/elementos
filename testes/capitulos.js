@@ -19,6 +19,18 @@ export function resolve(cap, parte = [1, 1]) {
   }
 }
 
+// Quem demora: a cena corre sozinha 5, 20 ou 60 segundos antes do primeiro toque, e a mesma solução ainda tem de vencer.
+export function semPressa(cap, parte = [1, 1]) {
+  for (const [n, faz] of fatia(Object.entries(SOLUCOES[cap]), parte)) {
+    for (const [semente, s] of [[4, 5], [5, 20], [6, 60]]) {
+      test(`${cap} ${n} espera ${s} segundos pelo primeiro toque`, () => {
+        const p = fase(cap, n, { semente }); p.quadros(s * 60);
+        assert.equal(faz(p), 'ganhou', p.jogo.J.motivo);
+      });
+    }
+  }
+}
+
 // Mão tremida: cada ponto do traço erra até 3 células (uns 7 px no celular) para qualquer lado.
 export function maoTremida(cap) {
   for (const [n, faz] of Object.entries(SOLUCOES[cap])) {
