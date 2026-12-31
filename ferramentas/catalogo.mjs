@@ -76,8 +76,8 @@ export function pendencias(elementos, { lista, onde }) {
 
 const fases = (l) => Object.entries(Object.groupBy(l, (f) => CAPS[f.cap])).map(([c, f]) => `${c} (${f.map((x) => x.nome).join(', ')})`).join('; ');
 
-// O campo "livre" diz como o elemento se põe no modo livre: "f:Ferramenta", "m:MATERIAL", "c:número em CODIGO" ou "o:objeto:cor", e depois de | o nome, se for outro.
-const comNumero = (v) => (Array.isArray(v) ? v.map(comNumero) : v.replace(/^m:([A-Z]+)/, (_, m) => `m:${numeros[m]}`));
+// O campo "livre" diz como o elemento se põe no modo livre: "f:Ferramenta", "m:MATERIAL", "c:número em CODIGO", "p:PECA" ou "o:objeto:cor", e depois de | o nome, se for outro.
+const comNumero = (v) => (Array.isArray(v) ? v.map(comNumero) : v.replace(/^([mp]):([A-Z]+)/, (_, t, m) => `${t}:${numeros[m]}`));
 
 const VIVOS = ['agua', 'nascente', 'vapor', 'nuvem', 'sol', 'fogo', 'fumaca', 'faisca', 'planta', 'areia', 'brasa', 'surpresa-eletricidade', 'vento', 'respiradouro', 'cata-vento', 'pluma', 'agua-do-mar', 'facho', 'cores', 'surpresa-luz', 'metal', 'sino', 'surpresa-metal', 'lava', 'pressao'];   // fichas que se mexem
 export function paraPagina(elementos, surpresas, reacoes, onde) {   // o que o bestiário precisa, e só dos elementos que já estão no jogo

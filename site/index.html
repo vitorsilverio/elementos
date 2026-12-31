@@ -3029,7 +3029,8 @@ const FICHAS=[
 ];
 function passaPeca(z,p){                  // peça de metal ou pedregulho: forma, lugar, giro, calor
   const v={},g=(n,max,q)=>v[n]=z.n(max,p?Math.max(0,Math.min(max,Math.round(q))):0),volta=Math.PI*2;
-  g('x',W*8-1,p&&p.x*8);g('y',ALTO*8-1,p&&(H-p.y)*8);g('a',1023,p&&((p.a%volta+volta)%volta)/volta*1024%1024);g('tipo',2,p&&(p.pedra?2:p.aco?1:0));g('q',15,p&&(p.media||0)*15);g('lw',W-1,p&&p.lw-1);g('lh',ALTO-1,p&&p.lh-1);
+  g('x',W*8-1,p&&p.x*8);g('y',ALTO*8-1,p&&(H-p.y)*8);g('a',1023,p&&((p.a%volta+volta)%volta)/volta*1024%1024);g('tipo',3,p&&(p.pedra?2:p.aco?1:0));if(v.tipo>2)throw NOVO;   // 3 está livre para outro tipo de peça
+  g('q',15,p&&(p.media||0)*15);g('lw',W-1,p&&p.lw-1);g('lh',ALTO-1,p&&p.lh-1);
   if((v.lw+1)*(v.lh+1)>W*ALTO)throw RUIM;v.bits=passaMapa(z,v.lw+1,v.lh+1,p?p.bits.slice():undefined);if(!z.escreve&&v.bits.reduce((a,b)=>a+b,0)<10)throw RUIM;return v;
 }
 function poePeca(v){                      // a mesma conta de forja(), a partir da forma e não da cena
@@ -5299,7 +5300,7 @@ addEventListener('resize',()=>{queda?.fim();apagaCeu(true)});
 $('abreop').onclick=()=>vai('opcoes');pintaMudo();$('abrecred').onclick=()=>vai('creditos');$('lista').innerHTML=CREDITOS;
 /* ───────── modo livre: menu, compartilhar e abrir o que chega por link ─────────
    O menu sai do catálogo: o campo "livre" de cada elemento diz com que ferramenta ele se põe. "f:Nome" é uma ferramenta de FERR, "m:MATERIAL" um material,
-   "c:número" um estado dele em CODIGO, "o:objeto:cor" um objeto de OBJ. Depois de | vem o nome, se for outro. O que é surpresa só aparece para quem já descobriu. */
+   "c:número" um estado dele em CODIGO, "o:objeto:cor" um objeto de OBJ, "p:PECA" uma peça de PECAS. Depois de | vem o nome, se for outro. O que é surpresa só aparece para quem já descobriu. */
 const vidro=v=>(x,y)=>x>8&&x<36&&y>3&&y<27?x<11||x>33||y<6||y>24?[126,108,142]:mist([60,50,90],CORES[v],((x+y)%12<v*2)?1:.72):0;
 const umaTulipa=k=>(x,y)=>Math.abs(x-22)<11&&FIGURAS.tulipa([9,22,35][k]+Math.round((x-22)*.62),11+Math.round((y-11)*.72));
 const fendaDe=s=>(x,y)=>{const Z=s?29-y:y;if(Z<9)return(x*3+y*5+(x*y>>1))%7<2?[230,110,40]:[96,70,84];const l=2.6+Math.sin(y*.6)*.7;return Math.abs(x-22)<l+(s&&Z>20?Z-20:0)&&Z<27?[255,170+Math.max(0,30-Math.abs(x-22)*12),70]:0};
@@ -5313,6 +5314,7 @@ function acoes(){                         // a lista toda, montada uma vez; cada
     else{
       const f={n,livre:1,d:e.faz};
       if(t==='o'){if(!OBJ[a])continue;f.o=a;if(b)f.com={cor:+b}}
+      else if(t==='p')f.p=+a;
       else{const q=t==='c'?CODIGO.find(q=>q[0]===+a):doMaterial(+a)[0];if(!q)continue;f.m=q[1];f.d1=q[2];if(q[4])f.v1=q[4];if(f.m===METAL||f.m===ACO)f.forja=1;if(f.m===ENCAPADO){f.m=FIO;f.capa=1}}
       f.fig=FIG_L[c]||(e.fig[0]==='d'?FIGURAS[e.fig[1]]:undefined);k=FERR.push(f)-1}
     if(k>=0)ACOES.push({k,e,n})}
