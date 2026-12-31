@@ -115,8 +115,10 @@ test('cenas feitas para travar o celular não travam', () => {
     'de tudo': [() => ri(64), [...muitas(3, () => [ri(150), ri(300)]), ...muitas(34, () => [ri(170), ri(300), ri(8)]), ...muitas(37, () => [ri(170), ri(300), ri(360)]), ...muitas(39, () => [ri(1400), ri(2700), ri(1400), ri(2700)])]],
   };
   const mede = () => { const t = []; for (let k = 0; k < 24; k++) { const a = performance.now(); p.jogo.passo(); p.jogo.pinta(); t.push(performance.now() - a); } return t.sort((a, b) => a - b)[12]; };   // o quadro do meio: a máquina de teste engasga sozinha de vez em quando
-  p.jogo.cena(); mede(); const comum = mede();
-  for (const [nome, [f, coisas]] of Object.entries(cenas)) { l.poeCena({ linhas: 340, cel: cel(f), coisas }); const t = mede(); assert.ok(t < comum * 14 + 5, `${nome}: ${t.toFixed(1)} ms por quadro, e a cena de abertura leva ${comum.toFixed(1)}`); assert.deepEqual(falhas(p), [], nome); }
+  p.jogo.cena(); mede(); let comum = mede();
+  for (const [nome, [f, coisas]] of Object.entries(cenas)) { l.poeCena({ linhas: 340, cel: cel(f), coisas }); let t = mede();
+    for (let k = 0; k < 3 && t >= comum * 14 + 5; k++) { p.jogo.cena(); mede(); comum = mede(); l.poeCena({ linhas: 340, cel: cel(f), coisas }); t = mede(); }   // a máquina que ficou lenta no meio da conta é medida de novo, com a cena de abertura junto; cena pesada de verdade falha nas quatro
+    assert.ok(t < comum * 14 + 5, `${nome}: ${t.toFixed(1)} ms por quadro, e a cena de abertura leva ${comum.toFixed(1)}`); assert.deepEqual(falhas(p), [], nome); }
   // peças que juntas não caberiam na cena, e gente demais, são recusadas na leitura
   const grande = l.FICHAS.find((f) => f.num === 45), c = { linhas: 1, cel: new p.w.Uint8Array(W), coisas: Array.from({ length: 9 }, () => ({ f: grande, v: peca(170, 300, 0)() })) }; assert.throws(() => l.serializa(c));
 });

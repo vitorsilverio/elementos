@@ -23,6 +23,7 @@ Cada capítulo explora um elemento, e cada fase é um problema para resolver com
 Depois vêm os desafios, que misturam os elementos:
 
 9. **Força:** uma força vira outra, e cada máquina passa a vez para a seguinte.
+10. **Duplas:** dois elementos que ainda não tinham se encontrado, e o que sai do encontro.
 
 O que cada capítulo apresenta está em [`ELEMENTOS.md`](ELEMENTOS.md), sem estragar as surpresas.
 
