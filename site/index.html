@@ -1520,7 +1520,7 @@ const corLava=(x,y,up)=>{                 // placas escuras que se movem por cim
    O que passa de ALCE racha à vista (AVISO), se solta e cai como terra solta, que se amontoa e volta a servir de apoio.
    A espera é longa porque a fase é calma: dá para cavar, trocar de ferramenta e escorar sem correr. Ela só encurta debaixo de uma pedra, no torrão que ficou sem se ligar a nada e em volta do que já está caindo.
    Vale no capítulo da Terra, e em qualquer fase com solo:1. */
-const ALCE=16,AVISO=80,PA=4.6,PESO=40,QUENTE_T=110;   // passos para o lado que a terra aguenta; avaliações, de seis quadros cada, com a racha à vista antes de cair: 8 segundos; raio do dedo que cava; peso que dobra o custo de cada passo; calor de quem encostou no fogo
+const ALCE=17,AVISO=80,PA=4.6,PESO=40,QUENTE_T=110;   // passos para o lado que a terra aguenta; avaliações, de seis quadros cada, com a racha à vista antes de cair: 8 segundos; raio do dedo que cava; peso que dobra o custo de cada passo; calor de quem encostou no fogo
 const solo=()=>J!==null&&(J.def.cap.id==='terra'||!!J.def.solo);
 let apoio=new Float32Array(0),mexeuTerra=false,barrenta=false,escoras=[],tatus=[],toca=null,poeiraT=0,rachou=false,ruina=null;
 const semTerra=()=>{escoras=[];tatus=[];toca=null;mexeuTerra=true;poeiraT=0;rachou=false;ruina=null};
@@ -1582,7 +1582,7 @@ function pesaTerra(){                     // devolve se alguma terra ficou sem a
     for(let x=W-2;x>=0;x--){const i=l+x;if(mat[i]!==TERRA)continue;if(mat[i+1]===TERRA&&apoio[i+1]+peT[x]<apoio[i])apoio[i]=apoio[i+1]+peT[x];}
   }
   for(let i=0;i<N;i++)if(mat[i]===TERRA){   // e de cima para baixo: a terra pendurada numa terra firme fica com ela
-    if(i>=W&&mat[i-W]===TERRA&&apoio[i-W]+1.5<apoio[i])apoio[i]=apoio[i-W]+1.5;if(apoio[i]>ALCE)falta=true}
+    if(i>=W&&mat[i-W]===TERRA&&apoio[i-W]+1<apoio[i])apoio[i]=apoio[i-W]+1;if(apoio[i]>ALCE)falta=true}
   return falta;
 }
 /* água na terra vira lama, que escorre quase plana e não segura nada; fogo na terra coze */
