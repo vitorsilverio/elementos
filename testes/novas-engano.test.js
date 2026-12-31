@@ -31,6 +31,15 @@ const ENGANOS = {
     'Fogão': (p) => { p.usa('Parede'); p.t([[118, 110], [128, 112]]); p.quadros(200); },
     Esmeril: (p) => { p.usa('Parede'); p.t([[72, 107], [90, 107]]); p.quadros(300); p.usa('Apagar'); for (const e of [-3, 0, 3]) p.t([[68, 107 + e], [94, 107 + e]], 2); },
   },
+  vento: {
+    Cachoeira: (p) => { const r = [[24, 36], [40, 38], [56, 46]]; p.usa('Parede'); p.t(r); p.quadros(300); apaga(p, r); },
+    'Dragão': (p) => { p.usa('Soprar'); p.t([[60, 60], [20, 60]], 5); p.quadros(200); },
+    'Quebra-vento': (p) => { const r = [[60, 58], [60, 74]]; p.usa('Parede'); p.t(r); p.quadros(300); apaga(p, r); },
+  },
+  luz: {
+    'Meio-dia': (p) => { p.usa('Espelho'); p.t([[78, 124], [98, 104]]); p.quadros(200); apaga(p, [[84, 120], [94, 108]]); },
+    'Dois vitrais': (p) => { p.usa('Espelho'); p.t([[80, 92], [96, 108]]); p.quadros(200); apaga(p, [[84, 96], [92, 104]]); },
+  },
 };
 for (const [cap, l] of Object.entries(ENGANOS)) for (const [n, erra] of Object.entries(l)) for (const semente of [2, 9]) test(`${cap} ${n}: errar, desfazer e ainda vencer (sorteio ${semente})`, () => {
   const p = veloz(fase(cap, n, { semente })); erra(p);

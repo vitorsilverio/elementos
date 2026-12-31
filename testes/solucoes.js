@@ -218,4 +218,14 @@ Object.assign(fogo, {
   Esmeril: (p) => { p.usa('Parede'); p.t([[72, 101], [90, 101]]); return p.ate(3000); },
 });
 
+Object.assign(vento, {
+  Cachoeira: (p) => { rampas(p, [[28, 33], [40, 39], [49, 49], [56, 63]]); return p.ate(4000); },
+  'Dragão': (p) => { p.usa('Soprar'); for (let k = 0; k < 14 && !p.jogo.J.fim; k++) { p.t([[20, 56], [44, 72], [70, 96]], 5); p.quadros(20); p.t([[64, 92], [96, 92], [120, 76]], 5); p.quadros(30); } return p.ate(1000); },
+  'Quebra-vento': (p) => { rampas(p, [[84, 62], [84, 94]]); return p.ate(5000); },
+});
+Object.assign(luz, {
+  'Meio-dia': (p) => { espelho(p, [82, 146], [0, -1], [22, 113], 8, abriu(0)); espelho(p, [95, 112], [0, -1], [154, 113], 8, abriu(1)); return p.ate(1000); },
+  'Dois vitrais': (p) => { espelho(p, [28, 100], [1, 0], [52, 125], 9, passa(88, 128, 88, 186, 1)); const h = alturaDaCor(p, 88, 1); espelho(p, [88, h], [60, h - 100], [156, 40], 12, abriu(0)); return p.ate(1000); },
+});
+
 export const SOLUCOES = { agua, planta, eletricidade, fogo, vento, luz, metal, lava };
