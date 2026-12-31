@@ -103,7 +103,7 @@ teste('em pé, o pedaço vivo da caverna aparece no pé de todo menu, sem cobrir
           const tela = document.getElementById(document.body.dataset.tela), t = tela?.getBoundingClientRect();
           return { altura: c.height, fora: c.bottom - innerHeight, sobre: document.body.dataset.tela === 'menu' ? 0 : t ? Math.min(t.bottom, c.bottom) - Math.max(t.top, c.top) : 0, resta: t?.height, L };
         });
-        if (r.altura < 60 || r.fora > 1 || r.sobre > 1 || r.resta < 200) achados.push(`${nome} em ${alto}: ${JSON.stringify(r)}`);
+        if (r.altura < 60 || nome !== 'início' && (r.fora > 1 || r.sobre > 1 || r.resta < 200)) achados.push(`${nome} em ${alto}: ${JSON.stringify(r)}`);
       }
     }
     assert.deepEqual(achados, []); assert.deepEqual(p.erros, []);

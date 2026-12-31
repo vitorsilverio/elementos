@@ -65,8 +65,8 @@ test('pelo teclado também se acha, e nada disso aparece para o leitor de tela a
   escreve(p, 'estrela'); assert.ok(p.s.ceu.pronto); p.jogo.vai('opcoes'); escreve(p, 'elementos'); assert.equal(p.s.queda, null); p.jogo.vai('menu'); escreve(p, 'Elementos'); assert.ok(p.s.queda);
 });
 
-/* as imagens das telas dos capítulos */
-const imagem = (p, id) => { p.jogo.vai('capitulo', p.jogo.CAPITULOS.find((c) => c.id === id)); p.quadros(30); return p.s.imagem; };
+/* as imagens das telas dos capítulos; o toque de verdade acorda a caverna, e `imagem` faz o mesmo */
+const imagem = (p, id) => { p.w.dispatchEvent(new p.w.Event('pointerdown')); p.jogo.vai('capitulo', p.jogo.CAPITULOS.find((c) => c.id === id)); p.quadros(30); return p.s.imagem; };
 const visivel = (o) => { const p = menu(o); Object.defineProperty(p.w.document, 'hidden', { value: false }); return p; };
 const foto = (v) => Buffer.from(v.u.buffer.slice(0)).toString('base64');
 
