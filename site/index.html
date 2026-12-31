@@ -1079,7 +1079,7 @@ function pegaEspelho(p){
 const CURTO=7,mede1=e=>Math.ceil(tamanho(e)-.01),sobraEspelho=(menos=null)=>J?J.def.cota[F_ESPELHO]-espelhos.reduce((s,e)=>s+(e.fixo||e===menos?0:mede1(e)),0):200,acertaCota=()=>{if(J&&J.cota[F_ESPELHO]!==undefined)J.cota[F_ESPELHO]=Math.max(0,sobraEspelho())},   // o que resta sai sempre da soma: dois dedos ao mesmo tempo não perdem material
   vaoLivre=(x,y)=>{x|=0;y|=0;if(x<0||x>=W||y<0||y>=H)return false;const m=mat[y*W+x];return!parado(m)||m===ESPELHO||m===COMP};
 function estica(p){
-  const e=p.esp;if(!espelhos.includes(e))return;const tinha=sobraEspelho(e),z=J&&[J.def.zona,J.def.zona2].filter(Boolean),dx=p.x-p.gx,dy=p.y-p.gy,[a,b,c,d]=p.era;
+  const e=p.esp;if(!espelhos.includes(e))return;const tinha=sobraEspelho(e),z=J&&zonas(F_ESPELHO),dx=p.x-p.gx,dy=p.y-p.gy,[a,b,c,d]=p.era;
   const q=z&&(z.find(o=>a>=o[0]-1&&a<=o[2]+1&&H-1-b>=o[1]-1&&H-1-b<=o[3]+1)||z[0]),poeEm=(x,y)=>{if(!q)return[x,y];const X=Math.max(q[0],Math.min(q[2],x)),h=Math.max(q[1],Math.min(q[3],H-1-y));if(Math.hypot(X-x,H-1-h-y)>5)J.fora=16;return[X,H-1-h]};
   let n;
   if(p.lado===2){                         // de lugar: as duas pontas andam juntas e param na moldura
@@ -3136,7 +3136,7 @@ function cutuca(x,y){                     // tocar na cena de um menu: o que est
 /* ───────── fases: o que todas usam ───────── */
 let J=null;                               // fase em andamento; null no menu e no modo livre
 const FOCO=46,solY=new Int16Array(W);
-const zonas=()=>{const d=J.def,z=d.zonaDe&&d.zonaDe[ferr];return z?[z]:d.zona2?[d.zona,d.zona2]:[d.zona]};   // zonaDe: a moldura de uma ferramenta só, que aparece quando ela é escolhida
+const zonas=(f=ferr)=>{const d=J.def,z=d.zonaDe&&d.zonaDe[f];return z?[z]:d.zona2?[d.zona,d.zona2]:[d.zona]};   // zonaDe: a moldura de uma ferramenta só, que aparece quando ela é escolhida
 const naZona=(x,y)=>{if(!J)return true;const h=H-1-y;return zonas().some(z=>x>=z[0]&&x<=z[2]&&h>=z[1]&&h<=z[3])};
 const conta=(m,x0=0,h0=0,x1=W-1,h1=H-1)=>{let n=0;for(let h=h0;h<=h1;h++){const l=Y(h)*W;for(let x=x0;x<=x1;x++)if(mat[l+x]===m)n++}return n};
 const ardendo=()=>{let n=0;for(let i=0;i<N;i++)if(mat[i]===FOGO||mat[i]===BRASA)n++;return n};
@@ -4439,6 +4439,25 @@ const GRANDE_FASES=[
   ret(3,5,40,35,PAREDE);poco(42,100);canteiro(18,34,44);ret(3,36,14,44,PAREDE);ret(38,36,40,44,PAREDE);tatu(9,45);ret(102,5,172,76,PAREDE);abriga(116,77);
   ret(140,158,172,162,PAREDE);fixa(PAINEL,148,152);holofote(138,97,90);cabo([147,139],[144,139],[144,132],[163,132],[163,80],[159,80]);cabo([169,139],[171,139],[171,73],[134,73],[134,80],[137,80])},
  ganha:emCasa},
+
+{nome:'Sexteto',bueiro:[82,85,118,87],cristais:[[3,150,1,0],[172,150,-1,1],[88,192,1,0]],alvo:'Acenda a fogueira',dica:'Comece pelo fim: a faísca quer vento, o vento quer corrente, a corrente quer água, e a água está atrás da porta.',
+ licao:'Lava, metal, água, corrente, vento e fogo: seis vozes e uma música só.',ralo:[3,172],
+ zona:[6,92,34,164],zona2:[82,114,124,146],cota:{[F_ESFRIA]:900,[F_PEDRA]:200,[F_DESFAZ]:1},
+ monta(){caverna();poco(4,34);goteira(17,20,186);ret(36,5,40,140,PAREDE);gangorra(7,31,72,18,130,[85,152,88,174],190);
+  lousa(41,144,88,151);ret(41,152,44,178,PAREDE);enche(45,152,84,171);mina(45,49,173,3);poco(84,171);
+  ret(78,80,122,84,PAREDE);ret(78,85,81,92,PAREDE);ret(119,85,122,92,PAREDE);fixa(GERADOR,90,109);
+  ret(41,5,80,41,PAREDE);ventila(50,62).vira=-1;cabo([89,88],[85,88],[85,84],[43,84],[43,38],[74,38],[74,45],[71,45]);cabo([111,88],[114,88],[114,80],[46,80],[46,45],[49,45]);
+  lousa(92,34,104,40);tocha(98,41);lousa(140,34,172,40);fogueira(156,41);tufo(142,41,146,48);tufo(166,41,171,48)},
+ ganha:()=>J.acesa},
+
+{nome:'Septeto',bueiro:[64,4,122,10],cristais:[[3,130,1,0],[172,120,-1,1],[88,6,1,0]],solo:1,alvo:'Abra o girassol e faça o cata-vento girar',dica:'Tudo começa na pedra que a terra segura. Depois do vidro partido, a água não acaba: dá para pensar com calma.',
+ licao:'Terra, metal, água, corrente, vento, luz e flor: uma pedra acordou todo mundo.',
+ zona:[28,72,54,112],zona2:[94,68,150,98],zonaDe:{[F_ESPELHO]:[74,142,140,180]},cota:{[F_CAVAR]:900,[F_PEDRA]:200,[F_ESPELHO]:30,[F_DESFAZ]:1},
+ monta(){caverna();poco(68,118);for(let x=3;x<=62;x++)ret(x,5,x,Math.round(94-(x-3)*.4),PAREDE);for(let x=33;x<=46;x++)terra(x,60,x,Math.round(108-Math.abs(x-39)*.6));matacao(21,97,9);capim(72);lin([[62,68],[88,50]],PAREDE,4);sino(106,66);
+  ret(98,102,101,124,PAREDE);ret(117,102,120,124,PAREDE);ret(98,121,120,124,PAREDE);ret(102,102,116,105,VIDRO,150);enche(102,106,116,120);mina(105,113,121,3);
+  ret(124,5,148,39,PAREDE);fixa(GERADOR,126,64);lousa(3,144,34,150);ventila(8,170);lousa(54,138,74,144);cata(64,166,20);lousa(76,116,91,121);corola(84,122);holofote(150,176,180);
+  cabo([147,43],[149,43],[149,159]);cabo([171,159],[173,159],[173,191],[5,191],[5,153],[7,153]);cabo([29,153],[37,153],[37,141],[2,141],[2,3],[121,3],[121,43],[125,43])},
+ ganha:()=>comLuz()&&giram()},
 
 {nome:'Tudo reage',fecho:[[76,40,120,90],[118,0,175,84],[94,140,175,200]],mira:[[103,60]],bueiro:[149,11,163,13],berco:[80,46,122,96],cristais:[[3,60,1,0],[3,100,1,1],[172,150,-1,0]],alvo:'Acorde a caverna: abra as três tulipas',dica:'A água acende o holofote. A lava faz a pedra. O espelho junta as duas pontas.',
  licao:'Água, planta, fogo, corrente, vento, luz, metal e lava: tudo reage.',ralo:[3,172],
