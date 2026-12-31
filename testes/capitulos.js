@@ -39,6 +39,15 @@ export function comPausa(cap, parte = [1, 1]) {
       p.usa = (f) => { if (trocas++ && trocas < 8) p.quadros(900); return usa(f); };
       p.t = (...a) => { if (tracos++ && tracos < 11) p.quadros(300); return t(...a); };
       assert.equal(faz(p), 'ganhou', p.jogo.J.motivo);
+
+// Quem demora no meio: o dedo anda devagar, uma célula por quadro, e há uma pausa a cada troca de ferramenta. Esperar só antes do primeiro toque não prova isso.
+export function semPressaNoMeio(cap, lista) {
+  for (const [n, pausas] of lista) for (const s of pausas) {
+    test(`${cap} ${n} espera ${s} segundos a cada troca de ferramenta`, () => {
+      const p = fase(cap, n, { semente: 3 + s, largura: 320, altura: 360 }), { usa, t } = p; let antes = '';
+      p.usa = (f) => { if (antes && f !== antes && !p.jogo.J.fim) p.quadros(s * 60); antes = f; usa(f); };
+      p.t = (l) => t(l, 1);
+      assert.equal(SOLUCOES[cap][n](p), 'ganhou', p.jogo.J.motivo);
     });
   }
 }
