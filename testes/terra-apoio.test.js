@@ -13,14 +13,14 @@ for (const n of fases()) test(`${n}: nada desaba nem rola antes do primeiro toqu
   p.quadros(1800); assert.equal(retrato(p), antes); assert.equal(p.jogo.terra.tatus.map((o) => o.x).join(), t, 'o tatu dorme até o primeiro toque');
 });
 
-test('túnel curto fica; túnel comprido racha, avisa e só depois cai', () => {
-  const p = fase('terra', 'Arco', { semente: 2 }); cava(p, [[48, 49], [66, 49]]); p.quadros(200); assert.ok(p.conta(SOLTA) < 12, 'o curto fica');
-  p.t([[66, 49], [94, 49]], 6); const n = p.conta(SOLTA); p.quadros(8); assert.ok(p.conta(SOLTA) - n < 20, 'primeiro a racha, sem queda');
-  p.quadros(120); assert.ok(p.conta(SOLTA) > 60, 'depois cai'); const s = p.conta(TERRA); p.quadros(600); assert.equal(p.conta(TERRA), s, 'e o que sobrou, em arco, fica');
+test('túnel curto fica; túnel comprido racha por segundos e só depois cai', () => {
+  const p = fase('terra', 'Arco', { semente: 2 }); cava(p, [[48, 49], [70, 49]]); p.quadros(900); assert.equal(p.conta(SOLTA), 0, 'o curto fica');
+  p.t([[70, 49], [102, 49]], 6); p.quadros(360); assert.equal(p.conta(SOLTA), 0, 'primeiro a racha, sem queda');
+  p.quadros(300); assert.ok(p.conta(SOLTA) > 60, 'depois cai'); const s = p.conta(TERRA); p.quadros(900); assert.equal(p.conta(TERRA), s, 'e o que sobrou, em arco, fica');
 });
 
 test('nada some: a terra que cai vira terra solta, célula por célula', () => {
-  const p = fase('terra', 'Arco', { semente: 3 }); cava(p, [[48, 49], [126, 49]]); const n = p.conta(TERRA) + p.conta(SOLTA); p.quadros(900);
+  const p = fase('terra', 'Arco', { semente: 3 }); cava(p, [[48, 49], [126, 49]]); const n = p.conta(TERRA) + p.conta(SOLTA); p.quadros(1200);
   assert.ok(p.conta(SOLTA) > 200); assert.equal(p.conta(TERRA) + p.conta(SOLTA), n);
 });
 
@@ -28,7 +28,7 @@ test('escora: o toque impreciso serve, tocar de novo a tira, e o teto que ela se
   for (const [dx, dh] of [[0, 0], [-4, 6], [5, -4], [3, 9]]) { const p = fase('terra', 'Escora'); cava(p, [[40, 49], [66, 49]]); escora(p, 60 + dx, 49 + dh); assert.equal(p.jogo.terra.escoras.length, 1, `${dx},${dh}`); }
   const p = fase('terra', 'Escora', { semente: 4 }); cava(p, [[40, 49], [66, 49]]); escora(p, 60, 48); cava(p, [[64, 49], [84, 49]]); p.quadros(300); assert.ok(p.conta(SOLTA) < 40, 'segura');
   const antes = p.conta(SOLTA); p.usa('Escora'); p.peca(60, 100, [60, 49]); assert.equal(p.jogo.terra.escoras.length, 0); assert.equal(p.jogo.J.cota[30], 4, 'volta para a mão');
-  p.quadros(300); assert.ok(p.conta(SOLTA) > antes + 60, 'cai');
+  p.quadros(300); assert.equal(p.conta(SOLTA), antes, 'com tempo de se arrepender'); p.quadros(300); assert.ok(p.conta(SOLTA) > antes + 60, 'cai');
 });
 
 test('escora fora do vão ou da moldura continua na mão', () => {
