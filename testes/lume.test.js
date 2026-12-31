@@ -9,6 +9,7 @@ const cenas = {
   'água': (o) => { const p = fase('agua', 'Rampa', o); p.t([[60, 90], [140, 66]]); return p; },
   'planta': (o) => fase('planta', 'Janela', o),
   'fogo': (o) => fase('fogo', 'Pavio', o),
+  'luz': (o) => { const p = fase('luz', 'Vitral', o); p.usa('Espelho'); p.t([[30, 80], [50, 98]]); return p; },
   'vento': (o) => { const a = fase('vento', 'Brisa', o); return a; },
   'eletricidade': (o) => { const p = fase('eletricidade', 'Volta', o); p.t([[74, 60], [100, 90]]); return p; },
 };
@@ -72,4 +73,10 @@ for (const [nome, ms, escala, fica] of [
   const p = abre({ lume: true }), L = p.jogo.lume; Object.defineProperty(p.w.document, 'hidden', { value: false });
   for (let i = 0; i < 90 * 12 && L.vale; i++) L.mede(ms[L.escala > 1.2 ? 0 : L.escala > .8 ? 1 : 2]);
   assert.equal(!!L.vale, fica, L.codigo); assert.equal(L.escala, escala);
+});
+test('o canto da Luz no menu: o toque vira o espelho, e o facho sai da flor', () => {
+  const p = abre({ lume: true }), { jogo } = p; jogo.vai('capitulo', jogo.CAPITULOS.find((c) => c.id === 'luz')); p.quadros(200);
+  const [o] = jogo.luz.corolas, e = jogo.luz.espelhos[0]; assert.ok(o.lit && o.a > .9);
+  p.ev('pointerdown', (e.x0 + e.x1) / 2, (e.y0 + e.y1) / 2); p.ev('pointerup', 0, 0); p.quadros(200);
+  assert.ok(!jogo.luz.corolas[0].lit); assert.deepEqual(p.erros, []);
 });
