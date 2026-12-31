@@ -6,7 +6,7 @@ import { fase } from '../testes/pagina.js';
 import { SOLUCOES } from '../testes/solucoes.js';
 
 const ler = (f) => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
-const CAPS = { agua: 'Água', planta: 'Planta', fogo: 'Fogo', eletricidade: 'Eletricidade', vento: 'Vento', luz: 'Luz', metal: 'Metal', lava: 'Lava' };
+const CAPS = { agua: 'Água', planta: 'Planta', fogo: 'Fogo', eletricidade: 'Eletricidade', vento: 'Vento', luz: 'Luz', metal: 'Metal', lava: 'Lava', tudo: 'Tudo reage' };
 const numeros = (() => {                    // os códigos dos materiais e das peças, tirados da própria página
   const s = ler('site/index.html'), n = {};
   for (const m of s.matchAll(/\b([A-Z]{3,})=(\d+)(?=[,;])/g)) n[m[1]] ??= +m[2];
@@ -76,7 +76,7 @@ export function pendencias(elementos, { lista, onde }) {
 
 const fases = (l) => Object.entries(Object.groupBy(l, (f) => CAPS[f.cap])).map(([c, f]) => `${c} (${f.map((x) => x.nome).join(', ')})`).join('; ');
 
-const VIVOS = ['agua', 'nascente', 'vapor', 'nuvem', 'sol', 'fogo', 'fumaca', 'faisca', 'planta', 'areia', 'brasa', 'surpresa-eletricidade', 'vento', 'respiradouro', 'cata-vento', 'pluma', 'agua-do-mar', 'facho', 'cores', 'surpresa-luz', 'metal', 'sino', 'surpresa-metal', 'lava', 'pressao'];   // fichas que se mexem
+const VIVOS = ['agua', 'nascente', 'vapor', 'nuvem', 'sol', 'fogo', 'fumaca', 'faisca', 'planta', 'areia', 'brasa', 'surpresa-eletricidade', 'vento', 'respiradouro', 'cata-vento', 'pluma', 'agua-do-mar', 'facho', 'cores', 'surpresa-luz', 'metal', 'sino', 'surpresa-metal', 'lava', 'pressao', 'roda', 'ventilador', 'painel', 'holofote', 'surpresa-tudo'];   // fichas que se mexem
 export function paraPagina(elementos, surpresas, reacoes, onde) {   // o que o bestiário precisa, e só dos elementos que já estão no jogo
   const e = elementos.filter((x) => x.situacao === 'no jogo').map((x) => {
     const [tipo, v] = x.figura.split(':'), s = surpresas.find((y) => y.id === x.id);
