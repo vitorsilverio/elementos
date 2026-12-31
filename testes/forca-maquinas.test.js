@@ -58,7 +58,7 @@ test('girar a tela no meio não perde máquina, facho nem pedra', () => {
 
 test('duas rodas para o mesmo lado se somam, e para lados opostos se apagam', () => {
   const p = fase('forca', 'Soma'); p.quadros(500); const [a, b] = p.jogo.comps.filter((c) => c && c.k === GERADOR);
-  assert.ok(a.on * b.on < 0, `${a.on} e ${b.on}`); assert.ok(p.jogo.comps.find((c) => c && c.k === 2).on < 0.2);
+  assert.ok(a.on * b.on < 0, `${a.on} e ${b.on}`); assert.ok(p.jogo.comps.find((c) => c && c.k === 1).on < 0.2);
   assert.equal(SOLUCOES.forca.Soma(p), 'ganhou'); assert.ok(a.on * b.on > 0);
 });
 

@@ -54,7 +54,7 @@ for (const [nome, ruim] of Object.entries(defeitos)) for (const quando of ['no m
     p.quadros(30); d.getElementById('vercap').click(); p.quadros(30); d.querySelector('#cartoes button').click(); p.quadros(30);
     if (quando !== 'no menu') { assert.ok(jogo.lume.vale); Object.assign(placa, ruim); }
     d.querySelector('#fases button').click(); p.quadros(30);
-    assert.equal(d.body.dataset.tela, 'fase'); assert.ok(!d.body.hasAttribute('data-lume')); assert.match(jogo.lume.codigo, RegExp(`^Lume ${nome[0]}`));
+    assert.equal(d.body.dataset.tela, 'fase'); assert.ok(!d.body.hasAttribute('data-lume')); assert.match(jogo.lume.codigo, RegExp(`^Visual ${nome[0]}`));
     assert.equal(d.getElementById('codigo').hidden, false); assert.equal(d.getElementById('codigo').textContent, jogo.lume.codigo);
     const antes = p.simples, tk = jogo.tk; p.quadros(20); assert.ok(p.simples >= antes + 19, 'a cena parou de ser pintada'); assert.ok(jogo.tk >= tk + 19, 'a fase parou');
     const z = jogo.J.def.zona, Y = (h) => jogo.H - 1 - h, pedras = p.conta(1); p.traco([[z[0] + 5, Y(z[1] + 9)], [z[2] - 5, Y(z[1] + 9)]]); assert.ok(p.conta(1) > pedras, 'o dedo não desenha'); assert.deepEqual(p.erros, []);
@@ -63,7 +63,7 @@ for (const [nome, ruim] of Object.entries(defeitos)) for (const quando of ['no m
 test('quadros de meio segundo: em poucos segundos o jogo desiste do Lume', () => {
   const p = abre({ lume: true }); Object.defineProperty(p.w.document, 'hidden', { value: false });
   p.jogo.vai('fase', p.jogo.acha('agua', 1)); p.quadros(10, 500);
-  assert.match(p.jogo.lume.codigo, /^Lume L/); assert.ok(!p.w.document.body.hasAttribute('data-lume'));
+  assert.match(p.jogo.lume.codigo, /^Visual L/); assert.ok(!p.w.document.body.hasAttribute('data-lume'));
 });
 // quanto cada quadro demora conforme os pontos pintados: [ms com 1,5, com 1, com 0,75], e o que tem de sobrar
 for (const [nome, ms, escala, fica] of [

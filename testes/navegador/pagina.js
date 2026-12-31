@@ -9,6 +9,7 @@ const NAVEGADOR = process.env.NAVEGADOR || 'chrome';
 
 // Largura e altura da página em px de CSS, já sem as barras do navegador.
 export const TAMANHOS = {
+  'celular em pé com as barras do navegador': [320, 551],   // o aparelho em que o jogo mais é jogado: é a tela principal
   'celular estreito em pé': [320, 568],       // também é um celular grande com a tela ampliada nas configurações
   'celular em pé dentro de outro aplicativo': [320, 551],
   'celular em pé': [360, 640],

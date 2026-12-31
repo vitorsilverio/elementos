@@ -90,6 +90,44 @@ for (const [sufixo, preparo] of Object.entries(VISUAIS)) teste('nada sai pela bo
   } finally { await p.fecha(); }
 });
 
+// Num celular de 551 px de altura, o pé dos menus sumia, e com ele a caverna.
+teste('em pé, o pedaço vivo da caverna aparece no pé de todo menu, sem cobrir nada', async () => {
+  const p = await abre([320, 551]), menus = (await telas(p)).filter(({ nome }) => !/^(fase|livre|modo livre)/i.test(nome)), achados = [];
+  try {
+    for (const alto of [480, 520, 551, 568, 620]) {
+      await p.gira([320, alto]);
+      for (const { nome, vai } of menus) {
+        await vai(); await assenta(p); if (await p.evaluate(() => ['fase', 'livre'].includes(document.body.dataset.tela))) continue;
+        const r = await p.evaluate(() => {
+          const c = document.getElementById('palco').getBoundingClientRect(), L = document.body.hasAttribute('data-lume'), cobre = (e) => { const r = e.getBoundingClientRect(); return Math.min(r.bottom, c.bottom) - Math.max(r.top, c.top); };
+          const tela = document.getElementById(document.body.dataset.tela), t = tela?.getBoundingClientRect();
+          return { altura: c.height, fora: c.bottom - innerHeight, sobre: document.body.dataset.tela === 'menu' ? 0 : t ? Math.min(t.bottom, c.bottom) - Math.max(t.top, c.top) : 0, resta: t?.height, L };
+        });
+        if (r.altura < 60 || nome !== 'início' && (r.fora > 1 || r.sobre > 1 || r.resta < 200)) achados.push(`${nome} em ${alto}: ${JSON.stringify(r)}`);
+      }
+    }
+    assert.deepEqual(achados, []); assert.deepEqual(p.erros, []);
+  } finally { await p.fecha(); }
+});
+
+// A imagem do capítulo é um botão que não pode roubar a rolagem, e a prateleira precisa caber no celular.
+teste('no celular, a imagem do capítulo reage ao toque, deixa rolar, e a prateleira dos créditos aparece inteira', async () => {
+  const p = await abre([320, 551], { isMobile: true, firme: true });
+  try {
+    for (const id of ['agua', 'planta', 'fogo', 'eletricidade', 'vento', 'luz', 'metal', 'lava']) {
+      await p.evaluate((id) => jogo.vai('capitulo', jogo.CAPITULOS.find((c) => c.id === id)), id); await assenta(p);
+      const f = await p.locator('#cenario').boundingBox(); assert.ok(f.width > 250 && f.height > 60, JSON.stringify(f));
+      await p.touchscreen.tap(f.x + f.width / 2, f.y + f.height / 2);
+      assert.ok(await p.evaluate(() => { const v = jogo.surpresas.imagem; return v.po?.length || v.raio || v.tine || v.bolha || v.escuro; }), id); assert.equal(await p.evaluate(() => document.body.dataset.tela), 'capitulo');
+      assert.notEqual(await p.evaluate(() => getComputedStyle(document.getElementById('cenario')).touchAction), 'none');
+    }
+    await p.evaluate(() => jogo.vai('creditos')); await assenta(p); await p.locator('#obj-muda').scrollIntoViewIfNeeded();
+    const l = await p.evaluate(() => [...document.querySelectorAll('#prateleira button')].map((b) => { const r = b.getBoundingClientRect(), c = b.firstChild.getBoundingClientRect(); return [b.id, r.width >= 44 && r.height >= 44 && r.left >= 0 && r.right <= innerWidth, c.width > 50 && Math.abs(c.width / c.height - 44 / 30) < 0.05]; }));
+    assert.equal(l.length, 8); assert.deepEqual(l.filter((x) => !x[1] || !x[2]), []);
+    assert.deepEqual(p.erros, []);
+  } finally { await p.fecha(); }
+});
+
 // O quadro de prova já confundiu a tinta preta da pedra, no outro visual, com cor fora do lugar, e a fase caía na pintura simples.
 teste('nenhuma fase reprova no quadro de prova, nos dois visuais', async () => {
   for (const preparo of Object.values(VISUAIS)) {
@@ -99,7 +137,7 @@ teste('nenhuma fase reprova no quadro de prova, nos dois visuais', async () => {
         const l = [], quadro = () => new Promise(requestAnimationFrame);
         for (const c of jogo.CAPITULOS) for (const f of c.fases) {
           jogo.vai('fase', jogo.acha(c.id, f.nome)); await quadro(); await quadro();
-          if (jogo.lume.codigo.startsWith('Lume C')) return [...l, `${c.id} ${f.nome}: ${jogo.lume.codigo}`];
+          if (jogo.lume.codigo.startsWith('Visual C')) return [...l, `${c.id} ${f.nome}: ${jogo.lume.codigo}`];
         }
         return l;
       });
@@ -217,13 +255,13 @@ teste('o outro visual pinta a fase, volta por Opções e fica guardado', async (
   })));
   try {
     await p.evaluate(() => jogo.vai('fase', jogo.acha('agua', 'Rampa'))); await p.waitForTimeout(300); const antes = await olha();
-    await menus('opcoes', 'creditos'); await p.locator('#bloco').scrollIntoViewIfNeeded(); await p.tap('#bloco'); await assenta(p);
+    await menus('opcoes', 'creditos'); for (const o of ['#obj-tinta', '#obj-bloco']) { await p.locator(o).scrollIntoViewIfNeeded(); await p.tap(o); } await assenta(p);
     assert.ok(await p.evaluate(() => jogo.cordel));
     await p.evaluate(() => jogo.vai('fase', jogo.acha('agua', 'Rampa'))); await p.waitForTimeout(300); const depois = await olha();
     assert.ok(depois.L, `o Lume saiu: ${depois.codigo}`); assert.ok(depois.papel > 0.2 && depois.cor > antes.cor + 2 && depois.preto > antes.preto + 0.1, JSON.stringify([antes, depois]));   // o papel é claro, e a tinta é preta
     await p.evaluate(() => jogo.lume.desiste()); await p.waitForTimeout(200); const simples = await olha(); assert.ok(!simples.L && simples.papel > 0.2 && simples.cor > antes.cor + 2, JSON.stringify(simples));
     await p.reload(); await assenta(p); assert.ok(await p.evaluate(() => jogo.cordel), 'não ficou guardado');
-    await menus('opcoes'); await p.tap('#trocavis'); await assenta(p); assert.ok(!(await p.evaluate(() => jogo.cordel)));
+    await menus('opcoes'); await p.tap('#vis-classico'); await assenta(p); assert.ok(!(await p.evaluate(() => jogo.cordel)));
     assert.deepEqual(p.erros, []);
   } finally { await p.fecha(); }
 });
@@ -283,7 +321,7 @@ for (const [nome, [letra, quebra]] of Object.entries(placas)) teste(`entrar numa
     if (/resto/.test(nome)) assert.ok(await p.evaluate(() => window.resto), 'a conta mudou de nome no programa, e o teste não imita mais o defeito');
     assert.equal(r.tela, 'fase'); assert.ok(r.cores > 40, `só ${r.cores} cores`); assert.ok(r.azul > 200, 'a água da fase não aparece');
     if (!letra) { assert.ok(r.L, `o Lume saiu: ${r.codigo}`); assert.equal(r.codigo, ''); }
-    else { assert.ok(!r.L); assert.equal(r.opaca, '1'); if (letra !== 'P') { assert.match(r.codigo, RegExp(`^Lume ${letra}`)); assert.ok(r.aviso); } }
+    else { assert.ok(!r.L); assert.equal(r.opaca, '1'); if (letra !== 'P') { assert.match(r.codigo, RegExp(`^Visual ${letra}`)); assert.ok(r.aviso); } }
     assert.deepEqual(p.erros, []);
   } finally { await p.fecha(); }
 });
