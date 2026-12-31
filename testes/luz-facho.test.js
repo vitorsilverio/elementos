@@ -68,7 +68,7 @@ test('o pó guarda a cor que recebeu e vai se apagando', () => {
 
 test('girar o celular mantém fachos, espelhos e flores no lugar, e o vitral continua colorido', () => {
   const p = fase('luz', 'Vitral', { altura: 430 }); espelho(p, [30, 80], [52, 98]);
-  const alto = () => { const l = p.jogo.luz, { H } = p.jogo; return [...l.fachos, ...l.corolas].map((o) => H - o.y).concat(...[...l.espelhos].map((e) => [H - e.y0, H - e.y1])); }, antes = alto(), celulas = p.conta(30);
+  const alto = () => { const l = p.jogo.luz, { H } = p.jogo; return [...l.fachos, ...l.corolas].map((o) => H - o.y).concat(...[...l.espelhos].map((e) => [H - e.y0, H - e.y1])).map((v) => Math.round(v * 100)); }, antes = alto(), celulas = p.conta(30);
   p.area.altura = 700; p.jogo.mede(); p.quadros(6); assert.deepEqual(alto(), antes); assert.equal(p.conta(30), celulas); assert.equal([...p.jogo.mat].filter((m, i) => m === 16 && p.jogo.vel[i]).length > 100, true);
   p.usa('Apagar'); p.t([[41, 95], [41, 82]]); assert.equal(p.conta(30), 0); assert.deepEqual(p.erros, []);
 });
