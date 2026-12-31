@@ -6,7 +6,7 @@ import { fase } from '../testes/pagina.js';
 import { SOLUCOES } from '../testes/solucoes.js';
 
 const ler = (f) => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
-const CAPS = { agua: 'Água', planta: 'Planta', fogo: 'Fogo', eletricidade: 'Eletricidade', vento: 'Vento', luz: 'Luz', metal: 'Metal', lava: 'Lava', forca: 'Força', terra: 'Terra', duplas: 'Duplas' };
+const CAPS = { agua: 'Água', planta: 'Planta', fogo: 'Fogo', eletricidade: 'Eletricidade', vento: 'Vento', luz: 'Luz', metal: 'Metal', lava: 'Lava', terra: 'Terra', forca: 'Força', duplas: 'Duplas', cadeia: 'Reação em cadeia' };
 const numeros = (() => {                    // os códigos dos materiais e das peças, tirados da própria página
   const s = ler('site/index.html'), n = {};
   for (const m of s.matchAll(/\b([A-Z]{3,})=(\d+)(?=[,;])/g)) n[m[1]] ??= +m[2];
