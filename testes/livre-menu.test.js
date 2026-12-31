@@ -84,8 +84,9 @@ test('cada coisa tem um máximo, e o jogo avisa quando chega nele', () => {
   p.botao('limpar'); for (let k = 0; k < 40; k++) toque(p, 'Semente', 5 + k * 4, H - 5); assert.ok(p.jogo.sementes.length <= TETO.sementes);
 });
 
+// fechar desfaz a entrada do histórico, e isso chega depois: numa máquina ocupada, bem depois. Por isso `espera` olha o histórico
 test('o menu abre por cima, fecha com Fechar, com Esc, com um toque fora e com o Voltar do aparelho', async () => {
-  const p = nova(), d = p.w.document, g = d.getElementById('gaveta'), espera = () => new Promise((ok) => setTimeout(ok, 30)), abre_ = async () => { await espera(); d.getElementById('abremenu').click(); assert.equal(g.hidden, false); assert.equal(d.getElementById('palco').inert, true); };
+  const p = nova(), d = p.w.document, g = d.getElementById('gaveta'), dorme = (ms) => new Promise((ok) => setTimeout(ok, ms)), espera = async () => { for (let k = 0; k < 100 && p.w.history.state?.f; k++) await dorme(10); await dorme(30); }, abre_ = async () => { await espera(); d.getElementById('abremenu').click(); assert.equal(g.hidden, false); assert.equal(d.getElementById('palco').inert, true); };
   await abre_(); g.querySelector('.fecha').click(); assert.equal(g.hidden, true); assert.equal(d.getElementById('palco').inert, false);
   await abre_(); p.w.dispatchEvent(new p.w.KeyboardEvent('keydown', { key: 'Escape' })); assert.equal(g.hidden, true);
   await abre_(); d.getElementById('fundo').click(); assert.equal(g.hidden, true);

@@ -22,8 +22,8 @@ h1{margin:0;font-size:clamp(28px,8.4vw,40px);line-height:1.05;font-weight:800;le
 h2{margin:0;font-size:17px;line-height:1.2;font-weight:800}
 header span{flex:1}
 #alvo{flex:none;margin:0 auto;width:100%;max-width:640px;padding:2px 16px 10px;font-size:18px;font-weight:700;text-wrap:balance}
-#menu,#capitulo,#capitulos,#bestiario,#opcoes,#creditos,#apoio{display:flex;flex-direction:column;width:100%;max-width:640px;margin:0 auto;overflow-y:auto;touch-action:pan-y}
-#menu>*,#capitulo>*,#capitulos>*,#bestiario>*,#opcoes>*,#creditos>*,#apoio>*{flex:none}
+#menu,#capitulo,#capitulos,#bestiario,#opcoes,#creditos,#apoio,#conquistas{display:flex;flex-direction:column;width:100%;max-width:640px;margin:0 auto;overflow-y:auto;touch-action:pan-y}
+#menu>*,#capitulo>*,#capitulos>*,#bestiario>*,#opcoes>*,#creditos>*,#apoio>*,#conquistas>*{flex:none}
 #topo{flex:none;margin:0;padding:max(12px,env(safe-area-inset-top)) 16px 4px;background:#2c184a;font-size:0;line-height:0;text-align:center}
 #logo{display:inline-block;width:100%;max-width:528px;height:auto;aspect-ratio:176/40;image-rendering:pixelated}
 #menu{flex:0 1 auto;max-height:calc(100% - 96px);gap:14px;padding:18px 16px 12px}
@@ -42,15 +42,22 @@ header span{flex:1}
 #cartoes button{padding:0 0 10px;border-radius:20px;background:var(--nicho);overflow:hidden;text-align:left}
 #cartoes canvas{width:100%;height:auto;aspect-ratio:88/40;image-rendering:pixelated;background:var(--noite)}
 #cartoes b{display:block;padding:9px 14px 0;font-size:19px;font-weight:800}#cartoes span{display:block;padding:2px 14px 0;font-size:14px}
-#capitulo,#capitulos,#bestiario,#opcoes,#creditos,#apoio{flex:1;min-height:0;gap:14px;padding:8px 16px 18px}
+#capitulo,#capitulos,#bestiario,#opcoes,#creditos,#apoio,#conquistas{flex:1;min-height:0;gap:14px;padding:8px 16px 18px}
 #cenario{width:min(100%,82vh);padding:0;border:0!important;border-radius:20px;overflow:hidden;background:var(--noite)}#cenario canvas{display:block;width:100%;height:auto;aspect-ratio:176/56;image-rendering:pixelated}
-#capitulo p,#bestp{margin:-8px 0 0}#tudo{margin:-4px 0 0;padding:10px 14px;border:2px solid var(--luz);border-radius:16px;text-wrap:balance}
+#capitulo p,#bestp,#conqp{margin:-8px 0 0}#tudo{margin:-4px 0 0;padding:10px 14px;border:2px solid var(--luz);border-radius:16px;text-wrap:balance}
 #fichas{display:grid;gap:18px}#fichas h2{display:flex;justify-content:space-between;gap:12px;margin:0 0 8px;font-size:19px}#fichas h2 span{font-size:14px;align-self:end}
 #fichas section{display:grid;grid-template-columns:repeat(auto-fill,minmax(6em,1fr));gap:8px;font-size:15px}#fichas h2,.sobre{grid-column:1/-1}
 #fichas button{display:grid;justify-items:center;align-content:start;gap:4px;padding:8px 4px;border-radius:16px;background:var(--nicho);font-size:15px;line-height:1.15}
 #fichas canvas{width:66px;height:45px;border-radius:9px;image-rendering:pixelated;background:var(--noite)}#fichas small{font-size:12px;font-weight:700}
 #fichas .falta{background:none;border-style:dashed}
 .sobre{padding:12px 14px;border-radius:16px;border:2px solid var(--luz);background:var(--nicho);font-size:16px}.sobre p{margin:0}.sobre ul{margin:8px 0 0;padding:0 0 0 18px}
+#ganhos{display:grid;gap:18px}#ganhos h2{display:flex;justify-content:space-between;gap:12px;margin:0 0 8px;font-size:19px}#ganhos h2 span{font-size:14px;align-self:end}
+#ganhos ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(7.6em,1fr));gap:10px;margin:0;padding:0;list-style:none;font-size:16px}
+#ganhos li{position:relative;padding:0 0 9px;border-radius:18px;border:2px dashed var(--borda);overflow:hidden;line-height:1.2}#ganhos li.tem{border:2px solid var(--luz);background:var(--nicho)}
+#ganhos canvas{display:block;width:100%;height:auto;aspect-ratio:88/40;image-rendering:pixelated;background:var(--noite)}#ganhos li:not(.tem) canvas{filter:grayscale(1) brightness(.62)}
+#ganhos b,#ganhos small{display:block;padding:7px 12px 0}#ganhos small{padding-top:2px;font-size:13px;font-weight:600}#ganhos li>.ic{position:absolute;top:6px;right:6px;width:26px;height:26px;padding:4px;border-radius:50%;background:var(--luz);color:var(--tinta)}
+#ganhos .larga{grid-column:1/-1}#ganhos .larga b{padding-right:44px;font-size:18px}#ganhos progress{display:block;width:calc(100% - 24px);height:12px;margin:9px 12px 1px;appearance:none;-webkit-appearance:none;border:0;border-radius:6px;overflow:hidden;background:var(--noite)}#ganhos progress::-webkit-progress-bar{background:var(--noite)}#ganhos progress::-webkit-progress-value{background:var(--luz)}#ganhos progress::-moz-progress-bar{background:var(--luz)}
+#ganhos .falta{padding:0}#ganhos .falta canvas{filter:none}
 #fases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 #fases button{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;align-items:center;min-height:62px;padding:8px 14px;border-radius:18px;background:var(--nicho);text-align:left;font-size:16px;line-height:1.2}
 #fases :is(span,small){grid-column:2}#fases b{grid-area:1/1/3/2;font-size:24px;font-weight:800}
@@ -60,7 +67,7 @@ header span{flex:1}
 #fim.alto{inset:16px 16px auto}#fim[hidden]{display:none}#fim h2{font-size:23px}#fim p{margin:6px 0 0;font-size:16px;text-wrap:balance}#fim #fimr{font-size:14px}
 #fim div{display:flex;gap:8px;margin-top:14px}#fim button{flex:1;min-height:50px;padding:4px 8px;line-height:1.1;border-radius:25px;border:0;background:var(--brasa);color:var(--tinta);font-size:16px}
 #fim #denovo{border:2px solid var(--borda);background:var(--nicho);color:var(--claro)}
-body:not([data-tela=capitulos]) #capitulos,body:not([data-tela=bestiario]) #bestiario,body:not([data-tela=opcoes]) #opcoes,body:not([data-tela=creditos]) #creditos,body:not([data-tela=apoio]) #apoio,body:not([data-tela=menu]) :is(#menu,#topo),body:not([data-tela=capitulo]) #capitulo,[data-tela=menu] :is(header,#alvo,nav,#dica),:is([data-tela=capitulo],[data-tela=capitulos],[data-tela=bestiario],[data-tela=opcoes],[data-tela=creditos],[data-tela=apoio]) :is(#alvo,nav,#ajuda,#limpar,#cena),[data-tela=livre] :is(#ajuda,#fim){display:none}
+body:not([data-tela=capitulos]) #capitulos,body:not([data-tela=bestiario]) #bestiario,body:not([data-tela=opcoes]) #opcoes,body:not([data-tela=creditos]) #creditos,body:not([data-tela=apoio]) #apoio,body:not([data-tela=conquistas]) #conquistas,body:not([data-tela=menu]) :is(#menu,#topo),body:not([data-tela=capitulo]) #capitulo,[data-tela=menu] :is(header,#alvo,nav,#dica),:is([data-tela=capitulo],[data-tela=capitulos],[data-tela=bestiario],[data-tela=opcoes],[data-tela=creditos],[data-tela=apoio],[data-tela=conquistas]) :is(#alvo,nav,#ajuda,#limpar,#cena),[data-tela=livre] :is(#ajuda,#fim){display:none}
 nav i{display:block;width:44px;height:6px;border-radius:3px;background:#0a0512;overflow:hidden}nav i:after{content:"";display:block;height:100%;width:calc(var(--q,1)*100%);background:var(--luz)}
 nav button.fim{opacity:.55}
 [data-tela=fase] nav{display:flex;justify-content:center;gap:10px}[data-tela=fase] nav button{width:92px;min-width:max-content;white-space:nowrap;font-size:15px;padding:7px 0}[data-tela=fase] nav canvas{width:60px;height:41px}[data-tela=fase] nav button{position:relative}[data-tela=fase] nav i{position:absolute;top:7px;left:50%;width:60px;height:41px;margin-left:-30px;border-radius:9px;background:none}[data-tela=fase] nav i:after{width:auto;height:calc((1 - var(--q,1))*100%);background:#150a22d8;box-shadow:0 2px 0 var(--luz)}
@@ -78,7 +85,7 @@ nav button{border:0;display:flex;flex-direction:column;align-items:center;gap:4p
 nav canvas{width:44px;height:30px;border-radius:9px;image-rendering:pixelated;background:var(--noite)}
 nav button b{padding:2px 9px;border-radius:11px;font-weight:700}nav button canvas{box-shadow:0 0 0 2px var(--borda)}nav button[aria-pressed=true] canvas{box-shadow:0 0 0 2px var(--tinta),0 0 0 6px var(--luz)}nav button[aria-pressed=true] b{background:var(--luz);color:var(--tinta)}
 button:focus-visible{outline:3px solid #fff6e4;outline-offset:2px;box-shadow:0 0 0 2px var(--tinta)}nav button:focus-visible{outline-offset:-1px}
-:is([data-tela=capitulo],[data-tela=capitulos],[data-tela=bestiario],[data-tela=opcoes],[data-tela=creditos],[data-tela=apoio]) #palco{order:9;flex:none;height:clamp(96px,20vh,190px)}
+:is([data-tela=capitulo],[data-tela=capitulos],[data-tela=bestiario],[data-tela=opcoes],[data-tela=creditos],[data-tela=apoio],[data-tela=conquistas]) #palco{order:9;flex:none;height:clamp(96px,20vh,190px)}
 #codigo{position:fixed;left:8px;bottom:4px;z-index:3;margin:0;padding:3px 8px;border-radius:8px;background:var(--nicho);color:var(--claro);font-size:12px;pointer-events:none}#codigo[hidden]{display:none}
 #lume{position:fixed;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none;display:none}[data-lume] #lume{display:block}[data-lume] #tela{opacity:0}[data-lume] main{background:none}[data-lume] #topo{background:none!important}
 #alvo,h1,#capp,#bestp,#calado,.volume,#fichas h2{text-shadow:0 1px 3px #150a22,0 0 10px #150a22}
@@ -103,7 +110,7 @@ nav,[data-tela=livre] nav{display:flex;flex-wrap:wrap;justify-content:center;pad
 @media(max-height:640px){#menu{gap:10px;padding:12px 16px 6px}h1{font-size:28px}#jogar{min-height:54px;padding:5px 20px;font-size:19px}#cartoes button{padding-bottom:8px}#capitulo,#capitulos{gap:10px}#fases{gap:8px}#fases button{min-height:54px}}
 @media(max-height:520px) and (orientation:portrait),(max-height:520px) and (max-width:479px){[data-tela=livre] nav{grid-template-columns:repeat(12,minmax(0,1fr));padding:4px 8px}[data-tela=livre] nav{flex-wrap:nowrap}[data-tela=livre] nav button{overflow:hidden;flex:1 1 0;min-width:0}[data-tela=livre] nav canvas{width:36px;height:24px}header{padding:2px 16px}}
 /* celular deitado: botões e objetivo de um lado, materiais do outro, e a cena com a altura toda no meio */
-@media(max-height:560px){:is([data-tela=capitulo],[data-tela=capitulos],[data-tela=bestiario],[data-tela=opcoes],[data-tela=creditos],[data-tela=apoio]) #palco{height:84px}}@media(max-height:420px),(max-height:560px) and (orientation:landscape){:is([data-tela=capitulo],[data-tela=capitulos],[data-tela=bestiario],[data-tela=opcoes],[data-tela=creditos],[data-tela=apoio]) #palco{display:none}}
+@media(max-height:560px){:is([data-tela=capitulo],[data-tela=capitulos],[data-tela=bestiario],[data-tela=opcoes],[data-tela=creditos],[data-tela=apoio],[data-tela=conquistas]) #palco{height:84px}}@media(max-height:420px),(max-height:560px) and (orientation:landscape){:is([data-tela=capitulo],[data-tela=capitulos],[data-tela=bestiario],[data-tela=opcoes],[data-tela=creditos],[data-tela=apoio],[data-tela=conquistas]) #palco{display:none}}
 @media(max-height:560px) and (min-width:480px) and (orientation:landscape){
 :root{--esq:clamp(124px,19vw,190px);--dir:112px}[data-tela=livre]{--dir:178px}
 :is([data-tela=fase],[data-tela=livre]) header{position:absolute;left:0;top:0;width:var(--esq);align-items:stretch;gap:4px;min-height:0;padding:6px 4px 0 8px;margin:0}
@@ -123,7 +130,7 @@ nav,[data-tela=fase] nav{position:absolute;right:0;top:0;bottom:0;width:var(--di
 #menu{left:var(--meio);right:0;top:calc(min(100vw - var(--meio) - 32px,108vh)*40/176 + 8px);bottom:0;width:auto;max-height:none;gap:8px;padding:6px 16px}
 #linha{margin-top:auto}#linha .mudo{width:48px}#jogar{min-height:44px;padding:4px 20px;font-size:19px}#portas{margin-bottom:auto;gap:8px}#portas button{min-height:40px;padding:4px 10px;font-size:16px}
 #cartoes{grid-template-columns:repeat(4,minmax(0,1fr));align-items:start}#cartoes b{padding-top:6px;font-size:17px}#cartoes button{padding-bottom:7px}
-:is([data-tela=capitulo],[data-tela=capitulos],[data-tela=bestiario],[data-tela=opcoes],[data-tela=creditos],[data-tela=apoio]) header{min-height:0;padding-bottom:0}#capitulo,#capitulos{gap:10px;padding-top:4px}#cenario{width:200px}
+:is([data-tela=capitulo],[data-tela=capitulos],[data-tela=bestiario],[data-tela=opcoes],[data-tela=creditos],[data-tela=apoio],[data-tela=conquistas]) header{min-height:0;padding-bottom:0}#capitulo,#capitulos{gap:10px;padding-top:4px}#cenario{width:200px}
 #fases{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}#fases button{min-height:54px;padding:6px 10px;column-gap:8px}
 }
 @media(max-height:300px) and (min-width:480px) and (orientation:landscape){#cenario,#capp{display:none}#alvo{top:100px;font-size:14px;line-height:1.2}:is([data-tela=fase],[data-tela=livre]) header{gap:4px}[data-tela=fase] nav{gap:2px}[data-tela=fase] nav button{padding:3px 0;font-size:13px}[data-tela=fase] nav canvas{width:44px;height:28px}[data-tela=fase] nav i{top:3px;width:44px;height:28px;margin-left:-22px}[data-tela=fase] nav:has(button:nth-child(4)){padding:3px 10px;gap:1px}[data-tela=fase] nav:has(button:nth-child(4)) button{padding:1px 0}[data-tela=fase] nav:has(button:nth-child(4)) canvas{width:36px;height:22px}[data-tela=fase] nav:has(button:nth-child(4)) i{top:1px;width:36px;height:22px;margin-left:-18px}}
@@ -167,7 +174,7 @@ body:not([data-tela=livre]) #compartilhar{display:none}#compartilhar{flex:0 1 au
 <p id="fala" role="status"></p>
 <section id="menu">
 <div id="linha"><button id="jogar">Iniciar</button><button class="mudo" data-i="som">Com som</button></div>
-<div id="portas"><button id="vercap" data-i="capitulos">Ver capítulos</button><button id="abrebest" data-i="livro">Bestiário</button><button id="abreop" data-i="ajustes">Opções</button><button id="livre" data-i="lapis">Modo livre</button></div></section>
+<div id="portas"><button id="vercap" data-i="capitulos">Ver capítulos</button><button id="abrebest" data-i="livro">Bestiário</button><button id="abreconq" data-i="trofeu">Conquistas</button><button id="abreop" data-i="ajustes">Opções</button><button id="livre" data-i="lapis">Modo livre</button></div></section>
 <section id="opcoes"><h1 id="opt" tabindex="-1">Opções</h1>
 <div class="volume"><label for="v-musica">Música</label><output id="t-musica" for="v-musica" aria-hidden="true"></output><input id="v-musica" type="range" min="0" max="100" step="5"></div>
 <div class="volume"><label for="v-efeitos">Efeitos</label><output id="t-efeitos" for="v-efeitos" aria-hidden="true"></output><input id="v-efeitos" type="range" min="0" max="100" step="5"></div>
@@ -186,6 +193,7 @@ body:not([data-tela=livre]) #compartilhar{display:none}#compartilhar{flex:0 1 au
 <div id="nanquim" aria-hidden="true"></div><canvas id="solto" aria-hidden="true"></canvas>
 <section id="capitulos"><h1 id="capst" tabindex="-1">Capítulos</h1><p id="tudo" hidden></p><div id="cartoes"></div></section>
 <section id="bestiario"><h1 id="bestt" tabindex="-1">Bestiário</h1><p id="bestp"></p><div id="fichas"></div></section>
+<section id="conquistas"><h1 id="conqt" tabindex="-1">Conquistas</h1><p id="conqp"></p><div id="ganhos"></div></section>
 <section id="capitulo"><h1 id="capt" tabindex="-1"></h1><button id="cenario"><canvas id="faixa" aria-hidden="true"></canvas></button><p id="capp"></p><div id="fases"></div></section>
 
 <script>
@@ -4590,7 +4598,7 @@ function gasto(){const l=Object.keys(J.def.cota).filter(k=>!FERR[k].desfaz);retu
 function acaba(r,motivo=''){
   J.fim=r;J.motivo=motivo;J.depois=0;
   for(const id of[...dedos.keys()])dedos.delete(id);
-  if(r==='ganhou'){const faltava=!placar.de(J.def);J.novo=placar.grava(J.def,{tempo:Math.round(J.t/60),material:gasto()});J.tudo=faltava&&acabou()}
+  if(r==='ganhou'){const faltava=!placar.de(J.def),c=J.def.cap;J.novo=placar.grava(J.def,{tempo:Math.round(J.t/60),material:gasto()});J.tudo=faltava&&acabou();J.fechou=faltava&&completo(c);anotaGanhas()}
 }
 
 /* ───────── bestiário: o que a pessoa já conheceu e as reações que já viu ─────────
@@ -4797,6 +4805,7 @@ const ICONES={
   lapis:'........##..|.......####.|......#.####|.....#...##.|....#...##..|...#...##...|..#...##....|.##..##.....|.###.#......|.####.......|.##.........',
   coracao:'............|.###....###.|#####..#####|############|############|############|.##########.|..########..|...######...|....####....|.....##.....|............',
   copia:'########....|#......#....|#..########.|#..#......#.|#..#......#.|#..#......#.|####......#.|...#......#.|...#......#.|...########.',
+  trofeu:'############|#.########.#|#.########.#|#.########.#|.##########.|...######...|....####....|.....##.....|.....##.....|...######...|..########..',
   estrela:'.....##.....|.....##.....|....####....|############|.##########.|..########..|...######...|..########..|..###..###..|.##......##.',
   toca:'##..........|####........|######......|########....|##########..|############|##########..|########....|######......|####........|##..........'
 };
@@ -4807,7 +4816,7 @@ function rotula(b,texto,i=b.dataset.i){    // o ícone e o nome de um botão
 for(const b of document.querySelectorAll('[data-i]'))rotula(b,b.textContent);
 const limpaDiz=t=>rotula($('limpar'),t,t==='Limpar'?'lixo':'recomeca');
 function fala(t){$('fala').textContent=t}  // só para leitor de tela
-const SEM_CENA=['capitulo','capitulos','bestiario','opcoes','creditos','apoio'],TITULO={menu:'topo',capitulos:'capst',capitulo:'capt',bestiario:'bestt',opcoes:'opt',creditos:'credt',apoio:'apt'};
+const SEM_CENA=['capitulo','capitulos','bestiario','opcoes','creditos','apoio','conquistas'],TITULO={conquistas:'conqt',menu:'topo',capitulos:'capst',capitulo:'capt',bestiario:'bestt',opcoes:'opt',creditos:'credt',apoio:'apt'};
 function vai(m,x,semRegistro){
   guardaLivre();fechaFolha(true);
   const cap=m==='capitulo'?x:m==='fase'?x.cap:null;
@@ -4818,7 +4827,7 @@ function vai(m,x,semRegistro){
   if(m==='fase'){$('alvo').textContent=numero(x)+'. '+x.alvo;limpaDiz('Recomeçar');J={def:x};montaPaleta(mao(x))}
   else{
     J=null;$('alvo').textContent='Modo livre';limpaDiz('Limpar');
-    if(m==='livre')montaLivre();else if(m==='menu')pintaMenu();else if(m==='capitulos')pintaCapitulos();else if(cap)pintaCapitulo(cap);else if(m==='bestiario')pintaBestiario();else{vistas=[];if(m==='opcoes')pintaOpcoes()}
+    if(m==='livre')montaLivre();else if(m==='menu')pintaMenu();else if(m==='capitulos')pintaCapitulos();else if(cap)pintaCapitulo(cap);else if(m==='bestiario')pintaBestiario();else if(m==='conquistas')pintaConquistas();else{vistas=[];if(m==='opcoes')pintaOpcoes()}
   }
   if(pronto)$(TITULO[m]||'alvo').focus({preventScroll:true});   // quem usa leitor de tela ou teclado começa pelo título da tela nova
   trilha();mexeu=false;enfeite=true;
@@ -4841,7 +4850,7 @@ function registra(pilha){                 // deixa o histórico com uma entrada 
 function abreTela(t){                     // mostra a tela que uma entrada do histórico descreve
   const c=t&&CAPITULOS.find(c=>c.id===t.c&&c.fases.length),f=c&&c.fases.find(f=>f.nome===t.n);
   nivel=t?.nivel||0;
-  if(['livre','capitulos','bestiario','opcoes','creditos',...APOIO.vale?['apoio']:[]].includes(t?.m))vai(t.m,null,true);else if(t?.m==='fase'&&f)vai('fase',f,true);else if(c)vai('capitulo',c,true);else{nivel=0;vai('menu',null,true)}
+  if(['livre','capitulos','bestiario','conquistas','opcoes','creditos',...APOIO.vale?['apoio']:[]].includes(t?.m))vai(t.m,null,true);else if(t?.m==='fase'&&f)vai('fase',f,true);else if(c)vai('capitulo',c,true);else{nivel=0;vai('menu',null,true)}
 }
 addEventListener('popstate',e=>{if(!e.state&&/^#[cq]=/.test(location.hash)){recebe(true);return}const t=e.state,m=t?.m||'menu';nivel=t?.nivel||0;
   if(volta&&chegou())return;
@@ -5204,10 +5213,10 @@ function mostraFase(){                    // barras de material e cartão do fim
   for(const b of pal.children){const k=+b.id.slice(1);if(FERR[k].desfaz)continue;const q=Math.max(0,J.cota[k]/J.def.cota[k]);b.lastChild.style.setProperty('--q',q);b.className=q?'':'fim';
     const n=FERR[k].n+(q?`, resta ${Math.max(1,Math.ceil(q*10))*10}%`:', acabou');if(b.getAttribute('aria-label')!==n){b.setAttribute('aria-label',n);if(!q&&!J.fim)fala(n)}}
   if(!J.fim||J.fim===fimVisto||J.depois<(J.fim==='ganhou'?95:35))return;
-  fimVisto=J.fim;const f=J.def,ultima=numero(f)===f.cap.fases.length,g=J.fim==='ganhou',m=g&&placar.de(f);
-  $('fimt').textContent=g?J.tudo?'Você completou tudo!':(ultima?`Capítulo ${f.cap.nome} completo!`:'Fase resolvida!'):J.motivo;
+  fimVisto=J.fim;const f=J.def,ultima=numero(f)===f.cap.fases.length,inteiro=J.fechou||ultima&&completo(f.cap),g=J.fim==='ganhou',m=g&&placar.de(f);
+  $('fimt').textContent=g?J.tudo?'Você completou tudo!':(inteiro?`Capítulo ${f.cap.nome} completo!`:'Fase resolvida!'):J.motivo;
   $('fiml').textContent=g?J.tudo?`Parabéns! ${completou()}`:J.def.licao:'';
-  $('fimr').textContent=g?`${relogio(Math.round(J.t/60))} e ${gasto()}% do material. Recorde: ${relogio(m.tempo)} e ${m.material}%`+(J.novo?', agora':''):'';
+  $('fimr').textContent=g?`${relogio(Math.round(J.t/60))} e ${gasto()}% do material. Recorde: ${relogio(m.tempo)} e ${m.material}%`+(J.novo?', agora':'')+(J.fechou?'. Nova conquista!':''):'';
   rotula($('denovo'),g?'De novo':'Recomeçar');$('proxima').hidden=!g;rotula($('proxima'),J.tudo?'Ver capítulos':ultima?'Ver as fases':'Próxima fase');
   dica.className='some';$('fim').className=foco()<100?'alto':'';$('fim').hidden=false;   // o cartão fica na metade em que o alvo não está
   fala(['fimt','fiml','fimr'].map(k=>$(k).textContent).filter(Boolean).join('. '));$(g?'proxima':'denovo').focus({preventScroll:true});
@@ -5215,7 +5224,7 @@ function mostraFase(){                    // barras de material e cartão do fim
 const faltam=()=>CAPITULOS.flatMap(c=>c.fases).filter(f=>!placar.de(f)).length,acabou=()=>!faltam();   // quantas fases do jogo inteiro ainda não têm recorde
 const completou=()=>`Você venceu todas as ${CAPITULOS.flatMap(c=>c.fases).length} fases. Aguarde: vêm fases novas por aí.`;
 $('voltar').onclick=()=>modo==='fase'?vai('capitulo',J.def.cap):vai(modo==='capitulo'?'capitulos':modo==='creditos'?'opcoes':modo==='apoio'?'creditos':'menu');
-$('vercap').onclick=()=>vai('capitulos');$('abrebest').onclick=()=>vai('bestiario');
+$('vercap').onclick=()=>vai('capitulos');$('abrebest').onclick=()=>vai('bestiario');$('abreconq').onclick=()=>vai('conquistas');
 $('livre').onclick=()=>vai('livre');
 $('ajuda').onclick=()=>diz(J.def.dica,9000);
 $('denovo').onclick=()=>vai('fase',J.def);
@@ -5718,12 +5727,12 @@ function soltaLogo(primeira=0){
   const e=$('logo'),r=e.getBoundingClientRect();if(queda||modo!=='menu'||r.width<60)return false;
   fala('As letras do logo se soltaram, e já voltam');
   const v={id:'logo',w:176,h:40,t:40,u:new Uint32Array(176*40)};
-  if(CALMO){                                // sem queda: as letras só trocam de material por uns segundos
+  if(CALMO){achou('logo-solto',5200);       // sem queda: as letras só trocam de material por uns segundos
     const real=LETRAS.map(l=>l[0]);LETRAS.forEach((l,k)=>l[0]=real[(k+4)%9]);moldes=null;VISTAS.logo(v);LETRAS.forEach((l,k)=>l[0]=real[k]);moldes=null;if(cordel)gravura(v);
     e.width=176;e.height=40;const g=e.getContext('2d'),im=g.createImageData(176,40);new Uint32Array(im.data.buffer).set(v.u);g.putImageData(im,0,0);
     queda={fim(){clearTimeout(this.t);queda=null;if(modo==='menu')pintaMenu()},t:setTimeout(()=>queda?.fim(),5000)};return true;
   }
-  VISTAS.logo(v);if(cordel)gravura(v);
+  achou('logo-solto',9e3);VISTAS.logo(v);if(cordel)gravura(v);
   const c=r.width/176,x0=r.left%c-c,L=Math.ceil((innerWidth-x0)/c),A=Math.floor(innerHeight/c),lx=Math.round((r.left-x0)/c),ly=Math.round(r.top/c),t=new Uint8Array(L*A),q=new Int32Array(L*A).fill(-1),cv=$('solto');
   cv.width=L;cv.height=A;const g=cv.getContext('2d');cv.style.cssText=`display:block;left:${x0}px;width:${L*c}px;height:${A*c}px`;const im=g.createImageData(L,A),u=new Uint32Array(im.data.buffer);
   const PAREDE=99,FUMO=10,CARVAO=11,RAMO=12,PETALA=13;
@@ -5816,7 +5825,7 @@ function tocaCeu(x,y){
   if(c.n===c.P.length){
     c.pronto=true;if(!ABERTAS_CEU.includes(c.nome)){liga(c.P.at(-1),c.P[0]);const f=no('polygon',{points:c.P.map(p=>p.map(v=>v.toFixed(1)).join()).join(' ')},c.s);c.s.prepend(f)}
     c.s.classList.add('pronta');fala(`As estrelas do céu se ligaram e formaram ${{gota:'uma gota',folha:'uma folha',chama:'uma chama',raio:'um raio',espiral:'uma espiral de vento',prisma:'um prisma'}[c.nome]}`);
-    c.t=setTimeout(()=>apagaCeu(),7000);
+    c.t=setTimeout(()=>apagaCeu(),7000);achou('ceu-desenha',2500);
   }else c.t=setTimeout(()=>apagaCeu(),9000);
   return true;
 }
@@ -5829,7 +5838,7 @@ document.addEventListener('pointerdown',e=>{
 
 // 3. Quem fica parado num menu vê a caverna adormecer: a luz baixa atrás dos botões, e vêm os vaga-lumes. Acorda no primeiro toque, que vale normalmente
 const SONO=45e3,FUNDO_SONO=150e3;let sono=0,parado_=0,pulaSono=0;const vagas=[];   // sono: 0 acordada, 1 cochila a doze quadros por segundo, 2 dorme sem desenhar nada
-function acordaCaverna(){parado_=performance.now();if(!sono)return;sono=0;document.body.removeAttribute('data-sono');if(CALMO)$('sono').width=1}
+function acordaCaverna(){parado_=performance.now();if(!sono)return;sono=0;achou('caverna-adormece',600);document.body.removeAttribute('data-sono');if(CALMO)$('sono').width=1}
 for(const n of['pointerdown','pointermove','keydown','wheel','touchstart','focusin','input'])addEventListener(n,acordaCaverna,{passive:true,capture:true});addEventListener('scroll',acordaCaverna,{passive:true,capture:true});addEventListener('resize',acordaCaverna);
 function cochila(h){                        // devolve se este quadro pode ser pulado
   if(!NOS_MENUS()||queda||astro||document.hidden||apertado){if(sono)acordaCaverna();parado_=h;return false}
@@ -6002,7 +6011,7 @@ function quadro(t){
   if(mostra){qd++;if(t-qt>500){$('alvo').textContent=Math.round(qd*1000/(t-qt))+' quadros/s';qt=t;qd=0}}
 }
 function inicia(s){
-  LUME.abre();placar.ler();placar.lerLivro();leMeu();let t=null;try{t=history.state}catch{}
+  LUME.abre();placar.ler();placar.lerLivro();anotaGanhas();leMeu();let t=null;try{t=history.state}catch{}
   abreTela(t?.nivel?t:null);new ResizeObserver(mede).observe(palco);
   if(s&&s.modo==='fase'&&acha(s.cap,s.n))vai('fase',acha(s.cap,s.n));
   else if(s&&s.modo==='livre'){vai('livre');}
@@ -6010,7 +6019,6 @@ function inicia(s){
 }
 const hot=window.claude?.hot;
 hot?.snapshot?.(()=>modo==='livre'?(guardaLivre(),{modo}):{modo,cap:J?.def.cap.id,n:J&&J.def.nome});
-if(hot?.ready)hot.ready(inicia);else inicia(hot?.data);
 
 // para brincar no console: jogo.carimba(1, 40, 40), jogo.passo()…
 /* ───────── a imagem do capítulo reage ao toque ─────────
@@ -6023,7 +6031,7 @@ const FAGULHAS=(v,x,y,c,n=14)=>pinga(v,n,()=>({x,y,vx:(R()-.5)*5,vy:-R()*3.4,c,T
 const VIVAS={
   agua:{                                  // respingo; quem insiste chama uma sombra, e a sombra é uma baleia
     toca(v,x,y){const s=v.h*.6;pinga(v,16,()=>({x,y:Math.max(y,s),vx:(R()-.5)*3.4,vy:-1.4-R()*2.6,c:[190,232,250],T:22}));
-      if(v.sombra&&!v.salto&&Math.abs(x-this.onde(v))<24){v.salto={t:0,x:this.onde(v)};v.sombra=0;v.n=0;fala('Uma baleia saltou');return}
+      if(v.sombra&&!v.salto&&Math.abs(x-this.onde(v))<24){v.salto={t:0,x:this.onde(v)};v.sombra=0;v.n=0;fala('Uma baleia saltou');achou('imagem-agua',4200);return}
       if(++v.n>=3&&!v.sombra&&!v.salto)v.sombra=1},
     onde:v=>v.w*(1.12-v.sombra/110*1.24),alvo:v=>v.sombra?[VIVAS.agua.onde(v),v.h*.8]:[v.w*.5,v.h*.7],
     pinta(v){
@@ -6036,7 +6044,7 @@ const VIVAS={
   planta:{                                // pétalas e folhas que voam
     toca(v,x,y){pinga(v,14,k=>({x,y,vx:(R()-.5)*3,vy:-1-R()*1.6,g:.05,c:k%3?PETALAS[k%PETALAS.length]:[128,204,82],T:30,voa:1}))}},
   fogo:{                                  // fagulhas; o fogo cresce com cada toque, e quando fica bem alto algo sai dele
-    toca(v,x,y){FAGULHAS(v,x,y,[255,214,120],16);v.calor=Math.min(6,v.calor+1);v.lx=x;if(v.calor>=5.4&&!v.bicho){v.bicho={t:0};v.calor=0;fala('Um dragãozinho saiu do fogo')}},alvo:v=>[v.w*.5,v.h*.5],
+    toca(v,x,y){FAGULHAS(v,x,y,[255,214,120],16);v.calor=Math.min(6,v.calor+1);v.lx=x;if(v.calor>=5.4&&!v.bicho){v.bicho={t:0};v.calor=0;fala('Um dragãozinho saiu do fogo');achou('imagem-fogo',7000)}},alvo:v=>[v.w*.5,v.h*.5],
     pinta(v){
       if(v.calor>0){const A=v.h*(.35+v.calor*.12);for(let a=-9;a<=9;a++){const l=A*(1-(a/10)**2)*(.8+.2*Math.sin(a*1.3+v.t*.6));for(let k=0;k<l;k++){const q=1-k/l;mistura(v,v.lx+a+Math.sin(k*.2+v.t*.4)*2,v.h-1-k,q>.6?[255,222,140]:q>.3?[255,166,80]:[244,112,62],.85)}}v.calor=Math.max(0,v.calor-.022)}
       const d=v.bicho;if(!d)return;const q=d.t/80,X=-22+q*(v.w+44),Y=v.h*.34-Math.sin(q*Math.PI*3)*v.h*.18,asa=Math.sin(d.t*.75)*8;
@@ -6046,7 +6054,7 @@ const VIVAS={
       if(d.t%16<7)pinga(v,2,()=>({x:X+9,y:Y,vx:2.4+R()*1.6,vy:(R()-.5)*1.2,g:-.02,c:R()<.5?[255,222,140]:[255,140,60],T:9}));if(++d.t>80)v.bicho=null}},
   eletricidade:{                          // faísca até o dedo; na lâmpada, ela apaga, e no escuro há alguém
     toca(v,x,y){const cx=v.w>>1,cy=v.h*.42;
-      if(v.escuro>12&&!v.gato&&perto(v,x,y,v.ox,v.h*.62,15)){v.gato={t:0,l:v.ox<cx?1:-1};v.escuro=0;fala('Era um gato, e ele saiu andando pelo fio');return}
+      if(v.escuro>12&&!v.gato&&perto(v,x,y,v.ox,v.h*.62,15)){v.gato={t:0,l:v.ox<cx?1:-1};v.escuro=0;fala('Era um gato, e ele saiu andando pelo fio');achou('imagem-eletricidade',8000);return}
       if(perto(v,x,y,cx,cy,17)&&!v.escuro&&!v.gato){v.escuro=1;v.ox=R()<.5?v.w*.2:v.w*.8;fala('A lâmpada apagou');return}
       v.raio={t:0,x,y}},alvo:v=>v.escuro>12?[v.ox,v.h*.62]:[v.w>>1,v.h*.42],
     pinta(v){
@@ -6057,7 +6065,7 @@ const VIVAS={
       for(let a=-6;a<=5;a++)for(let b=-3;b<=1;b++)if(Math.abs(a)<6||b>-3)m(a,b);for(const a of[-5,-3,3,5])for(let b=2;b<=6;b++)m(a+Math.sin(g.t*.8+a)*1.4*(b-1)/5,b);
       for(let a=5;a<=10;a++)for(let b=-7;b<=-2;b++)m(a,b);m(5,-8);m(5,-9);m(6,-8);m(10,-8);m(10,-9);m(9,-8);m(9,-5,[186,255,120]);m(7,-5,[186,255,120]);for(let k=0;k<10;k++)m(-6-k*.5+Math.sin(g.t*.3+k*.4)*k*.25,-3-k);if(++g.t>90)v.gato=null}},
   vento:{                                 // rajada; o cata-vento guarda o embalo de cada toque
-    toca(v,x,y){pinga(v,12,k=>({x,y:y+(R()-.5)*14,vx:3+R()*3,vy:(R()-.5)*.8,g:0,c:[250,250,252],T:20}));if(v.voo)return;v.giro=Math.min(6,v.giro+(perto(v,x,y,v.w*.68,v.h*.42,24)?1.1:.3));if(v.giro>4.2){v.voo=1;fala('O cata-vento levantou voo, e já volta')}},alvo:v=>[v.w*.68,v.h*.42],
+    toca(v,x,y){pinga(v,12,k=>({x,y:y+(R()-.5)*14,vx:3+R()*3,vy:(R()-.5)*.8,g:0,c:[250,250,252],T:20}));if(v.voo)return;v.giro=Math.min(6,v.giro+(perto(v,x,y,v.w*.68,v.h*.42,24)?1.1:.3));if(v.giro>4.2){v.voo=1;fala('O cata-vento levantou voo, e já volta');achou('imagem-vento',11500)}},alvo:v=>[v.w*.68,v.h*.42],
     pinta(v){if(v.giro>0){v.t+=Math.round(v.giro*2);v.giro=Math.max(v.voo?3:0,v.giro-.03)}if(!v.voo)return;const q=v.voo/130;v.sobe=q<.4?(q/.4)**2*v.h*1.3:q<.55?v.h*1.3:v.h*1.3*(1-(q-.55)/.45);if(++v.voo>130){v.voo=0;v.sobe=0;v.giro=0}}},
   luz:{toca(v,x,y){pinga(v,18,k=>({x,y,vx:Math.cos(k*.35)*(1.4+k%3*.7),vy:Math.sin(k*.35)*(1.4+k%3*.7),g:0,c:[[255,74,70],[255,190,80],[70,232,112],[80,200,240],[140,130,255],[255,250,235]][k%6],T:14}))}},   // o clarão se abre em cores
   metal:{toca(v,x,y){v.t+=24;v.tine={t:0,x,y};FAGULHAS(v,x,y,[255,226,150],12)},   // uma martelada: tine, solta fagulha e adianta os moldes
@@ -6082,7 +6090,50 @@ function cutucaImagem(x,y){                     // x e y em pontos da imagem; se
 }
 $('cenario').onclick=e=>{const r=$('faixa').getBoundingClientRect();if(e.detail&&r.width)cutucaImagem((e.clientX-r.left)/r.width*176,(e.clientY-r.top)/r.height*56);else cutucaImagem()};
 
-window.jogo={apoio:APOIO,codigoPix,crc16,qrcode,livre:{get objs(){return objs},get sois(){return soisL},acoes,gruposL,montaLivre,poeObj,tiraObj,OBJ,TETO,retrata,serializa,desserializa,poeCena,texto,digitos,deTexto,deDigitos,leElo,CODIGO,FICHAS,SEM_CODIGO,LEITORES,VERSAO,SITE,ELO_MAX,QR_VERSAO,MATS,PECAS,ladoIcone,qrcode,guardaLivre,compartilha,get elo(){return elo},get meu(){return meu},get dedos(){return dedos},get ferr(){return ferr}},W,som,surpresas:{soltaLogo,tocaCeu,lugarDoCeu,get queda(){return queda},get ceu(){return astro},get sono(){return sono},adormece(ms=SONO){parado_=performance.now()-ms-1},get imagem(){return vistas[0]},cutuca:cutucaImagem},get cordel(){return cordel},poeVisual,lume:LUME,BESTIARIO,get net(){return net},get nuvens(){return nuvens},vai,placar,CAPITULOS,acha,conta,get J(){return J},get H(){return H},get mat(){return mat},get dat(){return dat},get comps(){return comps},get plantas(){return plantas},get imas(){return imas},gesto,get pontas(){return pontas},get sementes(){return sementes},abertas,get np(){return np},get vel(){return vel},get luz(){return{fachos,espelhos,corolas,jorros,get cores(){return luzM},get pontos(){return nL}}},get lava(){return{bocas,get geada(){return geada},get quanta(){return nLava},get pomes(){return nPomes}}},get metal(){return{pecas,formas,sinos,pratos,corpo,forja,tiraPeca}},get vento(){return{ax,ay,respiros,cataventos,dentes,plumas,brotos,sopros}},logo(cv){const v=vista(cv,{id:'logo'},176,40);return{largura:v.w,altura:v.h,pontos:v.u}},get ondas(){return{agitada,altura:oH,quantas:oN,linha:oY}},empurra,get pm(){return pm},get buf(){return buf},get emCurto(){return emCurto},get tk(){return tk},get flow(){return flow},get raios(){return raios},FERR,poe,passo,pinta,limpa,cena,carimba,escolhe,mede};
+/* ───────── conquistas ─────────
+   Duas famílias: as comuns, um capítulo completo e todas as fases, que saem do placar e têm nome desde o começo; e os segredos, que até serem achados são só uma interrogação.
+   A conquista ganha não se perde: se chegam fases novas, ela continua lá e diz quantas faltam. SEGREDOS usa os ids de catalogo/surpresas.json, que nunca mudam. */
+const CONQ='elementos:conquistas',ganhas={s:[],c:[]};   // s: segredos achados; c: capítulos já completos alguma vez, e 'tudo'
+try{const d=JSON.parse(localStorage.getItem(CONQ)||'{}');for(const k of['s','c'])for(const id of Array.isArray(d?.[k])?d[k]:[])if(typeof id==='string'&&!ganhas[k].includes(id))ganhas[k].push(id)}catch{}
+const guardaGanhas=()=>{try{localStorage.setItem(CONQ,JSON.stringify(ganhas))}catch{}};
+const completo=c=>c.fases.length>0&&c.fases.every(f=>placar.de(f));
+function anotaGanhas(){const l=[...abertos().filter(completo).map(c=>c.id),...acabou()?['tudo']:[]].filter(id=>!ganhas.c.includes(id));if(l.length){ganhas.c.push(...l);guardaGanhas()}}
+const cenaViva=(id,o)=>v=>{v.id=id;v.po=[];v.n=v.calor=v.giro=0;Object.assign(v,o);quadroVivo(v)};   // o retrato do que se achou na imagem de um capítulo é a própria cena
+const figurinha=f=>v=>{for(let y=0;y<30;y++)for(let x=0;x<44;x++){const q=f(x,y,0);if(q)mistura(v,x+22,y+5,q)}};
+const SEGREDOS=[                          // id, nome, onde rever, retrato
+  ['visual-cordel','Visual Cartoon','Liga e desliga em Opções',figurinha((x,y)=>OBJETOS.find(o=>o[0]==='bloco')[4](x,y,0))],
+  ['logo-solto','O logo se solta','No logo do início',v=>{const o={id:'logo',w:176,h:40,t:40,u:new Uint32Array(7040)};VISTAS.logo(o);for(let i=0;i<7040;i++){const x=i%176,k=moldes.l[i],Y=(i/176|0)+[3,11,-4,15,6][k%5];if(k>=0&&x<88&&moldes.d[i]<=2.9&&Y>=0&&Y<40)v.u[Y*88+x]=o.u[i]}}],
+  ['ceu-desenha','O céu desenha','No céu do início',v=>{const P=FIGURAS_CEU[3][2].map(([a,b])=>[28+a*32,4+b*32]);P.forEach(([x,y],k)=>{const[a,b]=P[(k+1)%P.length];for(let q=0;q<=40;q++)mistura(v,x+(a-x)*q/40,y+(b-y)*q/40,[255,227,110],.6)});for(const[x,y]of P)for(const[a,b]of[[0,0],[1,0],[-1,0],[0,1],[0,-1]])mistura(v,x+a,y+b,[255,250,220])}],
+  ['caverna-adormece','A caverna adormece','Nos menus, quando ninguém toca',v=>{for(let y=0;y<40;y++)for(let x=0;x<88;x++)mistura(v,x,y,[12,8,20],.72);for(const[x,y]of[[12,12],[27,27],[41,9],[52,22],[66,31],[75,11]])for(let b=-4;b<=4;b++)for(let a=-4;a<=4;a++)mistura(v,x+a,y+b,[217,242,124],Math.max(0,1-Math.hypot(a,b)/4.4))}],
+  ['imagem-agua','A baleia','Na imagem de Água',cenaViva('agua',{salto:{t:21,x:44}})],
+  ['imagem-fogo','O dragãozinho','Na imagem de Fogo',cenaViva('fogo',{bicho:{t:43}})],
+  ['imagem-eletricidade','O gato no fio','Na imagem de Eletricidade',cenaViva('eletricidade',{gato:{t:46,l:1}})],
+  ['imagem-vento','O cata-vento decola','Na imagem de Vento',cenaViva('vento',{voo:24})],
+  ['imagem-terra','O tatu sai da terra','Na imagem de Terra',cenaViva('terra',{bola:{t:22,x:12}})]
+];
+const segredos=()=>SEGREDOS.filter(([id])=>!id.startsWith('imagem-')||abertos().some(c=>'imagem-'+c.id===id)),temSegredo=id=>id==='visual-cordel'?achado:ganhas.s.includes(id);
+function achou(id,espera){                // guarda na hora, e conta quando a surpresa acaba, para não passar por cima dela
+  if(ganhas.s.includes(id))return;ganhas.s.push(id);guardaGanhas();setTimeout(()=>avisa(`Segredo achado: ${SEGREDOS.find(s=>s[0]===id)[1]}. Está em Conquistas.`),espera);
+}
+function pintaConquistas(){
+  anotaGanhas();const caps=abertos(),seg=segredos(),nc=caps.filter(c=>ganhas.c.includes(c.id)).length,ns=seg.filter(s=>temSegredo(s[0])).length,total=caps.reduce((n,c)=>n+c.fases.length,0),resta=faltam(),g=$('ganhos');
+  $('conqp').textContent=`Você tem ${nc+ns+ganhas.c.includes('tudo')} de ${caps.length+seg.length+1}.`;g.textContent='';vistas=[];
+  const faz=(n,p)=>{const e=document.createElement(n);p.append(e);return e},estrela=li=>{rotula(li,'','estrela');li.querySelector('span').remove()};
+  const grupo=(nome,conta)=>{const s=faz('section',g);if(nome){const h=faz('h2',s);h.append(nome);faz('span',h).textContent=conta}const u=faz('ul',s);u.setAttribute('role','list');return u};
+  const poe_=(u,tem,nome,nota)=>{const li=faz('li',u);if(tem)estrela(li);faz('b',li).textContent=nome;faz('small',li).textContent=nota;li.className=tem?'tem':'';return li};
+  const quadro_=(li,c,pinta)=>{const v=document.createElement('canvas');li.prepend(v);const o=vista(v,c,88,40);if(pinta){pinta(o);if(cordel)gravura(o);o.g.putImageData(o.im,0,0)}return o};
+  const tudo=ganhas.c.includes('tudo'),t=poe_(grupo(),tudo,'Todas as fases',!resta?completou():tudo?`Você já completou tudo, e chegaram fases novas. ${resta===1?'Falta 1':'Faltam '+resta}.`:`${total-resta} de ${total} fases vencidas`);t.classList.add('larga');
+  const b=document.createElement('progress');b.max=total;b.value=total-resta;b.setAttribute('aria-hidden','true');t.append(b);
+  const u=grupo('Capítulos',`${nc} de ${caps.length}`);
+  for(const c of caps){const n=c.fases.length,k=c.fases.filter(f=>placar.de(f)).length,tem=ganhas.c.includes(c.id),li=poe_(u,tem,c.nome,k===n?'Completo':tem?(n-k===1?'Falta 1 fase nova':`Faltam ${n-k} fases novas`):`${k} de ${n} fases`),v=quadro_(li,c);li.id='q-'+c.id;if(tem)vistas.push(v)}
+  const w=grupo('Segredos',`${ns} de ${seg.length}`);
+  for(const[id,nome,onde,pinta]of[...seg.filter(s=>temSegredo(s[0])),...seg.filter(s=>!temSegredo(s[0]))]){
+    if(temSegredo(id)){quadro_(poe_(w,true,nome,onde),{id:0},pinta).f=null;continue}
+    const li=faz('li',w);li.className='falta';quadro_(li,{id:0},figurinha(interroga));const c=li.firstChild;c.setAttribute('role','img');c.setAttribute('aria-label','Segredo ainda não achado')}   // só a interrogação: nem nome, nem lugar, nem ordem
+  $('conquistas').scrollTop=0;
+}
+if(hot?.ready)hot.ready(inicia);else inicia(hot?.data);
+window.jogo={apoio:APOIO,codigoPix,crc16,qrcode,livre:{get objs(){return objs},get sois(){return soisL},acoes,gruposL,montaLivre,poeObj,tiraObj,OBJ,TETO,retrata,serializa,desserializa,poeCena,texto,digitos,deTexto,deDigitos,leElo,CODIGO,FICHAS,SEM_CODIGO,LEITORES,VERSAO,SITE,ELO_MAX,QR_VERSAO,MATS,PECAS,ladoIcone,qrcode,guardaLivre,compartilha,get elo(){return elo},get meu(){return meu},get dedos(){return dedos},get ferr(){return ferr}},W,som,surpresas:{SEGREDOS,segredos,ganhas,soltaLogo,tocaCeu,lugarDoCeu,get queda(){return queda},get ceu(){return astro},get sono(){return sono},adormece(ms=SONO){parado_=performance.now()-ms-1},get imagem(){return vistas[0]},cutuca:cutucaImagem},get cordel(){return cordel},poeVisual,lume:LUME,BESTIARIO,get net(){return net},get nuvens(){return nuvens},vai,placar,CAPITULOS,acha,conta,get J(){return J},get H(){return H},get mat(){return mat},get dat(){return dat},get comps(){return comps},get plantas(){return plantas},get imas(){return imas},gesto,get pontas(){return pontas},get sementes(){return sementes},abertas,get np(){return np},get vel(){return vel},get luz(){return{fachos,espelhos,corolas,jorros,get cores(){return luzM},get pontos(){return nL}}},get lava(){return{bocas,get geada(){return geada},get quanta(){return nLava},get pomes(){return nPomes}}},get metal(){return{pecas,formas,sinos,pratos,corpo,forja,tiraPeca}},get vento(){return{ax,ay,respiros,cataventos,dentes,plumas,brotos,sopros}},logo(cv){const v=vista(cv,{id:'logo'},176,40);return{largura:v.w,altura:v.h,pontos:v.u}},get ondas(){return{agitada,altura:oH,quantas:oN,linha:oY}},empurra,get pm(){return pm},get buf(){return buf},get emCurto(){return emCurto},get tk(){return tk},get flow(){return flow},get raios(){return raios},FERR,poe,passo,pinta,limpa,cena,carimba,escolhe,mede};
 }
 // Guarda o jogo no aparelho, para abrir sem internet (sw.js). Se não der, joga-se igual, só que com a rede.
 if('serviceWorker' in navigator&&document.querySelector('link[rel=manifest]'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}));

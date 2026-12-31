@@ -1,0 +1,60 @@
+// Conquistas: os segredos achados, os capítulos completos e todas as fases.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { abre as abreCru, fase } from './pagina.js';
+import { SOLUCOES } from './solucoes.js';
+
+const ID = 'elementos:conquistas';
+const com = (p) => { p.$ = (id) => p.w.document.getElementById(id); p.salvo = () => JSON.parse(p.w.localStorage.getItem(ID) || '{}'); p.s = p.jogo.surpresas; p.tela = () => { p.jogo.vai('conquistas'); return p.$('ganhos').textContent; }; return p; };
+const abre = (o) => com(abreCru(o));
+const vence = (p, c, menos = 0) => { for (const f of c.fases.slice(0, c.fases.length - menos)) p.jogo.placar.grava(f, { tempo: 5, material: 5 }); };
+const cheio = (caps) => Object.fromEntries(caps.map((c) => ['elementos:' + c.id, Object.fromEntries(c.fases.map((f) => [f.nome, { tempo: 5, material: 5 }]))]));
+
+test('as comuns têm nome desde o começo; o segredo é só uma interrogação, sem nome, lugar nem ordem', () => {
+  const p = abre(); p.$('abreconq').click(); assert.equal(p.w.document.body.dataset.tela, 'conquistas'); assert.equal(p.w.document.activeElement.id, 'conqt');
+  const t = p.$('ganhos').textContent; assert.match(t, /Todas as fases/); for (const c of p.jogo.CAPITULOS) assert.ok(t.includes(c.nome), c.nome);
+  const l = [...p.$('ganhos').querySelectorAll('.falta')], n = p.s.segredos().length; assert.equal(l.length, n); assert.ok(n >= 8);
+  assert.equal(new Set(l.map((e) => e.outerHTML)).size, 1, 'as interrogações são iguais'); assert.equal(l[0].textContent, '');
+  for (const [, nome] of p.s.SEGREDOS) assert.ok(!p.$('conquistas').innerHTML.includes(nome), nome);
+  assert.match(p.$('conqp').textContent, new RegExp(`^Você tem 0 de ${n + p.jogo.CAPITULOS.length + 1}\\.$`)); p.$('voltar').click(); assert.equal(p.w.document.body.dataset.tela, 'menu'); assert.deepEqual(p.erros, []);
+});
+
+test('toda surpresa dos menus que está no catálogo tem a sua conquista, e nenhuma sobra', () => {
+  const p = abre(), l = JSON.parse(readFileSync(new URL('../catalogo/surpresas.json', import.meta.url))).filter((o) => o.id && !o.id.startsWith('surpresa-')).map((o) => o.id);
+  assert.deepEqual([...p.s.segredos()].map((s) => s[0]).sort(), l.sort());
+});
+
+test('o progresso de antes já conta, e a última que faltava avisa no cartão', () => {
+  const caps = abre().jogo.CAPITULOS, p = abre({ guardado: cheio([caps[0]]) });
+  assert.deepEqual(p.salvo().c, [caps[0].id]); p.tela(); const li = p.$('q-' + caps[0].id); assert.ok(li.classList.contains('tem')); assert.match(li.textContent, /Completo/); assert.ok(li.querySelector('.ic'));
+  assert.ok(!p.$('q-' + caps[1].id).classList.contains('tem'));
+  const q = com(fase('agua', 'Rampa')); for (const f of caps[0].fases) if (f.nome !== 'Rampa') q.jogo.placar.grava(f, { tempo: 5, material: 5 });
+  assert.equal(SOLUCOES.agua.Rampa(q), 'ganhou'); q.quadros(150); assert.equal(q.$('fimt').textContent, 'Capítulo Água completo!'); assert.match(q.$('fimr').textContent, /Nova conquista!/); assert.deepEqual(q.salvo().c, ['agua']);
+  q.jogo.vai('fase', q.jogo.acha('agua', 'Rampa')); q.quadros(24); SOLUCOES.agua.Rampa(q); q.quadros(150); assert.doesNotMatch(q.$('fimr').textContent, /conquista/); assert.deepEqual(q.erros, []);
+});
+
+test('todas as fases diz o mesmo que os parabéns, e quando chegam fases novas a conquista fica', () => {
+  const caps = abre().jogo.CAPITULOS, tudo = cheio(caps), p = abre({ guardado: tudo }); p.tela(); const t = p.$('ganhos').querySelector('.larga'); assert.ok(t.classList.contains('tem'));
+  p.jogo.vai('capitulos'); const recado = p.$('tudo').textContent; assert.ok(recado); p.tela(); assert.ok(p.$('ganhos').querySelector('.larga').textContent.includes(recado));
+  const ganhas = p.salvo(); assert.ok(ganhas.c.includes('tudo'));
+  delete tudo['elementos:agua'].Rampa;    // como se a Rampa tivesse chegado depois
+  const q = abre({ guardado: { ...tudo, [ID]: ganhas } }); q.tela(); const l = q.$('ganhos').querySelector('.larga'); assert.ok(l.classList.contains('tem')); assert.match(l.textContent, /chegaram fases novas. Falta 1\./);
+  assert.match(q.$('q-agua').textContent, /Falta 1 fase nova/); assert.ok(q.$('q-agua').classList.contains('tem')); q.jogo.vai('capitulos'); assert.equal(q.$('tudo').hidden, true); assert.deepEqual(q.erros, []);
+});
+
+test('o segredo achado ganha nome, fica guardado e avisa uma vez só', async () => {
+  const p = abre({ lugares: { janela: [320, 551], logo: [5, 6, 310, 70.5], jogar: [16, 242, 216, 77] } }); p.quadros(5); assert.ok(p.s.soltaLogo()); assert.deepEqual(p.salvo().s, ['logo-solto']); p.jogo.vai('opcoes');
+  p.tela(); assert.match(p.$('ganhos').textContent, /O logo se solta/); assert.equal(p.$('ganhos').querySelectorAll('.falta').length, p.s.segredos().length - 1);
+  const q = abre({ guardado: { [ID]: { s: ['logo-solto', 'imagem-agua'], c: [] }, 'elementos:visual': { achado: true } } }); assert.match(q.tela(), /Visual Cartoon.*O logo se solta.*A baleia/s); q.jogo.vai('menu'); q.quadros(3); q.s.soltaLogo(); assert.equal(q.salvo().s.length, 2);
+  assert.deepEqual([...p.erros, ...q.erros], []);
+});
+
+test('cada segredo tem um retrato próprio, nos dois visuais, e o que foi salvo torto não quebra a tela', () => {
+  for (const cordel of [false, true]) {
+    const p = abre({ guardado: { 'elementos:visual': { achado: true, cordel } } }); p.s.ganhas.s.push(...p.s.segredos().map((s) => s[0]));
+    p.tela(); assert.equal(p.$('ganhos').querySelectorAll('.falta').length, 0); p.quadros(40); assert.deepEqual(p.erros, []);
+  }
+  for (const v of [null, 3, 'x', [], { s: 'a', c: 4 }, { s: [1, null], c: [{}] }]) { const p = abre({ guardado: { [ID]: v } }); assert.match(p.tela(), /Todas as fases/); assert.deepEqual(p.erros, []); }
+  const p = abre(); p.w.history.replaceState({ nivel: 1, m: 'conquistas' }, ''); p.w.dispatchEvent(new p.w.PopStateEvent('popstate', { state: { nivel: 1, m: 'conquistas' } })); assert.equal(p.w.document.body.dataset.tela, 'conquistas');
+});

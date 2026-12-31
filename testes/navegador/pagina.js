@@ -63,7 +63,7 @@ export async function telas(p) {
   const [cap] = fases[0];
   return [
     { nome: 'início', vai: () => p.evaluate(() => jogo.vai('menu')) },
-    ...[['capítulos', 'capitulos'], ['opções', 'opcoes'], ['créditos', 'creditos'], ['apoio', 'apoio']].map(([nome, id]) => ({ nome, vai: () => p.evaluate((id) => jogo.vai(id), id) })),
+    ...[['capítulos', 'capitulos'], ['opções', 'opcoes'], ['créditos', 'creditos'], ['apoio', 'apoio'], ['conquistas', 'conquistas']].map(([nome, id]) => ({ nome, vai: () => p.evaluate((id) => jogo.vai(id), id) })),
     ...fases.map(([c]) => ({ nome: `capítulo ${c}`, vai: () => p.evaluate((c) => jogo.vai('capitulo', jogo.CAPITULOS.find((k) => k.id === c)), c) })),
     ...fases.flatMap(([c, n]) => Array.from({ length: n }, (_, k) => ({ nome: `fase ${c} ${k + 1}`, jogavel: true, vai: () => fase(p, c, k + 1) }))),
     { nome: 'modo livre', jogavel: true, vai: () => livre(p) },
@@ -72,6 +72,7 @@ export async function telas(p) {
     { nome: 'trocar de criação', vai: async () => { await fase(p, cap, 1); await p.evaluate(() => { jogo.J.tocou = true; const l = jogo.livre; location.hash = '#c=' + l.texto(l.serializa({ linhas: 1, cel: new Uint8Array(jogo.W).fill(1), coisas: [] })); }); await p.waitForSelector('#troca:not([hidden])', { state: 'attached' }); } },
     { nome: 'bestiário', vai: () => p.evaluate(() => jogo.vai('bestiario')) },
     { nome: 'bestiário, ficha aberta', vai: () => p.evaluate(() => { jogo.placar.anota('e', ['agua']); jogo.vai('bestiario'); document.getElementById('b-agua').click(); }) },
+    { nome: 'conquistas, com tudo achado', vai: () => p.evaluate(() => { const s = jogo.surpresas; s.ganhas.s.push(...s.segredos().map((k) => k[0])); s.ganhas.c.push(...jogo.CAPITULOS.map((c) => c.id), 'tudo'); jogo.vai('conquistas'); }) },
     { nome: 'dica', vai: async () => { await fase(p, cap, 1); await p.evaluate(() => document.getElementById('ajuda').click()); } },
     { nome: 'vitória', vai: () => fim(p, cap, 1, 'ganhou') },
     { nome: 'derrota', vai: () => fim(p, cap, 1, 'perdeu') },
