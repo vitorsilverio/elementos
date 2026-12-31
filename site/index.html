@@ -138,7 +138,7 @@ body:not([data-tela=livre]) #compartilhar{display:none}#compartilhar{flex:0 1 au
 #gaveta{bottom:0;max-height:calc(100% - 60px);border-width:2px 0 0;border-radius:20px 20px 0 0}
 .folha h2{font-size:19px}.cab{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.cab h2{flex:1 1 3em}
 .cab button{display:flex;align-items:center;gap:6px;min-height:44px;padding:4px 12px;border-radius:22px;font-size:15px}.cab .ic{width:16px;height:16px}
-#grupos{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}#grupos button{flex:1 1 auto;min-width:56px;min-height:42px;padding:2px 9px;border-radius:21px;font-size:15px}#grupos button[aria-pressed=true]{background:var(--luz);color:var(--tinta);border-color:var(--luz)}
+#grupos{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}#grupos button{flex:1 1 auto;min-width:56px;min-height:42px;padding:2px 9px;border-radius:21px;font-size:15px}#grupos::after{content:"";flex:4 1 50px}#grupos button[aria-pressed=true]{background:var(--luz);color:var(--tinta);border-color:var(--luz)}
 #acoes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,5em),1fr));gap:8px 4px;font-size:15px}
 #acoes button{display:grid;justify-items:center;align-content:start;gap:5px;padding:6px 2px;border:0;border-radius:14px;background:none;font-size:14px;line-height:1.12}
 #acoes canvas{width:60px;height:41px;border-radius:9px;image-rendering:pixelated;background:var(--noite);box-shadow:0 0 0 2px var(--borda)}#acoes button[aria-pressed=true] canvas{box-shadow:0 0 0 2px var(--tinta),0 0 0 5px var(--luz)}#acoes b{font-weight:700}
