@@ -32,10 +32,11 @@ export async function liga() {
 }
 export async function desliga() { await navegador?.close(); servidor?.close(); }
 
-export async function abre([width, height], { preparo, ...opcoes } = {}) {   // preparo: roda na página antes do jogo
+export async function abre([width, height], { preparo, firme, ...opcoes } = {}) {   // preparo: roda na página antes do jogo
   const contexto = await navegador.newContext({ viewport: { width, height }, hasTouch: width < 1200, locale: 'pt-BR', ...opcoes });
   const p = await contexto.newPage(), erros = [];
   if (preparo) await p.addInitScript(preparo);
+  if (firme) await p.addInitScript(() => { let t = 0; const r = window.requestAnimationFrame.bind(window); window.requestAnimationFrame = (f) => r(() => f(t += 16.7)); performance.now = () => t; });   // relógio de 60 quadros: a máquina de teste, lenta, faria o Lume sair
   p.on('pageerror', (e) => erros.push(e.message));
   await p.goto(`http://127.0.0.1:${servidor.address().port}/`);
   await p.evaluate(() => document.fonts.ready);

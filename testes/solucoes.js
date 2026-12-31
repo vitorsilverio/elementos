@@ -124,4 +124,34 @@ const vento = {
   },
 };
 
-export const SOLUCOES = { agua, planta, eletricidade, fogo, vento };
+// Estica um espelho com o meio em [x, h], que recebe a luz no rumo `vem` e a manda para `alvo`. Se a mão tremeu, faz o que
+// a pessoa faria: segura uma ponta, gira devagar e solta quando a luz chega (`chegou`).
+function espelho(p, [x, h], vem, [X, A], l = 8, chegou = null) {
+  const d = Math.hypot(X - x, A - h), n = Math.hypot(...vem), u = vem[0] / n + (X - x) / d, v = vem[1] / n + (A - h) / d, m = Math.hypot(u, v), { jogo } = p;
+  p.usa('Espelho'); p.t([[x - u / m * l, h - v / m * l], [x + u / m * l, h + v / m * l]]); p.quadros(4);
+  if (!chegou || chegou(p)) return;
+  const e = jogo.luz.espelhos.at(-1), Y = (y) => jogo.H - 1 - y, a0 = Math.atan2(e.y1 - e.y0, e.x1 - e.x0), L = Math.hypot(e.x1 - e.x0, e.y1 - e.y0), [fx, fy] = [e.x0, e.y0];
+  p.ev('pointerdown', e.x1, e.y1);
+  for (let k = 1; k < 90 && !chegou(p); k++) { const a = a0 + (k < 30 ? k : 60 - k) * 0.015; p.ev('pointermove', fx + Math.cos(a) * L, fy + Math.sin(a) * L); p.quadros(3); }
+  p.ev('pointerup', 0, Y(0));
+}
+const VERM = [1, -.1717], VERDE = [1, -.4708], AZUL = [1, -.877];
+const abriu = (k, cor) => (p) => { const o = p.jogo.luz.corolas[k]; return cor ? !!(o.ve & cor) : o.lit; };                       // a luz (ou uma cor) chegou à flor k
+const passa = (x0, h0, x1, h1, cor = 7, n = 7) => (p) => { const { jogo } = p; let t = 0; for (let h = h0; h <= h1; h++) for (let x = x0; x <= x1; x++) if (jogo.luz.cores[(jogo.H - 1 - h) * jogo.W + x] === cor) t++; return t >= n; };   // o facho passa quase inteiro por este risco
+const alturaDaCor = (p, x, cor) => { const { jogo } = p, l = []; for (let h = 60; h < 190; h++) if (jogo.luz.cores[(jogo.H - 1 - h) * jogo.W + x] === cor) l.push(h); return l.length ? l.reduce((a, b) => a + b) / l.length : 171; };   // em que altura a cor cruza a coluna x
+const luz = {
+  Reflexo: (p) => { espelho(p, [122, 150], [1, 0], [122, 47], 11, abriu(0)); return p.ate(1000); },
+  Esquina: (p) => { espelho(p, [55, 50], [1, 0], [55, 135], 10, passa(46, 135, 64, 135)); espelho(p, [55, 135], [0, 1], [152, 135], 13, abriu(0)); return p.ate(1000); },
+  Metade: (p) => { espelho(p, [87, 112], [1, 0], [84, 41], 10, abriu(1)); return p.ate(1000); },
+  Lagoa: (p) => { p.usa('Água'); for (let k = 0; k < 40 && !p.jogo.J.fim; k++) { p.segura(86, 100, 24); p.quadros(70); } return p.ate(1000); },
+  Vitral: (p) => { espelho(p, [40, 89], [1, 0], [98, 125], 13, passa(144, 120, 144, 186, 1)); const h = alturaDaCor(p, 144, 1); espelho(p, [144, h], [104, h - 89], [144, 41], 12, abriu(0)); return p.ate(1000); },
+  Prisma: (p) => { p.usa('Prisma'); p.peca(46, 150); return p.ate(1000); },
+  'Buquê': (p) => { espelho(p, [130, 134.5], VERM, [58, 37], 9, abriu(0)); espelho(p, [142, 102], VERDE, [101, 37], 9, abriu(1)); return p.ate(1000); },
+  'Reunião': (p) => { espelho(p, [76, 113], AZUL, [112, 114], 9, abriu(0, 4)); espelho(p, [146, 131], VERM, [112, 114], 9, abriu(0, 1)); return p.ate(1000); },
+  Concha: (p) => { espelho(p, [34, 100], [1, 0], [122, 158], 14, passa(122, 136, 122, 184)); return p.ate(3000); },
+  Cometa: (p) => { espelho(p, [80, 58], [1, 0], [80, 126], 9, passa(50, 126, 104, 126)); return p.ate(3000); },
+  Eclipse: (p) => { p.usa('Pó de concha'); for (let k = 0; k < 6; k++) p.segura(102, 110, 60); return p.ate(3000); },
+  Aurora: (p) => { p.usa('Prisma'); p.peca(46, 150); espelho(p, [92, 142], VERM, [63, 41], 8, abriu(1)); return p.ate(3000); },
+};
+
+export const SOLUCOES = { agua, planta, eletricidade, fogo, vento, luz };
