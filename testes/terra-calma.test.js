@@ -18,7 +18,8 @@ test('trecho curto fica de pé sem escora, por um minuto', () => {
 
 test('a escora faz a racha sumir, e o tatu espera por ela em vez de entrar debaixo do teto rachado', () => {
   const p = abre(3); cava(p, 40, 88); p.quadros(300); const t = p.jogo.terra.tatus[0]; assert.ok(t.x < 60, `ele parou em ${t.x}`);
-  escora(p, 66, 48); p.quadros(1200); assert.equal(caiu(p), 0); assert.ok(t.x > 60 || t.d < 0, 'e volta a andar');
+  escora(p, 66, 48); let longe = 0; for (let k = 0; k < 1200; k++) { p.quadros(1); longe = Math.max(longe, t.x); }
+  assert.equal(caiu(p), 0); assert.ok(longe > 75, `e volta a andar: ${longe}`);
 });
 
 const JOGADAS = {
