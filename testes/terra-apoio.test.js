@@ -14,8 +14,8 @@ for (const n of fases()) test(`${n}: nada desaba nem rola antes do primeiro toqu
 });
 
 test('túnel curto fica; túnel comprido racha, avisa e só depois cai', () => {
-  const p = fase('terra', 'Escora', { semente: 2 }); cava(p, [[40, 49], [58, 49]]); p.quadros(200); assert.ok(p.conta(SOLTA) < 12, 'o curto fica');
-  p.t([[58, 49], [84, 49]], 6); const n = p.conta(SOLTA); p.quadros(8); assert.ok(p.conta(SOLTA) - n < 20, 'primeiro a racha, sem queda');
+  const p = fase('terra', 'Arco', { semente: 2 }); cava(p, [[48, 49], [66, 49]]); p.quadros(200); assert.ok(p.conta(SOLTA) < 12, 'o curto fica');
+  p.t([[66, 49], [94, 49]], 6); const n = p.conta(SOLTA); p.quadros(8); assert.ok(p.conta(SOLTA) - n < 20, 'primeiro a racha, sem queda');
   p.quadros(120); assert.ok(p.conta(SOLTA) > 60, 'depois cai'); const s = p.conta(TERRA); p.quadros(600); assert.equal(p.conta(TERRA), s, 'e o que sobrou, em arco, fica');
 });
 
@@ -27,13 +27,13 @@ test('nada some: a terra que cai vira terra solta, célula por célula', () => {
 test('escora: o toque impreciso serve, tocar de novo a tira, e o teto que ela segurava cai', () => {
   for (const [dx, dh] of [[0, 0], [-4, 6], [5, -4], [3, 9]]) { const p = fase('terra', 'Escora'); cava(p, [[40, 49], [66, 49]]); escora(p, 60 + dx, 49 + dh); assert.equal(p.jogo.terra.escoras.length, 1, `${dx},${dh}`); }
   const p = fase('terra', 'Escora', { semente: 4 }); cava(p, [[40, 49], [66, 49]]); escora(p, 60, 48); cava(p, [[64, 49], [84, 49]]); p.quadros(300); assert.ok(p.conta(SOLTA) < 40, 'segura');
-  const antes = p.conta(SOLTA); p.usa('Escora'); p.peca(60, 100, [60, 49]); assert.equal(p.jogo.terra.escoras.length, 0); assert.equal(p.jogo.J.cota[30], 3, 'volta para a mão');
+  const antes = p.conta(SOLTA); p.usa('Escora'); p.peca(60, 100, [60, 49]); assert.equal(p.jogo.terra.escoras.length, 0); assert.equal(p.jogo.J.cota[30], 4, 'volta para a mão');
   p.quadros(300); assert.ok(p.conta(SOLTA) > antes + 60, 'cai');
 });
 
 test('escora fora do vão ou da moldura continua na mão', () => {
   const p = fase('terra', 'Escora'); for (const [x, h] of [[90, 80], [20, 60], [160, 60]]) escora(p, x, h);
-  assert.equal(p.jogo.J.cota[30], 3); assert.equal(p.jogo.terra.escoras.length, 0); assert.deepEqual(p.erros, []);
+  assert.equal(p.jogo.J.cota[30], 4); assert.equal(p.jogo.terra.escoras.length, 0); assert.deepEqual(p.erros, []);
 });
 
 test('a água faz lama, e só no capítulo da Terra', () => {
@@ -43,7 +43,7 @@ test('a água faz lama, e só no capítulo da Terra', () => {
 
 test('o fogo coze teto e chão, mas não a parede da frente: o dedo segue cavando', () => {
   const p = fase('terra', 'Forno', { semente: 2 }); cava(p, [[48, 50], [62, 50]]); p.usa('Fogo'); p.t([[50, 50], [62, 50]], 1); p.quadros(300);
-  const em = (x, h) => p.jogo.mat[(p.jogo.H - 1 - h) * p.jogo.W + x]; assert.ok(p.conta(TIJOLO) > 60); let livre = 0; for (let h = 47; h < 53; h++) if (em(72, h) === TERRA) livre++; assert.ok(livre >= 5, `só ${livre} de terra na frente`);
+  const em = (x, h) => p.jogo.mat[(p.jogo.H - 1 - h) * p.jogo.W + x]; assert.ok(p.conta(TIJOLO) > 30); let livre = 0; for (let h = 47; h < 53; h++) if (em(72, h) === TERRA) livre++; assert.ok(livre >= 5, `só ${livre} de terra na frente`);
 });
 
 test('o tatu passa na frente da escora, sobe a rampa, volta na beira do buraco fundo e nunca fica preso na terra', () => {

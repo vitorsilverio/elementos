@@ -1130,7 +1130,7 @@ function tiraPeca(p){                     // Apagar, ou o poço: o metal volta p
 }
 /* contato: a normal aponta para onde há menos sólido em volta; fundo é quanto falta para sair dele */
 function normal(X,Z,id,p){
-  let a=0,b=0;for(let v=-3;v<=3;v++)for(let u=-3;u<=3;u++)if((u||v)&&duro(X+u,Z+v,id)){const d=1/(u*u+v*v);a-=u*d;b-=v*d}
+  const L=p.rocha?7:3;let a=0,b=0;for(let v=-L;v<=L;v++)for(let u=-L;u<=L;u++)if((u||v)&&u*u+v*v<=L*L+9&&duro(X+u,Z+v,id)){const q=u*u+v*v,d=p.rocha?1/Math.sqrt(q):1/q;a-=u*d;b-=v*d}
   let n=Math.hypot(a,b);if(n<.12){a=p.x-X-.5;b=p.y-Z-.5;n=Math.hypot(a,b)||1}return[a/n,b/n];
 }
 function contatos(p){                       // onde a borda da peça entrou em alguma coisa dura: o ponto mais fundo de cada quadradinho
@@ -1143,6 +1143,7 @@ function contatos(p){                       // onde a borda da peça entrou em a
   const l=[];
   for(const g of por.values()){let m=null;
     for(const[rx,ry,X,Z]of g){const[nx,ny]=normal(X,Z,p.id,p);let f=.5;while(f<4&&duro(Math.floor(p.x+rx+nx*f),Math.floor(p.y+ry+ny*f),p.id))f+=.5;if(!m||f>m.f)m={rx,ry,nx,ny,f,i:Z>=0&&Z<H&&X>=0&&X<W?Z*W+X:-1,j:0,jt:0}}
+    if(p.rocha&&Math.abs(m.rx*m.ny-m.ry*m.nx)<p.r*.5){m.rx=-m.nx*p.r;m.ry=-m.ny*p.r}   // pedra redonda encosta num ponto só, o que está de frente para o chão: e o chão é visto de mais longe. Assim ela rola em ladeira suave, sem se prender nos degraus de uma célula. Num apoio de lado, que não está debaixo dela, vale o ponto de verdade: ela tomba
     l.push(m)}
   return l;
 }
@@ -1641,14 +1642,14 @@ function andaT(t){
   if(t.vira){t.vira--;return}
   if(t.bola){t.bola--;t.ang+=t.d*.05;return}
   t.passo+=.3;t.x+=t.d*.3;const X=Math.round(t.x);if(X===x)return;
-  let q=null;for(let k=0;k<=3;k++)if(cabeT(X,t.y-k)){q=t.y-k;break}
-  if(q!==null){let ok=false;for(let k=-2;k<6&&!ok;k++)ok=cabeT(X+t.d*2,q-k);if(!ok)q=null}   // o focinho bate antes
+  let q=null;for(let k=0;k<=10;k++)if(cabeT(X,t.y-k)){q=t.y-k;if(k>3)t.vira=k;break}   // num degrau mais alto que o focinho, ele se ajeita e sobe
+  if(q!==null){let ok=false;for(let k=-2;k<12&&!ok;k++)ok=cabeT(X+t.d*2,q-k);if(!ok)q=null}   // o focinho bate antes
   if(q!==null){let f=0;while(f<=FUNDO_T&&vazaT(X+t.d*3,q+f))f++;if(f>FUNDO_T)q=null}   // na beira de um buraco fundo, volta
   if(q===null){t.x-=t.d*.6;t.d=-t.d;t.vira=26;return}
   t.y=q;for(let k=0;k<2&&vazaT(X,t.y+1)&&!vazaT(X,t.y+3);k++)if(vazaT(X,t.y+1))t.y++;
 }
 const emCasa=()=>tatus.length>0&&tatus.every(t=>t.casa>30);
-const matacao=(x,h,r)=>{const l=[],c=Y(h);for(let b=-r;b<=r;b++)for(let a=-r;a<=r;a++)if(Math.hypot(a,b)<=r+.3&&gas(mat[(c+b)*W+x+a]))l.push((c+b)*W+x+a);
+const matacao=(x,h,r)=>{const l=[],c=Y(h);for(let b=0;b<=r;b++)for(let a=-r;a<=r;a++)if(Math.hypot(a,b)<=r+.3&&mat[(c+b)*W+x+a]===TERRA)poe((c+b)*W+x+a,VAZIO);for(let b=-r;b<=r;b++)for(let a=-r;a<=r;a++)if(Math.hypot(a,b)<=r+.3&&gas(mat[(c+b)*W+x+a]))l.push((c+b)*W+x+a);
   const p=forja(l,{rocha:true,pago:0,dorme:true});for(let v=0;v<p.lh;v++)for(let u=0;u<p.lw;u++){const a=u-p.cx,b=v-p.cy,z=a*.8+b*.5+2.4*Math.sin(b*.45+1),w=a*.45-b*.85+1.6*Math.sin(a*.6);p.q[v*p.lw+u]=Math.abs(z-r*.15)<.6&&w<r*.6||Math.abs(w+r*.2)<.5&&z>0||Math.hypot(a+r*.4,b-r*.3)<1.4?.08:(u*7+v*13+(u*v>>2))%17===0?.92:.2+((u*37+v*61)%50)/90}p.marca=null;p.dorme=false;imprime(p);return p};   // a textura vai no calor, que a pedra não usa: assim ela gira junto
 function pintaTerra(camada){
   camada(1);
@@ -2728,6 +2729,16 @@ function ponto(cx,cy,m){
     }
     if(J&&mat[i]*256+dat[i]!==antes)J.cota[ferr]--;
   }
+  if(J&&barrenta&&m===VAZIO)varre(cx,cy);
+}
+const TORRAO=30,miolo=i=>mat[i]===TERRA||mat[i]===SOLTA||mat[i]===TIJOLO&&!corpo[i];
+function varre(cx,cy){                    // perto do dedo que cava, um torrão que sobrou sozinho sai junto, de graça: ninguém precisa raspar o chão
+  const g=++ger;
+  for(let y=Math.max(1,cy-9);y<=Math.min(H-2,cy+9);y++)for(let x=Math.max(1,cx-9);x<=Math.min(W-2,cx+9);x++){
+    const i=y*W+x;if(!miolo(i)||lbl[i]===g||!naZona(x,y))continue;
+    const c=[i];lbl[i]=g;for(let a=0;a<c.length&&c.length<=TORRAO;a++)for(const j of[c[a]-W,c[a]+W,c[a]-1,c[a]+1])if(j>=0&&j<N&&miolo(j)&&lbl[j]!==g){lbl[j]=g;c.push(j)}
+    if(c.length<=TORRAO)for(const j of c)poe(j,VAZIO);
+  }
 }
 /* Fio e planta são linhas de 2 células de espessura que seguem o dedo. O pincel vai puxado por uma cordinha,
    então tremer não engrossa. Um fio que passa rente a outro já posto anda por cima dele, sem gastar:
@@ -2763,7 +2774,7 @@ function ima(x,y,cauda,de,ini){               // o dedo cobre a ponta: perto de 
 const FOLGA=10;                           // o fio que passa da moldura corre pela borda, em vez de se partir
 function naBorda(x,y){                    // o ponto da moldura mais perto, e a que distância ele está
   const h=H-1-y;let b=null;
-  for(const z of[J.def.zona,J.def.zona2]){if(!z)continue;const X=Math.max(z[0],Math.min(z[2]-1,x)),h2=Math.max(z[1]+1,Math.min(z[3],h)),d=Math.hypot(X-x,h2-h);if(!b||d<b[2])b=[X,H-1-h2,d]}
+  for(const z of zonas()){const X=Math.max(z[0],Math.min(z[2]-1,x)),h2=Math.max(z[1]+1,Math.min(z[3],h)),d=Math.hypot(X-x,h2-h);if(!b||d<b[2])b=[X,H-1-h2,d]}
   return b;
 }
 function crava(x,y,m,p){                    // bota um quadradinho da linha
@@ -2962,7 +2973,8 @@ function cutuca(x,y){                     // tocar na cena de um menu: o que est
 /* ───────── fases: o que todas usam ───────── */
 let J=null;                               // fase em andamento; null no menu e no modo livre
 const FOCO=46,solY=new Int16Array(W);
-const naZona=(x,y)=>{if(!J)return true;const h=H-1-y,d=J.def,f=z=>z&&x>=z[0]&&x<=z[2]&&h>=z[1]&&h<=z[3];return f(d.zona)||f(d.zona2)||false};
+const zonas=()=>{const d=J.def,z=d.zonaDe&&d.zonaDe[ferr];return z?[z]:d.zona2?[d.zona,d.zona2]:[d.zona]};   // zonaDe: a moldura de uma ferramenta só, que aparece quando ela é escolhida
+const naZona=(x,y)=>{if(!J)return true;const h=H-1-y;return zonas().some(z=>x>=z[0]&&x<=z[2]&&h>=z[1]&&h<=z[3])};
 const conta=(m,x0=0,h0=0,x1=W-1,h1=H-1)=>{let n=0;for(let h=h0;h<=h1;h++){const l=Y(h)*W;for(let x=x0;x<=x1;x++)if(mat[l+x]===m)n++}return n};
 const ardendo=()=>{let n=0;for(let i=0;i<N;i++)if(mat[i]===FOGO||mat[i]===BRASA)n++;return n};
 
@@ -3761,10 +3773,10 @@ const TERRA_FASES=[
  monta(){caverna();chao(3,172,44);serra(74,99,58,120);terra(74,45,99,57);capim(90);tatu(26,45);abriga(148,45)},
  ganha:emCasa},
 
-{nome:'Escora',cristais:[[3,150,1,0],[172,150,-1,1],[88,6,1,0]],alvo:'Leve o tatu até a toca',dica:'A terra só alcança um pedaço curto sem apoio. Quando o túnel ficar comprido, ponha uma escora.',
+{nome:'Escora',cristais:[[3,150,1,0],[172,150,-1,1],[88,6,1,0]],alvo:'Leve o tatu até a toca',dica:'A terra só alcança um pedaço curto sem apoio, e em cima dela há areia. Quando o túnel ficar comprido, ponha uma escora.',
  licao:'Teto largo cai. Teto escorado fica.',aviso:'Toque no vão para pôr uma escora. Tocar nela de novo a tira',
- zona:[34,45,142,92],cota:{[F_CAVAR]:1150,[F_ESCORA]:3},
- monta(){caverna();chao(3,172,44);serra(44,131,58,116);terra(44,45,131,57);capim(90);tatu(20,45);abriga(154,45)},
+ zona:[34,45,142,92],cota:{[F_CAVAR]:1300,[F_ESCORA]:4},
+ monta(){caverna();chao(3,172,44);serra(44,131,58,116);ret(44,45,131,130,VAZIO,0);terra(44,45,131,75);for(let h=76;h<=94;h++)for(let x=44;x<=131;x++)set(x,h,AREIA,(x*2+h*9)&255);capim(90);tatu(20,45);abriga(154,45)},
  ganha:emCasa},
 
 {nome:'Arco',cristais:[[3,150,1,1],[172,150,-1,0],[172,20,-1,1]],alvo:'Leve o tatu até a toca',dica:'Sem escora, o teto reto cai. E um caminho que sobe até o meio e depois desce?',
@@ -3782,13 +3794,13 @@ const TERRA_FASES=[
 {nome:'Matacão',cristais:[[3,150,1,1],[172,150,-1,0],[172,60,-1,1]],alvo:'Toque o sino',dica:'A pedra rola para onde a terra desce. De que lado tirar?',
  licao:'Quem tira o chão escolhe o caminho da pedra.',
  zona:[34,28,118,118],cota:{[F_CAVAR]:1500},
- monta(){caverna();for(let x=3;x<=172;x++)ret(x,5,x,x<100?26:Math.max(12,Math.round(26-(x-100)*.3)),PAREDE);morro(36,100,27,92,6);matacao(68,103,10);capim();sino(152,34)},
+ monta(){caverna();for(let x=3;x<=172;x++)ret(x,5,x,x<100?26:Math.max(12,Math.round(26-(x-100)*.3)),PAREDE);morro(36,100,27,92,6);matacao(68,99,10);capim();sino(152,34)},
  ganha:tocaram,perde:()=>pedraEm(3,34,46)&&'A pedra foi para o outro lado'},
 
 {nome:'Desvio',cristais:[[3,150,1,0],[172,160,-1,1],[88,6,1,0]],alvo:'Toque o sino do outro lado do buraco',dica:'A pedra cai reto no buraco. Desenhe por onde ela deve passar antes de soltá-la.',
  licao:'Parede não cede: aguenta até pedra rolando.',
  zona:[12,48,132,130],cota:{[F_PEDRA]:560,[F_CAVAR]:1300},
- monta(){caverna();ret(66,0,118,8,VAZIO,0);chao(3,64,46);chao(120,172,34);morro(10,62,47,104,4);matacao(42,115,10);capim();sino(150,56)},
+ monta(){caverna();ret(66,0,118,8,VAZIO,0);chao(3,64,46);chao(120,172,34);morro(10,62,47,104,4);matacao(42,112,10);capim();sino(150,56)},
  ganha:tocaram,perde:()=>pedraEm(64,122,26)&&'A pedra caiu no buraco'},
 
 {nome:'Elevador',cristais:[[3,40,1,1],[172,150,-1,0],[172,40,-1,1]],alvo:'Leve o tatu até a toca lá embaixo',dica:'A areia não segura nada, nem ela mesma. O que a prende ali?',
@@ -3827,8 +3839,8 @@ const TERRA_FASES=[
  ganha:emCasa},
 
 {nome:'Aqueduto',cristais:[[3,40,1,0],[172,150,-1,1],[172,20,-1,0]],alvo:'Leve a água até a flor',dica:'A água desmancha a ponte de terra. O que a terra vira no fogo a água não desmancha.',
- licao:'Tijolo não amolece: a água corre por cima.',sede:110,ralo:[45,129],
- zona:[14,84,140,130],cota:{[F_FOGO]:520,[F_AGUA]:520},
+ licao:'Tijolo não amolece: a água corre por cima.',sede:330,ralo:[45,129],
+ zona:[14,72,132,130],zonaDe:{[F_AGUA]:[8,98,42,128]},cota:{[F_FOGO]:900,[F_AGUA]:760},
  monta(){caverna();poco(46,128);chao(3,44,96);chao(130,172,66);
   for(let x=45;x<=129;x++){const t=Math.round(95-(x-45)*.25),a=(x-45)%28,d=Math.min(a,28-a);if(d<4)ret(x,0,x,30,PAREDE);terra(x,d<4?31:Math.round(t-7-(14-d)*.0-Math.max(0,11-d)*1.1),x,t)}
   flor(150,67)},
@@ -3839,14 +3851,14 @@ const TERRA_FASES=[
  zona:[12,70,76,96],zona2:[92,45,160,80],cota:{[F_ESCORA]:2,[F_CAVAR]:1000},
  monta(){caverna();chao(3,80,68);chao(81,172,44);ret(78,88,96,150,PAREDE);
   for(let x=18;x<=77;x++)terra(x,85+Math.round(1.2*Math.sin(x*.3)),x,120);ret(3,82,17,150,PAREDE);terra(18,121,77,128);
-  ret(97,58,100,112,PAREDE);ret(152,58,155,112,PAREDE);terra(101,45,151,112);terra(97,45,100,57);terra(152,45,155,57);for(const x of[36,60])firmaEscora(cabeE(x,Y(76)));J.cota[F_ESCORA]=0;capim(90);tatu(12,69);abriga(165,45)},
+  ret(97,58,100,112,PAREDE);ret(152,58,155,112,PAREDE);terra(101,45,151,75);for(let h=76;h<=106;h++)for(let x=101;x<=151;x++)if(mat[Y(h)*W+x]===VAZIO)set(x,h,AREIA,(x*2+h*9)&255);terra(97,45,100,57);terra(152,45,155,57);for(const x of[36,60])firmaEscora(cabeE(x,Y(76)));J.cota[F_ESCORA]=0;capim(90);tatu(12,69);abriga(165,45)},
  ganha:emCasa},
 
 {nome:'Aterro',cristais:[[3,150,1,0],[172,150,-1,1],[172,30,-1,0]],alvo:'Leve o tatu até a toca',dica:'Não há terra para encher o buraco todo. E se alguma coisa grande cair lá primeiro?',
  licao:'Primeiro as pedras grandes, depois a terra.',
- zona:[46,48,124,146],cota:{[F_CAVAR]:700,[F_TERRA]:560},
+ zona:[46,48,124,146],cota:{[F_CAVAR]:900,[F_TERRA]:620},
  monta(){caverna();chao(3,65,46);chao(66,106,16);chao(107,172,46);
-  for(let x=3;x<=70;x++)ret(x,74,x,Math.round(116-x*.5),PAREDE);terra(52,80,70,106);ret(104,64,109,132,PAREDE);matacao(40,113,15);tatu(20,47);abriga(152,47)},
+  for(let x=3;x<=70;x++)ret(x,74,x,Math.round(116-x*.5),PAREDE);terra(52,80,70,106);ret(104,72,109,132,PAREDE);matacao(40,113,15);tatu(20,47);abriga(152,47)},
  ganha:emCasa}
 ];
 
@@ -4021,7 +4033,7 @@ function pintaFase(){
   if(J.fim)return;
   // até onde o dedo alcança: só os quatro cantos, para não se confundir com o alvo
   const o=J.fora?1:.85,c=J.fora?[255,130,90]:VAI;
-  for(const[a,b,x1,h1]of d.zona2?[d.zona,d.zona2]:[d.zona]){const n=Math.min(9,(x1-a)/3|0,(h1-b)/3|0);
+  for(const[a,b,x1,h1]of zonas()){const n=Math.min(9,(x1-a)/3|0,(h1-b)/3|0);
     for(const[x,h,e,v]of[[a,h1,1,1],[x1,h1,-1,1],[a,b,1,-1],[x1,b,-1,-1]]){for(let k=1;k<=n;k++)pt(x+e*k,Y(h),c,o);for(let k=1;k<=n;k++)pt(x,Y(h)+v*k,c,o)}}
 }
 
