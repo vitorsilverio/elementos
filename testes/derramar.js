@@ -4,7 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { abre, fase } from './pagina.js';
 
-const DESPEJA = { 0: 'Areia', 1: 'Água', 3: 'Fogo', 17: 'Pó de ferro', 22: 'Pó de concha' };
+const DESPEJA = { 0: 'Areia', 1: 'Água', 3: 'Fogo', 17: 'Pó de ferro', 22: 'Pó de concha', 24: 'Metal' };
 const E_A_IDEIA = ['Poços', 'Duna', 'Vidraça', 'Lago', 'Lagoa', 'Eclipse'];
 
 export function derramar(parte, partes) {

@@ -51,7 +51,12 @@
   {"id": "prisma", "nome": "Prisma", "categoria": "ferramenta", "capitulo": "luz", "apresentado": "Prisma", "situacao": "no jogo", "codigo": "peca:PRISMA", "faz": "Abre a luz branca em três cores.", "figura": "f:Prisma"},
   {"id": "po-de-concha", "nome": "Pó de concha", "categoria": "material", "capitulo": "luz", "apresentado": "Concha", "situacao": "no jogo", "codigo": "CONCHA", "faz": "Cai como areia, fino e claro.", "figura": "m:CONCHA"},
   {"id": "surpresa-luz", "nome": "Surpresa da Luz", "categoria": "material", "capitulo": "luz", "apresentado": "Concha", "situacao": "no jogo", "codigo": "luz:guardada", "surpresa": true, "figura": "luar"},
-  {"id": "metal", "nome": "Metal", "categoria": "material", "capitulo": "metal", "apresentado": null, "situacao": "na fila"},
-  {"id": "molde", "nome": "Molde", "categoria": "ferramenta", "capitulo": "metal", "apresentado": null, "situacao": "na fila"},
+  {"id": "molde", "nome": "Molde", "categoria": "material", "capitulo": "metal", "apresentado": "Sino", "situacao": "no jogo", "codigo": "MOLDE", "faz": "Areia socada, que guarda o entalhe do dedo.", "figura": "m:MOLDE"},
+  {"id": "entalhar", "nome": "Entalhar", "categoria": "ferramenta", "capitulo": "metal", "apresentado": "Sino", "situacao": "no jogo", "codigo": "ferr:Entalhar", "faz": "O dedo abre no molde a forma da peça.", "figura": "f:Entalhar"},
+  {"id": "metal-derretido", "nome": "Metal derretido", "categoria": "material", "capitulo": "metal", "apresentado": "Sino", "situacao": "no jogo", "codigo": "FUNDIDO", "faz": "Corre como água e enche o entalhe.", "figura": "f:Metal"},
+  {"id": "metal", "nome": "Metal", "categoria": "material", "capitulo": "metal", "apresentado": "Sino", "situacao": "no jogo", "codigo": "METAL", "faz": "Uma peça só, com a forma e o peso que você deu.", "figura": "peca"},
+  {"id": "sino", "nome": "Sino", "categoria": "componente", "capitulo": "metal", "apresentado": "Sino", "situacao": "no jogo", "codigo": "SINO", "faz": "Toca quando alguma coisa pesada bate nele.", "figura": "sino"},
+  {"id": "prato", "nome": "Prato de peso", "categoria": "componente", "capitulo": "metal", "apresentado": "Contrapeso", "situacao": "no jogo", "codigo": "PRATO", "faz": "Desce com o peso e puxa a corda.", "figura": "prato"},
+  {"id": "surpresa-metal", "nome": "Surpresa do Metal", "categoria": "material", "capitulo": "metal", "apresentado": "Marreta", "situacao": "no jogo", "codigo": "ACO", "surpresa": true, "figura": "aco"},
   {"id": "lava", "nome": "Lava", "categoria": "material", "capitulo": "lava", "apresentado": null, "situacao": "na fila"}
 ]
