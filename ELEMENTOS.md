@@ -14,19 +14,18 @@ Usar um elemento antes da hora é permitido. Esta lista só lembra de fazer a fa
 
 | Elemento | Categoria | Apresentado em | Também aparece em | Situação |
 | --- | --- | --- | --- | --- |
-| Água | material | Rampa | Água (Canal, Poços, Duna, Vapor, Nuvem, Dois furos, Trinca, Ciclo); Planta (Semente, Boia, Tronco, Cipó, Vazamento, Capa, Estufa); Fogo (Atalho, Chuva); Eletricidade (Lago, Mergulho, Prego); Vento (Pluma, Sopro, Rebanho, Fagulha, Maresia, Geleira, Temporal); Luz (Lagoa); Metal (Ponte, Contrapeso, Cabo, Barco, Marreta, Gancho, Boliche, Carrilhão); Lava (Crosta, Comporta, Jangada, Bica, Ilha); Terra (Lama, Aqueduto); Força (Moinho, Leque, Soma, Telefone sem fio, Caldeira, Viga, Eclusa); Duplas (Arco-íris, Soprano, Salmoura, Barca, Porta de gelo, Florada); Reação em cadeia (Partida, Caco, Estopim, Cubo de gelo, Regata, Faísca, Um empurrão) | no jogo |
-| Nascente | material | Rampa | Água (Duna, Vapor, Nuvem, Dois furos, Ciclo); Planta (Semente, Janela, Tronco, Poda, Viagem, Vazamento, Lâmpada, Capa, Estufa); Vento (Rebanho); Metal (Ponte); Lava (Crosta, Comporta, Bica); Força (Moinho, Leque, Soma, Telefone sem fio, Caldeira, Viga); Duplas (Trepadeira, Arco-íris, Salmoura); Reação em cadeia (Cubo de gelo, Regata, Faísca) | no jogo |
-| Vapor | efeito | Vapor | Água (Nuvem, Ciclo); Fogo (Atalho, Chuva); Vento (Rebanho, Maresia, Geleira, Temporal); Metal (Cabo, Marreta, Boliche, Carrilhão); Força (Caldeira); Duplas (Salmoura); Reação em cadeia (Faísca) | no jogo |
-| Nuvem | efeito | Vapor | Água (Nuvem, Ciclo); Fogo (Atalho, Chuva); Vento (Rebanho, Maresia, Temporal); Metal (Cabo); Força (Caldeira); Duplas (Salmoura); Reação em cadeia (Faísca) | no jogo |
-| Pedra fria | ferramenta | Dois furos | Água (Trinca, Ciclo) | no jogo |
-| Surpresa da Água | material | Dois furos | Água (Trinca, Ciclo); Vento (Geleira, Temporal); Metal (Cabo); Duplas (Porta de gelo, Florada); Reação em cadeia (Cubo de gelo) | no jogo |
-| Água do mar | material | Maresia, em Vento | Vento (Geleira, Temporal); Duplas (Salmoura) | no jogo |
+| Água | material | Rampa | Água (Canal, Barragem, Poços, Duna, Vapor, Nuvem, Duas águas, Dois furos, Passarela, Trinca, Ciclo); Planta (Semente, Boia, Tronco, Cipó, Vazamento, Capa, Estufa); Fogo (Atalho, Chuva); Eletricidade (Lago, Bomba, Mergulho, Chaleira, Prego); Vento (Pluma, Sopro, Rebanho, Fagulha, Maresia, Geleira, Temporal); Luz (Lagoa); Metal (Ponte, Contrapeso, Cabo, Barco, Marreta, Gancho, Boliche, Carrilhão); Lava (Crosta, Comporta, Jangada, Bica, Ilha); Terra (Lama, Aqueduto); Força (Moinho, Leque, Soma, Telefone sem fio, Caldeira, Viga, Eclusa); Duplas (Arco-íris, Soprano, Salmoura, Barca, Porta de gelo, Florada); Reação em cadeia (Partida, Caco, Estopim, Cubo de gelo, Regata, Faísca, Um empurrão) | no jogo |
+| Nascente | material | Rampa | Água (Duna, Vapor, Nuvem, Dois furos, Passarela, Ciclo); Planta (Semente, Janela, Tronco, Poda, Viagem, Vazamento, Lâmpada, Capa, Estufa); Eletricidade (Bomba); Vento (Rebanho); Metal (Ponte); Lava (Crosta, Comporta, Bica); Força (Moinho, Leque, Soma, Telefone sem fio, Caldeira, Viga); Duplas (Trepadeira, Arco-íris, Salmoura); Reação em cadeia (Cubo de gelo, Regata, Faísca) | no jogo |
+| Vapor | efeito | Vapor | Água (Nuvem, Duas águas, Ciclo); Fogo (Atalho, Chuva); Eletricidade (Chaleira); Vento (Rebanho, Maresia, Geleira, Temporal); Metal (Cabo, Marreta, Boliche, Carrilhão); Força (Caldeira); Duplas (Salmoura); Reação em cadeia (Faísca) | no jogo |
+| Nuvem | efeito | Vapor | Água (Nuvem, Duas águas, Ciclo); Fogo (Atalho, Chuva); Eletricidade (Chaleira); Vento (Rebanho, Maresia, Temporal); Metal (Cabo); Força (Caldeira); Duplas (Salmoura); Reação em cadeia (Faísca) | no jogo |
+| Pedra fria | ferramenta | Dois furos | Água (Passarela, Trinca, Ciclo) | no jogo |
+| Surpresa da Água | material | Dois furos | Água (Passarela, Trinca, Ciclo); Vento (Geleira, Temporal); Metal (Cabo); Duplas (Porta de gelo, Florada); Reação em cadeia (Cubo de gelo) | no jogo |
 
 ## Planta
 
 | Elemento | Categoria | Apresentado em | Também aparece em | Situação |
 | --- | --- | --- | --- | --- |
-| Flor de vaso | material | Rampa, em Água | Água (Poços, Duna, Vapor, Nuvem, Trinca, Ciclo); Planta (Tronco); Fogo (Atalho, Chuva, Ampulheta, Motor, Sol); Eletricidade (Prego); Vento (Rebanho, Maresia, Geleira, Temporal); Metal (Ponte, Contrapeso, Cabo, Gancho); Lava (Crosta, Comporta); Terra (Aqueduto); Duplas (Soprano); Reação em cadeia (Estopim, Um empurrão) | no jogo |
+| Flor de vaso | material | Rampa, em Água | Água (Poços, Duna, Vapor, Nuvem, Duas águas, Passarela, Trinca, Ciclo); Planta (Tronco); Fogo (Atalho, Chuva, Ampulheta, Motor, Sol); Eletricidade (Bomba, Chaleira, Prego); Vento (Rebanho, Maresia, Geleira, Temporal); Metal (Ponte, Contrapeso, Cabo, Gancho); Lava (Crosta, Comporta); Terra (Aqueduto); Duplas (Soprano); Reação em cadeia (Estopim, Um empurrão) | no jogo |
 | Semente | ferramenta | Semente | Planta (Boia, Tronco, Poda, Viagem, Vazamento, Capa, Estufa) | no jogo |
 | Planta | material | Semente | Planta (Janela, Boia, Tronco, Poda, Viagem, Vazamento, Lâmpada, Capa, Estufa); Força (Caldeira); Duplas (Trepadeira) | no jogo |
 | Cipó | material | Cipó | Fogo (Pavio, Tudo junto); Reação em cadeia (Estopim, Faísca) | no jogo |
@@ -37,12 +36,12 @@ Usar um elemento antes da hora é permitido. Esta lista só lembra de fazer a fa
 
 | Elemento | Categoria | Apresentado em | Também aparece em | Situação |
 | --- | --- | --- | --- | --- |
-| Pedra em brasa | material | Vapor, em Água | Água (Nuvem, Ciclo); Vento (Rebanho); Metal (Cabo) | no jogo |
+| Pedra em brasa | material | Vapor, em Água | Água (Nuvem, Duas águas, Ciclo); Vento (Rebanho); Metal (Cabo) | no jogo |
 | Fogo | material | Pavio | Fogo (Atalho, Chuva, Ampulheta, Curto, Atrito, Sol, Vidraça, Tudo junto); Vento (Fagulha); Lava (Língua, Represa, Tampa, Cratera, Chaminés, Jangada, Ilha); Terra (Forno, Aqueduto); Força (Leque); Duplas (Dique); Reação em cadeia (Estopim, Faísca) | no jogo |
 | Fogueira | material | Pavio | Fogo (Curto, Atrito, Sol, Vidraça, Tudo junto); Vento (Fagulha); Lava (Língua, Represa, Tampa, Cratera, Chaminés, Jangada, Ilha); Força (Leque); Duplas (Dique) | no jogo |
 | Palha | material | Pavio | Fogo (Atalho, Chuva, Curto, Atrito, Sol, Vidraça, Tudo junto); Vento (Fagulha); Força (Leque, Ninho, Gruta); Reação em cadeia (Estopim, Faísca) | no jogo |
 | Brasa | efeito | Pavio | Fogo (Atalho, Chuva, Curto, Atrito, Sol, Vidraça, Tudo junto); Vento (Fagulha); Força (Leque); Reação em cadeia (Estopim, Faísca) | no jogo |
-| Fumaça | efeito | Pavio | Planta (Capa, Estufa); Fogo (Atalho, Chuva, Ampulheta, Curto, Atrito, Sol, Vidraça, Tudo junto); Eletricidade (Mergulho); Vento (Fagulha); Lava (Língua, Represa, Tampa, Ilha); Terra (Forno, Aqueduto); Força (Leque, Gruta); Duplas (Dique); Reação em cadeia (Estopim, Faísca) | no jogo |
+| Fumaça | efeito | Pavio | Planta (Capa, Estufa); Fogo (Atalho, Chuva, Ampulheta, Curto, Atrito, Sol, Vidraça, Tudo junto); Eletricidade (Mergulho, Chaleira, Ladrão); Vento (Fagulha); Lava (Língua, Represa, Tampa, Ilha); Terra (Forno, Aqueduto); Força (Leque, Gruta); Duplas (Dique); Reação em cadeia (Estopim, Faísca) | no jogo |
 | Cinza | material | Pavio | Fogo (Atalho, Chuva, Curto, Atrito, Sol, Vidraça, Tudo junto); Vento (Fagulha); Reação em cadeia (Estopim, Faísca) | no jogo |
 | Surpresa do Fogo | material | Ampulheta | Fogo (Vidraça, Tudo junto); Luz (Vitral); Duplas (Soprano); Reação em cadeia (Caco, Peso leve, Um empurrão) | no jogo |
 | Faísca | efeito | Atrito |  | no jogo |
@@ -52,12 +51,12 @@ Usar um elemento antes da hora é permitido. Esta lista só lembra de fazer a fa
 
 | Elemento | Categoria | Apresentado em | Também aparece em | Situação |
 | --- | --- | --- | --- | --- |
-| Pilha | componente | Lâmpada, em Planta | Planta (Capa, Estufa); Fogo (Curto, Motor, Atrito, Tudo junto); Eletricidade (Volta, Giro, Lago, Brilho, Dobro, Mergulho, Pó de ferro, Prego, Cidade); Metal (Emenda); Duplas (Guindaste, Fundição, Salmoura, Barca); Reação em cadeia (Regata) | no jogo |
-| Fio | material | Lâmpada, em Planta | Planta (Capa, Estufa); Fogo (Curto, Motor, Atrito, Tudo junto); Eletricidade (Volta, Giro, Lago, Brilho, Dobro, Mergulho, Pó de ferro, Prego, Cidade); Metal (Emenda); Força (Viga, Eclusa); Duplas (Guindaste, Fundição, Salmoura, Barca); Reação em cadeia (Regata) | no jogo |
-| Lâmpada | componente | Lâmpada, em Planta | Planta (Capa, Estufa); Eletricidade (Volta, Brilho, Dobro, Mergulho, Pó de ferro, Prego, Cidade); Metal (Emenda); Força (Moinho, Soma, Telefone sem fio, Caldeira, Viga, Rodízio, Eclusa); Duplas (Guindaste, Fundição, Salmoura, Barca); Reação em cadeia (Partida, Regata, Um empurrão) | no jogo |
-| Motor | componente | Motor, em Fogo | Fogo (Atrito); Eletricidade (Giro, Lago) | no jogo |
-| Fio encapado | material | Capa, em Planta | Planta (Estufa); Eletricidade (Mergulho); Força (Moinho, Leque, Recado, Soma, Telefone sem fio, Caldeira, Viga, Rodízio, Eclusa); Duplas (Guindaste, Fundição, Salmoura, Barca); Reação em cadeia (Partida, Caco, Cubo de gelo, Regata, Faísca, Um empurrão) | no jogo |
-| Pó de ferro | material | Pó de ferro | Eletricidade (Prego, Cidade); Força (Eclusa); Duplas (Fundição) | no jogo |
+| Pilha | componente | Lâmpada, em Planta | Planta (Capa, Estufa); Fogo (Curto, Motor, Atrito, Tudo junto); Eletricidade (Volta, Giro, Lago, Bomba, Brilho, Varal, Dobro, Contramão, Mergulho, Chaleira, Pó de ferro, Ladrão, Prego, Cidade); Metal (Emenda); Duplas (Guindaste, Fundição, Salmoura, Barca); Reação em cadeia (Regata) | no jogo |
+| Fio | material | Lâmpada, em Planta | Planta (Capa, Estufa); Fogo (Curto, Motor, Atrito, Tudo junto); Eletricidade (Volta, Giro, Lago, Bomba, Brilho, Varal, Dobro, Contramão, Mergulho, Chaleira, Pó de ferro, Ladrão, Prego, Cidade); Metal (Emenda); Força (Viga, Eclusa); Duplas (Guindaste, Fundição, Salmoura, Barca); Reação em cadeia (Regata) | no jogo |
+| Lâmpada | componente | Lâmpada, em Planta | Planta (Capa, Estufa); Eletricidade (Volta, Brilho, Varal, Dobro, Contramão, Mergulho, Pó de ferro, Ladrão, Prego, Cidade); Metal (Emenda); Força (Moinho, Soma, Telefone sem fio, Caldeira, Viga, Rodízio, Eclusa); Duplas (Guindaste, Fundição, Salmoura, Barca); Reação em cadeia (Partida, Regata, Um empurrão) | no jogo |
+| Motor | componente | Motor, em Fogo | Fogo (Atrito); Eletricidade (Giro, Lago, Bomba) | no jogo |
+| Fio encapado | material | Capa, em Planta | Planta (Estufa); Eletricidade (Mergulho, Ladrão); Força (Moinho, Leque, Recado, Soma, Telefone sem fio, Caldeira, Viga, Rodízio, Eclusa); Duplas (Guindaste, Fundição, Salmoura, Barca); Reação em cadeia (Partida, Caco, Cubo de gelo, Regata, Faísca, Um empurrão) | no jogo |
+| Pó de ferro | material | Pó de ferro | Eletricidade (Ladrão, Prego, Cidade); Força (Eclusa); Duplas (Fundição) | no jogo |
 | Prego | material | Prego | Eletricidade (Cidade); Força (Eclusa); Duplas (Guindaste) | no jogo |
 | Surpresa da Eletricidade | material | Prego | Eletricidade (Cidade); Força (Eclusa); Duplas (Guindaste) | no jogo |
 
@@ -70,6 +69,7 @@ Usar um elemento antes da hora é permitido. Esta lista só lembra de fazer a fa
 | Cata-vento | componente | Brisa | Vento (Duna, Partilha, Temporal) | no jogo |
 | Pluma | material | Pluma | Vento (Sopro, Fôlego) | no jogo |
 | Soprar | ferramenta | Sopro | Vento (Fôlego) | no jogo |
+| Água do mar | material | Duas águas, em Água | Vento (Maresia, Geleira, Temporal); Duplas (Salmoura) | no jogo |
 | Surpresa do Vento | material | Maresia | Vento (Geleira, Temporal); Duplas (Salmoura) | no jogo |
 
 ## Luz
@@ -115,9 +115,9 @@ Usar um elemento antes da hora é permitido. Esta lista só lembra de fazer a fa
 
 | Elemento | Categoria | Apresentado em | Também aparece em | Situação |
 | --- | --- | --- | --- | --- |
-| Parede | material | Rampa, em Água | Água (Canal, Poços, Duna, Vapor, Nuvem, Dois furos, Trinca, Ciclo); Planta (Semente, Janela, Boia, Tronco, Cipó, Poda, Viagem, Vazamento, Lâmpada, Capa, Estufa); Fogo (Pavio, Atalho, Chuva, Ampulheta, Curto, Motor, Atrito, Sol, Vidraça, Tudo junto); Eletricidade (Volta, Giro, Lago, Brilho, Dobro, Mergulho, Pó de ferro, Prego, Cidade); Vento (Brisa, Pluma, Sopro, Duna, Rebanho, Fagulha, Partilha, Maresia, Geleira, Fôlego, Temporal); Luz (Reflexo, Esquina, Metade, Lagoa, Vitral, Prisma, Buquê, Reunião, Concha, Cometa, Eclipse, Aurora); Metal (Sino, Ponte, Roda, Contrapeso, Emenda, Cabo, Barco, Marreta, Gancho, Boliche, Carrilhão); Lava (Língua, Represa, Crosta, Pedregulho, Tampa, Cratera, Comporta, Chaminés, Canhão, Jangada, Bica, Ilha); Terra (Túnel, Escora, Arco, Monte, Matacão, Desvio, Elevador, Queda, Lama, Forno, Aqueduto, Mina, Aterro); Força (Moinho, Leque, Recado, Soma, Telefone sem fio, Caldeira, Viga, Rodízio, Ninho, Gruta, Eclusa); Duplas (Trepadeira, Arco-íris, Guindaste, Soprano, Dique, Fundição, Salmoura, Barca, Porta de gelo, Florada); Reação em cadeia (Partida, Três sinos, Caco, Estopim, Peso leve, Cubo de gelo, Regata, Passagem, Faísca, Um empurrão) | no jogo |
-| Terra | material | Canal, em Água | Planta (Semente, Janela, Boia, Tronco, Poda, Viagem, Vazamento, Lâmpada, Capa, Estufa); Vento (Pluma, Sopro, Fôlego); Terra (Túnel, Escora, Arco, Matacão, Desvio, Elevador, Queda, Lama, Forno, Aqueduto, Mina, Aterro); Força (Caldeira); Duplas (Trepadeira); Reação em cadeia (Passagem) | no jogo |
-| Cavar | ferramenta | Canal, em Água | Terra (Túnel, Escora, Arco, Matacão, Desvio, Elevador, Queda, Forno, Mina, Aterro); Reação em cadeia (Passagem) | no jogo |
+| Parede | material | Rampa, em Água | Água (Canal, Barragem, Poços, Duna, Vapor, Nuvem, Duas águas, Dois furos, Passarela, Trinca, Ciclo); Planta (Semente, Janela, Boia, Tronco, Cipó, Poda, Viagem, Vazamento, Lâmpada, Capa, Estufa); Fogo (Pavio, Atalho, Chuva, Ampulheta, Curto, Motor, Atrito, Sol, Vidraça, Tudo junto); Eletricidade (Volta, Giro, Lago, Bomba, Brilho, Varal, Dobro, Contramão, Mergulho, Chaleira, Pó de ferro, Ladrão, Prego, Cidade); Vento (Brisa, Pluma, Sopro, Duna, Rebanho, Fagulha, Partilha, Maresia, Geleira, Fôlego, Temporal); Luz (Reflexo, Esquina, Metade, Lagoa, Vitral, Prisma, Buquê, Reunião, Concha, Cometa, Eclipse, Aurora); Metal (Sino, Ponte, Roda, Contrapeso, Emenda, Cabo, Barco, Marreta, Gancho, Boliche, Carrilhão); Lava (Língua, Represa, Crosta, Pedregulho, Tampa, Cratera, Comporta, Chaminés, Canhão, Jangada, Bica, Ilha); Terra (Túnel, Escora, Arco, Monte, Matacão, Desvio, Elevador, Queda, Lama, Forno, Aqueduto, Mina, Aterro); Força (Moinho, Leque, Recado, Soma, Telefone sem fio, Caldeira, Viga, Rodízio, Ninho, Gruta, Eclusa); Duplas (Trepadeira, Arco-íris, Guindaste, Soprano, Dique, Fundição, Salmoura, Barca, Porta de gelo, Florada); Reação em cadeia (Partida, Três sinos, Caco, Estopim, Peso leve, Cubo de gelo, Regata, Passagem, Faísca, Um empurrão) | no jogo |
+| Terra | material | Canal, em Água | Água (Barragem, Duas águas); Planta (Semente, Janela, Boia, Tronco, Poda, Viagem, Vazamento, Lâmpada, Capa, Estufa); Vento (Pluma, Sopro, Fôlego); Terra (Túnel, Escora, Arco, Matacão, Desvio, Elevador, Queda, Lama, Forno, Aqueduto, Mina, Aterro); Força (Caldeira); Duplas (Trepadeira); Reação em cadeia (Passagem) | no jogo |
+| Cavar | ferramenta | Canal, em Água | Água (Barragem, Duas águas); Terra (Túnel, Escora, Arco, Matacão, Desvio, Elevador, Queda, Forno, Mina, Aterro); Reação em cadeia (Passagem) | no jogo |
 | Areia | material | Poços, em Água | Água (Duna); Fogo (Ampulheta, Motor, Vidraça, Tudo junto); Eletricidade (Giro, Lago); Vento (Duna); Terra (Escora, Elevador, Forno, Mina); Duplas (Soprano); Reação em cadeia (Caco, Peso leve, Um empurrão) | no jogo |
 | Rocha rachada | material | Trinca, em Água | Água (Ciclo); Metal (Marreta, Boliche, Carrilhão); Terra (Queda) | no jogo |
 | Tatu-bola | componente | Túnel | Terra (Escora, Arco, Monte, Elevador, Forno, Mina, Aterro); Reação em cadeia (Passagem) | no jogo |
