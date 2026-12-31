@@ -45,7 +45,7 @@ Usar um elemento antes da hora é permitido. Esta lista só lembra de fazer a fa
 | Brasa | efeito | Pavio | Fogo (Atalho, Chuva, Curto, Atrito, Sol, Vidraça, Tudo junto); Vento (Fagulha); Força (Leque) | no jogo |
 | Fumaça | efeito | Pavio | Planta (Capa, Estufa); Fogo (Atalho, Chuva, Ampulheta, Curto, Atrito, Sol, Vidraça, Tudo junto); Eletricidade (Mergulho, Chaleira, Ladrão); Vento (Fagulha); Lava (Língua, Represa, Tampa, Ilha); Terra (Forno, Aqueduto); Força (Leque, Gruta) | no jogo |
 | Cinza | material | Pavio | Fogo (Atalho, Chuva, Curto, Atrito, Sol, Vidraça, Tudo junto); Vento (Fagulha) | no jogo |
-| Surpresa do Fogo | material | Ampulheta | Fogo (Vidraça, Tudo junto); Luz (Vitral) | no jogo |
+| Surpresa do Fogo | material | Ampulheta | Fogo (Vidraça, Tudo junto); Luz (Vitral); Duplas (Soprano) | no jogo |
 | Faísca | efeito | Atrito |  | no jogo |
 | Lupa | ferramenta | Sol | Fogo (Vidraça, Tudo junto) | no jogo |
 
@@ -66,8 +66,8 @@ Usar um elemento antes da hora é permitido. Esta lista só lembra de fazer a fa
 
 | Elemento | Categoria | Apresentado em | Também aparece em | Situação |
 | --- | --- | --- | --- | --- |
-| Vento | efeito | Brisa | Vento (Pluma, Sopro, Duna, Rebanho, Fagulha, Partilha, Maresia, Geleira, Fôlego, Temporal); Luz (Cometa); Força (Leque, Telefone sem fio, Rodízio) | no jogo |
-| Respiradouro | material | Brisa | Vento (Pluma, Duna, Rebanho, Fagulha, Partilha, Maresia, Geleira, Fôlego, Temporal); Luz (Cometa); Força (Leque, Telefone sem fio, Rodízio) | no jogo |
+| Vento | efeito | Brisa | Vento (Pluma, Sopro, Duna, Rebanho, Fagulha, Partilha, Maresia, Geleira, Fôlego, Temporal); Luz (Cometa); Força (Leque, Telefone sem fio, Rodízio); Duplas (Dique, Barca) | no jogo |
+| Respiradouro | material | Brisa | Vento (Pluma, Duna, Rebanho, Fagulha, Partilha, Maresia, Geleira, Fôlego, Temporal); Luz (Cometa); Força (Leque, Telefone sem fio, Rodízio); Duplas (Dique, Barca) | no jogo |
 | Cata-vento | componente | Brisa | Vento (Duna, Partilha, Temporal) | no jogo |
 | Pluma | material | Pluma | Vento (Sopro, Fôlego) | no jogo |
 | Soprar | ferramenta | Sopro | Vento (Fôlego) | no jogo |
@@ -82,8 +82,8 @@ Usar um elemento antes da hora é permitido. Esta lista só lembra de fazer a fa
 | Espelho | ferramenta | Reflexo | Luz (Esquina, Metade, Vitral, Buquê, Reunião, Concha, Cometa, Aurora); Força (Recado, Eclusa) | no jogo |
 | Girassol | material | Reflexo | Luz (Esquina, Metade, Lagoa, Reunião, Concha, Cometa, Eclipse); Força (Recado, Gruta) | no jogo |
 | Vitral | material | Vitral |  | no jogo |
-| Luz colorida | efeito | Vitral | Luz (Prisma, Buquê, Reunião, Aurora); Força (Ninho, Gruta) | no jogo |
-| Tulipa | material | Vitral | Luz (Prisma, Buquê, Aurora); Força (Ninho) | no jogo |
+| Luz colorida | efeito | Vitral | Luz (Prisma, Buquê, Reunião, Aurora); Força (Ninho, Gruta); Duplas (Arco-íris, Porta de gelo, Florada) | no jogo |
+| Tulipa | material | Vitral | Luz (Prisma, Buquê, Aurora); Força (Ninho); Duplas (Arco-íris, Florada) | no jogo |
 | Prisma | ferramenta | Prisma | Luz (Buquê, Reunião, Aurora) | no jogo |
 | Pó de concha | material | Concha | Luz (Cometa, Eclipse, Aurora) | no jogo |
 | Surpresa da Luz | material | Concha | Luz (Cometa, Eclipse, Aurora) | no jogo |
@@ -104,13 +104,13 @@ Usar um elemento antes da hora é permitido. Esta lista só lembra de fazer a fa
 
 | Elemento | Categoria | Apresentado em | Também aparece em | Situação |
 | --- | --- | --- | --- | --- |
-| Lava | material | Língua | Lava (Represa, Crosta, Pedregulho, Tampa, Cratera, Comporta, Chaminés, Canhão, Jangada, Bica, Ilha); Força (Caldeira, Ninho, Gruta) | no jogo |
-| Esfriar | ferramenta | Língua | Lava (Represa, Crosta, Pedregulho, Tampa, Cratera, Comporta, Chaminés, Canhão, Jangada, Bica, Ilha); Força (Caldeira, Ninho, Gruta) | no jogo |
-| Pedra de lava | material | Língua | Lava (Represa, Crosta, Pedregulho, Tampa, Cratera, Comporta, Chaminés, Canhão, Jangada, Bica, Ilha); Força (Caldeira, Ninho, Gruta) | no jogo |
-| Fenda | material | Língua | Lava (Represa, Pedregulho, Tampa, Cratera, Comporta, Chaminés, Canhão, Jangada, Bica, Ilha); Força (Caldeira, Ninho, Gruta) | no jogo |
-| Pedregulho | material | Pedregulho | Lava (Tampa, Comporta, Canhão) | no jogo |
+| Lava | material | Língua | Lava (Represa, Crosta, Pedregulho, Tampa, Cratera, Comporta, Chaminés, Canhão, Jangada, Bica, Ilha); Força (Caldeira, Ninho, Gruta); Duplas (Soprano, Dique, Fundição) | no jogo |
+| Esfriar | ferramenta | Língua | Lava (Represa, Crosta, Pedregulho, Tampa, Cratera, Comporta, Chaminés, Canhão, Jangada, Bica, Ilha); Força (Caldeira, Ninho, Gruta); Duplas (Soprano, Fundição) | no jogo |
+| Pedra de lava | material | Língua | Lava (Represa, Crosta, Pedregulho, Tampa, Cratera, Comporta, Chaminés, Canhão, Jangada, Bica, Ilha); Força (Caldeira, Ninho, Gruta); Duplas (Soprano, Dique, Fundição) | no jogo |
+| Fenda | material | Língua | Lava (Represa, Pedregulho, Tampa, Cratera, Comporta, Chaminés, Canhão, Jangada, Bica, Ilha); Força (Caldeira, Ninho, Gruta); Duplas (Soprano, Dique, Fundição) | no jogo |
+| Pedregulho | material | Pedregulho | Lava (Tampa, Comporta, Canhão); Duplas (Soprano) | no jogo |
 | Pressão | efeito | Canhão |  | no jogo |
-| Surpresa da Lava | material | Jangada | Lava (Bica, Ilha) | no jogo |
+| Surpresa da Lava | material | Jangada | Lava (Bica, Ilha); Duplas (Soprano) | no jogo |
 
 ## Força
 
