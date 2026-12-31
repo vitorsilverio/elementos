@@ -34,7 +34,7 @@ const ENGANOS = {
   vento: {
     Cachoeira: (p) => { const r = [[24, 36], [40, 38], [56, 46]]; p.usa('Parede'); p.t(r); p.quadros(300); apaga(p, r); },
     'Dragão': (p) => { p.usa('Soprar'); p.t([[60, 60], [20, 60]], 5); p.quadros(200); },
-    'Quebra-vento': (p) => { const r = [[60, 58], [60, 74]]; p.usa('Parede'); p.t(r); p.quadros(300); apaga(p, r); },
+    Abrigo: (p) => { const r = [[60, 58], [60, 74]]; p.usa('Parede'); p.t(r); p.quadros(300); apaga(p, r); },
   },
   luz: {
     'Meio-dia': (p) => { p.usa('Espelho'); p.t([[78, 124], [98, 104]]); p.quadros(200); apaga(p, [[84, 120], [94, 108]]); },
