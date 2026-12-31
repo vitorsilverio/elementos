@@ -4600,10 +4600,10 @@ const GRANDE_FASES=[
 
 {nome:'Octeto',cristais:[[3,60,1,0],[172,120,-1,1],[88,192,1,0]],alvo:'Abra o girassol',dica:'A lava está presa e a água também. Quem leva o fogo de uma até a outra?',
  licao:'Terra, lava, planta, fogo, água, metal, corrente e luz: só o vento ficou de fora.',ralo:[3,172],bueiro:[91,55,93,58],
- zona:[30,138,53,166],zonaDe:{[F_PLANTA]:[56,96,122,134],[F_ENTALHE]:[132,146,164,176],[F_METAL]:[132,146,164,176],[F_ESPELHO]:[112,14,164,52]},cota:{[F_CAVAR]:500,[F_PLANTA]:200,[F_ENTALHE]:420,[F_METAL]:300,[F_ESPELHO]:30,[F_DESFAZ]:1},
+ zona:[30,138,53,166],zonaDe:{[F_PLANTA]:[56,96,122,134],[F_ENTALHE]:[132,146,164,176],[F_METAL]:[132,146,164,176]},cota:{[F_CAVAR]:500,[F_PLANTA]:200,[F_ENTALHE]:420,[F_METAL]:300,[F_DESFAZ]:1},
  monta(){caverna();poco(8,65);goteira(20,22,186);ret(12,134,56,140,PAREDE);terra(36,141,47,162);ret(36,163,47,194,PAREDE);ret(66,5,69,96,PAREDE);
   ret(94,116,97,132,PAREDE);ret(108,116,111,132,PAREDE);ret(94,122,111,132,PAREDE);ret(98,116,107,119,PLANTA,90);ret(98,120,107,120,LIMALHA);mina(100,106,122,4);
-  lousa(88,46,127,54);ret(70,46,87,60,PAREDE);ret(88,55,90,64,PAREDE);ret(125,55,127,60,PAREDE);fixa(GERADOR,102,78);lousa(68,12,98,22);holofote(72,40,0);
+  lousa(88,46,127,54);ret(70,46,87,60,PAREDE);ret(88,55,90,64,PAREDE);ret(125,55,127,60,PAREDE);fixa(GERADOR,102,78);lousa(68,12,98,22);holofote(72,40,0);espelha(123,29,141,39);
   caixote(132,146,164,172);ret(132,124,164,129,PAREDE);ret(133,130,142,138,PAREDE);ret(154,130,163,138,PAREDE);ret(133,139,142,140,FIO);ret(154,139,163,140,FIO);lousa(155,62,172,68);corola(163,69);
   cabo([101,57],[97,57],[97,48],[72,48],[72,44],[70,44],[70,23],[71,23]);cabo([123,57],[125,57],[125,139],[132,139]);cabo([164,139],[173,139],[173,2],[96,2],[96,23],[93,23])},
  ganha:comLuz},
@@ -5242,7 +5242,7 @@ const VISTAS={
   grande(v){                                // as vistas dos outros capítulos em faixas que andam: cada uma vira a seguinte numa risca de luz
     const{w,h,u}=v,t=++v.t,F=Math.max(20,w/4.4),l=v.partes??=['agua','planta','fogo','eletricidade','vento','luz','metal','lava','terra'].map((id,k)=>({id,w,h,t:v.t+k*37,ceu:CAPITULOS.find(c=>c.id===id).ceu||CEU,u:new Uint32Array(w*h)}));
     const desl=t*.35;if(!v.feitas)v.feitas=l.map(o=>VISTAS[o.id](o));else for(let k=0;k<l.length;k++){const x=((k*F-desl)%(9*F)+9*F)%(9*F);if(x<w+4||x>8*F-4)VISTAS[l[k].id](l[k])}   // só redesenha as que estão à vista
-    for(let y=0;y<h;y++)for(let x=0;x<w;x++){const X=x+desl+(y-h/2)*.32+1.7*Math.sin(y*.24+t*.08),k=Math.floor(X/F),z=X-k*F,i=y*w+x,c=l[k%9].u[i],b=z<1.2?1:z<3?.35:0;
+    for(let y=0;y<h;y++)for(let x=0;x<w;x++){const X=x+desl+(y-h/2)*.32+1.7*Math.sin(y*.24+t*.08),k=Math.floor(X/F),z=X-k*F,i=y*w+x,c=l[(k%9+9)%9].u[i],b=z<1.2?1:z<3?.35:0;
       u[i]=b?tinta32((c&255)*(1-b)+255*b,(c>>8&255)*(1-b)+232*b,(c>>16&255)*(1-b)+190*b):c}
   },
   quase(v){                               // uma gota só cai no vale escuro, e a cor se espalha dela

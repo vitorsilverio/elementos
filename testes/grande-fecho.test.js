@@ -1,7 +1,7 @@
 // O fecho do jogo: a festa, o cartão, os créditos e a tela que gira.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { fase } from './pagina.js';
+import { abre, fase } from './pagina.js';
 import { SOLUCOES } from './solucoes.js';
 
 const risca = (p, nome, ...l) => { p.usa(nome); for (const r of l) p.t(r); };
@@ -28,3 +28,8 @@ test('grande final: com o jogo inteiro resolvido, o fecho leva aos créditos', (
   $('proxima').click(); assert.equal(p.w.document.body.dataset.tela, 'creditos'); assert.deepEqual(p.erros, []);
 });
 
+
+test('grande final: a imagem do capítulo cabe em qualquer largura e altura', () => {
+  const p = abre(), j = p.jogo, v = (j.vai('capitulo', j.CAPITULOS.find((c) => c.id === 'grande')), j.surpresas.imagem);
+  for (const [w, h] of [[90, 20], [176, 56], [320, 160], [420, 40]]) { const o = { w, h, t: 0, u: new Uint32Array(w * h) }; for (let k = 0; k < 60; k++) v.f(o); assert.ok(o.u.every((c) => c >>> 24 === 255), `${w} x ${h}`); }
+});
