@@ -34,11 +34,14 @@ test('ponta verde cortada vira duas; tronco cortado sangra e a seiva vira borrac
   assert.ok(q.conta(BORRACHA) > 60);
 });
 
-test('a semente boia e só brota na terra', () => {
-  const p = fase('planta', 'Boia'), s = p.jogo.sementes[0], fundo = s.y;
-  p.usa('Água'); for (let k = 0; k < 3; k++) { p.segura(38, 90, 40); p.quadros(80); }
-  assert.ok(s.y < fundo - 6, `${fundo} para ${s.y}`);
-  assert.equal(p.jogo.plantas.length, 0);
+test('a semente boia e só brota na terra', () => {   // com o lado baixo do poço fechado: sem isso, a água transborda e a leva embora, que é o problema da fase
+  for (const semente of [1, 2, 8, 10, 12, 16]) {
+    const p = fase('planta', 'Boia', { semente }), s = p.jogo.sementes[0], fundo = s.y;
+    p.usa('Parede'); p.t([[22, 51], [22, 74]]);
+    p.usa('Água'); for (let k = 0; k < 3; k++) { p.segura(38, 90, 40); p.quadros(80); }
+    assert.ok(s.y < fundo - 6, `sorteio ${semente}: ${fundo} para ${s.y}`);
+    assert.equal(p.jogo.plantas.length, 0);
+  }
 });
 
 test('mudar a altura da tela leva a planta junto', () => {
