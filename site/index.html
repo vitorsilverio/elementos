@@ -2912,7 +2912,7 @@ function monta(def){
   J={def,cota:{...def.cota},acesa:false,vico:0,bebeu:0,fim:'',t:0,tocou:false,ok:0,tochas:[],cristais:[],sois:def.sois||[],parado:0,avanco:0,cheio:330,fora:0,motivo:''};
   dedos.clear();def.monta();sujo=true;
   J.cristais=def.cristais;
-  const f=Object.keys(def.cota);ferr=+f[0];
+  const f=mao(def);ferr=f[0];
 }
 function sol(){
   for(const[a,b]of J.sois)for(let x=a;x<=b;x++){let y=0;while(y<H&&deixaLuz(mat[y*W+x]))y++;solY[x]=y}
@@ -3111,6 +3111,7 @@ document.addEventListener('contextmenu',e=>e.preventDefault());
 document.addEventListener('gesturestart',e=>e.preventDefault());
 
 const pal=$('paleta');
+const mao=f=>Object.keys(f.cota).map(Number).sort((a,b)=>!!FERR[a].desfaz-!!FERR[b].desfaz);   // os materiais da fase, com Apagar por último: ela abre com um que serve para começar
 function montaPaleta(l){
   pal.textContent='';ferr=l[0];
   for(const k of l){
@@ -3189,7 +3190,7 @@ function vai(m,x,semRegistro){
   if(modo==='opcoes'&&m!==modo)$('codigo').hidden=true;saiDoMenu();
   modo=m;capAtual=cap;fala('');document.body.dataset.tela=m;$('fim').hidden=true;fimVisto='';clearTimeout(some);dica.className='some';
   for(const b of[$('voltar'),$('sair')])rotula(b,m==='fase'?'Fases':m==='capitulo'?'Capítulos':m==='creditos'?'Opções':'Início');
-  if(m==='fase'){$('alvo').textContent=numero(x)+'. '+x.alvo;limpaDiz('Recomeçar');J={def:x};montaPaleta(Object.keys(x.cota).map(Number))}
+  if(m==='fase'){$('alvo').textContent=numero(x)+'. '+x.alvo;limpaDiz('Recomeçar');J={def:x};montaPaleta(mao(x))}
   else{
     J=null;$('alvo').textContent='Modo livre';limpaDiz('Limpar');
     if(m==='livre')montaPaleta(FERR.map((_,k)=>k).slice(0,12));else if(m==='menu')pintaMenu();else if(m==='capitulos')pintaCapitulos();else if(cap)pintaCapitulo(cap);else if(m==='bestiario')pintaBestiario();else{vistas=[];if(m==='opcoes')pintaOpcoes()}
