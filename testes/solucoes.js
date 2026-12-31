@@ -291,7 +291,7 @@ const quase = {
   },
 };
 const grande = {
-  Septeto: (p) => { for (let h = 106; h > 72; h -= 5) cava(p, [[31, h], [49, h]]); p.quadros(1200); rampas(p, [[102, 94], [130, 84]]); p.quadros(600); reflete(p, [84, 170], [-1, 0], [84, 138], 9, passa(80, 150, 88, 150)); return p.ate(3000); },
+  Septeto: (p) => { for (let h = 106; h > 72; h -= 5) cava(p, [[31, h], [49, h]]); p.quadros(1200); rampas(p, [[106, 94], [131, 84]]); p.quadros(600); reflete(p, [84, 170], [-1, 0], [84, 138], 9, passa(80, 150, 88, 150)); return p.ate(3000); },
   Sexteto: (p) => { for (let k = 0; k < 6 && p.jogo.metal.pratos[0].d < 10; k++) { frio(p, 18, 120, 240); p.quadros(300); } rampas(p, [[86, 138], [108, 122]]); return p.ate(4000); },
   Trio: (p) => { p.usa('Cipó'); p.t([[96, 46], [96, 90], [94, 120]]); p.quadros(2500); p.t([[43, 70], [28, 64], [14, 60]]); return p.ate(2500); },
   Quarteto: (p) => { rampas(p, [[28, 66], [48, 50]]); p.usa('Fio'); p.t([[29, 115], [34, 120], [34, 146], [26, 149]]); return p.ate(6000); },

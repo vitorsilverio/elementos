@@ -4452,9 +4452,9 @@ const GRANDE_FASES=[
 
 {nome:'Septeto',bueiro:[64,4,122,10],cristais:[[3,130,1,0],[172,120,-1,1],[88,6,1,0]],solo:1,alvo:'Abra o girassol e faça o cata-vento girar',dica:'Tudo começa na pedra que a terra segura. Depois do vidro partido, a água não acaba: dá para pensar com calma.',
  licao:'Terra, metal, água, corrente, vento, luz e flor: uma pedra acordou todo mundo.',
- zona:[28,72,54,112],zona2:[94,68,150,98],zonaDe:{[F_ESPELHO]:[74,142,140,180]},cota:{[F_CAVAR]:900,[F_PEDRA]:200,[F_ESPELHO]:30,[F_DESFAZ]:1},
+ zona:[28,72,54,112],zona2:[105,68,150,98],zonaDe:{[F_ESPELHO]:[74,142,140,180]},cota:{[F_CAVAR]:900,[F_PEDRA]:200,[F_ESPELHO]:30,[F_DESFAZ]:1},
  monta(){caverna();poco(68,118);for(let x=3;x<=62;x++)ret(x,5,x,Math.round(94-(x-3)*.4),PAREDE);for(let x=33;x<=46;x++)terra(x,60,x,Math.round(108-Math.abs(x-39)*.6));matacao(21,97,9);capim(72);lin([[62,68],[88,50]],PAREDE,4);sino(106,66);
-  ret(98,102,101,124,PAREDE);ret(117,102,120,124,PAREDE);ret(98,121,120,124,PAREDE);ret(102,102,116,105,VIDRO,150);enche(102,106,116,120);mina(105,113,121,3);
+  ret(98,117,101,124,PAREDE);ret(98,102,101,116,VIDRO,150);ret(117,102,120,124,PAREDE);ret(98,121,120,124,PAREDE);ret(102,102,116,105,VIDRO,150);enche(102,106,116,120);mina(108,115,121,3);
   ret(124,5,148,39,PAREDE);fixa(GERADOR,126,64);lousa(3,144,34,150);ventila(8,170);lousa(54,138,74,144);cata(64,166,20);lousa(76,116,91,121);corola(84,122);holofote(150,176,180);
   cabo([147,43],[149,43],[149,159]);cabo([171,159],[173,159],[173,191],[5,191],[5,153],[7,153]);cabo([29,153],[37,153],[37,141],[2,141],[2,3],[121,3],[121,43],[125,43])},
  ganha:()=>comLuz()&&giram()},
