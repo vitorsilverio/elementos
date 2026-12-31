@@ -1,0 +1,6 @@
+[
+  {"PARE AQUI": "Este arquivo conta as transformações escondidas de cada capítulo. Só leia se for mexer no código."},
+  {"id": "surpresa-agua", "nome": "Gelo", "faz": "Tapa furo, e cresce quando a água congela."},
+  {"id": "surpresa-planta", "nome": "Borracha", "faz": "Nasce da seiva do tronco. Tapa furo e encapa fio."},
+  {"id": "surpresa-fogo", "nome": "Vidro", "faz": "Deixa a luz passar. Curvado, vira lupa."}
+]
