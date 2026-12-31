@@ -1717,7 +1717,7 @@ let ceuR,ceuG,ceuB;
 function alocaCeu(){const CEU_=J&&J.def.cap.ceu||CEU;ceuR=new Float32Array(H);ceuG=new Float32Array(H);ceuB=new Float32Array(H);for(let y=0;y<H;y++){const c=rampa(CEU_,y/H);ceuR[y]=c[0];ceuG[y]=c[1];ceuB[y]=c[2]}}
 
 let cordel=false;                         // o outro visual do jogo; quem liga é poeVisual
-const PAPEL={agua:[.972,.765,.18],planta:[.98,.66,.58],fogo:[.60,.84,.64],eletricidade:[.55,.77,.90],vento:[.99,.90,.72],luz:[.10,.17,.36],menu:[.11,.39,.68]},papel=()=>PAPEL[J?J.def.cap.id:'menu']||PAPEL.agua;   // a cor do folheto de cada capítulo
+const PAPEL={agua:[.972,.765,.18],planta:[.98,.66,.58],fogo:[.60,.84,.64],eletricidade:[.55,.77,.90],vento:[.99,.90,.72],luz:[.10,.17,.36],metal:[.77,.69,.92],menu:[.11,.39,.68]},papel=()=>PAPEL[J?J.def.cap.id:'menu']||PAPEL.agua;   // a cor do folheto de cada capítulo
 /* ───────── Lume: a mesma cena com luz de verdade ─────────
    Só aparência. pinta() desenha as células com luz chapada, em três camadas: as células, o que fica por cima delas e recebe luz, e o que é luz ou aviso.
    Um programa da placa de vídeo junta as três e ilumina. Nada daqui volta para a simulação.
@@ -1949,7 +1949,7 @@ void main(){
         const o=mat[i];if(!o){m[i]=0;k[i]=0;continue}
         let q=CLASSE[o],a=0,b=0,f=0,z=0;const d=dat[i];if(o===CONCHA&&d>7||o===VIDRO&&vel[i])q=16;   // pó aceso e vitral têm luz própria
         if(q===1){z=255;if(o===RACHA)f=255}else if(q===2){z=0xff00;a=d&2?255:0}   // o mar é mais verde
-        else if(q===5)z=0xff0000;else if(q===6)z=o===BRASA||d<70?0x8c0000:255;else if(q===8)z=Math.min(158,d*2.3|0)<<24;
+        else if(q===5)z=o===FUNDIDO&&!cordel?0x4c0000:0xff0000;else if(q===6)z=o===BRASA||d<70?0x8c0000:255;else if(q===8)z=Math.min(158,d*2.3|0)<<24;
         else if(o===COMP){const p=comps[own[i]-1];q=PECA[d]||11;if(p&&q>12){const u=i%W-p.x,v=(i/W|0)-p.y,on=Math.max(0,Math.min(1,p.on||0));
           if(q===15){a=d===9?255:0;b=on*255|0;if(u>5&&u<8&&v>2&&v<5)f=255}else if(d===8&&on<.05)q=11;else if(d>17)f=d===18?120:d===19?34:14;else if(q===13){a=0;if(u-v*.8>4&&u-v*.8<7)f=255}}}
         else if(q===12){a=Math.min(255,(flow[i]&127)*2.6)|0;if((o===METAL||o===ACO)&&d>90){q=6;z=(d-90)*1.1<<16}}   // metal quente brilha como brasa
@@ -2132,7 +2132,7 @@ function pinta(){
             const dentro=up===m,z=(x*2+y*3+(m===ACO?y>>2:0))%46;if(!dentro){r+=54;g+=56;b+=58}else if(y<H-1&&mat[i+W]!==m){r*=.62;g*=.62;b*=.68}else{if(z<7){r+=26;g+=28;b+=30}else if(m===METAL&&y%3===0){r*=.94;g*=.94;b*=.95}if(m===ACO&&z>10&&z<14){r+=40;g+=46;b+=50}}
             e=Math.max(0,d-60)/255;if((flow[i]&127)>5){const z=.5+.5*Math.sin(tk*.35+x*.5+y*.5);r+=50*z;g+=60*z;b+=70*z;e+=.12*z}
             const p=m===ACO&&pecas.length?pecas.find(p=>p.id===corpo[i]):null;if(p&&p.brilho){const z=p.brilho/40;r+=120*z;g+=150*z;b+=180*z;e+=.3*z}}
-          else if(m===FUNDIDO){const s=Math.sin(x*.5+tk*.06)+Math.sin(y*.7-tk*.04+x*.2);r+=s*8;g+=s*14;b+=s*8;if(gas(up)){r+=30;g+=50;b+=50}e=.75}
+          else if(m===FUNDIDO){const s=Math.sin(x*.5+tk*.06)+Math.sin(y*.7-tk*.04+x*.2);r+=s*8;g+=s*14;b+=s*8;if(gas(up)){r+=30;g+=50;b+=50}e=lume?.34:.75;if(lume){g*=.86;b*=.72}}
           else if(m===MOLDE){               // areia socada: camadas finas, e a parede do entalhe um pouco mais escura
             const u=y%6===0?.9:(x*7+y*13)%11===0?1.12:1;r*=u;g*=u;b*=u;if(up!==MOLDE&&!(up===PAREDE)){r+=26;g+=22;b+=18}else if(y<H-1&&mat[i+W]!==MOLDE||x>0&&gas(mat[i-1])||x<W-1&&gas(mat[i+1])){r*=.74;g*=.7;b*=.7}
             if(up===FUNDIDO||y<H-1&&mat[i+W]===FUNDIDO||x>0&&mat[i-1]===FUNDIDO||x<W-1&&mat[i+1]===FUNDIDO){r+=60;g+=10;e=.25}}
