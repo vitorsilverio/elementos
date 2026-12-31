@@ -93,7 +93,7 @@ for (const [sufixo, preparo] of Object.entries(VISUAIS)) teste('nada sai pela bo
 // O quadro de prova já confundiu a tinta preta da pedra, no outro visual, com cor fora do lugar, e a fase caía na pintura simples.
 teste('nenhuma fase reprova no quadro de prova, nos dois visuais', async () => {
   for (const preparo of Object.values(VISUAIS)) {
-    const p = await abre([320, 640], preparo);
+    const p = await abre([320, 640], { preparo, firme: true });
     try {
       const reprovadas = await p.evaluate(async () => {
         const l = [], quadro = () => new Promise(requestAnimationFrame);
