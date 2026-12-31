@@ -1048,7 +1048,7 @@ function tiraEspelho(e){const k=espelhos.indexOf(e);if(k<0)return;desestampa(e);
    e o que era líquido no caminho vai para o lugar de onde ela saiu. corpo diz de que peça é cada célula.
    Peso, choque e apoio saem de quem encosta em quem: nada aqui é feito para uma fase só. */
 const G_PECA=.055,ATRITO=.8,MIUDO=14,PONTO=95,PRENDE=130;   // queda por passo; atrito; menos que isso não vira peça; calor em que endurece; passos até soltar o molde
-const demora=()=>J&&J.def.cota[F_AGUA]?1.6:1,prende=()=>PRENDE*demora();   // com água na mão, o metal esfria mais devagar: dá tempo de trocar de ferramenta
+const demora=()=>J&&J.def.cota[F_AGUA]?2.6:1,prende=()=>PRENDE*demora();   // com água na mão, o metal esfria mais devagar: dá tempo de trocar de ferramenta
 const RASGO=2.8;                          // raio do dedo que entalha
 let pecas=[],formas=[],sinos=[],pratos=[],corpo=new Uint8Array(0),temFundido=false,poFino=[];
 const semMetal=()=>{pecas=[];formas=[];sinos=[];pratos=[];poFino=[];temFundido=false;corpo.fill(0)};

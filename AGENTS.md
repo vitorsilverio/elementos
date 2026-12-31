@@ -73,6 +73,7 @@ Escreva em português: código, comentários, commits e PRs.
 - Onde a pessoa ganha água e a flor tem sede, a `sede` é maior que a cota de água: senão basta derramar tudo do lado certo. `testes/derramar.js` tenta isso em toda fase que dá um material de despejar.
 - Se uma mudança deixa o tempo antigo impossível, ponha `refeita: 1` na fase: ela continua resolvida, e o tempo antigo só sai quando a pessoa vence de novo.
 - A simulação sorteia: confira com várias sementes.
+- A solução de teste joga na hora, e a pessoa não: `semPressa` cobra a mesma solução depois de 5, 20 e 60 segundos sem ninguém tocar.
 
 ## Tela
 
