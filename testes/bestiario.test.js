@@ -60,7 +60,7 @@ test('as cenas de enfeite não contam; no modo livre conta depois de Limpar', ()
 
 test('toda reação que dá para ver hoje acontece em alguma solução', () => {
   const visto = new Set(), p0 = abre();
-  for (const [c, n] of [['agua', 'Poços'], ['agua', 'Ciclo'], ['agua', 'Trinca'], ['planta', 'Semente'], ['planta', 'Cipó'], ['planta', 'Poda'], ['planta', 'Vazamento'], ['planta', 'Estufa'], ['fogo', 'Pavio'], ['fogo', 'Chuva'], ['fogo', 'Ampulheta'], ['fogo', 'Curto'], ['fogo', 'Atrito'], ['fogo', 'Sol'], ['eletricidade', 'Lago'], ['eletricidade', 'Prego'], ['vento', 'Brisa'], ['vento', 'Sopro'], ['vento', 'Duna'], ['vento', 'Rebanho'], ['vento', 'Fagulha'], ['vento', 'Geleira']]) {
+  for (const [c, n] of [['agua', 'Poços'], ['agua', 'Ciclo'], ['agua', 'Trinca'], ['planta', 'Semente'], ['planta', 'Cipó'], ['planta', 'Poda'], ['planta', 'Vazamento'], ['planta', 'Estufa'], ['fogo', 'Pavio'], ['fogo', 'Chuva'], ['fogo', 'Ampulheta'], ['fogo', 'Curto'], ['fogo', 'Atrito'], ['fogo', 'Sol'], ['eletricidade', 'Lago'], ['eletricidade', 'Prego'], ['vento', 'Brisa'], ['vento', 'Sopro'], ['vento', 'Duna'], ['vento', 'Rebanho'], ['vento', 'Fagulha'], ['vento', 'Geleira'], ['luz', 'Reflexo'], ['luz', 'Lagoa'], ['luz', 'Vitral'], ['luz', 'Prisma'], ['luz', 'Concha']]) {
     const p = fase(c, n); SOLUCOES[c][n](p); for (const r of salvo(p).r) visto.add(r);
   }
   assert.deepEqual([...p0.jogo.BESTIARIO.r].map((r) => r.id).filter((r) => !visto.has(r)), []);

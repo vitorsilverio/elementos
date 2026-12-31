@@ -18,17 +18,25 @@ function tem(p, codigo) {
   const { jogo } = p, [tipo, nome] = codigo.includes(':') ? codigo.split(':') : ['', codigo], d = jogo.J.def;
   const paleta = [...p.w.document.querySelectorAll('#paleta button')].map((b) => b.textContent);
   if (tipo === 'ferr') return paleta.includes(nome);
-  if (tipo === 'peca') return jogo.comps.some((c) => c && c.k === numeros[nome]) || paleta.includes({ LUPA: 'Lupa', PILHA: 'Pilha', LAMPADA: 'Lâmpada', MOTOR: 'Motor' }[nome]);
+  if (tipo === 'peca') return jogo.comps.some((c) => c && c.k === numeros[nome]) || paleta.includes({ LUPA: 'Lupa', PILHA: 'Pilha', LAMPADA: 'Lâmpada', MOTOR: 'Motor', PRISMA: 'Prisma' }[nome]);
   if (nome === 'nuvens' || nome === 'plantas' || nome === 'imas') return jogo[nome].length > 0;
   if (tipo === 'vento') {
     const v = jogo.vento;
     if (nome === 'sopra') return v.respiros.length + v.sopros.length > 0;
     return nome === 'mar' ? jogo.mat.some((m, i) => m === numeros.AGUA && jogo.dat[i] & 2) : v[nome].length > 0;
   }
+  if (tipo === 'luz') {
+    const { luz } = jogo;
+    if (nome === 'fachos') return luz.fachos.length > 0;
+    if (nome === 'girassol' || nome === 'tulipa') return luz.corolas.some((o) => (o.cor === 7) === (nome === 'girassol'));
+    if (nome === 'vitral') return jogo.mat.some((m, i) => m === numeros.VIDRO && jogo.vel[i]);
+    if (nome === 'cores') return luz.cores.some((c) => c && c < 7);
+    return jogo.mat.some((m, i) => m === numeros.CONCHA && jogo.dat[i] > 7);
+  }
   if (nome === 'sementes') return jogo.sementes.length > 0 || paleta.includes('Semente');
   if (nome === 'fogueira') return !!jogo.J.fog;            // a lenha sozinha também faz o vaso da flor
   if (nome === 'sol') return !!(d.sois || d.sol);
-  return p.conta(numeros[nome]) > 0 || paleta.includes({ AREIA: 'Areia', AGUA: 'Água', PLANTA: 'Cipó', LIMALHA: 'Pó de ferro', FOGO: 'Fogo', PAREDE: 'Parede', FIO: 'Fio' }[nome]);
+  return p.conta(numeros[nome]) > 0 || paleta.includes({ AREIA: 'Areia', AGUA: 'Água', PLANTA: 'Cipó', LIMALHA: 'Pó de ferro', FOGO: 'Fogo', PAREDE: 'Parede', FIO: 'Fio', CONCHA: 'Pó de concha' }[nome]);
 }
 
 function joga(cap, nome, elementos) {       // ids que a fase mostra no começo e enquanto é resolvida
@@ -67,7 +75,7 @@ export function pendencias(elementos, { lista, onde }) {
 
 const fases = (l) => Object.entries(Object.groupBy(l, (f) => CAPS[f.cap])).map(([c, f]) => `${c} (${f.map((x) => x.nome).join(', ')})`).join('; ');
 
-const VIVOS = ['agua', 'nascente', 'vapor', 'nuvem', 'sol', 'fogo', 'fumaca', 'faisca', 'planta', 'areia', 'brasa', 'surpresa-eletricidade', 'vento', 'respiradouro', 'cata-vento', 'pluma', 'agua-do-mar'];   // fichas que se mexem
+const VIVOS = ['agua', 'nascente', 'vapor', 'nuvem', 'sol', 'fogo', 'fumaca', 'faisca', 'planta', 'areia', 'brasa', 'surpresa-eletricidade', 'vento', 'respiradouro', 'cata-vento', 'pluma', 'agua-do-mar', 'facho', 'cores', 'surpresa-luz'];   // fichas que se mexem
 export function paraPagina(elementos, surpresas, reacoes, onde) {   // o que o bestiário precisa, e só dos elementos que já estão no jogo
   const e = elementos.filter((x) => x.situacao === 'no jogo').map((x) => {
     const [tipo, v] = x.figura.split(':'), s = surpresas.find((y) => y.id === x.id);
