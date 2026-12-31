@@ -114,7 +114,7 @@ teste('em pé, o pedaço vivo da caverna aparece no pé de todo menu, sem cobrir
 teste('no celular, a imagem do capítulo reage ao toque, deixa rolar, e a prateleira dos créditos aparece inteira', async () => {
   const p = await abre([320, 551], { isMobile: true, firme: true });
   try {
-    for (const id of ['agua', 'planta', 'fogo', 'eletricidade', 'vento', 'luz', 'metal', 'lava']) {
+    for (const id of ['agua', 'planta', 'fogo', 'eletricidade', 'vento', 'luz', 'metal', 'lava', 'terra']) {
       await p.evaluate((id) => jogo.vai('capitulo', jogo.CAPITULOS.find((c) => c.id === id)), id); await assenta(p);
       const f = await p.locator('#cenario').boundingBox(); assert.ok(f.width > 250 && f.height > 60, JSON.stringify(f));
       await p.touchscreen.tap(f.x + f.width / 2, f.y + f.height / 2);

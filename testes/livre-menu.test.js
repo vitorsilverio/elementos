@@ -71,7 +71,7 @@ test('flor, fogueira e fenda vivem sem fase', () => {
   risco(p, 'Parede', [[20, H - 1], [20, H - 24]]); risco(p, 'Parede', [[60, H - 1], [60, H - 24]]);
   p.usa('Água'); for (let k = 0; k < 6; k++) { p.ev('pointerdown', 40, H - 60); p.quadros(20); p.ev('pointerup', 40, H - 60); p.quadros(120); }
   assert.ok(flor.b >= 60, `bebeu ${flor.b}`);
-  toque(p, 'Fogueira', 120, H - 30); p.quadros(80); assert.equal(objs(p, 'fogueira')[0].acesa, 0);
+  p.botao('limpar'); toque(p, 'Fogueira', 120, H - 30); p.quadros(80);   // a água que sobrou da flor apagaria o fogo assert.equal(objs(p, 'fogueira')[0].acesa, 0);
   p.usa('Fogo'); p.ev('pointerdown', 120, H - 8); p.quadros(60); p.ev('pointerup', 120, H - 8); p.quadros(300); assert.equal(objs(p, 'fogueira')[0].acesa, 1); assert.ok(p.conta(5) > 5);
   toque(p, 'Fenda que pinga', 150, 20); p.quadros(200); assert.ok(p.conta(38) > 50); assert.deepEqual(falhas(p), []);
 });

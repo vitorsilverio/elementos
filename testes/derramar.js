@@ -4,12 +4,12 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { abre, fase } from './pagina.js';
 
-const DESPEJA = { 0: 'Areia', 1: 'Água', 3: 'Fogo', 17: 'Pó de ferro', 22: 'Pó de concha', 24: 'Metal' };
-const E_A_IDEIA = ['Poços', 'Duna', 'Vidraça', 'Lago', 'Lagoa', 'Eclipse'];
+const DESPEJA = { 0: 'Areia', 1: 'Água', 3: 'Fogo', 17: 'Pó de ferro', 22: 'Pó de concha', 24: 'Metal', 27: 'Terra' };
+const E_A_IDEIA = ['Poços', 'Duna', 'Vidraça', 'Lago', 'Lagoa', 'Eclipse', 'Lama', 'Monte'];
 
 export function derramar(parte, partes) {
   const casos = abre().jogo.CAPITULOS.flatMap((c) => [...c.fases].flatMap((f) => Object.keys(f.cota)
-    .filter((k) => DESPEJA[k] && !E_A_IDEIA.includes(f.nome)).map((k) => [c.id, f.nome, DESPEJA[k], f.zona])));
+    .filter((k) => DESPEJA[k] && !E_A_IDEIA.includes(f.nome)).map((k) => [c.id, f.nome, DESPEJA[k], f.zonaDe?.[k] || f.zona])));
   for (const [cap, nome, material, [x0, , x1, topo]] of casos.filter((_, i) => i % partes === parte - 1)) {
     test(`${cap} ${nome}: despejar ${material.toLowerCase()} num canto não vence`, () => {
       for (const x of [x0 + 2, x0 + (x1 - x0) * 0.25, (x0 + x1) / 2, x0 + (x1 - x0) * 0.75, x1 - 2]) {
