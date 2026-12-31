@@ -236,4 +236,10 @@ const duplas = {
   Florada: (p) => { reflete(p, [159, 112], [1, 0], [159, 172], 11, passa(149, 140, 169, 140)); reflete(p, [159, 172], [0, 1], [120, 172], 11, passa(142, 160, 142, 184)); return p.ate(4000); },
 };
 
-export const SOLUCOES = { agua, planta, eletricidade, fogo, vento, luz, metal, lava, forca, duplas };
+// Reação em cadeia: monta tudo, solta e só olha
+const solta = (p, max) => { p.usa('Soltar'); return p.ate(max); };
+const cadeia = {
+  Partida: (p) => { rampas(p, [[42, 148], [64, 124]], [[166, 96], [142, 78]]); return solta(p, 3000); },
+};
+
+export const SOLUCOES = { agua, planta, eletricidade, fogo, vento, luz, metal, lava, forca, duplas, cadeia };

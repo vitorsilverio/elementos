@@ -60,7 +60,7 @@ header span{flex:1}
 #fim #denovo{border:2px solid var(--borda);background:var(--nicho);color:var(--claro)}
 body:not([data-tela=capitulos]) #capitulos,body:not([data-tela=bestiario]) #bestiario,body:not([data-tela=opcoes]) #opcoes,body:not([data-tela=creditos]) #creditos,body:not([data-tela=menu]) :is(#menu,#topo),body:not([data-tela=capitulo]) #capitulo,[data-tela=menu] :is(header,#alvo,nav,#dica),:is([data-tela=capitulo],[data-tela=capitulos],[data-tela=bestiario],[data-tela=opcoes],[data-tela=creditos]) :is(#alvo,nav,#ajuda,#limpar,#cena),[data-tela=livre] :is(#ajuda,#fim),[data-tela=fase] #cena{display:none}
 nav i{display:block;width:44px;height:6px;border-radius:3px;background:#0a0512;overflow:hidden}nav i:after{content:"";display:block;height:100%;width:calc(var(--q,1)*100%);background:var(--luz)}
-nav button.fim{opacity:.55}
+nav button.fim,[data-solto] nav button:not(#soltar){opacity:.55}
 [data-tela=fase] nav{display:flex;justify-content:center;gap:10px}[data-tela=fase] nav button{width:92px;min-width:max-content;white-space:nowrap;font-size:15px;padding:7px 0}[data-tela=fase] nav canvas{width:60px;height:41px}[data-tela=fase] nav button{position:relative}[data-tela=fase] nav i{position:absolute;top:7px;left:50%;width:60px;height:41px;margin-left:-30px;border-radius:9px;background:none}[data-tela=fase] nav i:after{width:auto;height:calc((1 - var(--q,1))*100%);background:#150a22d8;box-shadow:0 2px 0 var(--luz)}
 button{overflow-wrap:break-word;font:inherit;color:inherit;border:2px solid var(--borda);background:var(--nicho);cursor:pointer;touch-action:manipulation}
 header button{flex:none;display:grid;justify-items:center;align-content:center;gap:2px;min-width:50px;min-height:48px;padding:2px 5px;border-radius:14px;font-size:.75rem;line-height:1.05}header .ic{width:20px;height:20px}
@@ -2041,7 +2041,7 @@ let ceuR,ceuG,ceuB;
 function alocaCeu(){const CEU_=J&&J.def.cap.ceu||CEU;ceuR=new Float32Array(H);ceuG=new Float32Array(H);ceuB=new Float32Array(H);for(let y=0;y<H;y++){const c=rampa(CEU_,y/H);ceuR[y]=c[0];ceuG[y]=c[1];ceuB[y]=c[2]}}
 
 let cordel=false;                         // o outro visual do jogo; quem liga é poeVisual
-const PAPEL={agua:[.972,.765,.18],planta:[.98,.66,.58],fogo:[.60,.84,.64],eletricidade:[.55,.77,.90],vento:[.99,.90,.72],luz:[.10,.17,.36],metal:[.77,.69,.92],lava:[.49,.80,.77],forca:[.96,.84,.52],duplas:[.62,.86,.80],menu:[.11,.39,.68]},papel=()=>PAPEL[J?J.def.cap.id:'menu']||PAPEL.agua;   // a cor do folheto de cada capítulo
+const PAPEL={agua:[.972,.765,.18],planta:[.98,.66,.58],fogo:[.60,.84,.64],eletricidade:[.55,.77,.90],vento:[.99,.90,.72],luz:[.10,.17,.36],metal:[.77,.69,.92],lava:[.49,.80,.77],cadeia:[.80,.90,.62],forca:[.96,.84,.52],duplas:[.62,.86,.80],menu:[.11,.39,.68]},papel=()=>PAPEL[J?J.def.cap.id:'menu']||PAPEL.agua;   // a cor do folheto de cada capítulo
 /* ───────── Lume: a mesma cena com luz de verdade ─────────
    Só aparência. pinta() desenha as células com luz chapada, em três camadas: as células, o que fica por cima delas e recebe luz, e o que é luz ou aviso.
    Um programa da placa de vídeo junta as três e ilumina. Nada daqui volta para a simulação.
@@ -2241,7 +2241,7 @@ void main(){
     for(let y=0,i=0;y<LH;y++)for(let x=0;x<LW;x++,i++){let v=.12;for(const[a,h,f]of[[40,150,.8],[128,118,1],[66,66,.8],[140,36,.6]]){const d=(x*C-a)**2+(H-y*C-h)**2;v+=f*Math.exp(-d/3400)}for(let q=0;q<3;q++)amb[q][i]=v*c[q]*.42}
   }
   // luzes que só o desenho tem: a cor do capítulo no ar, os cristais, e um clarão no que a fase pede
-  const AR={agua:[.16,.26,.42],planta:[.30,.34,.16],fogo:[.44,.22,.13],eletricidade:[.24,.22,.44],vento:[.20,.32,.40],luz:[.20,.17,.36],metal:[.40,.27,.22],lava:[.42,.20,.18],forca:[.30,.25,.36],duplas:[.22,.28,.36]};
+  const AR={agua:[.16,.26,.42],planta:[.30,.34,.16],fogo:[.44,.22,.13],eletricidade:[.24,.22,.44],vento:[.20,.32,.40],luz:[.20,.17,.36],metal:[.40,.27,.22],lava:[.42,.20,.18],forca:[.30,.25,.36],cadeia:[.18,.30,.32],duplas:[.22,.28,.36]};
   function luzes(){
     const p=(x,h,f,c)=>{const y=Y(h)|0,X=Math.max(1,Math.min(W-2,x|0));if(y>=0&&y<H)emite(X,y,c[0]*f,c[1]*f,c[2]*f)},Q=[1,.80,.48];
     for(let y=2;y<H;y+=6)for(let x=(y*5)%8;x<W;x+=8)if(mat[y*W+x]===AGUA)emite(x,y,.004,.022,.045);
@@ -2814,6 +2814,7 @@ function encaixe(p){                      // procura um fio deitado por perto pa
 function aperta(id,x,y){
   const f=FERR[ferr],p={x,y,ux:x,uy:y,dx:x,dy:y,feitos:[]};
   if(J&&(J.fim||ferr<0))return;
+  if(J&&J.solto){J.fora=16;J.chama=40;return}   // solta a primeira peça, ninguém mais toca: ou dá certo, ou De novo
   if(J){if(!J.tocou){J.tocou=true;apresenta(J.def)}}else mexeu=true;
   const longe=J&&!naZona(Math.round(x),Math.round(y));if(longe&&(f.corta||f.sopro||f.semente))J.fora=16;   // tesoura e sopro só agem quando o dedo anda: o toque parado também precisa de resposta
   if(f.desfaz&&pecas.length){const o=pecaPerto(x,y);if(o){tiraPeca(o);return}}   // a peça volta para a mão de onde estiver, também fora da moldura
@@ -3909,6 +3910,21 @@ const DUPLAS_FASES=[
  ganha:comLuz}
 ];
 
+/* ── capítulo Reação em cadeia: a pessoa monta tudo, solta uma vez, e uma coisa empurra a outra até o fim ── */
+const CEU_CADEIA=[[20,34,44],[34,58,66],[92,104,84]];
+const CADEIA_FASES=[
+{nome:'Partida',cristais:[[3,60,1,0],[172,60,-1,1],[88,192,1,0]],alvo:'Acenda a lâmpada',dica:'A pedra rola, o prato desce, a porta sobe, a água cai. O que falta no caminho de cada uma?',
+ licao:'Uma coisa empurra a outra. Montar antes é metade da graça.',aviso:'Monte o caminho primeiro. Depois toque em Soltar',ralo:[3,172],
+ zona:[40,56,86,150],zona2:[124,64,170,112],cota:{[F_PEDRA]:460,[F_DESFAZ]:1},
+ monta(){caverna();poco(150,168);for(let x=3;x<=38;x++)ret(x,146,x,158-Math.round((x-3)*.16),PAREDE);matacao(14,166);ret(25,155,27,163,LENHA,170);
+  ret(62,5,66,30,PAREDE);ret(98,5,102,104,PAREDE);gangorra(68,96,28,20,130,[143,118,146,141],184);
+  ret(104,118,108,150,PAREDE);ret(104,112,142,117,PAREDE);ret(143,112,146,117,PAREDE);enche(109,118,142,136);
+  ret(118,5,142,44,PAREDE);fixa(GERADOR,120,68);lousa(3,96,31,102);fixa(LAMPADA,10,124);
+  cabo([8,105],[5,105],[5,2],[146,2],[146,47],[141,47]);cabo([31,105],[36,105],[36,9],[114,9],[114,47],[119,47])},
+ parte(){ret(25,155,27,163,VAZIO,0);empurra1()},
+ ganha:acesas},
+];
+
 /* A ordem do jogo é a ordem desta lista, e a das fases é a ordem dentro de cada capítulo: dá para trocar à vontade.
    O recorde é guardado pelo id do capítulo e pelo nome da fase, então mudar a ordem não mexe nele. Mudar id ou nome, sim. */
 const CAPITULOS=[
@@ -3921,17 +3937,44 @@ const CAPITULOS=[
   {id:'metal',nome:'Metal',fases:METAL_FASES,ceu:CEU_METAL},
   {id:'lava',nome:'Lava',fases:LAVA_FASES,ceu:CEU_LAVA},
   {id:'forca',nome:'Força',desafio:true,fases:FORCA_FASES,ceu:CEU_FORCA},
-  {id:'duplas',nome:'Duplas',desafio:true,fases:DUPLAS_FASES,ceu:CEU_DUPLAS}
+  {id:'duplas',nome:'Duplas',desafio:true,fases:DUPLAS_FASES,ceu:CEU_DUPLAS},
+  {id:'cadeia',nome:'Reação em cadeia',desafio:true,fases:CADEIA_FASES,ceu:CEU_CADEIA}
 ];
 for(const cap of CAPITULOS)cap.fases.forEach(f=>{f.cap=cap});
 const acha=(cap,n)=>CAPITULOS.find(c=>c.id===cap)?.fases.find((f,k)=>f.nome===n||k===n-1);   // pelo nome, que não muda com a ordem, ou pelo número
 
+/* Reação em cadeia: a pessoa monta com a cena à espera, e Soltar chama `parte`, que dá o primeiro empurrão. Dali em diante o dedo não faz mais nada.
+   De novo remonta a cena e devolve o que ela desenhou (as células com `ordem`, os espelhos e o material que sobrou). */
+function soltaTudo(){
+  if(!J||J.fim)return;
+  if(J.solto){const g=J.solto,t=J.t;monta(J.def);J.cota=g.cota;J.t=t;J.tocou=true;J.vezes=g.vezes;
+    for(const[x,h,m,d,o]of g.feito){const i=Y(h)*W+x;if(gas(mat[i])||mat[i]===AGUA){poe(i,m,d);ordem[i]=o}}
+    for(const[x0,h0,x1,h1]of g.espelhos){const e={x0,y0:Y(h0),x1,y1:Y(h1),fixo:false,c:[]};espelhos.push(e);estampa(e)}
+    sujo=true;const k=+[...pal.children].find(b=>b.getAttribute('aria-pressed')==='true')?.id.slice(1);if(k>=0)ferr=k;pintaSoltar();som.toca('peca');return}
+  for(const id of[...dedos.keys()])larga(id);
+  const feito=[],alto=y=>H-1-y;for(let i=0;i<N;i++)if(ordem[i]&&(mat[i]===PAREDE||mat[i]===FIO))feito.push([i%W,alto(i/W|0),mat[i],dat[i],ordem[i]]);
+  if(!J.tocou){J.tocou=true;apresenta(J.def)}
+  J.solto={feito,cota:{...J.cota},vezes:(J.vezes||0)+1,espelhos:espelhos.filter(e=>!e.fixo).map(e=>[e.x0,alto(e.y0),e.x1,alto(e.y1)])};
+  J.def.parte();pintaSoltar();som.toca('peca');
+}
+function pintaSoltar(){                   // no botão, um dominó em pé e outro caindo; depois de solto, a seta que volta
+  const b=$('soltar');if(!b)return;const v=!!J.solto,c=b.firstChild,g=(c.width=44,c.height=30,c.getContext('2d')),n=v?'De novo':'Soltar';
+  b.lastChild.textContent=n;document.body.toggleAttribute('data-solto',v);fala(v?'Soltou. Agora é só olhar':'');
+  const im=g.createImageData(44,30),u=new Uint32Array(im.data.buffer);
+  for(let y=0;y<30;y++)for(let x=0;x<44;x++){let q=rampa(CEU,y/30);
+    if(v){const a=x-22,e=y-16,d=Math.hypot(a,e),z=Math.atan2(e,a);if(d>6&&d<9.4&&!(z>-1.5&&z<-.4))q=[255,226,150];if(y>3&&y<13&&x>21&&x<21+(y<8?y-3:13-y)*1.3)q=[255,226,150]}
+    else{for(const[k,t]of[[0,.95],[1,.55],[2,.12],[3,0]]){const X=x-(8+k*9),Z=26-y,a=X*Math.cos(t)-Z*Math.sin(t),e=X*Math.sin(t)+Z*Math.cos(t);if(a>-1&&a<3.2&&e>=0&&e<17)q=e>7&&e<9?[90,60,80]:k?[236,196,140]:[255,226,150]}if(y>25)q=[92,78,96]}
+    u[y*44+x]=0xff000000|cl(q[2])<<16|cl(q[1])<<8|cl(q[0])}
+  g.putImageData(im,0,0);
+}
+const matacao=(x,h,r=9)=>{const l=[];for(let v=-r;v<=r;v++)for(let u=-r;u<=r;u++)if(Math.hypot(u,v*1.04)+.5*Math.sin(Math.atan2(v,u)*5+x)<r)l.push(Y(h+v)*W+x+u);for(const i of l)poe(i,VAZIO);const p=forja(l,{pedra:true,pago:0,fixo:true});p.media=0;p.calca=[x,h-r];return p};   // pedra redonda que espera o Soltar
+const empurra1=(vx=.35)=>{for(const p of pecas)if(p.calca&&p.fixo){p.fixo=false;p.vx=vx;p.w=vx/p.r}};
 function monta(def){
   J=null;limpa();
   J={def,cota:{...def.cota},acesa:false,vico:0,bebeu:0,fim:'',t:0,tocou:false,ok:0,tochas:[],cristais:[],sois:def.sois||[],parado:0,avanco:0,cheio:330,fora:0,motivo:''};
   dedos.clear();def.monta();sujo=true;
   J.cristais=def.cristais;
-  const f=mao(def);ferr=f[0];
+  const f=mao(def);ferr=f[0];if(def.parte)pintaSoltar();
 }
 function sol(){
   for(const[a,b]of J.sois)for(let x=a;x<=b;x++){let y=0;while(y<H&&deixaLuz(mat[y*W+x]))y++;solY[x]=y}
@@ -4139,12 +4182,13 @@ document.addEventListener('gesturestart',e=>e.preventDefault());
 const pal=$('paleta');
 const mao=f=>Object.keys(f.cota).map(Number).sort((a,b)=>!!FERR[a].desfaz-!!FERR[b].desfaz);   // os materiais da fase, com Apagar por último: ela abre com um que serve para começar
 function montaPaleta(l){
-  pal.textContent='';ferr=l[0];
+  pal.textContent='';ferr=l[0];document.body.removeAttribute('data-solto');
   for(const k of l){
     const f=FERR[k],b=document.createElement('button'),c=document.createElement('canvas');b.id='m'+k;amostra(f,c);
     const n=document.createElement('b');n.textContent=f.n;b.append(c,n);if(J&&!f.desfaz)b.append(document.createElement('i'));b.setAttribute('aria-pressed',k===ferr);
     b.onclick=()=>{escolhe(k);if(!J)diz(f.d,3200)};pal.append(b);
   }
+  if(J&&J.def.parte){const b=document.createElement('button'),n=document.createElement('b');b.id='soltar';n.textContent='Soltar';b.append(document.createElement('canvas'),n);b.onclick=()=>soltaTudo();pal.append(b);pintaSoltar()}
 }
 function amostra(f,c){
   c.width=44;c.height=30;
@@ -4182,7 +4226,7 @@ function amostra(f,c){
   }
   g.putImageData(im,0,0);
 }
-function escolhe(k){ferr=k;for(const b of pal.children)b.setAttribute('aria-pressed',b.id==='m'+k)}
+function escolhe(k){ferr=k;for(const b of pal.children)if(b.id!=='soltar')b.setAttribute('aria-pressed',b.id==='m'+k)}
 
 /* telas: início, capítulo, fase e modo livre. O Voltar do aparelho sobe um nível, como o botão da página:
    cada nível é uma entrada no histórico, e a entrada diz que tela é. */
@@ -4613,7 +4657,7 @@ function foco(){                          // altura do que a fase pedia, contada
   const l=abertas();return J.fog?J.fog[1]:l.length&&J.def.sois?H-l[0].flor.y:J.flor?J.flor[1]:J.tanque?J.tanque[1]:100;
 }
 function mostraFase(){                    // barras de material e cartão do fim
-  for(const b of pal.children){const k=+b.id.slice(1);if(FERR[k].desfaz)continue;const q=Math.max(0,J.cota[k]/J.def.cota[k]);b.lastChild.style.setProperty('--q',q);b.className=q?'':'fim';
+  for(const b of pal.children){if(b.id==='soltar')continue;const k=+b.id.slice(1);if(FERR[k].desfaz)continue;const q=Math.max(0,J.cota[k]/J.def.cota[k]);b.lastChild.style.setProperty('--q',q);b.className=q?'':'fim';
     const n=FERR[k].n+(q?`, resta ${Math.max(1,Math.ceil(q*10))*10}%`:', acabou');if(b.getAttribute('aria-label')!==n){b.setAttribute('aria-label',n);if(!q&&!J.fim)fala(n)}}
   if(!J.fim||J.fim===fimVisto||J.depois<(J.fim==='ganhou'?95:35))return;
   fimVisto=J.fim;const f=J.def,ultima=numero(f)===f.cap.fases.length,g=J.fim==='ganhou',m=g&&placar.de(f);
