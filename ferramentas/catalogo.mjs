@@ -47,11 +47,14 @@ export async function usos(elementos) {     // id do elemento → fases em que a
   return { lista, onde };
 }
 
+// Fase de apresentação: "Nome", no próprio capítulo, ou "capitulo:Nome", quando estreia antes dele.
+const estreia = (e) => (e.apresentado?.includes(':') ? e.apresentado.split(':') : [e.capitulo, e.apresentado]);
+
 export function pendencias(elementos, { lista, onde }) {
   const ordem = (f) => lista.findIndex(([c, n]) => c === f.cap && n === f.nome);
   return elementos.flatMap((e) => {
     const u = onde[e.id]; if (!u.length) return [];
-    const nova = e.apresentado && lista.findIndex(([c, n]) => c === e.capitulo && n === e.apresentado);
+    const nova = e.apresentado && lista.findIndex(([c, n]) => c === estreia(e)[0] && n === estreia(e)[1]);
     const antes = e.apresentado ? u.filter((f) => ordem(f) < nova) : u;
     return antes.length ? [{ e, antes }] : [];
   });
@@ -75,12 +78,12 @@ export function embute(pagina, dados) {
 async function main() {
   const elementos = JSON.parse(ler('catalogo/elementos.json')), u = await usos(elementos), falta = pendencias(elementos, u);
   const lembrete = falta.length
-    ? falta.map(({ e, antes }) => `- **${e.nome}**, de ${CAPS[e.capitulo]}: ${e.apresentado ? `só é apresentado em ${e.apresentado}, mas já aparece em` : 'aparece em'} ${fases(antes)}.`).join('\n')
+    ? falta.map(({ e, antes }) => `- **${e.nome}**, de ${CAPS[e.capitulo]}: ${e.apresentado ? `só é apresentado em ${estreia(e)[1]}, mas já aparece em` : 'aparece em'} ${fases(antes)}.`).join('\n')
     : 'Nada: todo elemento em uso tem a sua fase de apresentação.';
   if (process.argv.includes('--resumo')) { console.log(`## Falta apresentar\n\n${lembrete}\n\nÉ só um lembrete: não impede nada.`); return; }
   const linhas = (cap) => elementos.filter((e) => e.capitulo === cap).map((e) => {
-    const depois = u.onde[e.id].filter((f) => f.nome !== e.apresentado || f.cap !== e.capitulo);
-    return `| ${e.nome} | ${e.categoria} | ${e.apresentado ?? (e.situacao === 'no jogo' ? '**falta**' : '')} | ${fases(depois)} | ${e.situacao} |`;
+    const depois = u.onde[e.id].filter((f) => f.nome !== estreia(e)[1] || f.cap !== estreia(e)[0]);
+    return `| ${e.nome} | ${e.categoria} | ${e.apresentado?.replace(/^(\w+):(.+)/, (_, c, n) => `${n}, em ${CAPS[c]}`) ?? (e.situacao === 'no jogo' ? '**falta**' : '')} | ${fases(depois)} | ${e.situacao} |`;
   }).join('\n');
   const pagina = ler('site/index.html');
   writeFileSync(new URL('../site/index.html', import.meta.url), embute(pagina, paraPagina(elementos, JSON.parse(ler('catalogo/surpresas.json')).slice(1), JSON.parse(ler('catalogo/reacoes.json')), u.onde)));

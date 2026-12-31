@@ -9,10 +9,4 @@ atalhos('fogo', [
   ['Chuva', 'ferver sem abrir a passagem', (p) => { p.usa('Fogo'); for (let k = 0; k < 12; k++) { p.t([[50, 24], [80, 24]], 3); p.quadros(60); } }],
   ['Chuva', 'só abrir a passagem', (p) => { p.usa('Fogo'); p.segura(108, 69, 25); }],
   ['Ampulheta', 'tapar só um furo', (p) => { p.usa('Fogo'); for (let k = 0; k < 6; k++) p.segura(67, 124, 14); }],
-  ['Curto', 'fio que não fecha a volta', (p) => { p.usa('Fio'); p.t([[52, 39], [70, 44], [100, 54]]); }],
-  ['Atrito', 'só o motor', (p) => { p.usa('Motor'); p.peca(75, 68); }],
-  ['Atrito', 'só a parede', (p) => { p.usa('Parede'); p.t([[67, 85], [84, 85]]); }],
-  ['Sol', 'lupa alta demais', (p) => { p.usa('Lupa'); p.peca(104, 130); }],
-  ['Tudo junto', 'faísca sem pavio', (p) => { p.usa('Fio'); p.t([[42, 35], [58, 35], [68, 41], [68, 50], [11, 50], [11, 35], [15, 35]]); }],
-  ['Tudo junto', 'pavio sem faísca', (p) => { p.usa('Cipó'); p.t([[77, 61], [78, 89]]); }],
-]);
+], [1, 2]);

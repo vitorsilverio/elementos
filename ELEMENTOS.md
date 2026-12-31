@@ -8,24 +8,19 @@ Esta página é escrita por `npm run catalogo`, que joga todas as fases. Para mu
 
 Usar um elemento antes da hora é permitido. Esta lista só lembra de fazer a fase que o apresenta.
 
-- **Fumaça**, de Fogo: só é apresentado em Pavio, mas já aparece em Planta (Estufa).
-- **Pilha**, de Eletricidade: aparece em Planta (Estufa); Fogo (Curto, Atrito, Tudo junto).
-- **Fio**, de Eletricidade: aparece em Planta (Estufa); Fogo (Curto, Atrito, Tudo junto).
-- **Lâmpada**, de Eletricidade: aparece em Planta (Estufa).
-- **Motor**, de Eletricidade: aparece em Fogo (Atrito).
-- **Fio encapado**, de Eletricidade: aparece em Planta (Estufa).
+- **Fumaça**, de Fogo: só é apresentado em Pavio, mas já aparece em Planta (Capa, Estufa).
 
 ## Água
 
 | Elemento | Categoria | Apresentado em | Também aparece em | Situação |
 | --- | --- | --- | --- | --- |
-| Água | material | Rampa | Água (Canal, Poços, Vapor, Nuvem, Dois furos, Trinca, Ciclo); Planta (Semente, Boia, Tronco, Cipó, Vazamento, Estufa); Fogo (Atalho, Chuva) | no jogo |
-| Parede | material | Rampa | Água (Canal, Poços, Vapor, Nuvem, Dois furos, Trinca, Ciclo); Planta (Semente, Janela, Boia, Tronco, Cipó, Poda, Viagem, Vazamento, Estufa); Fogo (Pavio, Atalho, Chuva, Ampulheta, Curto, Atrito, Sol, Tudo junto) | no jogo |
-| Nascente | material | Rampa | Água (Vapor, Nuvem, Dois furos, Ciclo); Planta (Semente, Janela, Tronco, Poda, Viagem, Vazamento, Estufa) | no jogo |
-| Flor de vaso | material | Rampa | Água (Poços, Vapor, Nuvem, Trinca, Ciclo); Planta (Tronco); Fogo (Atalho, Chuva, Ampulheta, Sol) | no jogo |
-| Terra | material | Canal | Planta (Semente, Janela, Boia, Tronco, Poda, Viagem, Vazamento, Estufa) | no jogo |
+| Água | material | Rampa | Água (Canal, Poços, Duna, Vapor, Nuvem, Dois furos, Trinca, Ciclo); Planta (Semente, Boia, Tronco, Cipó, Vazamento, Capa, Estufa); Fogo (Atalho, Chuva) | no jogo |
+| Parede | material | Rampa | Água (Canal, Poços, Duna, Vapor, Nuvem, Dois furos, Trinca, Ciclo); Planta (Semente, Janela, Boia, Tronco, Cipó, Poda, Viagem, Vazamento, Lâmpada, Capa, Estufa); Fogo (Pavio, Atalho, Chuva, Ampulheta, Curto, Motor, Atrito, Sol, Vidraça, Tudo junto) | no jogo |
+| Nascente | material | Rampa | Água (Duna, Vapor, Nuvem, Dois furos, Ciclo); Planta (Semente, Janela, Tronco, Poda, Viagem, Vazamento, Lâmpada, Capa, Estufa) | no jogo |
+| Flor de vaso | material | Rampa | Água (Poços, Duna, Vapor, Nuvem, Trinca, Ciclo); Planta (Tronco); Fogo (Atalho, Chuva, Ampulheta, Motor, Sol) | no jogo |
+| Terra | material | Canal | Planta (Semente, Janela, Boia, Tronco, Poda, Viagem, Vazamento, Lâmpada, Capa, Estufa) | no jogo |
 | Cavar | ferramenta | Canal |  | no jogo |
-| Areia | material | Poços | Fogo (Ampulheta, Tudo junto) | no jogo |
+| Areia | material | Poços | Água (Duna); Fogo (Ampulheta, Motor, Vidraça, Tudo junto) | no jogo |
 | Pedra em brasa | material | Vapor | Água (Nuvem, Ciclo) | no jogo |
 | Vapor | efeito | Vapor | Água (Nuvem, Ciclo); Fogo (Atalho, Chuva) | no jogo |
 | Nuvem | efeito | Vapor | Água (Nuvem, Ciclo); Fogo (Atalho, Chuva) | no jogo |
@@ -37,36 +32,36 @@ Usar um elemento antes da hora é permitido. Esta lista só lembra de fazer a fa
 
 | Elemento | Categoria | Apresentado em | Também aparece em | Situação |
 | --- | --- | --- | --- | --- |
-| Semente | ferramenta | Semente | Planta (Boia, Tronco, Poda, Viagem, Vazamento, Estufa) | no jogo |
-| Planta | material | Semente | Planta (Janela, Boia, Tronco, Poda, Viagem, Vazamento, Estufa) | no jogo |
-| Raio de sol | efeito | Semente | Planta (Janela, Boia, Tronco, Cipó, Poda, Viagem, Vazamento, Estufa); Fogo (Sol, Tudo junto) | no jogo |
+| Semente | ferramenta | Semente | Planta (Boia, Tronco, Poda, Viagem, Vazamento, Capa, Estufa) | no jogo |
+| Planta | material | Semente | Planta (Janela, Boia, Tronco, Poda, Viagem, Vazamento, Lâmpada, Capa, Estufa) | no jogo |
+| Raio de sol | efeito | Semente | Planta (Janela, Boia, Tronco, Cipó, Poda, Viagem, Vazamento, Lâmpada, Capa, Estufa); Fogo (Sol, Vidraça, Tudo junto) | no jogo |
 | Cipó | material | Cipó | Fogo (Pavio, Tudo junto) | no jogo |
-| Cortar | ferramenta | Poda | Planta (Vazamento, Estufa) | no jogo |
-| Surpresa da Planta | material | Vazamento | Planta (Estufa); Fogo (Atalho) | no jogo |
+| Cortar | ferramenta | Poda | Planta (Vazamento, Capa, Estufa) | no jogo |
+| Surpresa da Planta | material | Vazamento | Planta (Capa, Estufa); Fogo (Atalho) | no jogo |
 
 ## Fogo
 
 | Elemento | Categoria | Apresentado em | Também aparece em | Situação |
 | --- | --- | --- | --- | --- |
-| Fogo | material | Pavio | Fogo (Atalho, Chuva, Ampulheta, Curto, Atrito, Sol, Tudo junto) | no jogo |
-| Fogueira | material | Pavio | Fogo (Curto, Atrito, Sol, Tudo junto) | no jogo |
-| Palha | material | Pavio | Fogo (Atalho, Chuva, Curto, Atrito, Sol, Tudo junto) | no jogo |
-| Brasa | efeito | Pavio | Fogo (Atalho, Chuva, Curto, Atrito, Sol, Tudo junto) | no jogo |
-| Fumaça | efeito | Pavio | Planta (Estufa); Fogo (Atalho, Chuva, Ampulheta, Curto, Atrito, Sol, Tudo junto) | no jogo |
-| Cinza | material | Pavio | Fogo (Atalho, Chuva, Curto, Atrito, Sol, Tudo junto) | no jogo |
-| Surpresa do Fogo | material | Ampulheta | Fogo (Tudo junto) | no jogo |
+| Fogo | material | Pavio | Fogo (Atalho, Chuva, Ampulheta, Curto, Atrito, Sol, Vidraça, Tudo junto) | no jogo |
+| Fogueira | material | Pavio | Fogo (Curto, Atrito, Sol, Vidraça, Tudo junto) | no jogo |
+| Palha | material | Pavio | Fogo (Atalho, Chuva, Curto, Atrito, Sol, Vidraça, Tudo junto) | no jogo |
+| Brasa | efeito | Pavio | Fogo (Atalho, Chuva, Curto, Atrito, Sol, Vidraça, Tudo junto) | no jogo |
+| Fumaça | efeito | Pavio | Planta (Capa, Estufa); Fogo (Atalho, Chuva, Ampulheta, Curto, Atrito, Sol, Vidraça, Tudo junto) | no jogo |
+| Cinza | material | Pavio | Fogo (Atalho, Chuva, Curto, Atrito, Sol, Vidraça, Tudo junto) | no jogo |
+| Surpresa do Fogo | material | Ampulheta | Fogo (Vidraça, Tudo junto) | no jogo |
 | Faísca | efeito | Atrito |  | no jogo |
-| Lupa | ferramenta | Sol | Fogo (Tudo junto) | no jogo |
+| Lupa | ferramenta | Sol | Fogo (Vidraça, Tudo junto) | no jogo |
 
 ## Eletricidade
 
 | Elemento | Categoria | Apresentado em | Também aparece em | Situação |
 | --- | --- | --- | --- | --- |
-| Pilha | componente | **falta** | Planta (Estufa); Fogo (Curto, Atrito, Tudo junto) | no jogo |
-| Fio | material | **falta** | Planta (Estufa); Fogo (Curto, Atrito, Tudo junto) | no jogo |
-| Lâmpada | componente | **falta** | Planta (Estufa) | no jogo |
-| Motor | componente | **falta** | Fogo (Atrito) | no jogo |
-| Fio encapado | material | **falta** | Planta (Estufa) | no jogo |
+| Pilha | componente | Lâmpada, em Planta | Planta (Capa, Estufa); Fogo (Curto, Motor, Atrito, Tudo junto) | no jogo |
+| Fio | material | Lâmpada, em Planta | Planta (Capa, Estufa); Fogo (Curto, Motor, Atrito, Tudo junto) | no jogo |
+| Lâmpada | componente | Lâmpada, em Planta | Planta (Capa, Estufa) | no jogo |
+| Motor | componente | Motor, em Fogo | Fogo (Atrito) | no jogo |
+| Fio encapado | material | Capa, em Planta | Planta (Estufa) | no jogo |
 | Surpresa da Eletricidade | material |  |  | em obra |
 
 ## Vento
