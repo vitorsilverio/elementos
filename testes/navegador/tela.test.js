@@ -208,7 +208,7 @@ const placas = {
   'a placa se perde ao entrar na fase': ['P', null],
 };
 for (const [nome, [letra, quebra]] of Object.entries(placas)) teste(`entrar numa fase com o dedo, com o Lume: ${nome}`, async () => {
-  const p = await abre([319, 612], { deviceScaleFactor: 3.39, isMobile: true, preparo: quebra });
+  const p = await abre([319, 612], { deviceScaleFactor: 3.39, isMobile: true, preparo: quebra, firme: true });
   try {
     await p.tap('#vercap'); await assenta(p); await p.tap('#cartoes button >> nth=0'); await assenta(p); await p.tap('#fases button >> nth=2'); await p.waitForTimeout(300);
     if (letra === 'P') { await p.evaluate(() => document.getElementById('lume').getContext('webgl').getExtension('WEBGL_lose_context').loseContext()); await p.waitForTimeout(400); }
