@@ -60,7 +60,7 @@ header span{flex:1}
 #fim #denovo{border:2px solid var(--borda);background:var(--nicho);color:var(--claro)}
 body:not([data-tela=capitulos]) #capitulos,body:not([data-tela=bestiario]) #bestiario,body:not([data-tela=opcoes]) #opcoes,body:not([data-tela=creditos]) #creditos,body:not([data-tela=menu]) :is(#menu,#topo),body:not([data-tela=capitulo]) #capitulo,[data-tela=menu] :is(header,#alvo,nav,#dica),:is([data-tela=capitulo],[data-tela=capitulos],[data-tela=bestiario],[data-tela=opcoes],[data-tela=creditos]) :is(#alvo,nav,#ajuda,#limpar,#cena),[data-tela=livre] :is(#ajuda,#fim),[data-tela=fase] #cena{display:none}
 nav i{display:block;width:44px;height:6px;border-radius:3px;background:#0a0512;overflow:hidden}nav i:after{content:"";display:block;height:100%;width:calc(var(--q,1)*100%);background:var(--luz)}
-nav button.fim,[data-solto] nav button:not(#soltar){opacity:.55}
+nav button.fim,[data-solto] nav button:not(#soltar){opacity:.55}#soltar b{white-space:nowrap}#soltar canvas{box-shadow:0 0 0 2px var(--luz)}
 [data-tela=fase] nav{display:flex;justify-content:center;gap:10px}[data-tela=fase] nav button{width:92px;min-width:max-content;white-space:nowrap;font-size:15px;padding:7px 0}[data-tela=fase] nav canvas{width:60px;height:41px}[data-tela=fase] nav button{position:relative}[data-tela=fase] nav i{position:absolute;top:7px;left:50%;width:60px;height:41px;margin-left:-30px;border-radius:9px;background:none}[data-tela=fase] nav i:after{width:auto;height:calc((1 - var(--q,1))*100%);background:#150a22d8;box-shadow:0 2px 0 var(--luz)}
 button{overflow-wrap:break-word;font:inherit;color:inherit;border:2px solid var(--borda);background:var(--nicho);cursor:pointer;touch-action:manipulation}
 header button{flex:none;display:grid;justify-items:center;align-content:center;gap:2px;min-width:50px;min-height:48px;padding:2px 5px;border-radius:14px;font-size:.75rem;line-height:1.05}header .ic{width:20px;height:20px}
@@ -98,6 +98,7 @@ button:focus-visible{outline:3px solid #fff6e4;outline-offset:2px;box-shadow:0 0
 @media(max-width:340px){#fim button{padding:4px}header{gap:3px;padding:4px}header button{padding:2px;min-width:46px}}
 @media(max-width:479px){#fases{display:flex;flex-wrap:wrap}#fases button{flex:1 1 calc(50% - 5px);min-width:min-content}#fases:after{content:"";flex:1 1 calc(50% - 5px)}
 nav,[data-tela=livre] nav{display:flex;flex-wrap:wrap;justify-content:center;padding:8px}nav button{flex:1 1 40px;min-width:min-content}[data-tela=fase] nav button{flex:0 1 92px;min-width:min-content;white-space:normal}}
+@media (max-width:430px){[data-tela=fase] nav:has(>:nth-child(5)){gap:4px;padding:8px 6px}[data-tela=fase] nav:has(>:nth-child(5)) button{font-size:13px}[data-tela=fase] nav:has(>:nth-child(5)) canvas{width:46px;height:32px}[data-tela=fase] nav:has(>:nth-child(5)) b{padding:2px 5px}}
 @media(max-height:640px){#menu{gap:10px;padding:12px 16px 6px}h1{font-size:28px}#jogar{min-height:54px;padding:5px 20px;font-size:19px}#cartoes button{padding-bottom:8px}#capitulo,#capitulos{gap:10px}#fases{gap:8px}#fases button{min-height:54px}}
 @media(max-height:520px) and (orientation:portrait),(max-height:520px) and (max-width:479px){[data-tela=livre] nav{grid-template-columns:repeat(12,minmax(0,1fr));padding:4px 8px}[data-tela=livre] nav{flex-wrap:nowrap}[data-tela=livre] nav button{overflow:hidden;flex:1 1 0;min-width:0}[data-tela=livre] nav canvas{width:36px;height:24px}header{padding:2px 16px}}
 /* celular deitado: botões e objetivo de um lado, materiais do outro, e a cena com a altura toda no meio */
@@ -1726,7 +1727,7 @@ const cabeT=(x,y)=>{for(let k=0;k<5;k++)if(!vazaT(x,y-k))return false;return tru
 const frouxo=(x,y)=>{if(y<0||y>=H||x<0||x>=W)return false;const m=mat[y*W+x];return grao(m)||m===LAMA};
 function andaT(t){
   const x=Math.round(t.x);t.z+=(t.y-t.z)*.35;if(t.casa){t.casa++;return}
-  if(J&&!J.tocou&&!t.acorda)return;       // dorme até o primeiro toque
+  if(J&&(!J.tocou||ensaio())&&!t.acorda)return;       // dorme até o primeiro toque, ou até Soltar
   if(!vazaT(x,t.y)||!vazaT(x,t.y-2)){      // soterrado: enrolado, abre caminho até o vão mais perto, de preferência para cima
     t.bola=30;t.vy=0;if(tk%2)return;let m=null;for(let v=-26;v<=8;v++)for(let u=-20;u<=20;u++){const X=x+u,Z=t.y+v;if(Z<3||!vazaT(X,Z)||!vazaT(X,Z-2)||!vazaT(X,Z-4))continue;const d=Math.abs(u)*1.6+(v<0?-v:v*4);if(!m||d<m[0])m=[d,u,v]}
     if(m){t.x+=Math.sign(m[1]);t.y+=Math.sign(m[2])}else if(t.y>6)t.y--;return}
@@ -1765,7 +1766,7 @@ function pintaTerra(camada){
   camada(1);
 }
 function pintaTatu(t,bota,lz){
-  const l=lz(t.x,t.y-4),c=(r,g,b)=>[r*l,g*l,b*l],dorme=t.casa||J&&!J.tocou&&!t.acorda;
+  const l=lz(t.x,t.y-4),c=(r,g,b)=>[r*l,g*l,b*l],dorme=t.casa||J&&(!J.tocou||ensaio())&&!t.acorda;
   if(t.casa>1||t.bola||dorme){             // enrolado: a bola, com as cintas girando
     const r=t.casa?4.4:4.8,ox=t.casa&&toca?t.x+(toca.x-t.x)*Math.min(1,t.casa/20):t.x,oy=t.z-r+1,g=dorme?.6:t.ang,re=dorme?Math.sin(tk*.05)*.25*CLAROS:0;
     for(let b=-6;b<=6;b++)for(let a=-6;a<=6;a++){const d=Math.hypot(a,b*(1+re*.12));if(d>r)continue;const z=Math.atan2(b,a)-g,f=Math.sin(z*5)>.55&&d>1.4;bota(ox+a,oy+b,...(d>r-1?c(104,72,64):f?c(136,98,82):b<-1.5?c(226,184,146):c(196,150,118)),1,false)}
@@ -2890,7 +2891,7 @@ function ponto(cx,cy,m){
     }
     if(J&&mat[i]*256+dat[i]!==antes)J.cota[ferr]--;
   }
-  if(J&&barrenta&&m===VAZIO)varre(cx,cy);
+  if(J&&barrenta&&m===VAZIO&&!FERR[ferr].desfaz)varre(cx,cy);
 }
 const TORRAO=30,miolo=i=>mat[i]===TERRA||mat[i]===SOLTA||mat[i]===TIJOLO&&!corpo[i];
 function varre(cx,cy){                    // perto do dedo que cava, um torrão que sobrou sozinho sai junto, de graça: ninguém precisa raspar o chão
@@ -4264,17 +4265,6 @@ const CADEIA_FASES=[
  parte(){J.tochas.push([20,54]);empurra1(0)},
  ganha:bebida},
 
-{nome:'Regata',bueiro:[3,123,43,127],cristais:[[3,40,1,0],[172,170,-1,1],[88,192,1,0]],alvo:'Acenda a lâmpada do outro lado',dica:'O barco precisa de vento a favor. O lado em que a água cai na roda e a ligação dos fios mandam nisso.',
- licao:'Uma torneira aberta empurrou um barco.',mar:[33,135,61],
- zona:[8,138,96,172],zona2:[6,98,46,115],cota:{[F_PEDRA]:520,[F_FIO]:260,[F_DESFAZ]:1},
- monta(){caverna();fenda(150,180);lousa(3,116,46,122);ret(44,116,47,134,PAREDE);fixa(GERADOR,10,146);lousa(70,178,110,184);
-  ret(3,5,32,72,PAREDE);ventila(6,92);enche(33,5,135,57);casco(43,57,39,60);ret(136,5,172,84,PAREDE);
-  cabo([9,125],[7,125],[7,113],[10,113]);cabo([31,125],[33,125],[33,113]);ret(9,111,13,113,FIO);ret(29,111,33,113,FIO);
-  cabo([5,75],[4,75],[4,96],[29,96]);ret(29,96,33,99,FIO);cabo([27,75],[29,75],[29,69],[1,69],[1,100],[9,100]);ret(9,99,13,101,FIO);
-  ret(133,64,139,66,FIO);ret(133,70,139,73,FIO);fixa(PILHA,144,94);cabo([140,64],[142,64],[142,88],[142,88]);lousa(140,118,168,124);fixa(LAMPADA,143,146);cabo([169,88],[171,88],[171,127],[164,127]);cabo([138,73],[138,127],[141,127])},
- parte(){mina(67,69,179,3)},
- ganha:acesas},
-
 {nome:'Peso leve',cristais:[[3,40,1,0],[172,100,-1,1],[88,192,1,0]],alvo:'Abra o girassol',dica:'Um grão de areia não pesa quase nada. Quantos cabem no prato?',
  licao:'Muita coisa leve, no lugar certo, abre uma porta pesada.',ralo:[3,172],
  zona:[40,58,92,152],zona2:[96,42,146,112],cota:{[F_PEDRA]:560,[F_ESPELHO]:40,[F_DESFAZ]:1},
@@ -4294,6 +4284,26 @@ const CADEIA_FASES=[
   ret(69,142,73,160,PAREDE);ret(96,126,100,160,PAREDE);ret(74,134,95,140,GELO);presa(84,150);sino(52,44)},
  parte(){mina(150,152,172,3);empurra1(0)},
  ganha:tocaram},
+
+{nome:'Regata',bueiro:[3,123,43,127],cristais:[[3,40,1,0],[172,170,-1,1],[88,192,1,0]],alvo:'Acenda a lâmpada do outro lado',dica:'O barco precisa de vento a favor. O lado em que a água cai na roda e a ligação dos fios mandam nisso.',
+ licao:'Uma torneira aberta empurrou um barco.',mar:[33,135,61],
+ zona:[8,138,96,172],zona2:[6,98,46,115],cota:{[F_PEDRA]:520,[F_FIO]:260,[F_DESFAZ]:1},
+ monta(){caverna();fenda(150,180);lousa(3,116,46,122);ret(44,116,47,134,PAREDE);fixa(GERADOR,10,146);lousa(70,178,110,184);
+  ret(3,5,32,72,PAREDE);ventila(6,92);enche(33,5,135,57);casco(43,57,39,60);ret(136,5,172,84,PAREDE);
+  cabo([9,125],[7,125],[7,113],[10,113]);cabo([31,125],[33,125],[33,113]);ret(9,111,13,113,FIO);ret(29,111,33,113,FIO);
+  cabo([5,75],[4,75],[4,96],[29,96]);ret(29,96,33,99,FIO);cabo([27,75],[29,75],[29,69],[1,69],[1,100],[9,100]);ret(9,99,13,101,FIO);
+  ret(133,64,139,66,FIO);ret(133,70,139,73,FIO);fixa(PILHA,144,94);cabo([140,64],[142,64],[142,88],[142,88]);lousa(140,118,168,124);fixa(LAMPADA,143,146);cabo([169,88],[171,88],[171,127],[164,127]);cabo([138,73],[138,127],[141,127])},
+ parte(){mina(67,69,179,3)},
+ ganha:acesas},
+
+{nome:'Passagem',solo:1,cristais:[[3,110,1,0],[172,40,-1,1],[88,192,1,0]],alvo:'Leve o tatu até a toca',dica:'O tatu só acorda quando você solta a pedra. O túnel precisa estar pronto, e a porta, aberta.',
+ licao:'Enquanto a pedra rolava, alguém já vinha a caminho.',
+ zona:[34,45,92,84],zona2:[40,108,108,150],cota:{[F_CAVAR]:760,[F_ESCORA]:2,[F_PEDRA]:460,[F_DESFAZ]:1},
+ monta(){caverna();chao(3,172,44);morro(38,88,45,102,6);terra(38,45,42,60);terra(84,45,88,60);capim(60);tatu(18,45);abriga(160,45);
+  for(let x=3;x<=38;x++)ret(x,150,x,162-Math.round((x-3)*.16),PAREDE);presa(14,170);ret(25,159,27,167,LENHA,170);
+  ret(140,70,144,128,PAREDE);gangorra(108,138,98,20,130,[98,45,101,72],188);ret(95,73,104,75,PAREDE)},
+ parte(){ret(25,159,27,167,VAZIO,0);empurra1()},
+ ganha:emCasa},
 
 {nome:'Faísca',bueiro:[33,8,41,12],cristais:[[3,150,1,0],[172,100,-1,1],[88,192,1,0]],alvo:'Toque o sino',dica:'O vento só leva a chama se soprar para o lado certo. E a tábua só cai se o fogo chegar nela.',
  licao:'Uma torneira acendeu um incêndio.',ralo:[3,172],
@@ -4343,11 +4353,15 @@ function soltaTudo(){
   if(J.solto){const g=J.solto,t=J.t;monta(J.def);J.cota=g.cota;J.t=t;J.tocou=true;J.vezes=g.vezes;
     for(const[x,h,m,d,o]of g.feito){const i=Y(h)*W+x;if(gas(mat[i])||mat[i]===AGUA){poe(i,m,d);ordem[i]=o}}
     for(const[x0,h0,x1,h1]of g.espelhos){const e={x0,y0:Y(h0),x1,y1:Y(h1),fixo:false,c:[]};espelhos.push(e);estampa(e)}
+    if(g.terra){for(let i=0;i<N;i++)if(mat[i]===TERRA&&!g.terra.has((H-1-(i/W|0))*W+i%W))poe(i,VAZIO);   // o túnel que ela cavou e as escoras que pôs
+      for(const[x,h,m,d]of g.solta)if(gas(mat[Y(h)*W+x]))poe(Y(h)*W+x,m,d);for(const e of g.escoras)firmaEscora({x:e.x,y0:Y(e.h0),y1:Y(e.h1),c:e.c.map(([x,h])=>Y(h)*W+x)})}
     sujo=true;const k=+[...pal.children].find(b=>b.getAttribute('aria-pressed')==='true')?.id.slice(1);if(k>=0)ferr=k;pintaSoltar();som.toca('peca');return}
   for(const id of[...dedos.keys()])larga(id);
   const feito=[],alto=y=>H-1-y;for(let i=0;i<N;i++)if(ordem[i]&&(mat[i]===PAREDE||mat[i]===FIO||mat[i]===PLANTA))feito.push([i%W,alto(i/W|0),mat[i],dat[i],ordem[i]]);
   if(!J.tocou){J.tocou=true;apresenta(J.def)}
   J.solto={feito,cota:{...J.cota},vezes:(J.vezes||0)+1,espelhos:espelhos.filter(e=>!e.fixo).map(e=>[e.x0,alto(e.y0),e.x1,alto(e.y1)])};
+  if(J.def.solo){const g=J.solto;g.terra=new Set;g.solta=[];for(let i=0;i<N;i++)if(mat[i]===TERRA)g.terra.add(alto(i/W|0)*W+i%W);else if(mat[i]===SOLTA)g.solta.push([i%W,alto(i/W|0),SOLTA,dat[i]]);
+    g.escoras=escoras.filter(e=>!e.fixo).map(e=>({x:e.x,h0:alto(e.y0),h1:alto(e.y1),c:e.c.map(i=>[i%W,alto(i/W|0)])}))}
   J.def.parte();pintaSoltar();som.toca('peca');
 }
 function pintaSoltar(){                   // no botão, um dominó em pé e outro caindo; depois de solto, a seta que volta
@@ -4909,6 +4923,13 @@ const VISTAS={
       for(let y=-R;y<=R;y++)for(let x=-R;x<=R;x++){const d=Math.hypot(x,y);if(d>R)continue;if(d<2.4){bota(cx+x,cy+y,214,122,66);continue}const z=(((Math.atan2(y,x)-t*.07)/6.2832*8)%1+1)%1;if(z*d*.78<1.5||d>R*.72&&d<R*.86){const l=y<0?1.1:.84;bota(cx+x,cy+y,196*l,140*l,88*l)}}
       for(let y=-22;y<=22;y++)for(let x=-22;x<=22;x++){const d=Math.hypot(x,y);if(d<7.5)bota(lx+x,ly+y,255,244-d*4,200-d*10);else if(d<22)bota(lx+x,ly+y,255,206,120,(1-d/22)*.55*brilho)}
       for(let y=7;y<11;y++)for(let x=-4;x<=4;x++)bota(lx+x,ly+y,y%2?120:150,y%2?110:138,y%2?124:150)}
+  },
+  cadeia(v){                              // uma fila de dominós que cai, espera e se levanta
+    const{w,h,u}=v,t=++v.t;VISTAS.nada(v);const n=Math.floor(w/9),A=h*.52,T=n*5+190,q=t%T,bota=(x,y,r,g,b)=>{x=Math.round(x);y=Math.round(y);if(x>=0&&x<w&&y>=0&&y<h)u[y*w+x]=tinta32(r,g,b)};
+    for(let k=0;k<n;k++){const x0=5+k*9,cai=Math.max(0,Math.min(1,(q-20-k*5)/16)),sobe=Math.max(0,Math.min(1,(q-(T-50)-k*.6)/18)),a=(cai*cai*(k===n-1?1.5:1.02))*(1-sobe),C=Math.cos(a),S=Math.sin(a),cor=[[232,96,86],[246,158,70],[250,216,96],[116,206,116],[92,176,246],[160,122,232]][k%6];
+      for(let y=0;y<=A;y+=.6)for(let x=0;x<3.4;x+=.6){const z=y/A,m=Math.abs(z-.5)<.04;bota(x0+x*C+y*S,h-4+x*S*.4-y*C,...cor.map(c=>m?c*.5:c*(x<1?1.12:.92)))}}
+    for(let x=0;x<w;x++)for(let y=h-3;y<h;y++)bota(x,y,92,80,104);
+    const b=Math.max(-8,q<22?q-20:0)+2,g=q<22?Math.abs(Math.sin(q*.2))*2:0;for(let y=-3;y<=3;y++)for(let x=-3;x<=3;x++)if(x*x+y*y<11)bota(b+x-2,h-A-1-g+y,255,236,190);
   },
   duplas(v){                              // a chuva cruza a luz, e o arco-íris abre e fecha
     const{w,h,u}=v,t=++v.t;VISTAS.nada(v);const n=Math.max(1,Math.round(w/96)),L=w/n,FAIXAS=[[232,72,86],[246,140,62],[250,212,84],[106,206,104],[78,168,246],[146,104,226]],E=Math.max(1.5,h*.055);

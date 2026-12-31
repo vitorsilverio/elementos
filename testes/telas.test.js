@@ -125,7 +125,7 @@ test('a cena do início aparece inteira, em pé, deitado e no computador', () =>
 test('Ver capítulos mostra só os que existem, na ordem, com o quanto falta', () => {
   const { w, jogo } = comSalvo(), d = w.document;
   jogo.vai('menu'); d.getElementById('vercap').click();
-  assert.deepEqual([...d.querySelectorAll('#cartoes button')].map((b) => b.textContent), ['Água9 fases', 'Planta11 fases', 'Fogo3 de 10 fases', 'Eletricidade9 fases', 'Vento11 fases', 'Luz12 fases', 'Metal11 fases', 'Lava12 fases', 'Terra13 fases', 'Força11 fases', 'Duplas10 fases']);
+  assert.deepEqual([...d.querySelectorAll('#cartoes button')].map((b) => b.textContent), ['Água9 fases', 'Planta11 fases', 'Fogo3 de 10 fases', 'Eletricidade9 fases', 'Vento11 fases', 'Luz12 fases', 'Metal11 fases', 'Lava12 fases', 'Terra13 fases', 'Força11 fases', 'Duplas10 fases', 'Reação em cadeia10 fases']);
   jogo.vai('menu'); assert.equal(texto({ w }, 'jogar'), 'ContinuarÁgua, fase 1');
   d.getElementById('jogar').click();
   assert.equal(jogo.J.def, jogo.acha('agua', 'Rampa'));

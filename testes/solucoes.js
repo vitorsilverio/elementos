@@ -263,7 +263,7 @@ const duplas = {
 const cadeiaDe = (monta, max) => (p) => {
   for (let k = 0; k < 4; k++) {
     if (k) { p.usa('De novo'); p.quadros(5); p.usa('Apagar'); const d = p.jogo.J.def; for (const [x0, h0, x1, h1] of [d.zona, d.zona2].filter(Boolean)) for (let h = h0; h <= h1; h += 3) p.t([[x0, h], [x1, h]], 12); }
-    monta(p); p.usa('Soltar'); if (p.ate(max) !== 'segue') break;
+    monta(p, k); p.usa('Soltar'); if (p.ate(max) !== 'segue') break;
   }
   return p.jogo.J.fim || 'segue';
 };
@@ -276,6 +276,7 @@ const cadeia = {
   'Peso leve': cadeiaDe((p) => { rampas(p, [[42, 148], [60, 126]], [[98, 104], [144, 66]]); espelho(p, [66, 70], [1, 0], [66, 20], 11); }, 2000),
   'Cubo de gelo': cadeiaDe((p) => { rampas(p, [[160, 112], [122, 84]], [[90, 80], [64, 50]]); reflete(p, [24, 136], [0, 1], [70, 136], 14, passa(50, 126, 50, 146, 7, 5)); }, 2500),
   'Faísca': cadeiaDe((p) => { rampas(p, [[56, 142], [28, 104]], [[114, 92], [146, 56]]); p.usa('Cipó'); p.t([[108, 48], [106, 102], [128, 112]]); }, 3000),
+  Passagem: cadeiaDe((p, k) => { if (!k) { cava(p, [[34, 49], [60, 49]]); escora(p, 54, 48); cava(p, [[58, 49], [84, 49]]); escora(p, 74, 48); cava(p, [[82, 49], [92, 49]]); } rampas(p, [[42, 146], [92, 122]]); }, 1500),
   'Um empurrão': cadeiaDe((p) => rampas(p, [[42, 144], [68, 126]], [[40, 62], [55, 46]], [[146, 108], [119, 84]]), 1500),
 };
 
