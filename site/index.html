@@ -994,27 +994,29 @@ function pegaEspelho(p){
   if(!m)for(const e of espelhos)if(!e.fixo){const a=e.x1-e.x0,b=e.y1-e.y0,u=Math.max(0,Math.min(1,((p.x-e.x0)*a+(p.y-e.y0)*b)/(a*a+b*b||1))),z=Math.hypot(e.x0+a*u-p.x,e.y0+b*u-p.y);if(z<6.5&&z<d){d=z;m=e;l=2}}
   const X=Math.round(p.x),Z=Math.round(p.y);
   if(!m){
-    if(J&&J.cota[ferr]<CURTO)return false;let a=p.x,b=p.y;
+    for(let k=espelhos.length-1;k>=0;k--){const e=espelhos[k];if(!e.fixo&&tamanho(e)<CURTO&&![...dedos.values()].some(o=>o.esp===e))tiraEspelho(e)}   // toque que se perdeu
+    if(sobraEspelho()<CURTO)return false;let a=p.x,b=p.y;
     if(J&&!naZona(X,Z)){const n=naBorda(p.x,p.y);if(n[2]>3)J.fora=16;if(n[2]>FOLGA)return false;a=n[0];b=n[1]}   // começou um pouco fora: vale a borda da moldura
     if(!vaoLivre(a,b)){let ok=false;for(let r=1;r<8&&!ok;r++)for(let k=0;k<12&&!ok;k++){const x=a+Math.cos(k*.524)*r,y=b+Math.sin(k*.524)*r;if(vaoLivre(x,y)&&naZona(Math.round(x),Math.round(y))){a=x;b=y;ok=true}}if(!ok){if(J)J.fora=16;return false}}
     m={x0:a,y0:b,x1:a,y1:b,fixo:false,c:[]};l=1;espelhos.push(m);
   }
-  const g=Math.ceil(tamanho(m));p.esp=m;p.lado=l;p.gx=p.x;p.gy=p.y;p.era=[m.x0,m.y0,m.x1,m.y1];p.tinha=J?J.cota[ferr]+g:200;return true;
+  p.esp=m;p.lado=l;p.gx=p.x;p.gy=p.y;p.era=[m.x0,m.y0,m.x1,m.y1];return true;
 }
-const CURTO=7,vaoLivre=(x,y)=>{x|=0;y|=0;if(x<0||x>=W||y<0||y>=H)return false;const m=mat[y*W+x];return!parado(m)||m===ESPELHO||m===COMP};
+const CURTO=7,mede1=e=>Math.ceil(tamanho(e)-.01),sobraEspelho=(menos=null)=>J?J.def.cota[F_ESPELHO]-espelhos.reduce((s,e)=>s+(e.fixo||e===menos?0:mede1(e)),0):200,acertaCota=()=>{if(J&&J.cota[F_ESPELHO]!==undefined)J.cota[F_ESPELHO]=Math.max(0,sobraEspelho())},   // o que resta sai sempre da soma: dois dedos ao mesmo tempo não perdem material
+  vaoLivre=(x,y)=>{x|=0;y|=0;if(x<0||x>=W||y<0||y>=H)return false;const m=mat[y*W+x];return!parado(m)||m===ESPELHO||m===COMP};
 function estica(p){
-  const e=p.esp,z=J&&[J.def.zona,J.def.zona2].filter(Boolean),dx=p.x-p.gx,dy=p.y-p.gy,[a,b,c,d]=p.era;
+  const e=p.esp;if(!espelhos.includes(e))return;const tinha=sobraEspelho(e),z=J&&[J.def.zona,J.def.zona2].filter(Boolean),dx=p.x-p.gx,dy=p.y-p.gy,[a,b,c,d]=p.era;
   const q=z&&(z.find(o=>a>=o[0]-1&&a<=o[2]+1&&H-1-b>=o[1]-1&&H-1-b<=o[3]+1)||z[0]),poeEm=(x,y)=>{if(!q)return[x,y];const X=Math.max(q[0],Math.min(q[2],x)),h=Math.max(q[1],Math.min(q[3],H-1-y));if(Math.hypot(X-x,H-1-h-y)>5)J.fora=16;return[X,H-1-h]};
   let n;
   if(p.lado===2){                         // de lugar: as duas pontas andam juntas e param na moldura
     let u=dx,v=dy;if(q){u=Math.max(q[0]-Math.min(a,c),Math.min(q[2]-Math.max(a,c),u));v=Math.max(H-1-q[3]-Math.min(b,d),Math.min(H-1-q[1]-Math.max(b,d),v))}n=[a+u,b+v,c+u,d+v];
   }else{
     const[fx,fy]=p.lado?[a,b]:[c,d];let[x,y]=poeEm((p.lado?c:a)+dx,(p.lado?d:b)+dy);
-    let L=Math.hypot(x-fx,y-fy);if(L>p.tinha){x=fx+(x-fx)*p.tinha/L;y=fy+(y-fy)*p.tinha/L;L=p.tinha}
+    let L=Math.hypot(x-fx,y-fy);if(L>tinha){x=fx+(x-fx)*tinha/L;y=fy+(y-fy)*tinha/L;L=tinha}
     for(let k=2;k<L;k++)if(!vaoLivre(fx+(x-fx)*k/L,fy+(y-fy)*k/L)){x=fx+(x-fx)*(k-1)/L;y=fy+(y-fy)*(k-1)/L;break}   // para na pedra
     [x,y]=mira(e,fx,fy,x,y);n=p.lado?[fx,fy,x,y]:[x,y,fx,fy];
   }
-  desestampa(e);[e.x0,e.y0,e.x1,e.y1]=n;estampa(e);if(J)J.cota[ferr]=Math.max(0,p.tinha-Math.ceil(tamanho(e)));
+  desestampa(e);[e.x0,e.y0,e.x1,e.y1]=n;estampa(e);acertaCota();
 }
 function mira(e,fx,fy,x,y){              // quase na direção de uma flor, o espelho se ajeita: um grau no espelho são muitas células lá longe
   const L=Math.hypot(x-fx,y-fy);let melhor=.09,r=[x,y];if(L<CURTO)return r;
@@ -1030,7 +1032,7 @@ function mira(e,fx,fy,x,y){              // quase na direção de uma flor, o es
   return r;
 }
 function largaEspelho(p){if(tamanho(p.esp)<CURTO)tiraEspelho(p.esp)}
-function tiraEspelho(e){const k=espelhos.indexOf(e);if(k<0)return;desestampa(e);espelhos.splice(k,1);if(J&&J.cota[F_ESPELHO]!==undefined)J.cota[F_ESPELHO]=Math.min(J.def.cota[F_ESPELHO],J.cota[F_ESPELHO]+Math.ceil(tamanho(e)))}
+function tiraEspelho(e){const k=espelhos.indexOf(e);if(k<0)return;desestampa(e);espelhos.splice(k,1);acertaCota()}
 
 
 /* ───────── eletricidade à vista: ponta solta que pisca, limalha que conduz e prego que vira ímã ───────── */

@@ -40,6 +40,13 @@ test('pegar pela ponta gira, pelo meio muda de lugar, curto demais some, e o mat
   p.t([[30, 100], [60, 100]]); p.usa('Apagar'); p.t([[45, 104], [45, 96]]); assert.equal(p.jogo.luz.espelhos.length, 0); assert.equal(cota(p), cheia); assert.equal(p.conta(30), 0);
 });
 
+test('dois dedos ao mesmo tempo, ou trocar de ferramenta no meio, não perdem material', () => {
+  const p = fase('luz', 'Buquê'), Y = (h) => p.jogo.H - 1 - h, cheia = cota(p), postos = () => [...p.jogo.luz.espelhos].filter((e) => !e.fixo).reduce((s, e) => s + Math.ceil(Math.hypot(e.x1 - e.x0, e.y1 - e.y0) - 0.01), 0);
+  p.usa('Espelho'); p.ev('pointerdown', 100, Y(80), 1); p.ev('pointerdown', 140, Y(80), 2);
+  for (let k = 1; k < 9; k++) { p.ev('pointermove', 100 + k * 3, Y(80), 1); p.ev('pointermove', 140 + k * 3, Y(82), 2); p.quadros(1); assert.equal(cota(p) + postos(), cheia); }
+  p.usa('Apagar'); p.ev('pointermove', 110, Y(90), 1); assert.equal(cota(p) + postos(), cheia); p.ev('pointerup', 110, Y(90), 1); p.ev('pointerup', 160, Y(82), 2); assert.equal(cota(p) + postos(), cheia);
+});
+
 test('quase na direção da flor, o espelho se ajeita', () => {
   const p = fase('luz', 'Reflexo'); p.usa('Espelho'); p.t([[107, 164], [137, 138]]); p.quadros(6);
   assert.ok(p.jogo.luz.corolas[0].lit);
