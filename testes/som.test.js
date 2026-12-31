@@ -10,7 +10,7 @@ after(() => abertas.forEach((w) => w.close()));   // o respiro entre duas músic
 function comAudio(opcoes, { falha = false } = {}) {
   const p = abre(opcoes), { w } = p, pedidos = []; abertas.push(w);
   const par = () => ({ value: 0, setTargetAtTime() {}, setValueAtTime() {}, linearRampToValueAtTime() {}, exponentialRampToValueAtTime() {}, cancelScheduledValues() {} });
-  const no = () => ({ gain: par(), frequency: par(), Q: par(), threshold: par(), ratio: par(), playbackRate: par(), connect: (d) => d, disconnect() {}, start() {}, stop() {} });
+  const no = () => ({ gain: par(), frequency: par(), detune: par(), Q: par(), threshold: par(), ratio: par(), playbackRate: par(), connect: (d) => d, disconnect() {}, start() {}, stop() {} });
   w.AudioContext = class {
     constructor() { this.state = 'running'; this.sampleRate = 8000; this.currentTime = 0; this.destination = no(); }
     createBuffer(_, n) { return { getChannelData: () => new w.Float32Array(n), copyToChannel() {} }; }
