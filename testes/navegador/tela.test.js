@@ -6,7 +6,6 @@ import { createRequire } from 'node:module';
 import { TAMANHOS, abre, assenta, desliga, fase, fim, liga, mede, telas } from './pagina.js';
 
 const CONHECIDOS = {
-  'o foco do teclado aparece em todos os botões': 'o contorno é escuro e some nos botões escuros',
 };
 const AXE = createRequire(import.meta.url).resolve('axe-core/axe.min.js');
 const EM_PE = TAMANHOS['celular em pé'];
@@ -181,6 +180,49 @@ teste('girar o celular no modo livre não apaga o alto da cena', async () => {
     const { alto } = await retrato(p);
     await p.gira(TAMANHOS['celular deitado']); await p.gira(EM_PE);
     assert.equal((await retrato(p)).alto, alto);
+  } finally { await p.fecha(); }
+});
+
+teste('o Lume liga no Chrome e pinta a cena, e a pintura simples também', async () => {
+  const p = await abre(EM_PE);
+  const cores = () => p.evaluate(() => new Promise((ok) => {   // lê o que está na tela logo depois de um quadro
+    requestAnimationFrame(() => { const L = document.body.hasAttribute('data-lume'), c = document.createElement('canvas'), e = document.getElementById(L ? 'lume' : 'tela'); c.width = 60; c.height = 100; const g = c.getContext('2d'); if (L) jogo.lume.desenha(0, 0); g.drawImage(e, 0, 0, 60, 100); const d = g.getImageData(0, 0, 60, 100).data, s = new Set(); for (let k = 0; k < d.length; k += 4) s.add((d[k] >> 4) + ',' + (d[k + 1] >> 4) + ',' + (d[k + 2] >> 4)); ok({ L, n: s.size }); });
+  }));
+  try {
+    await p.evaluate(() => jogo.vai('livre')); await p.waitForTimeout(400);
+    const lume = await cores(); assert.ok(lume.L, 'o Lume não ligou'); assert.ok(lume.n > 60, `só ${lume.n} cores`);
+    await p.evaluate(() => jogo.lume.desiste()); await p.waitForTimeout(200);
+    const simples = await cores(); assert.ok(!simples.L && simples.n > 40, `simples: ${simples.n} cores`); assert.deepEqual(p.erros, []);
+  } finally { await p.fecha(); }
+});
+
+// Num celular, a fase abria vazia com o Lume. Aqui o dedo entra numa fase a partir do início, com a placa de vídeo quebrada de cada jeito.
+const placas = {
+  'placa boa': [null, null],
+  // o defeito de verdade: a Mali-G78 deixa um resto na conta que devia dar zero, e com `longe>0.` a cena inteira virava pedra
+  'placa que deixa um resto na conta': [null, () => { const P = WebGLRenderingContext.prototype, f = P.shaderSource; P.shaderSource = function (o, t) { const n = t.replace('length(c-k)', '(length(c-k)+.001)'); window.resto ||= n !== t; f.call(this, o, n); }; }],
+  'placa com só oito texturas': [null, () => { const P = WebGLRenderingContext.prototype, a = P.activeTexture, e = P.getError; let ruim = 0; P.activeTexture = function (u) { if (u >= this.TEXTURE0 + 8) ruim = 1280; else a.call(this, u); }; P.getError = function () { const r = ruim || e.call(this); ruim = 0; return r; }; }],
+  'o desenho dá erro': ['E', () => { WebGLRenderingContext.prototype.drawArrays = () => { throw Error('placa'); }; }],
+  'o quadro sai vazio': ['C', () => { WebGLRenderingContext.prototype.drawArrays = () => {}; }],
+  'as células não chegam à placa': ['C', () => { const P = WebGLRenderingContext.prototype, t = P.texImage2D, s = P.texSubImage2D; P.texImage2D = function (...q) { q[8] = q[8] && new Uint8Array(q[8].length); return t.apply(this, q); }; P.texSubImage2D = function (...q) { q[8] = new Uint8Array(q[8].length); return s.apply(this, q); }; }],
+  'a placa se perde ao entrar na fase': ['P', null],
+};
+for (const [nome, [letra, quebra]] of Object.entries(placas)) teste(`entrar numa fase com o dedo, com o Lume: ${nome}`, async () => {
+  const p = await abre([319, 612], { deviceScaleFactor: 3.39, isMobile: true, preparo: quebra });
+  try {
+    await p.tap('#vercap'); await assenta(p); await p.tap('#cartoes button >> nth=0'); await assenta(p); await p.tap('#fases button >> nth=2'); await p.waitForTimeout(300);
+    if (letra === 'P') { await p.evaluate(() => document.getElementById('lume').getContext('webgl').getExtension('WEBGL_lose_context').loseContext()); await p.waitForTimeout(400); }
+    const r = await p.evaluate(() => new Promise((ok) => requestAnimationFrame(() => {   // as cores que estão mesmo na tela, no lugar da cena
+      const L = document.body.hasAttribute('data-lume'), e = document.getElementById(L ? 'lume' : 'tela'), c = document.createElement('canvas'); c.width = 60; c.height = 100; if (L) jogo.lume.desenha(0, 0);
+      const g = c.getContext('2d'); g.drawImage(e, 0, 0, 60, 100); const d = g.getImageData(0, 0, 60, 100).data, s = new Set(); let azul = 0;
+      for (let k = 0; k < d.length; k += 4) { s.add(d[k] >> 3 << 10 | d[k + 1] >> 3 << 5 | d[k + 2] >> 3); azul += d[k + 2] > d[k] + 40 && d[k + 2] > 90; }
+      ok({ tela: document.body.dataset.tela, L, cores: s.size, azul, codigo: jogo.lume.codigo, opaca: getComputedStyle(document.getElementById('tela')).opacity, aviso: !document.getElementById('codigo').hidden });
+    })));
+    if (/resto/.test(nome)) assert.ok(await p.evaluate(() => window.resto), 'a conta mudou de nome no programa, e o teste não imita mais o defeito');
+    assert.equal(r.tela, 'fase'); assert.ok(r.cores > 40, `só ${r.cores} cores`); assert.ok(r.azul > 200, 'a água da fase não aparece');
+    if (!letra) { assert.ok(r.L, `o Lume saiu: ${r.codigo}`); assert.equal(r.codigo, ''); }
+    else { assert.ok(!r.L); assert.equal(r.opaca, '1'); if (letra !== 'P') { assert.match(r.codigo, RegExp(`^Lume ${letra}`)); assert.ok(r.aviso); } }
+    assert.deepEqual(p.erros, []);
   } finally { await p.fecha(); }
 });
 
