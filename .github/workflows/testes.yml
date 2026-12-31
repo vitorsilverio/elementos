@@ -12,14 +12,14 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  # Os arquivos de teste se dividem em oito máquinas ao mesmo tempo. Arquivo novo entra sozinho numa delas.
+  # Os arquivos de teste se dividem em doze máquinas ao mesmo tempo. Arquivo novo entra sozinho numa delas.
   testes:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
-        parte: [1, 2, 3, 4, 5, 6, 7, 8]
+        parte: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -27,7 +27,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: node --test --test-shard=${{ matrix.parte }}/8 testes/*.test.js
+      - run: node --test --test-shard=${{ matrix.parte }}/12 testes/*.test.js
       - name: Falta apresentar (só um lembrete)
         if: always() && matrix.parte == 1
         continue-on-error: true
@@ -37,6 +37,10 @@ jobs:
   tela:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        parte: [1, 2, 3]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -45,3 +49,5 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run test:tela
+        env:
+          TELA_PARTE: ${{ matrix.parte }}/3

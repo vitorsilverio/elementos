@@ -9,7 +9,9 @@ const CONHECIDOS = {
 };
 const AXE = createRequire(import.meta.url).resolve('axe-core/axe.min.js');
 const EM_PE = TAMANHOS['celular em pé'];
-const teste = (nome, f) => test(nome, { todo: CONHECIDOS[nome] }, f);
+const [PARTE, PARTES] = (process.env.TELA_PARTE || '1/1').split('/').map(Number);   // no GitHub, três máquinas dividem estes testes
+let quantos = 0;
+const teste = (nome, f) => (quantos++ % PARTES === PARTE - 1 ? test(nome, { todo: CONHECIDOS[nome] }, f) : null);
 
 before(liga);
 after(desliga);
