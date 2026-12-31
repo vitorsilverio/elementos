@@ -105,7 +105,7 @@ nav,[data-tela=fase] nav{position:absolute;right:0;top:0;bottom:0;width:var(--di
 :is([data-tela=capitulo],[data-tela=capitulos],[data-tela=bestiario],[data-tela=opcoes],[data-tela=creditos]) header{min-height:0;padding-bottom:0}#capitulo,#capitulos{gap:10px;padding-top:4px}#capitulo canvas{width:200px}
 #fases{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}#fases button{min-height:54px;padding:6px 10px;column-gap:8px}
 }
-@media(max-height:300px) and (min-width:480px) and (orientation:landscape){#faixa,#capp{display:none}#alvo{top:100px;font-size:14px;line-height:1.2}:is([data-tela=fase],[data-tela=livre]) header{gap:4px}[data-tela=fase] nav{gap:2px}[data-tela=fase] nav button{padding:3px 0;font-size:13px}[data-tela=fase] nav canvas{width:44px;height:28px}}
+@media(max-height:300px) and (min-width:480px) and (orientation:landscape){#faixa,#capp{display:none}#alvo{top:100px;font-size:14px;line-height:1.2}:is([data-tela=fase],[data-tela=livre]) header{gap:4px}[data-tela=fase] nav{gap:2px}[data-tela=fase] nav button{padding:3px 0;font-size:13px}[data-tela=fase] nav canvas{width:44px;height:28px}[data-tela=fase] nav:has(button:nth-child(4)){padding:3px 10px;gap:1px}[data-tela=fase] nav:has(button:nth-child(4)) button{padding:1px 0}[data-tela=fase] nav:has(button:nth-child(4)) canvas{width:36px;height:22px}}
 #virar{position:fixed;inset:0;z-index:4;display:none;place-content:center;justify-items:center;gap:14px;padding:16px 24px;overflow-y:auto;background:var(--tinta);color:var(--claro);text-align:center;font-size:20px;text-wrap:balance}
 #virar p{margin:0;max-width:34em}#virar button{height:44px;padding:0 22px;border-radius:22px;background:var(--claro);color:var(--tinta)}#virar button:focus-visible{outline-color:var(--claro);outline-offset:3px}
 [data-apertado] #virar{display:grid}
@@ -1132,7 +1132,7 @@ function aplica(p,c,jx,jy){
 function bateu(p,c){                      // o que o choque faz em quem levou
   const f=-c.v0,m=c.i<0?0:mat[c.i];
   if(c.o&&c.o.dorme&&f>.08){c.o.dorme=false;c.o.quieta=0}
-  if(m===SINO&&f>.22){const x=c.i%W,y=c.i/W|0,s=sinos.reduce((a,b)=>!a||Math.hypot(b.x-x,b.y-y)<Math.hypot(a.x-x,a.y-y)?b:a,null);if(s&&s.pausa<=0){s.tocou++;s.pausa=30;s.va+=(x<s.x?1:-1)*Math.min(.16,.05+f*.05);s.onda=1;reage('metal-sino')}}
+  if(m===SINO&&f>.15){const x=c.i%W,y=c.i/W|0,s=sinos.reduce((a,b)=>!a||Math.hypot(b.x-x,b.y-y)<Math.hypot(a.x-x,a.y-y)?b:a,null);if(s&&s.pausa<=0){s.tocou++;s.pausa=30;s.va+=(x<s.x?1:-1)*Math.min(.06,.02+f*.02);s.onda=1;reage('metal-sino')}}
   if(m===RACHA&&p.aco&&f>.3){estilhaca(c.i,'aco-rocha');p.vx=p.antes[0]*.85;p.vy=p.antes[1]*.7;p.w=p.antes[2]*.85}
   if(f>1&&!p.tine){p.tine=12;for(let k=0;k<3;k++)poFino.push({x:p.x+c.rx,y:p.y+c.ry,vx:(R()-.5)*1.2-c.ny*(k-1)*.5,vy:-R()*.7,t:0,c:0})}
 }
@@ -1220,9 +1220,9 @@ function poca(i,g){                       // todo o metal derretido que está li
 }
 function funde(){                         // esfria cada poça por igual; quando chega ao ponto, ela endurece inteira
   for(const i of chiou)if(mat[i]===FUNDIDO)endurece(poca(i,++ger),true);chiou=[];
-  const g=++ger;
+  const g=++ger,perde=(dedos.size&&ferr===F_METAL?.25:1)/demora();   // com o dedo despejando, continua líquido
   for(let i=0;i<N;i++)if(mat[i]===FUNDIDO&&lbl[i]!==g){
-    const l=poca(i,g);let s=0;for(const j of l)s+=dat[j];s/=l.length;nivela(l,s);for(const j of l)dat[j]=Math.max(0,dat[j]*.8+s*.2-(l.length<40?6:4.5)/demora());if(s<PONTO)endurece(l,false)}
+    const l=poca(i,g);let s=0;for(const j of l)s+=dat[j];s/=l.length;nivela(l,s);for(const j of l)dat[j]=Math.max(0,dat[j]*.8+s*.2-(l.length<40?6:4.5)*perde);if(s<PONTO)endurece(l,false)}
 }
 function nivela(l,s){                     // vasos que se comunicam: o metal de cima desce para o vão mais baixo que a poça toca, e enche até o canto do molde
   const baixo=[],alto=[];
@@ -1296,7 +1296,9 @@ function pintaMetal(){
     for(let b=0;b<o.curso;b+=1){bota(o.x1+3,o.y+b+1,120*l,104*l,140*l,.9)}const cheio=o.d>=o.curso;for(let a=2;a<6;a++){bota(o.x1+a,o.y+o.curso,...(cheio?[140,255,170]:[255,233,214]));bota(o.x1+a,o.y+o.d,255,190,90)}   // régua: onde o prato está e aonde precisa chegar
   }
   for(const s of sinos){
-    const C=Math.cos(s.ang*CLAROS),S=Math.sin(s.ang*CLAROS),l=lz(s.x,s.y);
+    const C=Math.cos(s.ang*CLAROS),S=Math.sin(s.ang*CLAROS),l=lz(s.x,s.y),pau=(x,y,k)=>{if(y>=0&&y<H&&x>=0&&x<W&&gas(mat[y*W+x]))bota(x,y,104*l*k,74*l*k,68*l*k)};   // o cavalete fica atrás: nada bate nele
+    for(let a=-14;a<=14;a++)for(let b=0;b<2;b++)pau(s.x+a,s.y-5+b,b?.8:1.15);
+    for(const a of[-14,13])for(let y=s.y-4;y<H&&(mat[y*W+s.x+a]!==PAREDE);y++)for(let b=0;b<2;b++)pau(s.x+a+b,y,b?.8:1.1);
     for(let q=-3;q<SINO_.length+3;q+=.7)for(let u=-11;u<=11;u+=.7){
       const v=Math.floor(q);let c=null;if(v<0){if(Math.abs(u)<1.2)c=[120,92,76]}else if(v>=SINO_.length){if(Math.hypot(u,q-SINO_.length)<2.1)c=[150,104,60]}
       else{const w=SINO_[v];if(Math.abs(u)<=w+.3){const z=u/w;c=v===11||v===4?[176,118,48]:[236-z*34-z*z*50,184-z*34-z*z*50,84-z*20-z*z*26];if(z>-.62&&z<-.34)c=[255,236,170]}}
@@ -2868,7 +2870,7 @@ const METAL_FASES=[
 {nome:'Boliche',cristais:[[3,30,1,0],[172,150,-1,1],[88,6,1,0]],alvo:'Toque o sino atrás da rocha rachada',dica:'Precisa rolar e precisa ser dura.',
  licao:'Forma e têmpera: a peça certa para o serviço.',aberto:1,ralo:[105,117],
  zona:[17,129,67,182],cota:{[F_ENTALHE]:900,[F_METAL]:700,[F_AGUA]:900,[F_DESFAZ]:1},
- monta(){caverna();caixote(14,126,70,164);for(let x=3;x<=118;x++)ret(x,5,x,Math.round(100-(x-3)*.62),PAREDE);ret(119,5,172,28,PAREDE);ret(109,0,113,34,VAZIO,0);trinca(128,29,136,60);ret(126,61,172,70,PAREDE);sino(156,47)},
+ monta(){caverna();caixote(14,126,70,164);for(let x=3;x<=118;x++)ret(x,5,x,Math.round(100-(x-3)*.62),PAREDE);for(let x=114;x<=172;x++)ret(x,5,x,Math.round(33-(x-114)*.12),PAREDE);ret(109,0,113,34,VAZIO,0);ret(128,30,136,60,VAZIO,0);trinca(128,31,136,60);ret(128,29,136,30,PAREDE);ret(126,61,172,70,PAREDE);sino(158,47)},
  ganha:tocaram},
 
 {nome:'Carrilhão',cristais:[[3,30,1,1],[172,30,-1,0],[88,6,1,0]],alvo:'Toque os dois sinos',dica:'São duas peças diferentes: uma que rola e uma que parte rocha. Dá para fazer as duas de uma vez.',
