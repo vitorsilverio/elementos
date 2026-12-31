@@ -210,7 +210,7 @@ Object.assign(eletricidade, {
 
 Object.assign(planta, {
   Jardim: (p) => { p.usa('Parede'); p.t([[150, 126], [98, 100]]); return p.ate(5000); },
-  'Maré baixa': (p) => { p.usa('Cipó'); p.t([[52, 60], [52, 78], [68, 76], [69, 46]]); p.t([[124, 60], [124, 78], [108, 76], [107, 46]]); return p.ate(9000); },
+  'Maré baixa': (p) => { p.usa('Cipó'); p.t([[52, 60], [52, 78], [68, 76], [69, 44]]); p.t([[124, 60], [124, 78], [108, 76], [107, 44]]); return p.ate(9000); },
 });
 Object.assign(fogo, {
   Degelo: (p) => { p.usa('Fogo'); for (let k = 0; k < 6 && !p.jogo.J.fim; k++) { p.segura(117, 103, 30); p.quadros(80); } return p.ate(3000); },
