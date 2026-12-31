@@ -210,6 +210,23 @@ teste('o outro visual pinta a fase, volta por Opções e fica guardado', async (
   } finally { await p.fecha(); }
 });
 
+teste('as surpresas dos menus não tomam o toque dos botões, e a página volta ao que era', async () => {
+  const p = await abre([319, 612], { deviceScaleFactor: 3.39, isMobile: true, firme: true });
+  const cobre = () => p.evaluate(() => [...document.querySelectorAll('#menu button')].filter((b) => { const r = b.getBoundingClientRect(); return !b.contains(document.elementFromPoint((r.left + r.right) / 2, (r.top + r.bottom) / 2)); }).map((b) => b.id));
+  try {
+    const l = await p.locator('#logo').boundingBox(); for (let k = 0; k < 3; k++) await p.touchscreen.tap(l.x + l.width / 2, l.y + l.height / 2);
+    assert.ok(await p.evaluate(() => jogo.surpresas.queda), 'o logo não se soltou');
+    await p.waitForFunction(() => !jogo.surpresas.queda || jogo.surpresas.queda.passo > 200, null, { timeout: 60000 });
+    const r = await p.evaluate(() => { const c = document.getElementById('solto'), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data, b = document.getElementById('jogar').getBoundingClientRect(), k = c.getBoundingClientRect(), z = k.width / c.width; let tudo = 0, dentro = 0; for (let y = 0; y < c.height; y++) for (let x = 0; x < c.width; x++) if (d[(y * c.width + x) * 4 + 3]) { tudo++; const X = k.left + (x + 0.5) * z, Y = (y + 0.5) * z; dentro += X > b.left + 30 && X < b.right - 30 && Y > b.top + 4 && Y < b.bottom - 4; } return { tudo, dentro, transborda: document.documentElement.scrollWidth > innerWidth }; });
+    assert.ok(r.tudo > 1200, JSON.stringify(r)); assert.equal(r.dentro, 0); assert.ok(!r.transborda); assert.deepEqual(await cobre(), []);
+    await p.waitForFunction(() => !jogo.surpresas.queda, null, { timeout: 90000 }); assert.equal(await p.evaluate(() => getComputedStyle(document.getElementById('solto')).display + getComputedStyle(document.getElementById('logo')).opacity), 'none1');
+    assert.ok(await p.evaluate(() => { const l = jogo.surpresas.lugarDoCeu(); return l && Array.from({ length: 12 }, () => jogo.surpresas.tocaCeu((l.x0 + l.x1) / 2, l.y0)) && jogo.surpresas.ceu.pronto; }), 'não há céu neste tamanho'); assert.deepEqual(await cobre(), []);
+    await p.evaluate(() => jogo.vai('opcoes')); await assenta(p); await p.evaluate(() => jogo.surpresas.adormece()); await p.waitForFunction(() => jogo.surpresas.sono === 1);
+    await p.tap('#abrecred'); await assenta(p); assert.deepEqual(await p.evaluate(() => [jogo.surpresas.sono, document.body.dataset.tela]), [0, 'creditos']);
+    assert.deepEqual(p.erros, []);
+  } finally { await p.fecha(); }
+});
+
 teste('o Lume liga no Chrome e pinta a cena, e a pintura simples também', async () => {
   const p = await abre(EM_PE);
   const cores = () => p.evaluate(() => new Promise((ok) => {   // lê o que está na tela logo depois de um quadro

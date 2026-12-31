@@ -15,7 +15,7 @@ function sorteio(semente) {
   };
 }
 
-export function abre({ largura = 400, altura = 570, semente = 1, parado = false, lume = false, placa = {}, guardado = {} } = {}) {
+export function abre({ largura = 400, altura = 570, semente = 1, parado = false, lume = false, placa = {}, guardado = {}, lugares = {} } = {}) {
   const erros = [];
   const vc = new VirtualConsole();
   vc.on('jsdomError', (e) => erros.push(e.detail || e.message));
@@ -35,13 +35,15 @@ export function abre({ largura = 400, altura = 570, semente = 1, parado = false,
       const gl = new Proxy({}, { get: (o, k) => placa[k] ?? boa[k] ?? (() => ({})) });
       w.HTMLCanvasElement.prototype.getContext = (tipo) => (tipo === 'webgl' ? (lume ? gl : null) : new Proxy({
         createImageData: (a, b) => ({ data: new w.Uint8ClampedArray(a * b * 4) }), putImageData() { simples++; },
-      }, { get: (o, k) => o[k] ?? (() => {}) }));
+      }, { get: (o, k) => o[k] ?? (() => ({ addColorStop() {} })) }));
       w.HTMLElement.prototype.getBoundingClientRect = function () {
         if (this.id === 'palco') return { left: 0, top: 56, width: area.largura, height: area.altura };
         const l = parseFloat(this.style.width) || area.largura;
         if (this.id === 'tela') return { left: (area.largura - l) / 2, top: 56, width: l, height: area.altura };
-        return { left: 0, top: 0, width: 0, height: 0 };
+        const [x, y, a, b] = lugares[this.id] || [0, 0, 0, 0];   // onde o teste diz que o elemento está
+        return { left: x, top: y, width: a, height: b, right: x + a, bottom: y + b };
       };
+      if (lugares.janela) for (const [k, v] of Object.entries({ innerWidth: lugares.janela[0], innerHeight: lugares.janela[1] })) Object.defineProperty(w, k, { value: v });
       w.HTMLElement.prototype.setPointerCapture = () => {};
     },
   });
