@@ -199,20 +199,18 @@ const lava = {
   Ilha: (p) => { for (let k = 0; k < 4 && !p.jogo.J.fim; k++) { anda(p, [[45, 54], [45, 86]], 1); anda(p, [[75, 54], [76, 80]], 1); p.ate(900); } return p.ate(100); },
 };
 
-const tudo = {
+const forca = {
   Moinho: (p) => { rampas(p, [[24, 126], [112, 92]]); return p.ate(2500); },
   Leque: (p) => { rampas(p, [[52, 152], [29, 136]]); return p.ate(3000); },
   Recado: (p) => { espelho(p, [40, 150], [1, 0], [40, 40], 11, () => p.jogo.comps.some((c) => c && c.k === 7 && c.sol > 6)); p.quadros(200); espelho(p, [116, 150], [0, 1], [154, 107], 11, abriu(0)); return p.ate(1500); },
+  Soma: (p) => { rampas(p, [[62, 104], [30, 92]]); return p.ate(2500); },
+  'Telefone sem fio': (p) => { rampas(p, [[52, 154], [29, 140]], [[96, 118], [112, 108], [128, 92], [138, 74]]); return p.ate(3000); },
   Caldeira: (p) => { p.quadros(300); anda(p, [[24, 102], [48, 66]], 1); return p.ate(6000); },
   Viga: (p) => { entalha(p, [[44, 120], [130, 120]], [[88, 144], [88, 120]]); despeja(p, 88, 133); return p.ate(3000); },
   Revezamento: (p) => { rampas(p, [[34, 164], [56, 158], [78, 142], [97, 122]], [[34, 38], [58, 44], [78, 56], [97, 73]]); return p.ate(3000); },
   Eclusa: (p) => { espelho(p, [146, 158], [1, 0], [146, 140], 11, () => p.jogo.comps.some((c) => c && c.k === 7 && c.sol > 6)); voltas(p, 70, 108, 96, 5, [[50, 102]], [[118, 110], [126, 102]]); return p.ate(4000); },
   Ninho: (p) => { p.quadros(300); lapida(p, [[36, 136], [72, 114]]); return p.ate(3000); },
   Gruta: (p) => { rampas(p, [[84, 66], [93, 57], [105, 57], [115, 65]]); p.quadros(200); lapida(p, [[28, 144], [60, 122]]); return p.ate(3500); },
-  'Tudo reage': (p) => {
-    rampas(p, [[159, 61], [139, 50]]); p.quadros(300); espelho(p, [103, 175], [-1, 0], [103, 60], 12, passa(97, 75, 109, 75));
-    lapida(p, [[26, 154], [56, 134]]); return p.ate(3000);
-  },
 };
 
-export const SOLUCOES = { agua, planta, eletricidade, fogo, vento, luz, metal, lava, tudo };
+export const SOLUCOES = { agua, planta, eletricidade, fogo, vento, luz, metal, lava, forca };

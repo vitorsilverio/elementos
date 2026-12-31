@@ -1,3 +1,3 @@
 import { semPressa } from './capitulos.js';
 
-semPressa('tudo', [3, 3]);
+semPressa('forca', [2, 3]);

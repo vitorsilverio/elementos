@@ -14,16 +14,16 @@ Usar um elemento antes da hora é permitido. Esta lista só lembra de fazer a fa
 
 | Elemento | Categoria | Apresentado em | Também aparece em | Situação |
 | --- | --- | --- | --- | --- |
-| Água | material | Rampa | Água (Canal, Poços, Duna, Vapor, Nuvem, Dois furos, Trinca, Ciclo); Planta (Semente, Boia, Tronco, Cipó, Vazamento, Capa, Estufa); Fogo (Atalho, Chuva); Eletricidade (Lago, Mergulho, Prego); Vento (Pluma, Sopro, Rebanho, Fagulha, Maresia, Geleira, Temporal); Luz (Lagoa); Metal (Ponte, Contrapeso, Cabo, Barco, Marreta, Gancho, Boliche, Carrilhão); Lava (Crosta, Comporta, Jangada, Bica, Ilha); Tudo reage (Moinho, Leque, Caldeira, Viga, Eclusa, Tudo reage) | no jogo |
-| Parede | material | Rampa | Água (Canal, Poços, Duna, Vapor, Nuvem, Dois furos, Trinca, Ciclo); Planta (Semente, Janela, Boia, Tronco, Cipó, Poda, Viagem, Vazamento, Lâmpada, Capa, Estufa); Fogo (Pavio, Atalho, Chuva, Ampulheta, Curto, Motor, Atrito, Sol, Vidraça, Tudo junto); Eletricidade (Volta, Giro, Lago, Brilho, Dobro, Mergulho, Pó de ferro, Prego, Cidade); Vento (Brisa, Pluma, Sopro, Duna, Rebanho, Fagulha, Partilha, Maresia, Geleira, Fôlego, Temporal); Luz (Reflexo, Esquina, Metade, Lagoa, Vitral, Prisma, Buquê, Reunião, Concha, Cometa, Eclipse, Aurora); Metal (Sino, Ponte, Roda, Contrapeso, Emenda, Cabo, Barco, Marreta, Gancho, Boliche, Carrilhão); Lava (Língua, Represa, Crosta, Pedregulho, Tampa, Cratera, Comporta, Chaminés, Canhão, Jangada, Bica, Ilha); Tudo reage (Moinho, Leque, Recado, Caldeira, Viga, Revezamento, Eclusa, Ninho, Gruta, Tudo reage) | no jogo |
-| Nascente | material | Rampa | Água (Duna, Vapor, Nuvem, Dois furos, Ciclo); Planta (Semente, Janela, Tronco, Poda, Viagem, Vazamento, Lâmpada, Capa, Estufa); Vento (Rebanho); Metal (Ponte); Lava (Crosta, Comporta, Bica); Tudo reage (Moinho, Leque, Caldeira, Viga, Tudo reage) | no jogo |
+| Água | material | Rampa | Água (Canal, Poços, Duna, Vapor, Nuvem, Dois furos, Trinca, Ciclo); Planta (Semente, Boia, Tronco, Cipó, Vazamento, Capa, Estufa); Fogo (Atalho, Chuva); Eletricidade (Lago, Mergulho, Prego); Vento (Pluma, Sopro, Rebanho, Fagulha, Maresia, Geleira, Temporal); Luz (Lagoa); Metal (Ponte, Contrapeso, Cabo, Barco, Marreta, Gancho, Boliche, Carrilhão); Lava (Crosta, Comporta, Jangada, Bica, Ilha); Força (Moinho, Leque, Soma, Telefone sem fio, Caldeira, Viga, Eclusa) | no jogo |
+| Parede | material | Rampa | Água (Canal, Poços, Duna, Vapor, Nuvem, Dois furos, Trinca, Ciclo); Planta (Semente, Janela, Boia, Tronco, Cipó, Poda, Viagem, Vazamento, Lâmpada, Capa, Estufa); Fogo (Pavio, Atalho, Chuva, Ampulheta, Curto, Motor, Atrito, Sol, Vidraça, Tudo junto); Eletricidade (Volta, Giro, Lago, Brilho, Dobro, Mergulho, Pó de ferro, Prego, Cidade); Vento (Brisa, Pluma, Sopro, Duna, Rebanho, Fagulha, Partilha, Maresia, Geleira, Fôlego, Temporal); Luz (Reflexo, Esquina, Metade, Lagoa, Vitral, Prisma, Buquê, Reunião, Concha, Cometa, Eclipse, Aurora); Metal (Sino, Ponte, Roda, Contrapeso, Emenda, Cabo, Barco, Marreta, Gancho, Boliche, Carrilhão); Lava (Língua, Represa, Crosta, Pedregulho, Tampa, Cratera, Comporta, Chaminés, Canhão, Jangada, Bica, Ilha); Força (Moinho, Leque, Recado, Soma, Telefone sem fio, Caldeira, Viga, Revezamento, Eclusa, Ninho, Gruta) | no jogo |
+| Nascente | material | Rampa | Água (Duna, Vapor, Nuvem, Dois furos, Ciclo); Planta (Semente, Janela, Tronco, Poda, Viagem, Vazamento, Lâmpada, Capa, Estufa); Vento (Rebanho); Metal (Ponte); Lava (Crosta, Comporta, Bica); Força (Moinho, Leque, Soma, Telefone sem fio, Caldeira, Viga) | no jogo |
 | Flor de vaso | material | Rampa | Água (Poços, Duna, Vapor, Nuvem, Trinca, Ciclo); Planta (Tronco); Fogo (Atalho, Chuva, Ampulheta, Motor, Sol); Eletricidade (Prego); Vento (Rebanho, Maresia, Geleira, Temporal); Metal (Ponte, Contrapeso, Cabo, Gancho); Lava (Crosta, Comporta) | no jogo |
-| Terra | material | Canal | Planta (Semente, Janela, Boia, Tronco, Poda, Viagem, Vazamento, Lâmpada, Capa, Estufa); Vento (Pluma, Sopro, Fôlego); Tudo reage (Caldeira) | no jogo |
+| Terra | material | Canal | Planta (Semente, Janela, Boia, Tronco, Poda, Viagem, Vazamento, Lâmpada, Capa, Estufa); Vento (Pluma, Sopro, Fôlego); Força (Caldeira) | no jogo |
 | Cavar | ferramenta | Canal |  | no jogo |
 | Areia | material | Poços | Água (Duna); Fogo (Ampulheta, Motor, Vidraça, Tudo junto); Eletricidade (Giro, Lago); Vento (Duna) | no jogo |
 | Pedra em brasa | material | Vapor | Água (Nuvem, Ciclo); Vento (Rebanho); Metal (Cabo) | no jogo |
-| Vapor | efeito | Vapor | Água (Nuvem, Ciclo); Fogo (Atalho, Chuva); Vento (Rebanho, Maresia, Geleira, Temporal); Metal (Cabo, Marreta, Boliche, Carrilhão); Tudo reage (Caldeira) | no jogo |
-| Nuvem | efeito | Vapor | Água (Nuvem, Ciclo); Fogo (Atalho, Chuva); Vento (Rebanho, Maresia, Temporal); Metal (Cabo); Tudo reage (Caldeira) | no jogo |
+| Vapor | efeito | Vapor | Água (Nuvem, Ciclo); Fogo (Atalho, Chuva); Vento (Rebanho, Maresia, Geleira, Temporal); Metal (Cabo, Marreta, Boliche, Carrilhão); Força (Caldeira) | no jogo |
+| Nuvem | efeito | Vapor | Água (Nuvem, Ciclo); Fogo (Atalho, Chuva); Vento (Rebanho, Maresia, Temporal); Metal (Cabo); Força (Caldeira) | no jogo |
 | Pedra fria | ferramenta | Dois furos | Água (Trinca, Ciclo) | no jogo |
 | Rocha rachada | material | Trinca | Água (Ciclo); Metal (Marreta, Boliche, Carrilhão) | no jogo |
 | Surpresa da Água | material | Dois furos | Água (Trinca, Ciclo); Vento (Geleira, Temporal); Metal (Cabo) | no jogo |
@@ -33,8 +33,8 @@ Usar um elemento antes da hora é permitido. Esta lista só lembra de fazer a fa
 | Elemento | Categoria | Apresentado em | Também aparece em | Situação |
 | --- | --- | --- | --- | --- |
 | Semente | ferramenta | Semente | Planta (Boia, Tronco, Poda, Viagem, Vazamento, Capa, Estufa) | no jogo |
-| Planta | material | Semente | Planta (Janela, Boia, Tronco, Poda, Viagem, Vazamento, Lâmpada, Capa, Estufa); Tudo reage (Caldeira, Tudo reage) | no jogo |
-| Raio de sol | efeito | Semente | Planta (Janela, Boia, Tronco, Cipó, Poda, Viagem, Vazamento, Lâmpada, Capa, Estufa); Fogo (Sol, Vidraça, Tudo junto); Tudo reage (Caldeira) | no jogo |
+| Planta | material | Semente | Planta (Janela, Boia, Tronco, Poda, Viagem, Vazamento, Lâmpada, Capa, Estufa); Força (Caldeira) | no jogo |
+| Raio de sol | efeito | Semente | Planta (Janela, Boia, Tronco, Cipó, Poda, Viagem, Vazamento, Lâmpada, Capa, Estufa); Fogo (Sol, Vidraça, Tudo junto); Força (Caldeira) | no jogo |
 | Cipó | material | Cipó | Fogo (Pavio, Tudo junto) | no jogo |
 | Cortar | ferramenta | Poda | Planta (Vazamento, Capa, Estufa) | no jogo |
 | Surpresa da Planta | material | Vazamento | Planta (Capa, Estufa); Fogo (Atalho) | no jogo |
@@ -43,11 +43,11 @@ Usar um elemento antes da hora é permitido. Esta lista só lembra de fazer a fa
 
 | Elemento | Categoria | Apresentado em | Também aparece em | Situação |
 | --- | --- | --- | --- | --- |
-| Fogo | material | Pavio | Fogo (Atalho, Chuva, Ampulheta, Curto, Atrito, Sol, Vidraça, Tudo junto); Vento (Fagulha); Lava (Língua, Represa, Tampa, Cratera, Chaminés, Jangada, Ilha); Tudo reage (Leque) | no jogo |
-| Fogueira | material | Pavio | Fogo (Curto, Atrito, Sol, Vidraça, Tudo junto); Vento (Fagulha); Lava (Língua, Represa, Tampa, Cratera, Chaminés, Jangada, Ilha); Tudo reage (Leque) | no jogo |
-| Palha | material | Pavio | Fogo (Atalho, Chuva, Curto, Atrito, Sol, Vidraça, Tudo junto); Vento (Fagulha); Tudo reage (Leque, Ninho, Gruta, Tudo reage) | no jogo |
-| Brasa | efeito | Pavio | Fogo (Atalho, Chuva, Curto, Atrito, Sol, Vidraça, Tudo junto); Vento (Fagulha); Tudo reage (Leque) | no jogo |
-| Fumaça | efeito | Pavio | Planta (Capa, Estufa); Fogo (Atalho, Chuva, Ampulheta, Curto, Atrito, Sol, Vidraça, Tudo junto); Eletricidade (Mergulho); Vento (Fagulha); Lava (Língua, Represa, Tampa, Ilha); Tudo reage (Leque, Gruta, Tudo reage) | no jogo |
+| Fogo | material | Pavio | Fogo (Atalho, Chuva, Ampulheta, Curto, Atrito, Sol, Vidraça, Tudo junto); Vento (Fagulha); Lava (Língua, Represa, Tampa, Cratera, Chaminés, Jangada, Ilha); Força (Leque) | no jogo |
+| Fogueira | material | Pavio | Fogo (Curto, Atrito, Sol, Vidraça, Tudo junto); Vento (Fagulha); Lava (Língua, Represa, Tampa, Cratera, Chaminés, Jangada, Ilha); Força (Leque) | no jogo |
+| Palha | material | Pavio | Fogo (Atalho, Chuva, Curto, Atrito, Sol, Vidraça, Tudo junto); Vento (Fagulha); Força (Leque, Ninho, Gruta) | no jogo |
+| Brasa | efeito | Pavio | Fogo (Atalho, Chuva, Curto, Atrito, Sol, Vidraça, Tudo junto); Vento (Fagulha); Força (Leque) | no jogo |
+| Fumaça | efeito | Pavio | Planta (Capa, Estufa); Fogo (Atalho, Chuva, Ampulheta, Curto, Atrito, Sol, Vidraça, Tudo junto); Eletricidade (Mergulho); Vento (Fagulha); Lava (Língua, Represa, Tampa, Ilha); Força (Leque, Gruta) | no jogo |
 | Cinza | material | Pavio | Fogo (Atalho, Chuva, Curto, Atrito, Sol, Vidraça, Tudo junto); Vento (Fagulha) | no jogo |
 | Surpresa do Fogo | material | Ampulheta | Fogo (Vidraça, Tudo junto); Luz (Vitral) | no jogo |
 | Faísca | efeito | Atrito |  | no jogo |
@@ -58,21 +58,21 @@ Usar um elemento antes da hora é permitido. Esta lista só lembra de fazer a fa
 | Elemento | Categoria | Apresentado em | Também aparece em | Situação |
 | --- | --- | --- | --- | --- |
 | Pilha | componente | Lâmpada, em Planta | Planta (Capa, Estufa); Fogo (Curto, Motor, Atrito, Tudo junto); Eletricidade (Volta, Giro, Lago, Brilho, Dobro, Mergulho, Pó de ferro, Prego, Cidade); Metal (Emenda) | no jogo |
-| Fio | material | Lâmpada, em Planta | Planta (Capa, Estufa); Fogo (Curto, Motor, Atrito, Tudo junto); Eletricidade (Volta, Giro, Lago, Brilho, Dobro, Mergulho, Pó de ferro, Prego, Cidade); Metal (Emenda); Tudo reage (Viga, Eclusa) | no jogo |
-| Lâmpada | componente | Lâmpada, em Planta | Planta (Capa, Estufa); Eletricidade (Volta, Brilho, Dobro, Mergulho, Pó de ferro, Prego, Cidade); Metal (Emenda); Tudo reage (Moinho, Caldeira, Viga, Revezamento, Eclusa) | no jogo |
+| Fio | material | Lâmpada, em Planta | Planta (Capa, Estufa); Fogo (Curto, Motor, Atrito, Tudo junto); Eletricidade (Volta, Giro, Lago, Brilho, Dobro, Mergulho, Pó de ferro, Prego, Cidade); Metal (Emenda); Força (Viga, Eclusa) | no jogo |
+| Lâmpada | componente | Lâmpada, em Planta | Planta (Capa, Estufa); Eletricidade (Volta, Brilho, Dobro, Mergulho, Pó de ferro, Prego, Cidade); Metal (Emenda); Força (Moinho, Soma, Telefone sem fio, Caldeira, Viga, Revezamento, Eclusa) | no jogo |
 | Motor | componente | Motor, em Fogo | Fogo (Atrito); Eletricidade (Giro, Lago) | no jogo |
-| Fio encapado | material | Capa, em Planta | Planta (Estufa); Eletricidade (Mergulho); Tudo reage (Moinho, Leque, Recado, Caldeira, Viga, Revezamento, Eclusa, Tudo reage) | no jogo |
-| Pó de ferro | material | Pó de ferro | Eletricidade (Prego, Cidade); Tudo reage (Eclusa) | no jogo |
-| Prego | material | Prego | Eletricidade (Cidade); Tudo reage (Eclusa) | no jogo |
-| Surpresa da Eletricidade | material | Prego | Eletricidade (Cidade); Tudo reage (Eclusa) | no jogo |
+| Fio encapado | material | Capa, em Planta | Planta (Estufa); Eletricidade (Mergulho); Força (Moinho, Leque, Recado, Soma, Telefone sem fio, Caldeira, Viga, Revezamento, Eclusa) | no jogo |
+| Pó de ferro | material | Pó de ferro | Eletricidade (Prego, Cidade); Força (Eclusa) | no jogo |
+| Prego | material | Prego | Eletricidade (Cidade); Força (Eclusa) | no jogo |
+| Surpresa da Eletricidade | material | Prego | Eletricidade (Cidade); Força (Eclusa) | no jogo |
 
 ## Vento
 
 | Elemento | Categoria | Apresentado em | Também aparece em | Situação |
 | --- | --- | --- | --- | --- |
-| Vento | efeito | Brisa | Vento (Pluma, Sopro, Duna, Rebanho, Fagulha, Partilha, Maresia, Geleira, Fôlego, Temporal); Luz (Cometa); Tudo reage (Leque, Revezamento, Tudo reage) | no jogo |
-| Respiradouro | material | Brisa | Vento (Pluma, Duna, Rebanho, Fagulha, Partilha, Maresia, Geleira, Fôlego, Temporal); Luz (Cometa); Tudo reage (Leque, Revezamento, Tudo reage) | no jogo |
-| Cata-vento | componente | Brisa | Vento (Duna, Partilha, Temporal); Tudo reage (Tudo reage) | no jogo |
+| Vento | efeito | Brisa | Vento (Pluma, Sopro, Duna, Rebanho, Fagulha, Partilha, Maresia, Geleira, Fôlego, Temporal); Luz (Cometa); Força (Leque, Telefone sem fio, Revezamento) | no jogo |
+| Respiradouro | material | Brisa | Vento (Pluma, Duna, Rebanho, Fagulha, Partilha, Maresia, Geleira, Fôlego, Temporal); Luz (Cometa); Força (Leque, Telefone sem fio, Revezamento) | no jogo |
+| Cata-vento | componente | Brisa | Vento (Duna, Partilha, Temporal) | no jogo |
 | Pluma | material | Pluma | Vento (Sopro, Fôlego) | no jogo |
 | Soprar | ferramenta | Sopro | Vento (Fôlego) | no jogo |
 | Água do mar | material | Maresia | Vento (Geleira, Temporal) | no jogo |
@@ -82,12 +82,12 @@ Usar um elemento antes da hora é permitido. Esta lista só lembra de fazer a fa
 
 | Elemento | Categoria | Apresentado em | Também aparece em | Situação |
 | --- | --- | --- | --- | --- |
-| Facho de luz | efeito | Reflexo | Luz (Esquina, Metade, Lagoa, Vitral, Prisma, Buquê, Reunião, Concha, Cometa, Eclipse, Aurora); Tudo reage (Recado, Eclusa, Ninho, Gruta, Tudo reage) | no jogo |
-| Espelho | ferramenta | Reflexo | Luz (Esquina, Metade, Vitral, Buquê, Reunião, Concha, Cometa, Aurora); Tudo reage (Recado, Eclusa, Tudo reage) | no jogo |
-| Girassol | material | Reflexo | Luz (Esquina, Metade, Lagoa, Reunião, Concha, Cometa, Eclipse); Tudo reage (Recado, Gruta) | no jogo |
+| Facho de luz | efeito | Reflexo | Luz (Esquina, Metade, Lagoa, Vitral, Prisma, Buquê, Reunião, Concha, Cometa, Eclipse, Aurora); Força (Recado, Eclusa, Ninho, Gruta) | no jogo |
+| Espelho | ferramenta | Reflexo | Luz (Esquina, Metade, Vitral, Buquê, Reunião, Concha, Cometa, Aurora); Força (Recado, Eclusa) | no jogo |
+| Girassol | material | Reflexo | Luz (Esquina, Metade, Lagoa, Reunião, Concha, Cometa, Eclipse); Força (Recado, Gruta) | no jogo |
 | Vitral | material | Vitral |  | no jogo |
-| Luz colorida | efeito | Vitral | Luz (Prisma, Buquê, Reunião, Aurora); Tudo reage (Ninho, Gruta, Tudo reage) | no jogo |
-| Tulipa | material | Vitral | Luz (Prisma, Buquê, Aurora); Tudo reage (Ninho, Tudo reage) | no jogo |
+| Luz colorida | efeito | Vitral | Luz (Prisma, Buquê, Reunião, Aurora); Força (Ninho, Gruta) | no jogo |
+| Tulipa | material | Vitral | Luz (Prisma, Buquê, Aurora); Força (Ninho) | no jogo |
 | Prisma | ferramenta | Prisma | Luz (Buquê, Reunião, Aurora) | no jogo |
 | Pó de concha | material | Concha | Luz (Cometa, Eclipse, Aurora) | no jogo |
 | Surpresa da Luz | material | Concha | Luz (Cometa, Eclipse, Aurora) | no jogo |
@@ -96,11 +96,11 @@ Usar um elemento antes da hora é permitido. Esta lista só lembra de fazer a fa
 
 | Elemento | Categoria | Apresentado em | Também aparece em | Situação |
 | --- | --- | --- | --- | --- |
-| Molde | material | Sino | Metal (Ponte, Roda, Contrapeso, Emenda, Cabo, Barco, Marreta, Gancho, Boliche, Carrilhão); Tudo reage (Viga) | no jogo |
-| Entalhar | ferramenta | Sino | Metal (Ponte, Roda, Contrapeso, Emenda, Cabo, Barco, Marreta, Gancho, Boliche, Carrilhão); Tudo reage (Viga) | no jogo |
-| Metal derretido | material | Sino | Metal (Ponte, Roda, Contrapeso, Emenda, Cabo, Barco, Marreta, Gancho, Boliche, Carrilhão); Tudo reage (Viga) | no jogo |
-| Metal | material | Sino | Metal (Ponte, Roda, Contrapeso, Emenda, Cabo, Barco, Gancho, Carrilhão); Tudo reage (Viga) | no jogo |
-| Sino | componente | Sino | Metal (Roda, Marreta, Boliche, Carrilhão); Lava (Pedregulho, Canhão); Tudo reage (Tudo reage) | no jogo |
+| Molde | material | Sino | Metal (Ponte, Roda, Contrapeso, Emenda, Cabo, Barco, Marreta, Gancho, Boliche, Carrilhão); Força (Viga) | no jogo |
+| Entalhar | ferramenta | Sino | Metal (Ponte, Roda, Contrapeso, Emenda, Cabo, Barco, Marreta, Gancho, Boliche, Carrilhão); Força (Viga) | no jogo |
+| Metal derretido | material | Sino | Metal (Ponte, Roda, Contrapeso, Emenda, Cabo, Barco, Marreta, Gancho, Boliche, Carrilhão); Força (Viga) | no jogo |
+| Metal | material | Sino | Metal (Ponte, Roda, Contrapeso, Emenda, Cabo, Barco, Gancho, Carrilhão); Força (Viga) | no jogo |
+| Sino | componente | Sino | Metal (Roda, Marreta, Boliche, Carrilhão); Lava (Pedregulho, Canhão) | no jogo |
 | Prato de peso | componente | Contrapeso | Metal (Gancho); Lava (Comporta) | no jogo |
 | Surpresa do Metal | material | Marreta | Metal (Boliche, Carrilhão) | no jogo |
 
@@ -108,20 +108,20 @@ Usar um elemento antes da hora é permitido. Esta lista só lembra de fazer a fa
 
 | Elemento | Categoria | Apresentado em | Também aparece em | Situação |
 | --- | --- | --- | --- | --- |
-| Lava | material | Língua | Lava (Represa, Crosta, Pedregulho, Tampa, Cratera, Comporta, Chaminés, Canhão, Jangada, Bica, Ilha); Tudo reage (Caldeira, Ninho, Gruta, Tudo reage) | no jogo |
-| Esfriar | ferramenta | Língua | Lava (Represa, Crosta, Pedregulho, Tampa, Cratera, Comporta, Chaminés, Canhão, Jangada, Bica, Ilha); Tudo reage (Caldeira, Ninho, Gruta, Tudo reage) | no jogo |
-| Pedra de lava | material | Língua | Lava (Represa, Crosta, Pedregulho, Tampa, Cratera, Comporta, Chaminés, Canhão, Jangada, Bica, Ilha); Tudo reage (Caldeira, Ninho, Gruta, Tudo reage) | no jogo |
-| Fenda | material | Língua | Lava (Represa, Pedregulho, Tampa, Cratera, Comporta, Chaminés, Canhão, Jangada, Bica, Ilha); Tudo reage (Caldeira, Ninho, Gruta, Tudo reage) | no jogo |
+| Lava | material | Língua | Lava (Represa, Crosta, Pedregulho, Tampa, Cratera, Comporta, Chaminés, Canhão, Jangada, Bica, Ilha); Força (Caldeira, Ninho, Gruta) | no jogo |
+| Esfriar | ferramenta | Língua | Lava (Represa, Crosta, Pedregulho, Tampa, Cratera, Comporta, Chaminés, Canhão, Jangada, Bica, Ilha); Força (Caldeira, Ninho, Gruta) | no jogo |
+| Pedra de lava | material | Língua | Lava (Represa, Crosta, Pedregulho, Tampa, Cratera, Comporta, Chaminés, Canhão, Jangada, Bica, Ilha); Força (Caldeira, Ninho, Gruta) | no jogo |
+| Fenda | material | Língua | Lava (Represa, Pedregulho, Tampa, Cratera, Comporta, Chaminés, Canhão, Jangada, Bica, Ilha); Força (Caldeira, Ninho, Gruta) | no jogo |
 | Pedregulho | material | Pedregulho | Lava (Tampa, Comporta, Canhão) | no jogo |
 | Pressão | efeito | Canhão |  | no jogo |
 | Surpresa da Lava | material | Jangada | Lava (Bica, Ilha) | no jogo |
 
-## Tudo reage
+## Força
 
 | Elemento | Categoria | Apresentado em | Também aparece em | Situação |
 | --- | --- | --- | --- | --- |
-| Roda | componente | Moinho | Tudo reage (Leque, Caldeira, Viga, Revezamento, Eclusa, Tudo reage) | no jogo |
-| Ventilador | componente | Leque | Tudo reage (Tudo reage) | no jogo |
-| Painel de luz | componente | Recado | Tudo reage (Eclusa, Tudo reage) | no jogo |
-| Holofote | componente | Recado | Tudo reage (Tudo reage) | no jogo |
-| Surpresa do Tudo reage | material | Ninho | Tudo reage (Gruta, Tudo reage) | no jogo |
+| Roda | componente | Moinho | Força (Leque, Soma, Telefone sem fio, Caldeira, Viga, Revezamento, Eclusa) | no jogo |
+| Ventilador | componente | Leque | Força (Telefone sem fio) | no jogo |
+| Painel de luz | componente | Recado | Força (Eclusa) | no jogo |
+| Holofote | componente | Recado |  | no jogo |
+| Surpresa da Força | material | Ninho | Força (Gruta) | no jogo |

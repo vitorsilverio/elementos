@@ -1,3 +1,3 @@
 import { resolve } from './capitulos.js';
 
-resolve('tudo', [3, 3]);
+resolve('forca', [3, 3]);

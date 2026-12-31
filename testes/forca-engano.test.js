@@ -4,9 +4,9 @@ import assert from 'node:assert/strict';
 import { fase } from './pagina.js';
 import { SOLUCOES } from './solucoes.js';
 
-for (const [nome, faz] of Object.entries(SOLUCOES.tudo)) {
-  test(`tudo ${nome}: um engano apagado não estraga a fase`, () => {
-    const p = fase('tudo', nome, { semente: 5 }), d = p.jogo.J.def, zonas = [d.zona, d.zona2].filter(Boolean);
+for (const [nome, faz] of Object.entries(SOLUCOES.forca)) {
+  test(`forca ${nome}: um engano apagado não estraga a fase`, () => {
+    const p = fase('forca', nome, { semente: 5 }), d = p.jogo.J.def, zonas = [d.zona, d.zona2].filter(Boolean);
     const nomes = [...p.w.document.querySelectorAll('#paleta button')].map((b) => b.textContent).filter((n) => n !== 'Apagar');
     p.quadros(120);
     for (const [x0, h0, x1, h1] of zonas) for (const n of nomes) { p.usa(n); p.t([[x0 + 3, (h0 + h1) / 2 - 4], [(x0 + x1) / 2, (h0 + h1) / 2 + 4]], n === 'Esfriar' ? 1 : 2); }

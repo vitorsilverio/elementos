@@ -18,7 +18,10 @@ Cada capítulo explora um elemento, e cada fase é um problema para resolver com
 6. **Luz:** fases para desviar, dividir e colorir fachos com espelho, vitral e prisma.
 7. **Metal:** fases para entalhar um molde, enchê-lo de metal derretido e fazer a peça que o problema pede.
 8. **Lava:** fases para esfriar a lava com o dedo e fazer dela chão, barragem, pedregulho e o que mais o problema pedir.
-9. **Tudo reage:** o último capítulo junta todos os outros. Uma força vira outra, e cada máquina passa a vez para a seguinte.
+
+Depois vêm os desafios, que misturam os elementos:
+
+9. **Força:** uma força vira outra, e cada máquina passa a vez para a seguinte.
 
 O que cada capítulo apresenta está em [`ELEMENTOS.md`](ELEMENTOS.md), sem estragar as surpresas.
 
