@@ -62,3 +62,14 @@ test('quadros de meio segundo: em poucos segundos o jogo desiste do Lume', () =>
   p.jogo.vai('fase', p.jogo.acha('agua', 1)); p.quadros(10, 500);
   assert.match(p.jogo.lume.codigo, /^Lume L/); assert.ok(!p.w.document.body.hasAttribute('data-lume'));
 });
+// quanto cada quadro demora conforme os pontos pintados: [ms com 1,5, com 1, com 0,75], e o que tem de sobrar
+for (const [nome, ms, escala, fica] of [
+  ['60 por segundo', [16.7, 16.7, 16.7], 1.5, true],
+  ['travado em 30 pela economia de bateria', [33.3, 33.3, 33.3], 1.5, true],
+  ['a placa alivia com menos pontos', [35, 28, 22], .75, true],
+  ['lento de qualquer jeito', [60, 55, 50], .75, false],
+]) test(`fluidez, ${nome}: ${fica ? 'o Lume fica' : 'vale a pintura simples'}`, () => {
+  const p = abre({ lume: true }), L = p.jogo.lume; Object.defineProperty(p.w.document, 'hidden', { value: false });
+  for (let i = 0; i < 90 * 12 && L.vale; i++) L.mede(ms[L.escala > 1.2 ? 0 : L.escala > .8 ? 1 : 2]);
+  assert.equal(!!L.vale, fica, L.codigo); assert.equal(L.escala, escala);
+});

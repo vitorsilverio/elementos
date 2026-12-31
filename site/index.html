@@ -1323,7 +1323,7 @@ void main(){
   gl_FragColor=vec4(pow(max(r,0.),vec3(.88)),1);
 }`;
   const TX=['tM','tA','tO','tK','tL','tN','tB','tG','tU'],tela=document.getElementById('lume');
-  let gl=null,progs,tex,fbos,codigo='',escala=1.5,feito=0,dentro=false,visto='',conta=0,perdas=0,muitoLento=0,pede=null,pesado=false,ritmo=0;const lido=new Uint8Array(4);
+  let gl=null,progs,tex,fbos,codigo='',escala=1.5,feito=0,dentro=false,visto='',conta=0,perdas=0,muitoLento=0,pede=null,pesado=false,ritmo=0,inicio=0,travado=false;const lido=new Uint8Array(4);
   // memória das camadas, do tamanho da cena
   let n=0,obj,capa,m,k,l,guarda,DL,DE,base;
   function abreGL(){
@@ -1436,8 +1436,13 @@ void main(){
     if(!vale()||document.hidden){nq=lentos=total=muitoLento=0;return}
     if(dt>120){if(dt<4000&&++muitoLento>5)falha('L',dt);return}   // seis quadros muito lentos perto um do outro: não espera mais
     total+=dt;if(dt>26)lentos++;if(++nq<90)return;
-    ritmo=Math.round(1000*nq/total);
-    if(lentos>45&&total/nq>25){if(escala>.8)escala=escala>1.2?1:.75;else falha('L',total/nq)}
+    if(J)ritmo=Math.round(1000*nq/total);   // da última fase jogada; a página de teste mostra em Opções
+    const m=total/nq;
+    if(lentos>45&&m>25&&!(travado&&m<40)){
+      if(inicio&&m<40&&m>inicio*.9){escala=1.5;travado=true}   // menos pontos não ajudou: é o aparelho que trava em 30, como na economia de bateria
+      else if(escala>.8){inicio||=m;escala=escala>1.2?1:.75}
+      else if(m>40)falha('L',m);
+    }
     nq=lentos=total=muitoLento=0;
   }
   // Nada na pintura pode impedir a fase de abrir: qualquer falha volta à pintura simples na hora, com um código curto na tela.
