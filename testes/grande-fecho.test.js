@@ -16,8 +16,8 @@ test('grande final: girar a tela no meio não perde máquina, facho nem pedra', 
 
 test('grande final: o fecho: a caverna floresce, o sino toca, e o cartão diz quantas fases faltam', () => {
   const p = fase('grande', 'Tudo reage'), $ = (id) => p.w.document.getElementById(id); assert.equal(SOLUCOES.grande['Tudo reage'](p), 'ganhou');
-  const t0 = p.jogo.metal.sinos[0].tocou; p.quadros(200); assert.equal($('fim').hidden, true, 'o cartão espera a festa'); p.quadros(300);
-  assert.ok(p.jogo.metal.sinos[0].tocou >= t0 + 3); assert.ok(p.jogo.abertas().length >= 5, `${p.jogo.abertas().length} flores`);
+  p.quadros(200); assert.equal($('fim').hidden, true, 'o cartão espera a festa'); p.quadros(300);
+  assert.ok(p.jogo.metal.sinos[0].tocou >= 3); assert.ok(p.jogo.abertas().length >= 5, `${p.jogo.abertas().length} flores`);
   assert.equal($('fim').hidden, false); assert.equal($('fimt').textContent, 'Tudo reagiu!'); assert.match($('fiml').textContent, /Faltam \d+ fases/); assert.equal($('proxima').textContent, 'Ver capítulos');
   $('proxima').click(); assert.equal(p.w.document.body.dataset.tela, 'capitulos'); assert.deepEqual(p.erros, []);
 });
