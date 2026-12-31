@@ -31,6 +31,18 @@ export function semPressa(cap, parte = [1, 1]) {
   }
 }
 
+// Quem demora no meio: o dedo anda devagar, uma célula por quadro, e há uma pausa a cada troca de ferramenta. Esperar só antes do primeiro toque não prova isso.
+export function semPressaNoMeio(cap, lista) {
+  for (const [n, pausas] of lista) for (const s of pausas) {
+    test(`${cap} ${n} espera ${s} segundos a cada troca de ferramenta`, () => {
+      const p = fase(cap, n, { semente: 3 + s, largura: 320, altura: 360 }), { usa, t } = p; let antes = '';
+      p.usa = (f) => { if (antes && f !== antes && !p.jogo.J.fim) p.quadros(s * 60); antes = f; usa(f); };
+      p.t = (l) => t(l, 1);
+      assert.equal(SOLUCOES[cap][n](p), 'ganhou', p.jogo.J.motivo);
+    });
+  }
+}
+
 // Mão tremida: cada ponto do traço erra até 3 células (uns 7 px no celular) para qualquer lado.
 export function treme(p, q) {
   const { t, segura, peca } = p, erro = () => { q = (q * 1103515245 + 12345) & 0x7fffffff; return (q / 0x7fffffff) * 6 - 3; };

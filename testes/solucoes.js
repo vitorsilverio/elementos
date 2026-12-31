@@ -135,6 +135,16 @@ function espelho(p, [x, h], vem, [X, A], l = 8, chegou = null) {
   for (let k = 1; k < 90 && !chegou(p); k++) { const a = a0 + (k < 30 ? k : 60 - k) * 0.015; p.ev('pointermove', fx + Math.cos(a) * L, fy + Math.sin(a) * L); p.quadros(3); }
   p.ev('pointerup', 0, Y(0));
 }
+// Põe o espelho no meio do facho que está vendo. Se a luz não chega (`chegou`), apaga e estica de novo, como a pessoa faria.
+function reflete(p, [x, h], vem, alvo, l, chegou) {
+  const { jogo } = p, n = Math.hypot(...vem), [a, b] = [-vem[1] / n, vem[0] / n];
+  for (let k = 0; k < 7; k++) {
+    let t = 0, q = 0; for (let d = -14; d <= 14; d++) if (jogo.luz.cores[(jogo.H - 1 - Math.round(h + b * d - vem[1] / n * 9)) * jogo.W + Math.round(x + a * d - vem[0] / n * 9)] === 7) { t += d; q++; }
+    const c = q > 3 ? t / q : 0, X = x + a * c, Z = h + b * c;
+    espelho(p, [X, Z], vem, alvo, l); p.quadros(6); if (chegou(p)) return;
+    p.usa('Apagar'); p.t([[X - l, Z + l], [X + l, Z - l]], 3); p.t([[X - l, Z - l], [X + l, Z + l]], 3); p.quadros(6);
+  }
+}
 const VERM = [1, -.1717], VERDE = [1, -.4708], AZUL = [1, -.877];
 const abriu = (k, cor) => (p) => { const o = p.jogo.luz.corolas[k]; return cor ? !!(o.ve & cor) : o.lit; };                       // a luz (ou uma cor) chegou à flor k
 const passa = (x0, h0, x1, h1, cor = 7, n = 7) => (p) => { const { jogo } = p; let t = 0; for (let h = h0; h <= h1; h++) for (let x = x0; x <= x1; x++) if (jogo.luz.cores[(jogo.H - 1 - h) * jogo.W + x] === cor) t++; return t >= n; };   // o facho passa quase inteiro por este risco
@@ -258,4 +268,40 @@ const forca = {
   Gruta: (p) => { rampas(p, [[84, 66], [93, 57], [105, 57], [115, 65]]); p.quadros(200); lapida(p, [[28, 144], [60, 122]]); return p.ate(3500); },
 };
 
-export const SOLUCOES = { agua, planta, eletricidade, fogo, vento, luz, metal, lava, forca };
+// o dedo que cava, a escora que se ajusta ao vão, a terra que se despeja e a chama que coze
+export const cava = (p, ...l) => { p.usa('Cavar'); for (const r of l) { p.t(r, 2); p.quadros(4); } };
+export const escora = (p, x, h) => { p.usa('Escora'); p.segura(x, h, 3); p.quadros(6); };
+export const joga = (p, x, h, n) => { p.usa('Terra'); p.segura(x, h, n); };
+export const chama = (p, pts) => { p.usa('Fogo'); p.t(pts, 1); };
+// quem erra um pouco olha e passa o dedo de novo onde sobrou terra
+const insiste = (p, vezes, faz, espera = 500) => { for (let k = 0; k < vezes && !p.jogo.J.fim; k++) { faz(k); p.ate(espera); } return p.ate(3000); };
+const terra = {
+  'Túnel': (p) => { cava(p, [[70, 49], [104, 49]]); return p.ate(2500); },
+  Escora: (p) => { cava(p, [[40, 49], [62, 49]]); escora(p, 58, 48); cava(p, [[60, 49], [84, 49]]); escora(p, 82, 48); cava(p, [[84, 49], [108, 49]]); escora(p, 106, 48); cava(p, [[108, 49], [136, 49]]); return insiste(p, 3, (k) => { if (k) cava(p, [[44, 49], [136, 49]]); }, 1600); },
+  Arco: (p) => insiste(p, 2, () => cava(p, [[48, 49], [87, 86], [126, 49]]), 2600),
+  Monte: (p) => { joga(p, 100, 100, 400); return p.ate(4000); },
+  'Matacão': (p) => { for (let h = 92; h > 34; h -= 7) { const x = 66 + (92 - h) * 0.55; cava(p, [[x, h], [104, h]]); if (p.jogo.J.fim) break; } return p.ate(2500); },
+  Desvio: (p) => { p.usa('Parede'); p.t([[56, 77], [128, 54]], 2); return insiste(p, 2, () => { for (let h = 104; h > 80; h -= 6) cava(p, [[38 + (104 - h) * 0.7, h], [64, h]]); }); },
+  Elevador: (p) => { cava(p, [[88, 78], [88, 60]]); return p.ate(5000); },
+  Queda: (p) => insiste(p, 2, () => { for (let h = 131; h > 100; h -= 6) cava(p, [[84 + (131 - h) * 0.4, h], [125, h]]); }),
+  Lama: (p) => { p.usa('Água'); for (let k = 0; k < 16 && !p.jogo.J.fim; k++) { p.segura(k % 2 ? 58 : 90, 144, 30); p.quadros(260); } return p.ate(2000); },
+  Forno: (p) => { const vai = (x) => { cava(p, [[x, 50], [x + 14, 50]]); chama(p, [[x + 2, 50], [x + 14, 50]]); p.quadros(120); }; for (let x = 48; x < 124; x += 14) vai(x); return insiste(p, 2, (k) => { if (k) cava(p, [[48, 49], [128, 49]]); }, 3000); },
+  Aqueduto: (p) => { chama(p, [[46, 99], [86, 89], [128, 79]]); chama(p, [[128, 79], [86, 89], [46, 99]]); p.quadros(200); p.usa('Água'); p.segura(30, 104, 1300); return p.ate(4000); },
+  Mina: (p) => { const t = () => p.jogo.terra.tatus[0]; for (let k = 0; k < 4000 && t().x < 84; k++) { if (k === 2) p.segura(88, 100, 1); p.quadros(1); } cava(p, [[94, 49], [118, 49]]); p.usa('Escora'); p.peca(114, 48, [36, 76]); cava(p, [[116, 49], [148, 49]]); p.usa('Escora'); p.peca(142, 48, [60, 76]); cava(p, [[144, 49], [160, 49]]); return insiste(p, 3, (k) => { if (k) cava(p, [[94, 49], [160, 49]]); }, 1600); },
+  Aterro: (p) => { cava(p, [[56, 110], [72, 104]], [[54, 104], [72, 98]], [[54, 98], [72, 92]], [[52, 92], [72, 86]], [[56, 86], [72, 80]]); p.quadros(300); return insiste(p, 3, (k) => { joga(p, 104, 66, k ? 40 : 120); joga(p, 70, 66, k ? 40 : 120); }, 700); },
+};
+
+const duplas = {
+  Trepadeira: (p) => { reflete(p, [24, 170], [-1, 0], [24, 110], 15, passa(14, 125, 34, 125)); reflete(p, [24, 110], [0, -1], [150, 110], 15, passa(120, 100, 120, 120)); reflete(p, [150, 110], [1, 0], [150, 68], 15, passa(140, 80, 160, 80)); reflete(p, [150, 68], [0, -1], [40, 68], 15, passa(60, 58, 60, 78)); return p.ate(5000); },
+  'Arco-íris': (p) => { rampas(p, [[52, 166], [118, 142]]); return p.ate(2500); },
+  Guindaste: (p) => { voltas(p, 74, 102, 114, 4, [[56, 136], [64, 128]], [[110, 126], [121, 136]]); return p.ate(2500); },
+  Soprano: (p) => { for (let k = 0; k < 8 && !p.jogo.metal.sinos[0].tocou; k++) { frio(p, 40, 130, 240); p.quadros(300); } return p.ate(2000); },
+  Dique: (p) => { rampas(p, [[116, 148], [142, 178]]); return p.ate(4000); },
+  'Fundição': (p) => { p.quadros(200); anda(p, [[24, 138], [72, 103]], 1); return p.ate(4000); },
+  Salmoura: (p) => { rampas(p, [[62, 150], [112, 116]]); return p.ate(4000); },
+  Barca: (p) => { rampas(p, [[5, 82], [22, 104], [48, 104]]); return p.ate(3000); },
+  'Porta de gelo': (p) => { reflete(p, [30, 168], [-1, 0], [30, 84], 15, passa(20, 110, 40, 110)); reflete(p, [30, 84], [0, -1], [154, 83], 15, passa(90, 74, 90, 92)); return p.ate(4000); },
+  Florada: (p) => { reflete(p, [159, 112], [1, 0], [159, 172], 11, passa(149, 140, 169, 140)); reflete(p, [159, 172], [0, 1], [120, 172], 11, passa(142, 160, 142, 184)); return p.ate(4000); },
+};
+
+export const SOLUCOES = { agua, planta, eletricidade, fogo, vento, luz, metal, lava, terra, forca, duplas };

@@ -60,10 +60,18 @@ test('as cenas de enfeite não contam; no modo livre conta depois de Limpar', ()
 
 test('toda reação que dá para ver hoje acontece em alguma solução', () => {
   const visto = new Set(), p0 = abre();
-  for (const [c, n] of [['agua', 'Poços'], ['agua', 'Ciclo'], ['agua', 'Trinca'], ['planta', 'Semente'], ['planta', 'Cipó'], ['planta', 'Poda'], ['planta', 'Vazamento'], ['planta', 'Estufa'], ['fogo', 'Pavio'], ['fogo', 'Chuva'], ['fogo', 'Ampulheta'], ['fogo', 'Curto'], ['fogo', 'Fogão'], ['vento', 'Fumaceira'], ['fogo', 'Atrito'], ['fogo', 'Sol'], ['eletricidade', 'Lago'], ['eletricidade', 'Prego'], ['vento', 'Brisa'], ['vento', 'Sopro'], ['vento', 'Duna'], ['vento', 'Rebanho'], ['vento', 'Fagulha'], ['vento', 'Geleira'], ['luz', 'Reflexo'], ['luz', 'Lagoa'], ['luz', 'Vitral'], ['luz', 'Prisma'], ['luz', 'Concha'], ['metal', 'Contrapeso'], ['metal', 'Emenda'], ['metal', 'Cabo'], ['metal', 'Barco'], ['metal', 'Marreta'], ['lava', 'Represa'], ['lava', 'Pedregulho'], ['lava', 'Comporta'], ['lava', 'Canhão'], ['lava', 'Jangada'], ['forca', 'Leque'], ['forca', 'Telefone sem fio'], ['forca', 'Caldeira'], ['forca', 'Recado'], ['forca', 'Gruta']]) {
+  for (const [c, n] of [['agua', 'Poços'], ['agua', 'Ciclo'], ['agua', 'Trinca'], ['planta', 'Semente'], ['planta', 'Cipó'], ['planta', 'Poda'], ['planta', 'Vazamento'], ['planta', 'Estufa'], ['fogo', 'Pavio'], ['fogo', 'Fogão'], ['fogo', 'Chuva'], ['fogo', 'Ampulheta'], ['fogo', 'Curto'], ['fogo', 'Atrito'], ['fogo', 'Sol'], ['eletricidade', 'Lago'], ['eletricidade', 'Prego'], ['vento', 'Brisa'], ['vento', 'Sopro'], ['vento', 'Duna'], ['vento', 'Rebanho'], ['vento', 'Fagulha'], ['vento', 'Geleira'], ['vento', 'Fumaceira'], ['luz', 'Reflexo'], ['luz', 'Lagoa'], ['luz', 'Vitral'], ['luz', 'Prisma'], ['luz', 'Concha'], ['metal', 'Contrapeso'], ['metal', 'Emenda'], ['metal', 'Cabo'], ['metal', 'Barco'], ['metal', 'Marreta'], ['lava', 'Represa'], ['lava', 'Pedregulho'], ['lava', 'Comporta'], ['lava', 'Canhão'], ['lava', 'Jangada'], ['forca', 'Leque'], ['forca', 'Telefone sem fio'], ['forca', 'Caldeira'], ['forca', 'Recado'], ['forca', 'Gruta'], ['terra', 'Escora'], ['terra', 'Queda'], ['terra', 'Lama'], ['terra', 'Forno'], ['duplas', 'Trepadeira'], ['duplas', 'Arco-íris'], ['duplas', 'Guindaste'], ['duplas', 'Soprano'], ['duplas', 'Dique'], ['duplas', 'Fundição'], ['duplas', 'Salmoura'], ['duplas', 'Barca'], ['duplas', 'Porta de gelo']]) {
     const p = fase(c, n); SOLUCOES[c][n](p); for (const r of salvo(p).r) visto.add(r);
   }
   assert.deepEqual([...p0.jogo.BESTIARIO.r].map((r) => r.id).filter((r) => !visto.has(r)), []);
+});
+
+test('elemento que mudou de grupo continua conhecido, e a ficha aparece no grupo novo', () => {
+  const p = abre({ guardado: { 'elementos:bestiario': { e: ['areia', 'terra', 'cavar', 'rocha-rachada', 'parede', 'flor', 'pedra-em-brasa', 'agua-do-mar', 'sol'], r: [] } } }); abreLivro(p);
+  const grupo = { areia: 'terra', terra: 'terra', cavar: 'terra', 'rocha-rachada': 'terra', parede: 'terra', flor: 'planta', 'pedra-em-brasa': 'fogo', 'agua-do-mar': 'agua', sol: 'luz' };
+  for (const [id, g] of Object.entries(grupo)) { assert.equal(ficha(p, id).className, '', id); assert.equal(p.jogo.BESTIARIO.e.find((e) => e.id === id).g, g, id); }
+  const q = comRecordes('agua', ['Canal', 'Poços']); abreLivro(q);   // e quem só tinha recordes na Água conhece as fichas pela fase, que não mudou
+  for (const id of ['areia', 'terra', 'cavar', 'parede']) assert.equal(ficha(q, id).className, '', id);
 });
 
 test('dados salvos estragados não quebram nada', () => {
