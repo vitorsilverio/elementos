@@ -869,7 +869,7 @@ function estampa(e){                      // põe na cena as células do espelho
 }
 function desestampa(e){for(const i of e.c)if(mat[i]===ESPELHO)poe(i,VAZIO);e.c=[]}
 function ilumina(){
-  for(const f of fachos)f.a+=((f.ciclo&&J&&J.t%(f.ciclo[0]+f.ciclo[1])>=f.ciclo[0]?0:1)-f.a)*.06;
+  for(const f of fachos)f.a+=((f.ciclo&&J&&J.t%(f.ciclo[0]+f.ciclo[1])>=f.ciclo[0]?0:1)-f.a)*(f.ciclo?.03:.06);
   if(!fachos.length||tk%2)return;
   for(let k=0;k<nL;k++)luzM[luzL[k]]=0;nL=0;pousos.length=0;
   for(const o of corolas)o.q.fill(0);for(const e of espelhos)e.f=[];
@@ -952,6 +952,10 @@ function pintaLuz(){
   for(let k=0;k<pousos.length;k+=2){const i=pousos[k],p=CORES[pousos[k+1]];soma(i,p[0]*.3,p[1]*.3,p[2]*.3)}
   for(const f of fachos){                 // a fresta na rocha
     const w=f.w/2+1.5;for(let a=-w;a<=w;a+=.5)for(let b=0;b<=5;b++){const x=Math.round(f.x-f.dx*b-f.dy*a),y=Math.round(f.y-f.dy*b+f.dx*a);if(x<0||x>=W||y<0||y>=H)continue;const r=Math.abs(a)/w,p=CORES[f.cor],z=(1-r*.35)*(1-b*.1)*f.a;mescla(y*W+x,30+p[0]*z*.9,24+p[1]*z*.9,44+p[2]*z*.8,.95)}
+    if(f.ciclo){                          // eclipse: a lua desce e tapa a fresta, e a borda dela fica acesa
+      const r=f.w/2+5,X=f.x+2,Z=f.y-f.a*(f.w+26);
+      for(let b=-r|0;b<=r;b++)for(let a=-r|0;a<=r;a++){const d=Math.hypot(a,b);if(d>r)continue;const x=X+a|0,y=Z+b|0;if(x<0||x>=W||y<0||y>=H)continue;const c=Math.hypot(a+2,b-3)<2.4||Math.hypot(a-3,b+4)<1.8||Math.hypot(a-4,b-4)<1.4?.72:1,u=d>r-1.4?1.5-f.a*.35:1;cor(y*W+x,96*c*u+(d>r-1.4?(1-f.a)*110:0),92*c*u+(d>r-1.4?(1-f.a)*96:0),124*c*u+(d>r-1.4?(1-f.a)*60:0))}
+    }
   }
   for(const e of espelhos)pintaEspelho(e);
   for(const o of corolas)pintaCorola(o);
@@ -1402,7 +1406,7 @@ const rampa=(cs,t)=>{t=Math.max(0,Math.min(.9999,t))*(cs.length-1);return mist(c
   def(GELO,()=>[176,224,246]);def(QUENTE,d=>d<70?[255,150+d,60]:g([112,58,58],36)(d));def(RACHA,d=>d<40?[52,40,74]:g([124,122,166],26)(d));def(TERRA,d=>d<16?[186,146,112]:d%5===0?[70,44,44]:d%7===0?[134,88,70]:g([104,66,58],24)(d));
   def(LIMALHA,d=>d%9===0?[214,222,236]:g([98,106,124],70)(d));def(PREGO,d=>{const l=d/30|0;return[[232,238,246],[196,204,216],[166,174,190],[138,146,164],[108,114,134],[80,84,104]][Math.min(5,l)]});
   def(SAL,g([236,234,240],30));def(ESPELHO,()=>[214,226,244]);
-  def(CONCHA,d=>{const e=d>>3;if(!e)return[176,164,170];const p=[[0,0,0],[255,92,86],[92,244,130],[255,222,110],[104,156,255],[244,130,248],[120,236,244],[236,255,206]][d&7];return mist([176,164,170],p,Math.min(1,.35+e/28))});
+  def(CONCHA,d=>{const e=d>>3;if(!e)return[176,164,170];const p=[[0,0,0],[255,92,86],[92,244,130],[255,222,110],[104,156,255],[244,130,248],[120,236,244],[196,226,150]][d&7];return mist([176,164,170],p,Math.min(1,.35+e/28))});
   def(SEIVA,d=>rampa([[64,64,84],[150,136,140],[250,240,214],[255,250,232]],d/255));def(CAULE,d=>g([74,150,74],20)(d&127));
   def(PLANTA,d=>d>=250?[255,226,110]:d>=230?[255,246,236]:d>=220?[198,136,255]:d>=210?[255,196,92]:d>=200?[255,122,168]:rampa([[36,122,72],[66,164,78],[128,204,88]],d/170));
 }
@@ -1437,7 +1441,7 @@ function pinta(){
     else if(m===PLANTA||m===CAULE||m===SEIVA)T[l]-=.004;
     else if(m===PREGO||m===LIMALHA)T[l]-=.012;
     else if(m===ESPELHO);
-    else if(m===CONCHA){const e=dat[i]>>3;T[l]-=.012;if(e){const p=CORES[dat[i]&7];Er[l]+=p[0]*e*.0000032;Eg[l]+=p[1]*e*.0000032;Eb[l]+=p[2]*e*.0000032}}
+    else if(m===CONCHA){const e=dat[i]>>3;T[l]-=.012;if(e){const p=CORES[dat[i]&7];Er[l]+=p[0]*e*.0000018;Eg[l]+=p[1]*e*.0000022;Eb[l]+=p[2]*e*.0000018}}
     else if(m!==FUMACA&&m!==VAPOR&&m!==FIO&&!(m===COMP&&(dat[i]>6&&dat[i]<10||dat[i]>12)))T[l]-=.026;
   }}
   for(let k=0;k<np;k++)if(pm[k]===FAGULHA)emite(px[k],py[k],.07,.05,.03);
@@ -1509,7 +1513,7 @@ function pinta(){
             const c=(x+y*2)%7<2?.62:(x*3+y)%5===0?1.22:1;r=(r*.7+46)*c;g=(g*.86+8)*c;b=(b*.7+14)*c;
             if((x*31+y*17)%23===0)folhinhas.push(i)}
           else if(m===AREIA&&gas(up)){r+=16;g+=14;b+=12}
-          else if(m===CONCHA){const q=(x*7+y*13)%5*7-14;r+=q;g+=q;b+=q;if(d>7){const z=(d>>3)*(.7+((x*5+y*3)%7)*.07);e=.1+z*.016}}
+          else if(m===CONCHA){const q=(x*7+y*13)%5*7-14;r+=q;g+=q;b+=q;if(d>7){const z=(d>>3)*(.7+((x*5+y*3)%7)*.07);e=.05+z*.009;const w=(x*5+y*3+(tk>>4))%7;if(w===0){r*=1.25;g*=1.25;b*=1.25}else if(w<3){r*=.84;g*=.86;b*=.84}}}
           else if(m===GELO){               // facetas em diagonal, com brilho na borda de cima
             const v=((x+y*2)%13<2?.95:(x*2-y+99)%17<2?.55:.72)+(up!==GELO?.2:0),q=(x*7+y*11+(tk>>3))%97===0?60:0;
             r=br*(1-v)+r*v+q;g=bg*(1-v)+g*v+q;b=bb*(1-v)+b*v+q;e=.1}
