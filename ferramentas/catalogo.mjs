@@ -76,12 +76,15 @@ export function pendencias(elementos, { lista, onde }) {
 
 const fases = (l) => Object.entries(Object.groupBy(l, (f) => CAPS[f.cap])).map(([c, f]) => `${c} (${f.map((x) => x.nome).join(', ')})`).join('; ');
 
+// O campo "livre" diz como o elemento se põe no modo livre: "f:Ferramenta", "m:MATERIAL", "c:número em CODIGO", "p:PECA" ou "o:objeto:cor", e depois de | o nome, se for outro.
+const comNumero = (v) => (Array.isArray(v) ? v.map(comNumero) : v.replace(/^([mp]):([A-Z]+)/, (_, t, m) => `${t}:${numeros[m]}`));
+
 const VIVOS = ['agua', 'nascente', 'vapor', 'nuvem', 'sol', 'fogo', 'fumaca', 'faisca', 'planta', 'areia', 'brasa', 'surpresa-eletricidade', 'vento', 'respiradouro', 'cata-vento', 'pluma', 'agua-do-mar', 'facho', 'cores', 'surpresa-luz', 'metal', 'sino', 'surpresa-metal', 'lava', 'pressao', 'roda', 'ventilador', 'painel', 'holofote', 'surpresa-forca'];   // fichas que se mexem
 export function paraPagina(elementos, surpresas, reacoes, onde) {   // o que o bestiário precisa, e só dos elementos que já estão no jogo
   const e = elementos.filter((x) => x.situacao === 'no jogo').map((x) => {
     const [tipo, v] = x.figura.split(':'), s = surpresas.find((y) => y.id === x.id);
     const em = x.surpresa ? [`${x.capitulo}:${x.apresentado}`] : onde[x.id].map((f) => `${f.cap}:${f.nome}`);
-    return { id: x.id, g: x.capitulo, nome: x.nome, faz: s?.faz ?? x.faz, fig: v ? [tipo, tipo === 'm' ? numeros[v] : v] : ['d', tipo], em, ...(s && { oculto: s.nome }), ...(VIVOS.includes(x.id) && { vivo: 1 }) };
+    return { id: x.id, g: x.capitulo, nome: x.nome, faz: s?.faz ?? x.faz, fig: v ? [tipo, tipo === 'm' ? numeros[v] : v] : ['d', tipo], em, ...(s && { oculto: s.nome }), ...(VIVOS.includes(x.id) && { vivo: 1 }), ...(x.livre && { lv: comNumero(x.livre) }) };
   });
   return { e, r: reacoes };
 }

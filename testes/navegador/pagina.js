@@ -65,6 +65,9 @@ export async function telas(p) {
     ...fases.map(([c]) => ({ nome: `capítulo ${c}`, vai: () => p.evaluate((c) => jogo.vai('capitulo', jogo.CAPITULOS.find((k) => k.id === c)), c) })),
     ...fases.flatMap(([c, n]) => Array.from({ length: n }, (_, k) => ({ nome: `fase ${c} ${k + 1}`, jogavel: true, vai: () => fase(p, c, k + 1) }))),
     { nome: 'modo livre', jogavel: true, vai: () => livre(p) },
+    ...['agua', 'luz'].map((g) => ({ nome: `menu do modo livre, ${g}`, vai: () => menuLivre(p, g) })),
+    { nome: 'compartilhar', vai: async () => { await livre(p); await p.evaluate(() => { jogo.limpa(); jogo.livre.poeObj({ t: 'sino', x: 60, y: 80 }); jogo.livre.compartilha(); }); } },
+    { nome: 'trocar de criação', vai: async () => { await fase(p, cap, 1); await p.evaluate(() => { jogo.J.tocou = true; const l = jogo.livre; location.hash = '#c=' + l.texto(l.serializa({ linhas: 1, cel: new Uint8Array(jogo.W).fill(1), coisas: [] })); }); await p.waitForSelector('#troca:not([hidden])', { state: 'attached' }); } },
     { nome: 'bestiário', vai: () => p.evaluate(() => jogo.vai('bestiario')) },
     { nome: 'bestiário, ficha aberta', vai: () => p.evaluate(() => { jogo.placar.anota('e', ['agua']); jogo.vai('bestiario'); document.getElementById('b-agua').click(); }) },
     { nome: 'dica', vai: async () => { await fase(p, cap, 1); await p.evaluate(() => document.getElementById('ajuda').click()); } },
@@ -75,6 +78,9 @@ export async function telas(p) {
 export async function livre(p) {            // como o jogador: só se chega nela pelo início, e o histórico precisa acompanhar
   await p.evaluate(() => jogo.vai('menu')); await p.waitForFunction(() => !history.state?.nivel);
   await p.evaluate(() => jogo.vai('livre'));
+}
+export async function menuLivre(p, grupo) {
+  await livre(p); await p.evaluate((g) => { document.getElementById('abremenu').click(); document.getElementById('g-' + g).click(); }, grupo);
 }
 export const fase = (p, cap, n) => p.evaluate(([c, n]) => jogo.vai('fase', jogo.acha(c, n)), [cap, n]);
 // Tela pequena demais para o dedo: o jogo para e pede para virar o aparelho.
@@ -109,7 +115,7 @@ export const mede = (p) => p.evaluate(() => {
       m.moldura = { largura: r1(a[2] - a[0]), altura: r1(a[3] - a[1]), visivel: r1(c / ((a[2] - a[0]) * (a[3] - a[1])) * 100) / 100 };
     }
   }
-  m.botoes = [...document.querySelectorAll('button')].filter((b) => b.checkVisibility()).map((b) => {
+  m.botoes = [...document.querySelectorAll('button')].filter((b) => b.checkVisibility() && !b.closest('[inert]')).map((b) => {   // o que está embaixo de um menu aberto não recebe toque
     b.scrollIntoView({ block: 'nearest' });   // o que só precisa de rolagem conta como alcançável
     const r = b.getBoundingClientRect(), v = corta(b), alvo = document.elementFromPoint((v.x0 + v.x1) / 2, (v.y0 + v.y1) / 2);
     return { nome: b.getAttribute('aria-label') || b.innerText.replace(/\s+/g, ' ').trim(), largura: r1(r.width), altura: r1(r.height), visivel: r1(v.l * v.a / (r.width * r.height) * 100) / 100, alcanca: v.l > 0 && v.a > 0 && b.contains(alvo), cortado: b.scrollWidth > b.clientWidth + 1 || b.scrollHeight > b.clientHeight + 1 };

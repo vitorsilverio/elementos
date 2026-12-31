@@ -345,7 +345,7 @@ for (const [sufixo, preparo] of Object.entries(VISUAIS)) teste('o foco do teclad
       const l = await p.evaluate(() => {
         const cor = (s) => s.match(/[\d.]+/g).map(Number);
         const lum = (s) => cor(s).slice(0, 3).map((v) => v / 255).map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)).reduce((a, v, k) => a + v * [0.2126, 0.7152, 0.0722][k], 0);
-        return [...document.querySelectorAll('button')].filter((e) => e.checkVisibility()).filter((e) => {
+        return [...document.querySelectorAll('button')].filter((e) => e.checkVisibility() && !e.closest('[inert]')).filter((e) => {
           e.focus({ focusVisible: true });
           const c = getComputedStyle(e);
           let f = parseFloat(c.outlineOffset) < 0 ? e : e.parentElement;   // o que fica atrás do contorno

@@ -1,6 +1,7 @@
 // Apoie: o código Pix segue o Manual do BR Code, o QR code se lê de volta, e só a chave aleatória é aceita
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { abre } from './pagina.js';
 import { leQR } from './qr.js';
 
@@ -31,7 +32,8 @@ test('CPF, CNPJ, telefone, e-mail e chave com erro de digitação não são acei
 test('Apoie se abre dos Créditos e de Opções, copia o código e a chave, volta para os Créditos, e não aparece em mais lugar nenhum', async () => {
   const p = abre({ largura: 320, altura: 390 }), d = p.w.document; if (!p.jogo.apoio.temPix) return;
   let foi = ''; Object.defineProperty(p.w.navigator, 'clipboard', { value: { writeText: async (t) => { foi = t; } } });
-  p.jogo.vai('creditos'); $(p, 'apoiar').click(); assert.equal(d.body.dataset.tela, 'apoio'); assert.match($(p, 'pixp').textContent, /Vítor Silvério Rodrigues/); assert.equal($(p, 'sponsors').hidden, !p.jogo.apoio.temSponsors);
+  p.jogo.vai('creditos'); $(p, 'apoiar').click(); assert.equal(d.body.dataset.tela, 'apoio'); assert.match($(p, 'pixp').textContent, /Vítor Silvério Rodrigues/); assert.equal($(p, 'gh').hidden, !p.jogo.apoio.temSponsors);
+  if (p.jogo.apoio.temSponsors) { const a = $(p, 'sponsors'); assert.equal(a.href, p.jogo.apoio.sponsors); assert.equal(a.target, '_blank'); assert.match(a.rel, /noopener/); assert.match(readFileSync(new URL('../.github/FUNDING.yml', import.meta.url), 'utf8'), new RegExp(`^github: ${a.href.split('/').at(-1)}$`, 'm')); }
   $(p, 'copiapix').click(); await espera(); assert.equal(foi, p.jogo.codigoPix(p.jogo.apoio)); assert.equal($(p, 'copiapix').textContent, 'Código copiado');
   $(p, 'copiachave').click(); await espera(); assert.equal(foi, p.jogo.apoio.chave); assert.equal($(p, 'pixe').hidden, true);
   p.w.navigator.clipboard.writeText = async () => { throw new Error('não'); }; $(p, 'copiapix').click(); await espera(); assert.equal($(p, 'pixe').hidden, false); assert.equal($(p, 'pixe').value, p.jogo.codigoPix(p.jogo.apoio));
