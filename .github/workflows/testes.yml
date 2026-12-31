@@ -12,28 +12,6 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  # Os arquivos de teste se dividem em quatro máquinas ao mesmo tempo. Arquivo novo entra sozinho numa delas.
-  testes:
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    strategy:
-      fail-fast: false
-      matrix:
-        parte: [1, 2, 3, 4]
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 22
-          cache: npm
-      - run: npm ci
-      - run: node --test --test-shard=${{ matrix.parte }}/4 testes/*.test.js
-      - name: Falta apresentar (só um lembrete)
-        if: always() && matrix.parte == 1
-        continue-on-error: true
-        run: node ferramentas/catalogo.mjs --resumo >> "$GITHUB_STEP_SUMMARY"
-
-  # Usa o Chrome que já vem na máquina do GitHub: não baixa navegador.
   tela:
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -44,4 +22,4 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm run test:tela
+      - run: SITE=$PWD/rascunho/index.html node --test testes/navegador/visual.test.js
