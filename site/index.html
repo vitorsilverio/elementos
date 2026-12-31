@@ -1324,7 +1324,7 @@ const matDe=p=>p.pedra?BASALTO:p.aco?ACO:METAL;
 const chia=(x,y,n=1)=>{for(let k=0;k<n&&bafo.length<240;k++)bafo.push({x:x+R()*2-1,y,vx:(R()-.5)*.35,vy:-.25-R()*.4,t:0})};
 const seguraFrio=()=>FERR[ferr]?.esfria&&dedos.size>0;
 function correL(i,x,y){
-  nLava++;if(y>0&&mat[i-W]===AGUA&&encontro(i,i-W,x,y))return;
+  nLava++;if(y>0&&mat[i-W]===AGUA&&J&&J.def.ferve&&encontro(i,i-W,x,y))return;
   const j=vizinho(i,x);
   if(j>=0){const m=mat[j];
     if(m===AGUA){if(encontro(i,j,x,y))return}
@@ -1347,7 +1347,7 @@ function encontro(i,j,x,y){               // quem está em maior número vence: 
   let fundo=0;while(fundo<5&&j-fundo*W>=0&&mat[j-fundo*W]===AGUA)fundo++;
   const lago=i+4*W<N&&[1,2,3,4].every(q=>mat[i+q*W]===LAVA);   // num lago de lava, a água de cima é que perde
   if(!(J&&J.def.ferve)&&(fundo>4||a>l+2&&!lago)){                     // debaixo de água funda, a lava sempre perde
-   if(R()<(fundo>4?.2:.4)){reage('lava-mar');poe(i,POMES,ri(256));chia(x,y,2)}return true}
+   if(R()<(lago?.1:fundo>4?.2:.4)){reage('lava-mar');poe(i,POMES,ri(256));chia(x,y,2)}return true}
   if(R()<.85){reage('lava-agua');poe(j,VAZIO);chia(j%W,j/W|0,2);if(!lago&&l<10&&R()<.3)poe(i,BASALTO,200);return true}   // o respingo de lava também acaba esfriando
   return false;
 }
@@ -3132,7 +3132,7 @@ const LAVA_FASES=[
 {nome:'Bica',cristais:[[3,40,1,1],[172,150,-1,0],[172,20,-1,1]],alvo:'Encha o tanque até a linha',dica:'A água foge por um furo bem na altura dela. O que boia até lá?',
  licao:'O que boia tapa furo na linha da água.',balsa:60,ralo:[3,172],
  zona:[16,84,92,136],cota:{[F_ESFRIA]:700,[F_DESFAZ]:1},
- monta(){caverna();poco(4,171);lousa(0,110,34,116);goteira(22,25,164,.2);ret(52,30,58,96,PAREDE);ret(146,30,152,96,PAREDE);ret(52,57,58,61,VAZIO,0);lousa(52,30,152,36);
+ monta(){caverna();poco(4,171);lousa(0,110,34,116);goteira(22,25,164,.2);ret(52,30,58,96,PAREDE);ret(146,30,152,96,PAREDE);ret(52,57,58,61,VAZIO,0);ret(41,66,51,69,PAREDE);lousa(52,30,152,36);
   enche(59,38,145,56);lousa(158,150,172,156);mina(140,143,148,3);ret(138,149,146,152,PAREDE);
   J.tanque=[59,62,145,80];J.cheio=800},
  ganha:()=>conta(AGUA,...J.tanque)>J.cheio},
