@@ -1469,9 +1469,19 @@ function esfriaDedo(p){                   // parado, o frio se espalha; andando,
     p.gx=p.x;p.gy=p.y}
   p.ux=p.x;p.uy=p.y;
 }
+/* O mar é grande e dá a volta na ilha: tem um nível só, dos dois lados. A lava que sobe não o empurra para cima, e o que ferve volta.
+   Sem isso, a ilha partia a água em duas, um lado enchia mais, e ele ficava mais alto que a ilha sem passar por cima dela. */
+function mare(x0,x1,h){
+  const nivel=Y(h);
+  for(let x=x0;x<=x1;x++){
+    let y=Math.max(1,nivel-34);while(y<H-1&&gas(mat[y*W+x]))y++;const topo=y;   // o que está por cima nesta coluna: água, ou pedra que boia
+    while(y<H-1&&mat[y*W+x]===POMES)y++;if(mat[y*W+x]!==AGUA||mat[(y+1)*W+x]!==AGUA)continue;   // gota solta não conta
+    if(y<nivel){if(R()<.6)poe(y*W+x,VAZIO)}else if(y>nivel&&R()<.25)poe((topo-1)*W+x,AGUA,ri(2));
+  }
+}
 function vulcanismo(){
   for(let k=geada.length-1;k>=0;k--){const o=geada[k];o.n-=congela(Math.round(o.x),Math.round(o.y),FRIO0,o.n);if(++o.t>DURA||o.n<=0)geada.splice(k,1)}
-  const z=J&&J.def.mar;if(z&&tk%2===0&&nAgua<J.mar0){const x=z[0]+ri(z[1]-z[0]);let j=Y(z[2]+14)*W+x;while(j<N-W&&gas(mat[j+W]))j+=W;if(mat[j+W]===AGUA&&gas(mat[j]))poe(j,AGUA,ri(2))}   // o mar é grande: o que ferve volta
+  if(J&&J.def.mar&&tk%3===0)mare(...J.def.mar);
   for(const b of bocas){
     if(b.sobe){if(tk%3===0)brota(b);
       if(b.jorro){b.jorro--;for(let k=0;k<3;k++)solta(b.jx+(R()-.5)*5,b.jy-1,(R()-.5)*1.1,-(1.5+R()*2.2)*(b.jorro/34),LAVA,ri(256))}}
@@ -3536,10 +3546,10 @@ const LAVA_FASES=[
  ganha:()=>conta(AGUA,...J.tanque)>J.cheio},
 
 {nome:'Ilha',cristais:[[3,150,1,1],[172,150,-1,0],[88,192,1,0]],alvo:'Acenda a fogueira do farol',dica:'No fundo do mar a lava só vira espuma de pedra. Faça a boca do vulcão subir até sair da água.',
- licao:'Muitas ilhas nasceram assim.',mar:[4,120,70],balsa:3,
+ licao:'Muitas ilhas nasceram assim.',mar:[3,121,70],balsa:3,
  zona:[14,40,110,112],cota:{[F_ESFRIA]:1800,[F_DESFAZ]:1},
  monta(){caverna();for(let x=8;x<=112;x++){const d=Math.abs(x-60);if(d>14)ret(x,5,x,Math.round(54-(d-15)*1.1),PAREDE)}ret(44,5,76,12,PAREDE);veio(48,72,16,16);enlava(46,17,74,53);
-  ret(122,5,172,72,PAREDE);enche(3,5,121,70);J.mar0=conta(AGUA);fogueira(158,73)},
+  ret(122,5,172,72,PAREDE);enche(3,5,121,70);fogueira(158,73)},
  ganha:()=>J.acesa}
 ];
 

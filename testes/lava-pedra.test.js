@@ -50,8 +50,23 @@ test('Apagar devolve a pedra, a fixa e a que caiu', () => {
 });
 
 test('na água, muita água vence a lava, e pouca água ferve', () => {
-  const p = fase('lava', 'Ilha'); p.quadros(1200); assert.ok(p.conta(POMES) > 10); assert.ok(p.conta(AGUA) > p.jogo.J.mar0 * 0.85, 'o mar se refaz');
+  const p = fase('lava', 'Ilha'); p.quadros(1200); assert.ok(p.conta(POMES) > 10);
   for (const n of ['Crosta', 'Comporta']) { const q = fase('lava', n); q.quadros(1200); assert.equal(q.conta(POMES), 0, n); }
+});
+
+// A ilha parte a água em duas. O nível é um só dos dois lados, e nada abaixo dele fica descoberto ao lado da água.
+test('na Ilha, o mar tem o mesmo nível dos dois lados e cobre o que está abaixo dele', () => {
+  for (const [semente, riscos] of [[1, []], [2, [[[45, 54], [45, 86]]]], [3, [[[45, 54], [45, 66]], [[75, 54], [75, 66]]]]]) {
+    const p = fase('lava', 'Ilha', { semente }), { W, H, mat } = p.jogo, [, , mar] = p.jogo.J.def.mar;
+    p.usa('Esfriar'); for (const r of riscos) p.t(r, 1);
+    for (let k = 0; k < 8; k++) {
+      p.quadros(300); const topo = (x, quais) => { for (let h = 110; h > 0; h--) if (quais.includes(mat[(H - 1 - h) * W + x])) return h; return 0; };
+      const meio = (a, b) => { const l = []; for (let x = a; x <= b; x++) l.push(topo(x, [AGUA])); return l.sort((c, d) => c - d)[l.length >> 1]; };
+      for (const [lado, a, b] of [['esquerda', 6, 34], ['direita', 90, 118]]) assert.ok(Math.abs(meio(a, b) - mar) <= 2, `sorteio ${semente}, ${lado}: água em ${meio(a, b)}, mar em ${mar}`);
+      let secas = 0; for (let x = 36; x <= 84; x++) if (topo(x, [1, LAVA, BASALTO, POMES, AGUA]) < mar - 3) secas++;
+      assert.ok(secas < 6, `sorteio ${semente}: ${secas} colunas abaixo do mar sem água`);
+    }
+  }
 });
 
 test('nenhum material passa do tamanho das listas, e nenhuma fase dá erro', () => {
