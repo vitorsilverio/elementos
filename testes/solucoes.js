@@ -236,7 +236,7 @@ export const chama = (p, pts) => { p.usa('Fogo'); p.t(pts, 1); };
 const insiste = (p, vezes, faz, espera = 500) => { for (let k = 0; k < vezes && !p.jogo.J.fim; k++) { faz(k); p.ate(espera); } return p.ate(3000); };
 const terra = {
   'Túnel': (p) => { cava(p, [[70, 49], [104, 49]]); return p.ate(2500); },
-  Escora: (p) => { cava(p, [[40, 49], [66, 49]]); escora(p, 60, 48); cava(p, [[64, 49], [96, 49]]); escora(p, 90, 48); cava(p, [[94, 49], [118, 49]]); escora(p, 114, 48); cava(p, [[116, 49], [136, 49]]); return insiste(p, 3, (k) => { if (k) cava(p, [[44, 49], [136, 49]]); }, 1600); },
+  Escora: (p) => { cava(p, [[40, 49], [62, 49]]); escora(p, 58, 48); cava(p, [[60, 49], [84, 49]]); escora(p, 82, 48); cava(p, [[84, 49], [108, 49]]); escora(p, 106, 48); cava(p, [[108, 49], [136, 49]]); return insiste(p, 3, (k) => { if (k) cava(p, [[44, 49], [136, 49]]); }, 1600); },
   Arco: (p) => insiste(p, 2, () => cava(p, [[48, 49], [87, 86], [126, 49]]), 2600),
   Monte: (p) => { joga(p, 100, 100, 400); return p.ate(4000); },
   'Matacão': (p) => { for (let h = 92; h > 34; h -= 7) { const x = 66 + (92 - h) * 0.55; cava(p, [[x, h], [104, h]]); if (p.jogo.J.fim) break; } return p.ate(2500); },
