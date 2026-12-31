@@ -4372,6 +4372,16 @@ const som=(()=>{
   Object.assign(CORPO,{
     // metal derretido: um ronco grave com chiado de brasa por cima
     fundido(g){const r=ruidoVivo(),a=filtro('lowpass',190,1),b=filtro('bandpass',3100,.6),t=ctx.createGain(),u=ctx.createGain();t.gain.value=1;u.gain.value=.16;r.connect(a).connect(t).connect(g);r.connect(b).connect(u).connect(g);return[r,vaiEvem(u.gain,9.1,.07),vaiEvem(u.gain,3.7,.06),vaiEvem(t.gain,2.3,.3)]},
+    // peça que rola: o ronco do contato e uma batida por volta; mais depressa, mais agudo
+    rola(g,l){const r=ruidoVivo(),a=filtro('bandpass',190,1.1),b=filtro('bandpass',760,5),t=ctx.createGain(),u=ctx.createGain();t.gain.value=.75;u.gain.value=.22;r.connect(a).connect(t);r.connect(b).connect(u).connect(t);t.connect(g);const w=vaiEvem(t.gain,3,.4);
+      l.gira=v=>{const p=(n,x)=>n.setTargetAtTime(x,ctx.currentTime,.12);p(a.frequency,130+190*v);p(b.frequency,620+420*v);p(w.frequency,1.5+7*v)};l.gira(.3);return[r,w]},
+    // corda sob peso: prende e solta umas vinte vezes por segundo, e cada soltada faz a fibra gemer
+    corda(g){const o=ctx.createOscillator(),a=filtro('bandpass',880,7),b=filtro('bandpass',1530,9),t=ctx.createGain(),r=ruidoVivo(),c=filtro('bandpass',1200,.8),u=ctx.createGain();o.type='sawtooth';o.frequency.value=23;t.gain.value=.8;u.gain.value=.1;o.connect(a).connect(t);o.connect(b).connect(t);r.connect(c).connect(u).connect(t);t.connect(g);o.start();
+      return[o,r,vaiEvem(o.frequency,1.3,7),vaiEvem(o.frequency,3.1,4),vaiEvem(a.frequency,.9,140),vaiEvem(t.gain,2.3,.3)]},
+    concha(g){const s=ctx.createBufferSource();s.buffer=calcula('concha');s.loop=true;s.connect(g);s.start();return[s]},
+    // dedo molhado na borda de uma taça: quanto maior o espelho, mais grave
+    taca(g,l){const a=ctx.createOscillator(),b=ctx.createOscillator(),c=ctx.createOscillator(),t=ctx.createGain(),u=ctx.createGain();t.gain.value=.7;u.gain.value=.12;b.detune.value=5;a.connect(t);b.connect(t);c.connect(u).connect(t);t.connect(g);for(const o of[a,b,c])o.start();
+      const w=vaiEvem(t.gain,5.3,.14);l.gira=v=>{const f=1318-440*v,p=(n,x)=>n.setTargetAtTime(x,ctx.currentTime,.09);p(a.frequency,f);p(b.frequency,f);p(c.frequency,f*2.32)};l.gira(0);return[a,b,c,w]},
     lava(g){const s=ctx.createBufferSource();s.buffer=calcula('lava');s.loop=true;s.connect(g);s.start();return[s]},
     // pressão sem saída: chaleira que vai ferver. O chiado sobe e, perto do fim, começa a assobiar
     pressao(g,l){const r=ruidoVivo(),a=filtro('bandpass',1800,3),o=ctx.createOscillator(),t=ctx.createGain(),u=ctx.createGain();o.frequency.value=900;t.gain.value=.8;u.gain.value=.03;r.connect(a).connect(t).connect(g);o.connect(u).connect(g);o.start();const w=vaiEvem(o.frequency,6,14);

@@ -55,6 +55,12 @@ test('Opções muda os dois volumes, guarda, e o botão de silenciar volta como 
   d.getElementById('voltar').click(); assert.equal(d.body.dataset.tela, 'opcoes'); d.getElementById('voltar').click(); assert.equal(d.body.dataset.tela, 'menu');
 });
 
+test('todo som contínuo toca de algum lugar: do jogo ou de um arquivo que existe', async () => {
+  const p = comAudio(), { som } = p.jogo; p.toca(); await new Promise((r) => setTimeout(r, 5)); const nomes = [...HTML.match(/const GANHO=\{([^}]*)\}/)[1].matchAll(/(\w+):/g)].map((m) => m[1]);
+  assert.ok(nomes.length >= 20); p.pedidos.length = 0; for (const n of nomes) som.nivel(n, 0.5, 0.5);
+  assert.deepEqual(p.pedidos.filter((u) => !existsSync(new URL(u.replace('sons/', ''), PASTA))), []); assert.deepEqual(p.erros, []);
+});
+
 test('todo arquivo de som tem crédito e é usado, e todo som usado existe', () => {
   const arquivos = readdirSync(PASTA).filter((n) => n.endsWith('.mp3')).map((n) => n.slice(0, -4)), creditos = readFileSync(new URL('CREDITOS.md', PASTA), 'utf8');
   for (const n of arquivos) { assert.ok(creditos.includes(`${n}.mp3`), `${n} sem crédito`); assert.ok(new RegExp(`['"{,]${n}['":]`).test(HTML), `${n} não é usado`); }
