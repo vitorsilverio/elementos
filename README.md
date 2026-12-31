@@ -21,7 +21,7 @@ Cada capítulo explora um elemento, e cada fase é um problema para resolver com
 
 O que cada capítulo apresenta está em [`ELEMENTOS.md`](ELEMENTOS.md), sem estragar as surpresas.
 
-A **modo livre** deixa todos os materiais à mão, sem objetivo.
+O **modo livre** deixa todos os materiais à mão, sem objetivo. O que você cria vai inteiro num link, e num QR code quando cabe, para mandar a quem quiser.
 
 ## Como funciona
 

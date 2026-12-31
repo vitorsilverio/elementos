@@ -85,6 +85,52 @@ Escreva em português: código, comentários, commits e PRs.
 - **Enrolar o fio:** quase todo mundo desenha uma serrinha torta por cima do prego. Cada vez que o dedo troca de lado (`volteia`), o fio se arruma numa volta justa (`enrola`), e o que sobrou do traço some e volta para o material. O caminho contado é o do dedo, não o da linha, que vem atrás e corta a ponta dos dentes. Por dentro as voltas são uma peça só: não há curto nem fio partido. Falta de corrente e falta de voltas têm sinais diferentes: piscam as pontas soltas, ou pisca o lugar das voltas. O gesto desenhado (`gesto`) só aparece para quem já tentou várias vezes. `testes/ima.test.js` cobra a serrinha larga, média, apertada e baixa.
 - **Fio:** linha de duas células que segue o dedo com uma folga, para tremor não engrossar. Encostou, conduz; com vão visível, não conduz. O dedo cobre a ponta: ao começar e ao soltar, a linha gruda no terminal ou na ponta solta a até 12 células, e em outro fio a até 7 (`ima`). Se o dedo passa da moldura, o fio corre pela borda em vez de se partir (`naBorda`). `testes/dedo.js` imita um dedo de verdade.
 
+## Modo livre e compartilhar
+
+- **No modo livre `J` é null.** Tudo o que não é célula solta nem peça elétrica é um objeto de `OBJ` (flor de vaso, fogueira, janela de sol, prego, sino, fenda…): diz o lugar que ocupa (`cels`, `toma`), se pousa no chão, se aponta, e como entra na lista que o motor já lê (`liga`, `desliga`). `vivaLivre` roda no fim de cada passo, no lugar de `regras`. Cada tipo tem um máximo (`teto`, `TETO`), para a cena nunca pesar.
+- **O menu sai do catálogo.** O campo `livre` de `catalogo/elementos.json` diz com que se põe o elemento: `f:Ferramenta` de `FERR`, `m:MATERIAL`, `c:número` de `CODIGO` (um estado do material, como a água do mar) ou `o:objeto:cor` de `OBJ`; depois de `|` vem o nome, se for outro; pode ser uma lista. O grupo é o `capitulo` dele, o mesmo do Bestiário. Sem o campo, `testes/livre-menu.test.js` pede para pôr ou dizer que ele nasce de outra coisa. Material novo que se desenha não precisa de mais nada.
+- **Surpresa** só aparece no menu para quem já a descobriu. Na criação de outra pessoa ela abre normalmente, e as reações dela não contam como descoberta.
+- **A criação** fica em `elementos:livre`, no aparelho. Link que chega nunca a troca sem perguntar, nem interrompe uma fase.
+
+### O link
+
+`SITE#c=` e os bytes em letras; no QR code, `#q=` e os mesmos bytes em algarismos, que ocupam menos. O endereço é sempre `SITE`, de onde quer que se compartilhe. Nada é enviado a servidor nenhum: o que vem depois do `#` não sai do aparelho.
+
+Bytes: versão, 3 de conferência e blocos `[tipo, tamanho, conteúdo]`. Bloco 1 é a grade de células, bloco 2 a lista de `FICHAS`. **Tipo abaixo de 128 é essencial:** quem não conhece avisa que a criação é de uma versão mais nova e não abre. **De 128 em diante é dispensável:** quem não conhece pula. Estado novo que a cena vive sem ele vai num bloco dispensável.
+
+O link vem de qualquer um. `leElo` confere o tamanho antes de ler, só lê números com limite, confere tudo antes de tocar na cena, e nada dele vira texto, código ou nome de campo. Mantenha assim: campo novo tem valor máximo, e lista nova tem teto.
+
+Não vão no link, porque somem ou renascem sozinhos: fumaça, faísca, respingo, onda, musgo, risco de frio, folha caindo e a velocidade das peças.
+
+**Número usado não muda de sentido nem é reaproveitado, nem se a coisa sair do jogo.** Os números são do link e não têm relação com os do motor. Os maiores valores dos `campos` também são do formato. `testes/criacoes/numeros.json` guarda os números, e `testes/criacoes/v1.json`, links do dia em que o formato nasceu, que têm de abrir iguais para sempre. Se a leitura precisar mudar, faça uma entrada nova em `LEITORES`, suba `VERSAO`, e deixe a antiga como está.
+
+| Material (`CODIGO`) | Para quê |
+| --- | --- |
+| 0 a 63 | em uso |
+| 64 a 159 | estados novos dos materiais de hoje |
+| 160 e 161 | materiais 42 e 43 do motor, da série de desafios |
+| 162 a 167 | materiais 44 a 49, da Terra |
+| 168 a 181 | materiais 50 a 63, das fases novas |
+| 182 a 223 | outros materiais que vierem |
+| 224 a 254 | mecânicas que ainda não existem |
+| 255 | extensão, se um byte não bastar |
+
+| Peça ou mecânica (`FICHAS`) | Para quê |
+| --- | --- |
+| 1 a 6, 20 a 24, 30 a 45 | em uso |
+| 7 a 10 | peças 6 a 9 do motor, da série de desafios |
+| 11 a 19 | outras peças |
+| 25 a 29, 46 a 63 | o que faltar dos capítulos de hoje |
+| 64 a 95 | Terra |
+| 96 a 127 | série de desafios |
+| 128 a 159 | fases novas |
+| 160 a 254 | mecânicas que ainda não existem |
+| 255 | extensão |
+
+**Material novo no jogo:** (1) uma linha em `CODIGO`, `[número, MATERIAL, dat ao abrir]`, com o número da faixa dele; (2) uma linha em `numeros.json`; (3) o campo `livre` no catálogo. Se ele não é célula solta, mas parte de um objeto, entra em `SEM_CODIGO` e ganha uma ficha. **Peça nova em `PECAS`:** o número dela, mais um, na lista do começo de `FICHAS`. **Mecânica nova:** um objeto em `OBJ` e uma linha com `deObjeto` em `FICHAS`. Os testes dizem o que faltou.
+
+**QR code** (`qrcode`): escrito na página, correção M, até a versão `QR_VERSAO`. Acima disso cada quadradinho teria menos de meio milímetro num celular, e a folha oferece só o link. O ícone cobre no máximo um quinto do lado, e `testes/qr.js`, um leitor à parte, cobra que sobre correção.
+
 ## Fases
 
 - Cada capítulo tem a sua lista (`AGUA_FASES`, `PLANTA_FASES`, `FOGO_FASES`, `ELETRICA_FASES`, `VENTO_FASES`, `LUZ_FASES`, `METAL_FASES`, `LAVA_FASES`), reunidas em `CAPITULOS`. A ordem do jogo é a ordem dessas listas: para reordenar, mude a posição e mais nada.
