@@ -881,7 +881,7 @@ function ilumina(){
   }
 }
 function raioDeLuz(x,y,u,v,c,f,s,fora,voltas,prismas){
-  let ult=null,resto=3;
+  let ult=null,resto=14;                   // quantas células de pó parado a luz atravessa: um monte pequeno se acende por dentro
   while(voltas++<26&&s<1100){
     let t=600,e=null,o=null,q=null;        // o que vem primeiro: espelho, flor ou prisma
     for(const m of espelhos){
@@ -919,12 +919,15 @@ function tona(x,y){                       // altura média da água em volta, pa
   let s=0,n=0;for(let a=-9;a<=9;a+=3){const X=x+a;if(X<0||X>=W)continue;let z=y;while(z>y-6&&mat[(z-1)*W+X]===AGUA)z--;while(z<y+6&&z<H-1&&mat[z*W+X]!==AGUA)z++;if(mat[z*W+X]===AGUA){s+=z;n++}}return n?s/n:y;
 }
 /* pó de concha: cai como areia. Nos 3 bits de baixo de dat, a cor da luz que guardou; nos outros 5, quanta */
-function guarda(i,c){const g=dat[i]>>3;dat[i]=Math.min(31,g+7)<<3|(g>8?dat[i]&7|c:c);if(g>12)reage('facho-concha')}
+function guarda(i,c){                     // a luz nova gasta a velha e toma o lugar dela: pó aceso da cor errada se conserta
+  let g=dat[i]>>3,m=dat[i]&7;if(g&&m!==c){g-=7;if(g>8){dat[i]=g<<3|m;return}}
+  dat[i]=Math.min(31,Math.max(0,g)+7)<<3|c;if(g>12)reage('facho-concha')}
+const aVista=i=>gas(mat[i-W])||gas(mat[i-1])||gas(mat[i+1]);   // o pó enterrado não ilumina ninguém
 function floreia(){                       // as flores somam a luz do facho e a do pó aceso em volta delas
   for(const o of corolas){
     if(!(tk%2)){
       const q=o.q;o.po=false;
-      if(temConcha){const cx=o.x|0,cy=o.y-HASTE|0;let g=0,u=0,v=0;for(let b=-14;b<=HASTE+1;b+=1)for(let a=-15;a<=15;a++){const x=cx+a,y=cy+b;if(x<0||x>=W||y<0||y>=H)continue;const i=y*W+x;if(mat[i]===CONCHA&&dat[i]>47){q[dat[i]&7]+=.3;g++;u+=a;v+=b}}
+      if(temConcha){const cx=o.x|0,cy=o.y-HASTE|0;let g=0,u=0,v=0;for(let b=-14;b<=HASTE+1;b+=1)for(let a=-15;a<=15;a++){const x=cx+a,y=cy+b;if(x<0||x>=W||y<0||y>=H)continue;const i=y*W+x;if(mat[i]===CONCHA&&dat[i]>47&&aVista(i)){q[dat[i]&7]+=.5;g++;u+=a;v+=b}}
         if(g>9){const n=Math.hypot(u,v)||1;o.u+=(u/n-o.u)*.03;o.v+=(v/n-o.v)*.03;o.po=true}}
       let tudo=0;for(let k=1;k<8;k++)tudo+=q[k];
       const tem=b=>{let n=0;for(let k=1;k<8;k++)if(k&b)n+=q[k];return n};
@@ -2475,10 +2478,10 @@ const LUZ_FASES=[
  ganha:comLuz},
 
 {nome:'Concha',cristais:[[3,40,1,0],[172,150,-1,0],[60,6,1,1]],alvo:'Abra o girassol da gruta',dica:'Nenhum facho chega à gruta. Mas o pó de concha chega.',
- licao:'O pó de concha guarda a luz e a devolve no escuro.',ralo:[162,171],
+ licao:'O pó de concha guarda a luz e a devolve no escuro.',ralo:[3,172],
  zona:[16,84,84,184],cota:{[F_ESPELHO]:60,[F_DESFAZ]:1},
- monta(){caverna();facho(4,100,0,9);poeira(122,188);ret(66,72,115,79,PAREDE);ret(129,72,172,79,PAREDE);ret(88,80,94,134,PAREDE);
-  lin([[110,64],[136,38]],PAREDE,3);lousa(134,28,158,35);corola(149,36);poco(162,171)},
+ monta(){caverna();facho(4,100,0,9);poeira(122,188,3,.8);ret(66,72,115,79,PAREDE);ret(129,72,172,79,PAREDE);ret(88,80,94,134,PAREDE);
+  ret(106,48,110,71,PAREDE);lin([[110,52],[138,24]],PAREDE,3);lousa(136,14,152,21);corola(147,22);poco(148,171)},
  ganha:comLuz},
 
 {nome:'Cometa',cristais:[[3,30,1,1],[172,170,-1,0],[88,6,1,0]],alvo:'Abra o girassol do outro lado',dica:'O vento leva o pó. Falta o pó levar a luz.',
@@ -2496,9 +2499,9 @@ const LUZ_FASES=[
 
 {nome:'Aurora',cristais:[[3,50,1,0],[172,150,-1,1],[172,30,-1,0]],alvo:'Abra a tulipa da gruta e a tulipa de fora',dica:'O pó guarda a cor que recebeu. Que cor a gruta quer?',
  licao:'Prisma, espelho e pó: a luz vai aonde você quiser.',ralo:[3,172],
- zona:[18,56,112,184],cota:{[F_PRISMA]:1,[F_ESPELHO]:50,[F_DESFAZ]:1},
- monta(){caverna();facho(4,150,0,9);poeira(134,188,2,.8);ret(118,88,124,194,PAREDE);ret(144,56,150,194,PAREDE);ret(118,5,124,58,PAREDE);
-  lin([[125,62],[150,37]],PAREDE,3);lousa(148,26,165,33);corola(158,34,4);poco(128,170);lousa(50,5,76,24);corola(63,25,1)},
+ zona:[30,56,112,184],cota:{[F_PRISMA]:1,[F_ESPELHO]:50,[F_DESFAZ]:1},
+ monta(){caverna();facho(4,150,0,9);poeira(134,188,2,.8);ret(118,92,124,194,PAREDE);ret(144,46,150,194,PAREDE);ret(118,5,124,66,PAREDE);
+  lin([[125,50],[150,25]],PAREDE,3);lousa(148,16,161,23);corola(156,24,4);poco(158,171);lousa(50,5,76,24);corola(63,25,1)},
  ganha:comLuz}
 ];
 
@@ -2568,7 +2571,8 @@ function regras(){                        // chamada no fim de cada passo
   // sem material e sem nada acontecendo: avisa que é hora de recomeçar
   if(d.cap.id==='luz'){                   // espelho e prisma voltam para a mão: só acaba o que se despeja
     const g=[F_AGUA,F_CONCHA].find(k=>d.cota[k]);
-    if(g===undefined||J.cota[g]>8||dedos.size||corolas.some(o=>o.lit||o.a>.5&&o.a<1))J.parado=0;else if(++J.parado>130)acaba('perdeu','Acabou o material');
+    if(g===undefined||J.cota[g]>8||dedos.size||corolas.some(o=>o.lit||o.a>.5&&o.a<1))J.parado=0;else if(++J.parado>(fachos[0].ciclo?30:130)&&(!fachos[0].ciclo||J.claro>45))acaba('perdeu','Acabou o material');   // no eclipse, só depois de o pó ter tido um dia inteiro para se acender
+    if(fachos[0].ciclo)J.claro=J.cota[g]>8?0:(J.claro||0)+(fachos[0].a>.9?1:0);
     return}
   if(d.cap.id==='vento'&&d.cota[F_DESFAZ])return;   // dá para apagar e tentar de novo: o vento nunca acaba
   if(d.cap.id==='agua'||d.cap.id==='planta'||d.cap.id==='vento'||d.morna){   // aqui a água corre sem parar: conta como parado quando nada avança
