@@ -228,4 +228,14 @@ Object.assign(luz, {
   'Dois vitrais': (p) => { espelho(p, [28, 100], [1, 0], [52, 125], 9, passa(88, 128, 88, 186, 1)); const h = alturaDaCor(p, 88, 1); espelho(p, [88, h], [60, h - 100], [156, 40], 12, abriu(0)); return p.ate(1000); },
 });
 
+Object.assign(metal, {
+  Moeda: (p) => { entalha(p, disco(42, 142, 10)); despeja(p, 42, 146); return p.ate(4000); },
+  Calha: (p) => { entalha(p, [[62, 80], [118, 76]]); for (const [x, h] of [[74, 80], [92, 79], [110, 78], [74, 81]]) despeja(p, x, h); return p.ate(4000); },
+  Espeto: (p) => { entalha(p, [[50, 148], [88, 148], [126, 148]], [[88, 148], [88, 110]]); despeja(p, 88, 146); return p.ate(4000); },
+});
+Object.assign(lava, {
+  'Duas saídas': (p) => { anda(p, [[110, 45], [110, 84]], 1); p.quadros(700); for (let k = 0; k < 6 && !p.jogo.J.fim; k++) { anda(p, [[56, 58], [28, 51]], 1); p.ate(900); } return p.ate(100); },
+  'Rojão': (p) => { for (let k = 0; k < 6 && !p.jogo.J.fim; k++) { frio(p, 88, 68, 160); p.quadros(500); } return p.ate(500); },
+});
+
 export const SOLUCOES = { agua, planta, eletricidade, fogo, vento, luz, metal, lava };

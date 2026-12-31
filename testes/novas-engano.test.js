@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { fase } from './pagina.js';
-import { SOLUCOES } from './solucoes.js';
+import { SOLUCOES, anda, despeja, disco, entalha, frio } from './solucoes.js';
 import { veloz } from './novas.js';
 
 const fio = (p, ...l) => { p.usa('Fio'); for (const r of l) p.t(r); };
@@ -39,6 +39,15 @@ const ENGANOS = {
   luz: {
     'Meio-dia': (p) => { p.usa('Espelho'); p.t([[78, 124], [98, 104]]); p.quadros(200); apaga(p, [[84, 120], [94, 108]]); },
     'Dois vitrais': (p) => { p.usa('Espelho'); p.t([[80, 92], [96, 108]]); p.quadros(200); apaga(p, [[84, 96], [92, 104]]); },
+  },
+  metal: {
+    Moeda: (p) => { entalha(p, disco(42, 142, 5)); despeja(p, 42, 142); p.quadros(700); },
+    Calha: (p) => { entalha(p, [[80, 78], [118, 76]]); despeja(p, 98, 78); p.quadros(700); },
+    Espeto: (p) => { entalha(p, [[78, 140], [98, 140]]); despeja(p, 88, 140); p.quadros(700); p.usa('Apagar'); for (const x of [80, 88, 96]) for (const h of [34, 42, 50]) p.segura(x, h, 2); },
+  },
+  lava: {
+    'Duas saídas': (p) => { anda(p, [[98, 42], [98, 70]], 1); p.quadros(400); p.usa('Apagar'); for (const e of [-3, 0, 3]) p.t([[98 + e, 42], [98 + e, 74]], 2); },
+    'Rojão': (p) => { frio(p, 108, 66, 60); p.quadros(300); },
   },
 };
 for (const [cap, l] of Object.entries(ENGANOS)) for (const [n, erra] of Object.entries(l)) for (const semente of [2, 9]) test(`${cap} ${n}: errar, desfazer e ainda vencer (sorteio ${semente})`, () => {
