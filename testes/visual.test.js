@@ -28,11 +28,12 @@ test('acha-se nos créditos com dois toques certos, fica guardado, e só então 
   for (const b of todos.filter((b) => b.id !== 'obj-bloco')) { p.botao('obj-tinta'); p.botao(b.id); assert.ok(!p.jogo.cordel, `${b.id} com tinta não troca`); }
   p.botao('obj-lupa'); assert.equal(p.w.localStorage.getItem('elementos:visual'), null);
   p.botao('obj-tinta'); p.botao('obj-bloco'); p.quadros(5);
+  assert.equal($('aviso').hidden, false); assert.match($('aviso').textContent, /liberou.*Cartoon.*Opções/); $('aviso').click();
   assert.ok(p.jogo.cordel); assert.ok(d.body.hasAttribute('data-cordel')); assert.deepEqual(guardou(p), { achado: true, cordel: true });
   p.jogo.vai('opcoes'); assert.ok(!$('visuais').hidden); assert.equal(qual(), 'false,true');
   p.botao('vis-classico'); p.quadros(5); assert.ok(!p.jogo.cordel); assert.ok(!d.body.hasAttribute('data-cordel')); assert.ok(!$('visuais').hidden); assert.equal(qual(), 'true,false');
   assert.deepEqual(guardou(p), { achado: true, cordel: false });
-  p.botao('vis-classico'); assert.ok(!p.jogo.cordel); p.botao('vis-cartoon'); p.quadros(5); assert.ok(p.jogo.cordel); assert.deepEqual(p.erros, []);
+  p.botao('vis-classico'); assert.ok(!p.jogo.cordel); assert.equal($('aviso').hidden, true, 'o aviso é só na descoberta'); p.botao('vis-cartoon'); p.quadros(5); assert.ok(p.jogo.cordel); assert.deepEqual(p.erros, []);
   const q = abre({ lume: true, guardado: LIGADO }); assert.ok(q.jogo.cordel); q.jogo.vai('opcoes'); assert.ok(!q.w.document.getElementById('visuais').hidden);
 });
 

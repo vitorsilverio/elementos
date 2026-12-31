@@ -5700,8 +5700,8 @@ function poeVisual(v){
   $('visuais').hidden=!achado;$('vis-classico').setAttribute('aria-pressed',!v);$('vis-cartoon').setAttribute('aria-pressed',v);if(modo==='menu')pintaMenu();
 }
 function trocaVisual(v,x,y){              // a tinta se espalha a partir do toque, e o jogo volta impresso
-  achado=true;const n=$('nanquim');try{localStorage.setItem(VISUAL,JSON.stringify({achado,cordel:v}))}catch{}
-  fala(v?'O jogo agora está no visual Cartoon':'O jogo voltou ao visual Clássico');
+  const novo=!achado;achado=true;const n=$('nanquim');try{localStorage.setItem(VISUAL,JSON.stringify({achado,cordel:v}))}catch{}
+  if(novo)avisa('Você liberou o visual Cartoon! Dá para ligar e desligar quando quiser, em Opções.');else fala(v?'O jogo agora está no visual Cartoon':'O jogo voltou ao visual Clássico');
   if(CLAROS<1||!n.animate){poeVisual(v);return}
   const p=`${x}px ${y}px`,r=Math.hypot(innerWidth,innerHeight);n.style.display='block';
   n.animate([{clipPath:`circle(0px at ${p})`},{clipPath:`circle(${r}px at ${p})`}],{duration:420,easing:'ease-in',fill:'forwards'}).onfinish=()=>{poeVisual(v);n.animate([{opacity:1},{opacity:0}],{duration:380,delay:120,fill:'both'}).onfinish=()=>{n.style.display='';for(const a of n.getAnimations())a.cancel()}};
