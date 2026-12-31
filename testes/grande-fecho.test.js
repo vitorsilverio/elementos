@@ -31,5 +31,5 @@ test('grande final: com o jogo inteiro resolvido, o fecho leva aos créditos', (
 
 test('grande final: a imagem do capítulo cabe em qualquer largura e altura', () => {
   const p = abre(), j = p.jogo, v = (j.vai('capitulo', j.CAPITULOS.find((c) => c.id === 'grande')), j.surpresas.imagem);
-  for (const [w, h] of [[90, 20], [176, 56], [320, 160], [420, 40]]) { const o = { w, h, t: 0, u: new Uint32Array(w * h) }; for (let k = 0; k < 60; k++) v.f(o); assert.ok(o.u.every((c) => c >>> 24 === 255), `${w} x ${h}`); }
+  for (const [w, h] of [[90, 20], [176, 56], [320, 160], [420, 40]]) { const o = { ...v, w, h, t: 0, u: new Uint32Array(w * h), partes: undefined, feitas: undefined }; for (let k = 0; k < 60; k++) v.f(o); assert.ok(o.u.every((c) => c >>> 24 === 255), `${w} x ${h}`); }
 });
