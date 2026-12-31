@@ -23,19 +23,21 @@ export const TAMANHOS = {
   monitor: [1920, 950],
 };
 
+export const TIPOS = { mp3: 'audio/mpeg', png: 'image/png', js: 'text/javascript', webmanifest: 'application/manifest+json' };
 let servidor, navegador;
 export async function liga() {
   servidor = createServer(async (q, r) => {
-    const som = q.url.match(/^\/sons\/[a-z-]+\.mp3$/)?.[0];
-    r.setHeader('content-type', som ? 'audio/mpeg' : 'text/html; charset=utf-8'); r.end(await readFile(som ? new URL(`../../site${som}`, import.meta.url) : SITE));
+    const arquivo = q.url.match(/^\/(sons|icones)\/[a-z0-9-]+\.(mp3|png)$|^\/(manifest\.webmanifest|sw\.js)$/)?.[0];
+    r.setHeader('content-type', TIPOS[arquivo?.split('.').pop()] || 'text/html; charset=utf-8'); r.end(await readFile(arquivo ? new URL(`../../site${arquivo}`, import.meta.url) : SITE));
   });
   await new Promise((ok) => servidor.listen(0, '127.0.0.1', ok));
   navegador = await ({ webkit, firefox }[NAVEGADOR] || chromium).launch(NAVEGADOR === 'chrome' ? { channel: 'chrome' } : {});
 }
+export const novoContexto = (o) => navegador.newContext(o);
 export async function desliga() { await navegador?.close(); servidor?.close(); }
 
 export async function abre([width, height], { preparo, firme, ...opcoes } = {}) {   // preparo: roda na página antes do jogo
-  const contexto = await navegador.newContext({ viewport: { width, height }, hasTouch: width < 1200, locale: 'pt-BR', ...opcoes });
+  const contexto = await navegador.newContext({ viewport: { width, height }, hasTouch: width < 1200, locale: 'pt-BR', serviceWorkers: 'block', ...opcoes });
   const p = await contexto.newPage(), erros = [];
   if (preparo) await p.addInitScript(preparo);
   if (firme) await p.addInitScript(() => { let t = 0; const r = window.requestAnimationFrame.bind(window); window.requestAnimationFrame = (f) => r(() => f(t += 16.7)); performance.now = () => t; });   // relógio de 60 quadros: a máquina de teste, lenta, faria o Lume sair
