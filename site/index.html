@@ -1640,6 +1640,7 @@ const frouxo=(x,y)=>{if(y<0||y>=H||x<0||x>=W)return false;const m=mat[y*W+x];ret
 function andaT(t){
   const x=Math.round(t.x);t.z+=(t.y-t.z)*.35;if(t.medo)t.medo--;if(t.casa){t.casa++;return}
   if(J&&!J.tocou&&!t.acorda)return;       // dorme até o primeiro toque
+  if(!vazaT(x,t.y))for(let k=1;k<=3;k++)if(cabeT(x,t.y-k)){t.y-=k;break}   // o chão subiu um pouco debaixo dele, como na pedra que se ajeita: ele sobe junto
   if(!vazaT(x,t.y)||!vazaT(x,t.y-2)){      // soterrado: enrolado, abre caminho até o vão mais perto, de preferência para cima
     t.bola=30;t.vy=0;if(tk%2)return;let m=null;for(let v=-26;v<=8;v++)for(let u=-20;u<=20;u++){const X=x+u,Z=t.y+v;if(Z<3||!vazaT(X,Z)||!vazaT(X,Z-2)||!vazaT(X,Z-4))continue;const d=Math.abs(u)*1.6+(v<0?-v:v*4);if(!m||d<m[0])m=[d,u,v]}
     if(m){t.x+=Math.sign(m[1]);t.y+=Math.sign(m[2])}else if(t.y>6)t.y--;return}
