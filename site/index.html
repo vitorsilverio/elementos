@@ -1397,7 +1397,10 @@ const INGLES={
   "Terra, água, planta, fogo, corrente, vento, luz, metal e lava: tudo reage.":"Earth, water, plant, fire, current, wind, light, metal and lava: everything reacts.",
   "O tatu caiu no buraco":"The armadillo fell into the hole",
   "O lago caiu na fogueira antes do fogo":"The lake fell on the campfire before the fire did",
-  "Toque para pôr a pedra fria. Dá para arrastar depois":"Tap to place the cold rock. You can drag it later"
+  "Toque para pôr a pedra fria. Dá para arrastar depois":"Tap to place the cold rock. You can drag it later",
+  "A areia cai quando você tocar. Dá para arrastar o motor depois":"The sand falls when you tap. You can drag the motor later",
+  "Toque para pôr a lupa. Dá para arrastar depois":"Tap to place the magnifying glass. You can drag it later",
+  "Toque para pôr a pilha. Dá para arrastar depois":"Tap to place the battery. You can drag it later"
 };
 const Tr=(s,...v)=>{
   const k=s.raw?s.join('{}'):s,e=idioma==='pt'?k:INGLES[k.replaceAll('\u00ad','')]??(Tr.falta.add(k),k);let n=0;
@@ -5252,7 +5255,7 @@ const FOGO_FASES=[
  ganha:()=>J.acesa},
 
 {nome:'Motor',cristais:[[3,60,1,1],[172,100,-1,0],[150,7,1,0]],alvo:'Não deixe a areia cobrir a flor',dica:'O motor gira com a corrente e joga longe o que cai nele. Falta uma peça no vão do fio.',
- licao:'Motor ligado arremessa o que cair nele.',espera:true,aviso:'A areia só começa a cair quando você tocar',
+ licao:'Motor ligado arremessa o que cair nele.',espera:true,aviso:'A areia cai quando você tocar. Dá para arrastar o motor depois',
  zona:[48,48,102,96],cota:{[F_MOTOR]:1},
  monta(){caverna();lousa(16,14,136,20);flor(75,21);
   lin([[26,28],[20,28],[20,62],[66,62]],FIO,1);lin([[53,28],[57,28],[57,8],[130,8],[130,62],[84,62]],FIO,1);
@@ -5272,7 +5275,7 @@ const FOGO_FASES=[
  ganha:()=>J.acesa},
 
 {nome:'Sol',cristais:[[3,60,1,0],[172,120,-1,1],[3,150,1,1]],alvo:'Acenda a fogueira sem queimar a flor',dica:'A luz se junta num ponto só, sempre à mesma distância da lupa.',
- licao:'A lupa junta o sol num ponto, e o ponto queima.',sol:[62,118],
+ licao:'A lupa junta o sol num ponto, e o ponto queima.',sol:[62,118],aviso:'Toque para pôr a lupa. Dá para arrastar depois',
  zona:[58,66,122,176],cota:{[F_LUPA]:1},
  monta(){caverna(this.sol);
   lousa(64,34,88,41);flor(76,42);lousa(94,18,122,24);tufo(97,25,115,32);
@@ -5347,7 +5350,7 @@ const ELETRICA_FASES=[
  ganha:()=>luz(0,1)},
 
 {nome:'Dobro',cristais:[[3,60,1,0],[172,70,-1,1],[88,6,1,1]],alvo:'Acenda as duas lâmpadas com força',dica:'Em fila, as lâmpadas dividem a força da pilha. E se houver mais força para dividir?',
- licao:'Duas pilhas em fila somam a força.',
+ licao:'Duas pilhas em fila somam a força.',aviso:'Toque para pôr a pilha. Dá para arrastar depois',
  zona:[62,24,108,60],cota:{[F_PILHA]:1,[F_FIO]:90,[F_DESFAZ]:1},
  monta(){caverna();lousa(22,22,112,28);fixa(PILHA,30,37);lousa(36,112,76,118);fixa(LAMPADA,46,140);lousa(98,112,138,118);fixa(LAMPADA,108,140);
   lin([[28,32],[14,32],[14,122],[44,122]],FIO,1);lin([[67,122],[106,122]],FIO,1);lin([[129,122],[160,122],[160,32],[94,32]],FIO,1);lin([[55,32],[74,32]],FIO,1)},
@@ -6691,8 +6694,7 @@ function apresenta(f){                    // no primeiro toque da fase: o que el
   const aqui=f.cap.id+':'+f.nome,novos=BESTIARIO.e.filter(e=>!e.oculto&&e.em.includes(aqui)&&!conhece(e));
   if(!novos.length)return;
   placar.anota('e',novos.map(e=>e.id));const l=novos.filter(e=>grupos().some(g=>g[1].includes(e))).map(e=>Tr(e.nome));
-  if(!l.length)return;const t=l.length>3?Tr`Novo no bestiário: ${l.length} elementos`:Tr`Novo no bestiário: ${l.join(', ')}`;
-  if(fica)fala(t);else diz(t,2600);      // não toma o lugar do aviso da fase, que a pessoa ainda está lendo
+  if(l.length)recado=l.length>3?Tr`Novo no bestiário: ${l.length} elementos`:Tr`Novo no bestiário: ${l.join(', ')}`;   // daRecado mostra quando a caixa estiver livre
 }
 function reage(id){                       // chamada de dentro da simulação: tem de custar quase nada quando já é conhecida
   if(placar.livro.r[id]===1||modo!=='fase'&&modo!=='livre'||feita()||(J?!J.tocou:!mexeu||enfeite))return;
@@ -6807,13 +6809,21 @@ function mede(){
 const pos=e=>{const r=tela.getBoundingClientRect();return[(e.clientX-r.left)/r.width*W,(e.clientY-r.top)/r.height*H]};
 let some=0;
 let lendo=false;                          // a dica da fase está aberta: a cena espera até o próximo toque
-let fica=false;                           // o aviso do começo da fase: quem desenha longe dele não o apaga
-function diz(t,ms){lendo=fica=false;dica.textContent=t;dica.className='';clearTimeout(some);if(ms)some=setTimeout(()=>{fica=false;dica.className='some'},ms)}
-function abreAviso(f){diz(f.aviso,f.espera?0:12000);fica=!f.espera}   // na fase que espera, o aviso é justamente para tocar: o toque o apaga
-function desvia(e){if(fica&&e.clientY<dica.getBoundingClientRect().bottom+12)fica=false;if(!fica)dica.className='some'}   // o dedo chegou ao aviso: ele sai da frente
-tela.addEventListener('pointerdown',e=>{e.preventDefault();try{tela.setPointerCapture(e.pointerId)}catch{}if(!J&&modo!=='livre'){cutuca(...pos(e));return}lendo=false;aperta(e.pointerId,...pos(e));desvia(e)});
+let fica=false,recado='';                 // fica: recado que só o dedo por perto apaga. recado: novidade do bestiário à espera de vez
+function diz(t,ms,firme){lendo=false;fica=!!firme;dica.textContent=t;dica.className='';clearTimeout(some);if(ms)some=setTimeout(()=>{cala();daRecado()},ms)}
+function cala(){fica=false;dica.className='some'}
+function abreAviso(f){diz(f.aviso,f.espera?0:12000,!f.espera)}   // na fase que espera, o aviso é justamente para tocar: o toque o apaga
+const noAlto=y=>y<dica.getBoundingClientRect().bottom+12;
+function desvia(e){if(!fica||noAlto(e.clientY))cala()}   // o dedo chegou ao recado: ele sai da frente
+function daRecado(){                      // só com a caixa livre, a partida andando e nenhum dedo no alto da cena
+  if(!recado||dica.className!=='some')return;const t=recado;
+  if(!J||J.fim||feita()){recado='';return}
+  const r=tela.getBoundingClientRect();for(const p of dedos.values())if(noAlto(r.top+p.y/H*r.height))return;
+  recado='';diz(t,3200,true);
+}
+tela.addEventListener('pointerdown',e=>{e.preventDefault();try{tela.setPointerCapture(e.pointerId)}catch{}if(!J&&modo!=='livre'){cutuca(...pos(e));return}lendo=false;desvia(e);aperta(e.pointerId,...pos(e));daRecado()});   // primeiro tira o recado velho: o que o toque disser tem de ficar
 tela.addEventListener('pointermove',e=>{if(!dedos.has(e.pointerId))return;if(fica)desvia(e);const l=e.getCoalescedEvents?.()||[];for(const c of l.length?l:[e])arrasta(e.pointerId,...pos(c))});
-for(const t of['pointerup','pointercancel','lostpointercapture'])tela.addEventListener(t,e=>larga(e.pointerId));
+for(const t of['pointerup','pointercancel','lostpointercapture'])tela.addEventListener(t,e=>{larga(e.pointerId);daRecado()});
 for(const t of['touchstart','touchmove'])tela.addEventListener(t,e=>e.preventDefault(),{passive:false});
 document.addEventListener('contextmenu',e=>e.preventDefault());
 document.addEventListener('gesturestart',e=>e.preventDefault());
@@ -6911,7 +6921,7 @@ function vai(m,x,semRegistro){
   const cap=m==='capitulo'?x:m==='fase'&&!x.feita?x.cap:null,minhaF=m==='fase'&&x.feita&&x.feita!=='veio';
   if(!semRegistro)registra(m==='menu'?[]:m==='fase'&&x.feita?pilhaFeita(x):cap?[{m:'capitulos'},{m:'capitulo',c:cap.id},...m==='fase'?[{m,c:cap.id,n:x.nome}]:[]]:m==='creditos'?[{m:'opcoes'},{m}]:m==='apoio'?[{m:'opcoes'},{m:'creditos'},{m}]:[{m}]);
   if(modo==='opcoes'&&m!==modo)$('codigo').hidden=true;saiDoMenu();
-  esqueceCerteza();lendo=fica=false;modo=m;capAtual=cap;fala('');document.body.dataset.tela=m;if(m==='fase'&&x.feita)document.body.dataset.feita=x.feita;else delete document.body.dataset.feita;$('fim').hidden=true;fimVisto='';clearTimeout(some);dica.className='some';
+  esqueceCerteza();lendo=fica=false;recado='';modo=m;capAtual=cap;fala('');document.body.dataset.tela=m;if(m==='fase'&&x.feita)document.body.dataset.feita=x.feita;else delete document.body.dataset.feita;$('fim').hidden=true;fimVisto='';clearTimeout(some);dica.className='some';
   for(const b of[$('voltar'),$('sair')])rotula(b,minhaF?Tr('Editar'):m==='fase'&&x.feita?Tr('Início'):m==='fase'?Tr('Fases'):m==='capitulo'?Tr('Capítulos'):m==='creditos'?Tr('Opções'):m==='apoio'?Tr('Créditos'):Tr('Início'));
   if(m==='fase'){$('alvo').textContent=x.feita?x.alvo:numero(x)+'. '+x.alvo;limpaDiz('Recomeçar');J={def:x};montaPaleta(mao(x))}
   else{

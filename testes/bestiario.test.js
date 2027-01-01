@@ -39,8 +39,8 @@ test('o primeiro toque na fase apresenta o que ela mostra, e fica salvo', () => 
   const p = fase('agua', 'Rampa'); assert.deepEqual(salvo(p).e, []);
   p.segura(5, 190, 2);
   assert.ok(salvo(p).e.includes('agua') && salvo(p).e.includes('parede') && !salvo(p).e.includes('areia'));
-  assert.match(p.w.document.getElementById('fala').textContent, /^Novo no bestiário/, 'o aviso da fase ainda está na tela: a novidade só se ouve');
-  const q = fase('agua', 'Barragem'); q.segura(5, 190, 2); assert.match(q.w.document.getElementById('dica').textContent, /^Novo no bestiário/);
+  const d = p.w.document.getElementById('dica'); assert.doesNotMatch(d.textContent, /bestiário/, 'o aviso da fase tem a vez');
+  const q = fase('agua', 'Barragem'), e = q.w.document.getElementById('dica'); q.segura(5, 190, 2); assert.match(e.textContent, /^Novo no bestiário/); assert.equal(e.className, '', 'e fica na tela');
 });
 
 test('a reação vista na partida entra na ficha e revela a surpresa', () => {
