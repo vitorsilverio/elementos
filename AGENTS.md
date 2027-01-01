@@ -119,9 +119,11 @@ Escreva em português: código, comentários, commits e PRs.
 
 `SITE#c=` e os bytes em letras; no QR code, `#q=` e os mesmos bytes em algarismos, que ocupam menos. O endereço é sempre `SITE`, de onde quer que se compartilhe. Nada é enviado a servidor nenhum: o que vem depois do `#` não sai do aparelho.
 
-Bytes: versão, 3 de conferência e blocos `[tipo, tamanho, conteúdo]`. Bloco 1 é a grade de células, bloco 2 a lista de `FICHAS`. **Tipo abaixo de 128 é essencial:** quem não conhece avisa que a criação é de uma versão mais nova e não abre. **De 128 em diante é dispensável:** quem não conhece pula. Estado novo que a cena vive sem ele vai num bloco dispensável.
+Bytes: versão, 3 de conferência e blocos `[tipo, tamanho, conteúdo]`. Bloco 1 é a grade de células, bloco 2 a lista de `FICHAS`, bloco 3 a fase que alguém criou (só quando há). **Tipo abaixo de 128 é essencial:** quem não conhece avisa que a criação é de uma versão mais nova e não abre. **De 128 em diante é dispensável:** quem não conhece pula. Estado novo que a cena vive sem ele vai num bloco dispensável.
 
 O link vem de qualquer um. `leElo` confere o tamanho antes de ler, só lê números com limite, confere tudo antes de tocar na cena, e nada dele vira texto, código ou nome de campo. Mantenha assim: campo novo tem valor máximo, e lista nova tem teto.
+
+**Fase criada (bloco 3, `passaFase`):** de uma a `MAOS` ferramentas em ordem crescente, cada uma com a quantidade (1 a `COTA_F`). O número da ferramenta é a posição dela em `FERR`, e só valem as de `MAO_F`: por isso ferramenta nova entra no fim de `FERR`, e nenhuma muda de lugar. O objetivo não vai escrito: `alvosDe` o tira do que há na cena, e link com bloco 3 e sem objetivo é recusado. Objeto novo que sirva de objetivo ganha uma linha em `ALVOS_F`, uma em `NOMES_F` e uma em `alvosVivos`. Mudar o que conta como objetivo muda fases que já foram mandadas: só acrescente.
 
 Não vão no link, porque somem ou renascem sozinhos: fumaça, faísca, respingo, onda, musgo, risco de frio, folha caindo e a velocidade das peças.
 
@@ -169,6 +171,12 @@ O ícone do meio cobre um quinto do lado em M e um oitavo em L, e `testes/qr.js`
 - Se uma mudança deixa o tempo antigo impossível, ponha `refeita: 1` na fase: ela continua resolvida, e o tempo antigo só sai quando a pessoa vence de novo.
 - A simulação sorteia: confira com várias sementes. Fase que falhou só em alguns sorteios entra em `testes/sorteios-<capítulo>.test.js`, que repete a solução com mão tremida em muitos deles.
 - A solução de teste joga na hora, e a pessoa não: `semPressa` cobra a mesma solução depois de 5, 20 e 60 segundos sem ninguém tocar. Isso não prova a demora no meio: fase que pede para trocar de ferramenta entra também em `semPressaNoMeio`, com pausas iguais a cada troca e o dedo devagar.
+
+## Fases criadas por quem joga
+
+No Menu do modo livre, **Criar fase com esta cena**. Quem cria escolhe as ferramentas e precisa vencer (`def.feita`: `teste`, depois `minha`; `veio` é a que chegou por link). A cena que ela vence é a mesma que vai: se o QR code pede menos grãos, `testar` junta antes, não depois. A quantidade que o outro recebe é a que ela gastou e mais metade (`acabaFeita`), com um mínimo por ferramenta. Cena que se resolve sozinha não pode ser mandada.
+
+A fase corre com `J`, como as outras, mas a cena se comporta como no modo livre: `comoLivre()` é verdade sem fase e em fase criada, e `feita()` só na criada. Condição nova sobre `J` no motor precisa decidir de que lado fica. O que já estava na cena é fixo, e Apagar só tira o que a pessoa pôs. Recorde, conquista e bestiário não mudam aqui (`reage`, `acaba`, `aperta`), menos Criador, que vale para quem manda a sua. A criação da pessoa (`meu.e`), a última fase dela (`meu.f`, vencida se `meu.v`) e a última que chegou (`meu.g`) ficam separadas.
 
 ## Tela
 

@@ -75,3 +75,19 @@ teste('no celular, todo grupo do menu cabe na largura, e cada botão tem tamanho
     assert.deepEqual(p.erros, []);
   } finally { await p.fecha(); }
 });
+
+teste('criar fase no celular: a folha cabe na largura, quem cria vence, e a fase chega jogável em outro aparelho, nos dois idiomas', async () => {
+  const p = await abre(CELULAR, { deviceScaleFactor: 3.39, isMobile: true }), o = await abre(CELULAR);
+  try {
+    await livre(p); await p.evaluate(() => { const H = jogo.H; jogo.limpa(); for (let x = 0; x < jogo.W; x++) for (let h = 0; h < 5; h++) jogo.poe((H - 1 - h) * jogo.W + x, 1, 0); jogo.livre.poeObj({ t: 'flor', x: 90, y: H - 6 }); });
+    await p.click('#abremenu'); await p.click('#abrecriar'); await assenta(p);
+    const m = await p.evaluate(() => { const f = document.getElementById('criar'), b = [...f.querySelectorAll('button')].map((e) => { const c = e.getBoundingClientRect(); return [e.id || e.className, c.width, c.height, c.left, c.right]; }); return { sobra: f.scrollWidth - f.clientWidth, b }; });
+    assert.equal(m.sobra, 0); for (const [id, w, h, a, d] of m.b) assert.ok(w >= 44 && h >= 44 && a >= 0 && d <= 320, `${id}: ${[w, h, a, d]}`);
+    await p.click('#u-1'); await p.click('#testar'); await assenta(p); assert.equal(await p.evaluate(() => document.body.dataset.feita), 'teste');
+    const c = await p.locator('#tela').boundingBox(), v = await p.evaluate(() => jogo.H), X = c.x + 92 * c.width / 176, Z = c.y + (v - 40) * c.height / v;
+    await p.mouse.click(X, Z); for (let k = 0; k < 40 && !(await p.evaluate(() => jogo.J.fim)); k++) { await p.mouse.move(X, Z); await p.mouse.down(); await p.waitForTimeout(160); await p.mouse.up(); await p.waitForTimeout(80); }
+    await p.waitForSelector('#fim:not([hidden])', { timeout: 30000 }); assert.equal(await p.textContent('#fimt'), 'Você venceu a sua fase!'); await p.click('#proxima'); await p.waitForSelector('#envio:not([hidden])');
+    const elo = await p.evaluate(() => jogo.livre.elo); await o.evaluate((e) => { location.hash = e; }, elo.slice(elo.indexOf('#'))); await o.waitForFunction(() => document.body.dataset.feita === 'veio'); assert.equal(await o.textContent('#alvo'), 'Regue a flor');
+    assert.deepEqual([...p.erros, ...o.erros], []);
+  } finally { await p.fecha(); await o.fecha(); }
+});
