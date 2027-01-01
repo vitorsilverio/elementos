@@ -2,6 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { abre } from './pagina.js';
+import { readFileSync } from 'node:fs';
 import { nova, toque, risco, falhas } from './criar.js';
 import { leQR } from './qr.js';
 
@@ -90,4 +91,30 @@ test('uma fase no meio de outra pergunta antes, e em inglês nada sobra em portu
   const a = pronta(), elo = a.jogo.livre.meu.f, p = nova(2); p.jogo.vai('fase', p.jogo.acha('agua', 'Rampa')); p.jogo.J.tocou = true; chega(p, elo); assert.equal($(p, 'troca').hidden, false); assert.equal($(p, 'trocat').textContent, 'Abrir a fase do link?'); $(p, 'abretroca').click(); p.quadros(2); assert.equal(cap(p).feita, 'veio');
   const e = abre({ idiomas: ['en-US'], largura: 320, altura: 390 }); chega(e, elo); e.quadros(2); assert.equal($(e, 'alvo').textContent, 'Water the flower'); assert.equal($(e, 'dica').textContent, 'Tap the scene to start.'); comeca(e); e.usa('Água'); rega(e); ate(e, 400); e.quadros(120); assert.equal($(e, 'fimt').textContent, 'Level solved!'); $(e, 'proxima').click(); e.botao('limpar'); vaso(e); e.botao('abremenu'); $(e, 'abrecriar').click(); assert.match($(e, 'criap').textContent, /^Goal: water the flower\.$/);
   const n = e.jogo.livre.NOMES_F, T = e.w.eval('Tr'); for (const [um, varios] of Object.values(n)) { T(um); varios(2); } e.jogo.livre.fraseDe([['flor', 1], ['sino', 2]]); assert.deepEqual([...T.falta], []); assert.deepEqual([...falhas(p), ...falhas(e)], []);
+});
+
+test('link de fase cortado, trocado, comprido demais ou com ferramentas a mais: ou é recusado, ou abre uma fase dentro dos limites', () => {
+  const p = pronta(), l = p.jogo.livre, bom = l.meu.f, c = l.leElo(bom).cena, letras = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_'];
+  for (let n = 3; n < bom.length; n++) assert.ok(l.leElo(bom.slice(0, n)).erro, `cortado em ${n}`);
+  for (let k = 3; k < bom.length; k++) for (const o of [letras[(letras.indexOf(bom[k]) + 17) % 64], '<', '%']) { const r = l.leElo(bom.slice(0, k) + o + bom.slice(k + 1)); assert.ok(r.erro, `letra ${k} trocada por ${o}`); }
+  assert.ok(l.leElo(bom + 'A'.repeat(20000)).erro); assert.ok(l.leElo('#q=' + '9'.repeat(40000)).erro);
+  // com a conta certa, para passar da primeira conferência: só o bloco da fase é inventado
+  const base = [...l.serializa({ ...c, fase: undefined })], le = (b) => l.desserializa(bytes(p, soma([...base, ...b])));
+  const dentro = (f) => f.length >= 1 && f.length <= 4 && f.every(([k, n], i) => l.MAO_F.some((m) => m[0] === k) && n >= 1 && n <= 4095 && (!i || k > f[i - 1][0])); let abriu = 0, recusou = 0;
+  for (let k = 0, s = 11; k < 3000; k++) { const t = 1 + k % 12, b = Array.from({ length: t }, () => (s = (s * 48271) % 2147483647) >> 7 & 255), r = le([3, t, ...b]); if (r.cena) { abriu++; assert.ok(dentro(JSON.parse(JSON.stringify(r.cena.fase))), String(b)); } else { recusou++; assert.ok(['ruim', 'novo'].includes(r.erro)); } }
+  assert.ok(abriu > 20 && recusou > 1000, `${abriu} e ${recusou}`);
+  for (const [nome, b] of [['vazio', [3, 0]], ['maior do que o link', [3, 200, 1]], ['tamanho sem fim', [3, 255, 255, 255, 255, 1]], ['repetido', [3, 2, 7, 7, 3, 2, 7, 7]]]) assert.ok(le(b).erro, nome);
+  const cinco = (() => { try { return l.desserializa(l.serializa({ ...c, fase: [[0, 9], [1, 9], [2, 9], [3, 9], [4, 9]] })); } catch (e) { return { erro: e }; } })(); assert.ok(cinco.erro || cinco.cena.fase.length <= 4);
+  // material e objeto que não existem, na cena de uma fase
+  const n = nova().jogo.livre, F = { num: 200, teto: 3, campos: [9], quando: 1, lista: () => [], poe() {} }; n.CODIGO.push([230, 1, () => 0, () => false]); n.FICHAS.push(F); const cel = c.cel.slice(); cel[5] = 230;   // um jogo do futuro escreve, este lê
+  assert.equal(l.desserializa(bytes(p, n.serializa({ ...c, cel }))).erro, 'novo', 'material desconhecido'); assert.equal(l.desserializa(bytes(p, n.serializa({ ...c, coisas: [...c.coisas, { f: F, v: [4] }] }))).erro, 'novo', 'objeto desconhecido');
+  const q = nova(4), antes = q.w.document.body.dataset.tela; for (const ruim of [bom.slice(0, -2), bom.slice(0, 20) + (bom[20] === 'A' ? 'B' : 'A') + bom.slice(21)]) { chega(q, ruim); q.quadros(2); assert.equal(q.w.document.body.dataset.tela, antes); assert.equal($(q, 'aviso').hidden, false); }
+  assert.deepEqual([...falhas(p), ...falhas(q)], []);
+});
+
+test('os links e QR codes de antes das fases continuam abrindo no modo livre, e não viram fase', () => {
+  for (const { nome, elo } of JSON.parse(readFileSync(new URL('criacoes/v1.json', import.meta.url), 'utf8'))) {
+    const p = nova(5), l = p.jogo.livre, letras = l.leElo(elo, 90000); assert.ok(letras.cena, nome); assert.equal(letras.cena.fase, undefined, nome); const b = l.deTexto(elo.slice(3)), qr = '#q=' + l.digitos(b), r = l.leElo(qr, 90000); assert.deepEqual([...r.cena.cel], [...letras.cena.cel], nome);
+    if (qr.length < 16000) { chega(p, qr); p.quadros(3); assert.equal(cap(p).tela, 'livre', nome); assert.equal(cap(p).feita, undefined); } assert.deepEqual(falhas(p), [], nome);
+  }
 });
