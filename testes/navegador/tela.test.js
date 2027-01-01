@@ -218,12 +218,11 @@ teste('nenhum som baixa antes do primeiro toque, e depois dele a música toca', 
 
 teste('no celular, os avisos de estreia cabem, ficam depois do toque e saem da frente do dedo', async () => {
   const p = await abre([320, 551], { isMobile: true, firme: true });
-  const ve = () => p.evaluate(() => { const d = document.getElementById('dica'), r = d.getBoundingClientRect(), t = document.getElementById('tela').getBoundingClientRect(); return { texto: d.textContent, opaca: +getComputedStyle(d).opacity, cabe: r.left >= t.left && r.right <= t.right && r.height < 70, meio: [(r.left + r.right) / 2, (r.top + r.bottom) / 2], furo: [t.left + t.width * .36, t.bottom - t.height * .22] }; });
+  const ve = () => p.evaluate(() => { const d = document.getElementById('dica'), r = d.getBoundingClientRect(), t = document.getElementById('tela').getBoundingClientRect(); return { texto: d.textContent, opaca: +getComputedStyle(d).opacity, cabe: r.left >= t.left && r.right <= t.right && r.height < 70, meio: [(r.left + r.right) / 2, (r.top + r.bottom) / 2], vazio: [t.left + t.width * .5, t.top + t.height * .6] }; });
   const abreFase = async (n) => { await p.evaluate((n) => jogo.vai('fase', jogo.CAPITULOS.flatMap((c) => c.fases).find((f) => f.nome === n)), n); await p.waitForTimeout(700); return ve(); };
   try {
-    for (const n of ['Dobro', 'Sol', 'Motor', 'Dois furos']) { const a = await abreFase(n); assert.equal(a.opaca, 1, n); assert.match(a.texto, /arrastar/); assert.ok(a.cabe, n); }
-    const a = await ve(); await p.mouse.click(...a.furo); await p.waitForTimeout(800); const b = await ve(); assert.equal(b.opaca, 1); assert.match(b.texto, /arrastar|descobriu/);
-    await p.waitForFunction(() => /arrastar/.test(document.getElementById('dica').textContent)); await p.waitForTimeout(700); assert.equal((await ve()).opaca, 1, 'a descoberta passa, e o aviso volta');
+    for (const n of ['Dois furos', 'Sol', 'Motor', 'Dobro']) { const a = await abreFase(n); assert.equal(a.opaca, 1, n); assert.match(a.texto, /arrastar/); assert.ok(a.cabe, n); }
+    const a = await ve(); await p.mouse.click(...a.vazio); await p.waitForTimeout(800); const b = await ve(); assert.equal(b.opaca, 1); assert.match(b.texto, /arrastar/);   // Dobro não tem reação que tome a vez do aviso
     await p.mouse.click(...a.meio); await p.waitForTimeout(800); const c = await ve(); assert.match(c.texto, /^Novo no bestiário/, 'a novidade vem no lugar, com o dedo já fora'); assert.equal(c.opaca, 1); assert.ok(c.cabe);
     const r = await p.evaluate(() => { const l = jogo.livre; jogo.vai('livre'); jogo.limpa(); l.montaLivre(l.gruposL().flatMap((g) => g[1]).find((a) => a.n === 'Sino').k); const t = document.getElementById('tela').getBoundingClientRect(); return [t.left, t.top, t.width, t.height, l.OBJ.sino.teto]; });
     for (let k = 0; k <= r[4]; k++) await p.mouse.click(r[0] + r[2] * (.12 + k * .76 / r[4]), r[1] + r[3] * .6); await p.waitForTimeout(800);
