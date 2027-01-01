@@ -50,7 +50,7 @@ test('os nomes que são só do código não aparecem para quem joga', () => {
   for (const guardado of [undefined, LIGADO]) {
     const p = abre({ lume: true, guardado }), d = p.w.document, l = [], ouve = () => l.push(d.getElementById('fala').textContent);
     const ve = () => { for (const e of d.querySelectorAll('body *:not(script):not(style)')) { for (const a of ['aria-label', 'title', 'alt', 'aria-description', 'placeholder']) l.push(e.getAttribute(a) || ''); for (const n of e.childNodes) if (n.nodeType === 3) l.push(n.data); } };
-    for (const m of ['menu', 'capitulos', 'opcoes', 'creditos', 'bestiario', 'livre']) { p.jogo.vai(m); ve(); ouve(); }
+    for (const m of ['menu', 'capitulos', 'opcoes', 'creditos', 'bestiario', 'conquistas', 'livre']) { p.jogo.vai(m); ve(); ouve(); }
     for (const c of p.jogo.CAPITULOS) { p.jogo.vai('capitulo', c); ve(); for (const f of c.fases) l.push(f.nome, f.alvo, f.dica || ''); }
     p.jogo.vai('creditos'); for (const b of d.querySelectorAll('#prateleira button')) { b.click(); ouve(); }
     p.botao('obj-tinta'); p.botao('obj-bloco'); ouve(); p.jogo.vai('opcoes'); p.botao('vis-classico'); ouve(); p.botao('vis-cartoon'); ouve(); ve();
@@ -62,7 +62,7 @@ test('os nomes que são só do código não aparecem para quem joga', () => {
 
 test('os nomes não entregam nada antes da hora, e o que foi salvo torto não quebra o jogo', () => {
   const p = abre(), d = p.w.document;
-  for (const m of ['menu', 'capitulos', 'opcoes', 'creditos', 'bestiario']) { p.jogo.vai(m); assert.doesNotMatch([...d.querySelectorAll('button:not([hidden]),h1,h2,p')].map((e) => (e.getAttribute('aria-label') || '') + e.textContent).join(' '), /cordel|visual/i, m); }
+  for (const m of ['menu', 'capitulos', 'opcoes', 'creditos', 'bestiario', 'conquistas']) { p.jogo.vai(m); assert.doesNotMatch([...d.querySelectorAll('button:not([hidden]),h1,h2,p')].map((e) => (e.getAttribute('aria-label') || '') + e.textContent).join(' '), /cordel|visual/i, m); }
   assert.equal(d.querySelector('.marca svg').getAttribute('aria-hidden'), 'true');
   for (const v of [null, 3, 'x', { cordel: true }, { achado: 1, cordel: 1 }]) { const q = abre({ guardado: { 'elementos:visual': v } }); assert.equal(q.jogo.cordel, false, JSON.stringify(v)); q.quadros(5); assert.deepEqual(q.erros, []); }
 });
