@@ -141,7 +141,7 @@ nav,[data-tela=fase] nav{position:absolute;right:0;top:0;bottom:0;width:var(--di
 [data-apertado] #virar{display:grid}
 #fala{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}[tabindex="-1"]{outline:none}
 /* modo livre: a barra de baixo, o menu e as folhas de compartilhar */
-body:not([data-tela=livre]) #compartilhar{display:none}#compartilhar{flex:0 1 auto}
+body:not([data-tela=livre],[data-feita=minha],[data-feita=veio]) #compartilhar,[data-feita] #ajuda{display:none}[data-feita=teste] nav i{display:none}#compartilhar{flex:0 1 auto}
 [data-tela=livre] nav,[data-tela=livre] nav button{letter-spacing:0}[data-tela=livre] nav button{min-height:calc(48px + 2.3em)}[data-tela=livre] nav button b{padding:1px 5px;line-height:1.15}[data-tela=livre] nav{align-items:flex-start;gap:4px}
 #abremenu .ic{box-sizing:border-box;width:44px;height:30px;padding:4px 11px;border-radius:9px;background:var(--brasa);color:var(--tinta)}
 #fundo{position:fixed;inset:0;z-index:2;background:#0d061899}#fundo[hidden],.folha[hidden],#aviso[hidden],.folha [hidden]{display:none!important}
@@ -150,10 +150,11 @@ body:not([data-tela=livre]) #compartilhar{display:none}#compartilhar{flex:0 1 au
 .folha h2{font-size:19px}.cab{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.cab h2{flex:1 1 3em}
 .cab button{display:flex;align-items:center;gap:6px;min-height:44px;padding:4px 12px;border-radius:22px;font-size:15px}.cab .ic{width:16px;height:16px}
 #grupos{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}#grupos button{flex:1 1 auto;min-width:56px;min-height:42px;padding:2px 9px;border-radius:21px;font-size:15px}#grupos::after{content:"";flex:4 1 50px}#grupos button[aria-pressed=true]{background:var(--luz);color:var(--tinta);border-color:var(--luz)}
-#acoes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,5em),1fr));gap:8px 4px;font-size:15px}
-#acoes button{display:grid;justify-items:center;align-content:start;gap:5px;padding:6px 2px;border:0;border-radius:14px;background:none;font-size:14px;line-height:1.12}
-#acoes canvas{width:60px;height:41px;border-radius:9px;image-rendering:pixelated;background:var(--noite);box-shadow:0 0 0 2px var(--borda)}#acoes button[aria-pressed=true] canvas{box-shadow:0 0 0 2px var(--tinta),0 0 0 5px var(--luz)}#acoes b{font-weight:700}
-#envio,#troca{top:50%;transform:translateY(-50%);width:calc(100% - 20px);max-width:380px;max-height:calc(100% - 16px);padding:14px 12px;border-radius:20px;text-align:center}
+:is(#acoes,#maos){display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,5em),1fr));gap:8px 4px;font-size:15px}
+:is(#acoes,#maos) button{display:grid;justify-items:center;align-content:start;gap:5px;padding:6px 2px;border:0;border-radius:14px;background:none;font-size:14px;line-height:1.12}
+:is(#acoes,#maos) canvas{width:60px;height:41px;border-radius:9px;image-rendering:pixelated;background:var(--noite);box-shadow:0 0 0 2px var(--borda)}:is(#acoes,#maos) button[aria-pressed=true] canvas{box-shadow:0 0 0 2px var(--tinta),0 0 0 5px var(--luz)}:is(#acoes,#maos) b{font-weight:700}
+#abrecriar{width:100%;margin-top:10px;min-height:44px}#criar{bottom:0;max-height:calc(100% - 8px);border-width:2px 0 0;border-radius:20px 20px 0 0;padding-bottom:0}#criar p{margin:8px 0 0;font-size:16px}#criar .botoes{position:sticky;bottom:-2px;margin:0 -12px;padding:10px 12px 12px;background:var(--pedra)}#testar[aria-disabled=true]{opacity:.55}
+#maos{margin-top:8px}#envio,#troca{top:50%;transform:translateY(-50%);width:calc(100% - 20px);max-width:380px;max-height:calc(100% - 16px);padding:14px 12px;border-radius:20px;text-align:center}
 #envio p,#troca p{margin:8px 0 0;font-size:16px;text-wrap:balance}#envio{width:100%;max-width:640px;max-height:100%;padding:8px 0 12px;border-width:2px 0}#envio>:not(#qr){margin-left:12px;margin-right:12px}#envio #elo{width:calc(100% - 24px)}#envio .cab{flex-wrap:nowrap;text-align:left}#qr{display:block;width:min(100%,100vh - 190px);height:auto;aspect-ratio:1;margin:6px auto 0;image-rendering:pixelated;background:#fff}
 #elo{width:100%;margin-top:8px;padding:10px;border-radius:10px;border:2px solid var(--borda);background:var(--noite);color:var(--claro);font:inherit;font-size:16px;-webkit-user-select:text;user-select:text}
 .botoes{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.botoes button{flex:1 1 5.4em;display:grid;justify-items:center;align-content:center;gap:3px;min-height:52px;padding:4px 6px;border-radius:18px;font-size:15px;line-height:1.1}.botoes .ic{width:18px;height:18px}.botoes .forte{border:0;background:var(--brasa);color:var(--tinta)}
@@ -183,7 +184,8 @@ body:not([data-tela=livre]) #compartilhar{display:none}#compartilhar{flex:0 1 au
 <p id="calado" hidden>O som está desligado. Mexa em um dos volumes ou toque no alto-falante para ligar.</p>
 <div id="visuais" role="group" aria-label="Visual do jogo" hidden><button id="vis-classico" class="porta" aria-pressed="true">Clássico</button><button id="vis-cartoon" class="porta" aria-pressed="false">Cartoon</button></div><div id="idiomas" role="group" aria-label="Idioma"><button id="id-pt" class="porta" lang="pt-BR" aria-pressed="true">Português</button><button id="id-en" class="porta" lang="en" aria-pressed="false">English</button></div><button id="menosmov" class="porta" aria-pressed="false" data-i="quadro">Menos movimento</button><button id="abrecred" class="porta" data-i="estrela">Créditos</button><button id="abreapoio" class="porta leve" data-i="coracao">Apoie o jogo</button></section>
 <div id="fundo" hidden></div>
-<section id="gaveta" class="folha" role="dialog" aria-modal="true" aria-labelledby="gavt" hidden><div class="cab"><h2 id="gavt" tabindex="-1">Menu</h2><button id="cena" data-i="quadro">Cena</button><button class="fecha" data-i="fecha">Fechar</button></div><div id="grupos" role="group" aria-label="Grupos"></div><div id="acoes" role="group" aria-label="Materiais e ferramentas"></div></section>
+<section id="gaveta" class="folha" role="dialog" aria-modal="true" aria-labelledby="gavt" hidden><div class="cab"><h2 id="gavt" tabindex="-1">Menu</h2><button id="cena" data-i="quadro">Cena</button><button class="fecha" data-i="fecha">Fechar</button></div><button id="abrecriar" class="porta" data-i="bandeira">Criar fase com esta cena</button><div id="grupos" role="group" aria-label="Grupos"></div><div id="acoes" role="group" aria-label="Materiais e ferramentas"></div></section>
+<section id="criar" class="folha" role="dialog" aria-modal="true" aria-labelledby="criat" hidden><div class="cab"><h2 id="criat" tabindex="-1">Criar fase</h2><button class="fecha" data-i="fecha">Fechar</button></div><p id="criap"></p><p id="criaq"></p><div id="maos" role="group" aria-label="Ferramentas de quem joga"></div><div class="botoes"><button id="testar" class="forte" data-i="toca">Testar a fase</button></div></section>
 <section id="envio" class="folha" role="dialog" aria-modal="true" aria-labelledby="envt" hidden><div class="cab"><h2 id="envt" tabindex="-1">Compartilhar criação</h2><button class="fecha" data-i="fecha">Fechar</button></div><canvas id="qr" role="img" aria-label="QR code do link desta criação"></canvas><p id="envp"></p><input id="elo" aria-label="Link da criação" readonly hidden><div class="botoes"><button id="enviar" class="forte" data-i="envia">Enviar</button><button id="copiar" data-i="copia">Copiar link</button></div></section>
 <section id="troca" class="folha" role="dialog" aria-modal="true" aria-labelledby="trocat" hidden><h2 id="trocat" tabindex="-1">Abrir a criação do link?</h2><p id="trocap"></p><div class="botoes"><button id="abretroca" class="forte" data-i="toca">Abrir</button><button id="ficatroca" data-i="volta">Ficar com a minha</button></div></section>
 <p id="aviso" role="alert" hidden></p>
@@ -1350,7 +1352,51 @@ const INGLES={
   "A terra esconde o berço. A água acende o holofote. A lava faz a pedra. O espelho junta tudo.":"Earth hides the cradle. Water lights the spotlight. Lava makes the stone. The mirror brings it all together.",
   "Terra, água, planta, fogo, corrente, vento, luz, metal e lava: tudo reage.":"Earth, water, plant, fire, current, wind, light, metal and lava: everything reacts.",
   "O tatu caiu no buraco":"The armadillo fell into the hole",
-  "O lago caiu na fogueira antes do fogo":"The lake fell on the campfire before the fire did"
+  "O lago caiu na fogueira antes do fogo":"The lake fell on the campfire before the fire did",
+  "Criar fase com esta cena":"Make a level from this scene",
+  "Criar fase":"Make a level",
+  "Testar a fase":"Test the level",
+  "Ferramentas de quem joga":"Player's tools",
+  "Editar":"Edit",
+  "Mandar":"Send",
+  "Mandar a fase":"Send the level",
+  "Criar a minha":"Make my own",
+  "Abrir a fase do link?":"Open the level from the link?",
+  "regue a flor":"water the flower",
+  "regue as {} flores":"water the {} flowers",
+  "acenda a fogueira":"light the campfire",
+  "acenda as {} fogueiras":"light the {} campfires",
+  "acenda a lâmpada":"turn on the lamp",
+  "acenda as {} lâmpadas":"turn on the {} lamps",
+  "abra o girassol":"open the sunflower",
+  "abra os {} girassóis":"open the {} sunflowers",
+  "abra a tulipa":"open the tulip",
+  "abra as {} tulipas":"open the {} tulips",
+  "toque o sino":"ring the bell",
+  "toque os {} sinos":"ring the {} bells",
+  "gire o cata-vento":"spin the pinwheel",
+  "gire os {} cata-ventos":"spin the {} pinwheels",
+  "leve o tatu à toca":"get the armadillo to its burrow",
+  "leve os {} tatus à toca":"get the {} armadillos to the burrow",
+  "cumpra os {} objetivos marcados":"complete the {} marked goals",
+  "{} e {}":"{} and {}",
+  "Objetivo: {}.":"Goal: {}.",
+  "Vença uma vez para poder mandar. Toque na cena para começar.":"Win it once to be able to send it. Tap the scene to start.",
+  "Toque na cena para começar.":"Tap the scene to start.",
+  "A flor morreu":"The flower died",
+  "O material acabou. Se travou, toque em Recomeçar.":"You are out of material. If you are stuck, tap Start over.",
+  "Ela se resolve sozinha":"It solves itself",
+  "Mude alguma coisa na cena, para quem jogar ter o que fazer.":"Change something in the scene, so whoever plays has something to do.",
+  "Você venceu a sua fase!":"You beat your level!",
+  "Agora ela pode ir para quem você quiser.":"Now you can send it to anyone you like.",
+  "{} e {}% do material":"{} and {}% of the material",
+  "Você consegue vencer esta fase? Ela foi criada no Elementos.":"Can you beat this level? It was made in Elementos.",
+  "Aponte a câmera de outro celular ou envie o link. Quem abrir joga esta fase.":"Point another phone's camera at it or send the link. Whoever opens it plays this level.",
+  "Desta vez só o link: a cena tem detalhes demais para um QR code. Quem abrir joga esta fase.":"Link only this time: the scene has too much detail for a QR code. Whoever opens it plays this level.",
+  "Falta um objetivo. Ponha na cena uma flor de vaso, uma fogueira apagada, uma lâmpada, um girassol, uma tulipa, um sino, um cata-vento, ou um tatu e a toca dele.":"It needs a goal. Put in the scene a potted flower, an unlit campfire, a lamp, a sunflower, a tulip, a bell, a pinwheel, or an armadillo and its burrow.",
+  "O que quem joga pode usar: {} de {}":"What the player can use: {} of {}",
+  "São no máximo {}":"{} at most",
+  "Escolha pelo menos uma ferramenta para quem joga.":"Pick at least one tool for the player."
 };
 const Tr=(s,...v)=>{
   const k=s.raw?s.join('{}'):s,e=idioma==='pt'?k:INGLES[k.replaceAll('\u00ad','')]??(Tr.falta.add(k),k);let n=0;
@@ -1372,6 +1418,7 @@ const MATS=64;                          // tamanho de toda lista por material: c
 const FAGULHA=20;                       // só existe como partícula solta
 const PILHA=0,LAMPADA=1,MOTOR=2,LUPA=3,FRIA=4,PRISMA=5,GERADOR=6,PAINEL=7,HOLOFOTE=8,VENTILADOR=9; // tipos de componente
 const eletrica=c=>c&&(c.k<LUPA||c.k>=GERADOR),ehFonte=c=>c&&(c.k===PILHA||c.k===GERADOR||c.k===PAINEL);
+const feita=()=>J!==null&&!!J.def.feita,comoLivre=()=>J===null||!!J.def.feita;   // fase criada no modo livre: a cena corre como lá, e o dedo obedece à cota, como nas fases
 const nos=(...l)=>J!==null&&(J.def.cap.desafio||l.includes(J.def.cap.id));   // o capítulo é um destes, ou um dos desafios, que juntam todos
 const W=176;                            // células na largura, sempre
 let H=0,N=0;
@@ -1440,7 +1487,7 @@ function acende(i){
   if(m===BORRACHA)poe(i,BRASA,70+ri(70));
   else if(m===ENCAPADO){mat[i]=FIO;dat[i]=ri(40)}
   else if(queima(m)&&!molhado(i)){
-    if(m===LENHA){if(dat[i]<128){if(J)J.acesa=true;else atica(i)}}
+    if(m===LENHA){if(dat[i]<128){if(comoLivre())atica(i);else J.acesa=true}}
     else if(m===ESCORA){poe(i,BRASA,60+ri(60));mexeuTerra=true}
     else if(m===PALHA){reage('fogo-palha');poe(i,BRASA,26+ri(30));vel[i]=1}
     else{if(m===PLANTA)reage('fogo-cipo');poe(i,BRASA,45+ri(70))}
@@ -1922,7 +1969,7 @@ function passo(){                        // limo: no capítulo da Água, a rocha
   if(pecas.length||formas.length||temFundido||pratos.length||sinos.length||poFino.length)metalurgia();
   for(const c of comps)if(c){if(c.k===MOTOR)gira(c);else if(c.k===FRIA)esfria(c);else if(c.k>=GERADOR)converte(c)}
   if(barrenta)terreno();
-  if(J)regras();else if(modo==='livre')vivaLivre();
+  if(feita())regrasFeita();else if(J)regras();else if(modo==='livre')vivaLivre();
 }
 
 let degelo=0;                             // gelo que o sal já derreteu: depois de bastante, o que ficou pendurado pinga até acabar
@@ -3204,14 +3251,14 @@ const PECAS=[
 const RODA=14;                            // raio da roda do gerador
 const RAIO=10;                            // alcance das pás do motor
 const eixo=c=>[c.x+10,c.y+5];
-function retira(k){if(!comps[k])return;if(!J)soltaMaquina(comps[k]);for(let i=0;i<N;i++)if(own[i]===k+1)poe(i,VAZIO);comps[k]=null;sujo=true}
+function retira(k){if(!comps[k])return;if(comoLivre())soltaMaquina(comps[k]);for(let i=0;i<N;i++)if(own[i]===k+1)poe(i,VAZIO);comps[k]=null;sujo=true}
 function carimba(tipo,x,y){
   const p=PECAS[tipo];x=Math.max(0,Math.min(W-p.w,x));y=Math.max(0,Math.min(H-p.h,y));
   for(let b=0;b<p.h;b++)for(let a=0;a<p.w;a++)if(p.f(a,b)){const o=own[(y+b)*W+x+a];if(o)retira(o-1)}
   let k=comps.findIndex(c=>!c);if(k<0)k=comps.length;if(k>250)return null;
   for(let b=0;b<p.h;b++)for(let a=0;a<p.w;a++){const f=p.f(a,b);if(f){const i=(y+b)*W+x+a;poe(i,COMP,f);own[i]=k+1}}
   empurra(x+(p.w>>1),y+(p.h>>1),-1);
-  sujo=true;const c=comps[k]={k:tipo,x,y,on:0,v:0,i:0,ang:0,hot:0,fixo:0};if(!J)armaMaquina(c);return c;
+  sujo=true;const c=comps[k]={k:tipo,x,y,on:0,v:0,i:0,ang:0,hot:0,fixo:0};if(comoLivre())armaMaquina(c);return c;
 }
 /* no modo livre, o facho do holofote e o vento do ventilador entram e saem com a peça; nas fases, quem monta a cena cuida disso */
 function armaMaquina(c,g=c.x<W/2?0:180){
@@ -3487,7 +3534,7 @@ let ceuR,ceuG,ceuB;
 function alocaCeu(){const CEU_=J&&J.def.cap.ceu||CEU;ceuR=new Float32Array(H);ceuG=new Float32Array(H);ceuB=new Float32Array(H);for(let y=0;y<H;y++){const c=rampa(CEU_,y/H);ceuR[y]=c[0];ceuG[y]=c[1];ceuB[y]=c[2]}}
 
 let cordel=false;                         // o outro visual do jogo; quem liga é poeVisual
-const PAPEL={agua:[.972,.765,.18],planta:[.98,.66,.58],fogo:[.60,.84,.64],eletricidade:[.55,.77,.90],vento:[.99,.90,.72],luz:[.10,.17,.36],metal:[.77,.69,.92],lava:[.49,.80,.77],cadeia:[.80,.90,.62],quase:[.93,.71,.74],grande:[.96,.84,.52],forca:[.96,.84,.52],terra:[.94,.80,.52],duplas:[.62,.86,.80],menu:[.11,.39,.68]},papel=()=>PAPEL[J?J.def.cap.id:'menu']||PAPEL.agua;   // a cor do folheto de cada capítulo
+const PAPEL={agua:[.972,.765,.18],planta:[.98,.66,.58],fogo:[.60,.84,.64],eletricidade:[.55,.77,.90],vento:[.99,.90,.72],luz:[.10,.17,.36],metal:[.77,.69,.92],lava:[.49,.80,.77],cadeia:[.80,.90,.62],quase:[.93,.71,.74],grande:[.96,.84,.52],forca:[.96,.84,.52],terra:[.94,.80,.52],criada:[.11,.39,.68],duplas:[.62,.86,.80],menu:[.11,.39,.68]},papel=()=>PAPEL[J?J.def.cap.id:'menu']||PAPEL.agua;   // a cor do folheto de cada capítulo
 /* ───────── Lume: a mesma cena com luz de verdade ─────────
    Só aparência. pinta() desenha as células com luz chapada, em três camadas: as células, o que fica por cima delas e recebe luz, e o que é luz ou aviso.
    Um programa da placa de vídeo junta as três e ilumina. Nada daqui volta para a simulação.
@@ -3683,7 +3730,7 @@ void main(){
   let nq=0,lentos=0,total=0;
   const amb=[];                                 // claridade larga e sem dono, para a caverna não ficar preta; não faz sombra
   function ambiente(){
-    const c=J?AR[J.def.cap.id]||AR.agua:modo==='livre'?[.10,.07,.12]:[0,0,0],id=c+''+H;if(amb.id===id)return;amb.id=id;for(let q=0;q<3;q++)amb[q]=new Float32Array(LW*LH);
+    const c=J&&!feita()?AR[J.def.cap.id]||AR.agua:J||modo==='livre'?[.10,.07,.12]:[0,0,0],id=c+''+H;if(amb.id===id)return;amb.id=id;for(let q=0;q<3;q++)amb[q]=new Float32Array(LW*LH);
     for(let y=0,i=0;y<LH;y++)for(let x=0;x<LW;x++,i++){let v=.12;for(const[a,h,f]of[[40,150,.8],[128,118,1],[66,66,.8],[140,36,.6]]){const d=(x*C-a)**2+(H-y*C-h)**2;v+=f*Math.exp(-d/3400)}for(let q=0;q<3;q++)amb[q][i]=v*c[q]*.42}
   }
   // luzes que só o desenho tem: a cor do capítulo no ar, os cristais, e um clarão no que a fase pede
@@ -3839,12 +3886,12 @@ function pinta(){
   }}
   for(let k=0;k<np;k++)if(pm[k]===FAGULHA)emite(px[k],py[k],.07,.05,.03);
   for(const[a,b]of raios){const e=.55*CLAROS;emite(a%W,a/W|0,e*.5,e*.75,e);emite(b%W,b/W|0,e*.5,e*.75,e)}
-  if(J)luzFase();else if(soisL.length)luzSol();
+  if(J)luzFase();if(comoLivre()&&soisL.length)luzSol();
   if(corolas.length||fachos.length)luzFachos();
   espalha(1);espalha(0);
   nevoa();const lume=LUME.comeca();
   // 2. células
-  const A=.66,teto=J?H-200:0,bebendo=plantas.some(p=>p.sobe),enrolado=imas.some(o=>o.voltas);let i=0,volta=null;
+  const A=.66,teto=J&&!feita()?H-200:0,bebendo=plantas.some(p=>p.sobe),enrolado=imas.some(o=>o.voltas);let i=0,volta=null;
   for(let y=0;y<H;y++){
     const fy=(y+.5)/C-.5,y0=Math.max(0,Math.floor(fy)),y1=Math.min(LH-1,y0+1),ty=Math.max(0,fy-y0),a0=y0*LW,a1=y1*LW;
     for(let lx=0;lx<LW;lx++){             // interpola a luz na vertical uma vez por linha
@@ -3973,12 +4020,12 @@ function pinta(){
   if(CLAROS===1){balanca();pintaOndas()}else{sN.fill(0);toques.length=0}
   if(lume)LUME.camada(1);
   if(plantas.length||sementes.length||caidas.length)pintaPlantas();
-  if(!lume){if(J?nos('eletricidade'):imas.length)pintaEletrica();pintaNevoa()}   // no Lume a névoa é da placa de vídeo, e as luzes vão na camada de cima
+  if(!lume){if(comoLivre()?imas.length:nos('eletricidade'))pintaEletrica();pintaNevoa()}   // no Lume a névoa é da placa de vídeo, e as luzes vão na camada de cima
   for(const n of nuvens)pintaNuvem(n);
   if(ventando||cataventos.length||dentes.length||brotos.length)pintaVento();
   if(corolas.length||fachos.length||espelhos.length)pintaLuz(q=>{if(lume)LUME.camada(q)});
   if(formas.length||sinos.length||pratos.length||poFino.length)pintaMetal(q=>{if(lume)LUME.camada(q)});
-  if(barrenta||!J&&(tatus.length||toca))pintaTerra(q=>{if(lume)LUME.camada(q)});
+  if(barrenta||comoLivre()&&(tatus.length||toca))pintaTerra(q=>{if(lume)LUME.camada(q)});
   if(bocas.length||bafo.length||geada.length)pintaLava(q=>{if(lume)LUME.camada(q)});
   // 3. por cima: pás, partículas, raios e a peça na ponta do dedo
   for(const c of comps)if(c){if(c.k===MOTOR)pas(c.x+10,c.y+5,c.ang,Math.abs(c.on));else if(c.k>=GERADOR)pintaMaquina(c)}
@@ -3987,8 +4034,8 @@ function pinta(){
     if(pm[k]===FAGULHA){const t=Math.min(1,pl[k]/30);soma(i,255*t,(150+pd[k]*.4)*t,(60+pd[k]*.6)*t);const j=i-Math.round(pvy[k])*W-Math.round(pvx[k]);if(j>=0&&j<N)soma(j,150*t,80*t,26*t)}
     else{const q=(pm[k]*256+pd[k])*3,l=(y>>2)*LW+(x>>2);cor(i,LUT[q]*(.62+Lr[l]),LUT[q+1]*(.62+Lg[l]),LUT[q+2]*(.62+Lb[l]))}
   }
-  if(lume){LUME.avisos();if(J?nos('eletricidade'):imas.length)pintaEletrica()}
-  if(J)pintaFase();else if(modo==='livre')pintaLivre(q=>{if(lume)LUME.camada(q)});
+  if(lume){LUME.avisos();if(comoLivre()?imas.length:nos('eletricidade'))pintaEletrica()}
+  if(J&&!feita())pintaFase();else if(J||modo==='livre'){pintaLivre(q=>{if(lume)LUME.camada(q)});if(J)pintaAlvos()}
   for(const[a,b]of raios)raio(a%W,a/W|0,b%W,b/W|0);
   for(const p of dedos.values())if(p.peca!==undefined)fantasma(p);
   if(lume)LUME.acaba();
@@ -4129,14 +4176,14 @@ function ponto(cx,cy,m){
     const i=y*W+x,o=mat[i],jato=J?.22:1;     // nas fases o material sai mais devagar
     if(J&&FERR[ferr].desfaz){              // tira só o fio que a pessoa pôs, e devolve o material
       if(nos('metal')&&desmetala(x,y,i))continue;
-      if(o===BASALTO&&!corpo[i]){poe(i,VAZIO);devolve(1);mexeuPedra=true;continue}if(o===POMES){poe(i,VAZIO);continue}
+      if(o===BASALTO&&!corpo[i]&&!feita()){poe(i,VAZIO);devolve(1);mexeuPedra=true;continue}if(o===POMES&&!feita()){poe(i,VAZIO);continue}
       if(!a&&!b&&geada.length)geada=geada.filter(g=>Math.hypot(g.x-cx,g.y-cy)>4);
       if((o===FIO||o===ENCAPADO)&&ordem[i]){const o=bobina(x,y);if(o){desenrola(o);continue}poe(i,noPrego(x,y)?PREGO:VAZIO,noPrego(x,y)?60:0);ordem[i]=0;sujo=true;if(J.cota[F_FIO]!==undefined)J.cota[F_FIO]++}
       else if(o===ESPELHO){const e=espelhos.find(e=>!e.fixo&&e.c.includes(i));if(e)tiraEspelho(e)}
-      else if(o===PLANTA&&ordem[i]&&J.def.parte&&J.cota[F_PLANTA]!==undefined){poe(i,VAZIO);ordem[i]=0;J.cota[F_PLANTA]++}
+      else if(o===PLANTA&&ordem[i]&&(J.def.parte||feita())&&J.cota[F_PLANTA]!==undefined){poe(i,VAZIO);ordem[i]=0;J.cota[F_PLANTA]++}
       else if(o===PAREDE&&ordem[i]&&J.cota[F_PEDRA]!==undefined){poe(i,VAZIO);ordem[i]=0;J.cota[F_PEDRA]++}   // e a parede que ela desenhou
       continue}
-    if(J&&(m===VAZIO?barrenta?o!==TERRA&&o!==SOLTA&&o!==LAMA:o!==(FERR[ferr].entalha?MOLDE:TERRA):o>=LENHA&&o!==PALHA))continue;
+    if(J&&(m===VAZIO?barrenta||feita()&&!FERR[ferr].entalha?o!==TERRA&&o!==SOLTA&&o!==LAMA:o!==(FERR[ferr].entalha?MOLDE:TERRA):o>=LENHA&&o!==PALHA))continue;
     if(!J&&pontoLivre(i,x,y,m,o,FERR[ferr]))continue;
     const antes=o*256+dat[i];
     switch(m){
@@ -4287,6 +4334,7 @@ function encaixe(p){                      // procura um fio deitado por perto pa
 function aperta(id,x,y){
   const f=FERR[ferr],p={x,y,ux:x,uy:y,dx:x,dy:y,feitos:[]};
   if(J&&(J.fim||ferr<0))return;
+  if(feita()&&!J.tocou){J.tocou=true;return}   // o primeiro toque só dá a partida
   if(J&&J.solto){J.fora=16;J.chama=40;return}   // solta a primeira peça, ninguém mais toca: ou dá certo, ou De novo
   if(J){if(!J.tocou){J.tocou=true;apresenta(J.def)}}else mexeu=true;
   if(!J&&apertaLivre(id,x,y,f))return;
@@ -4329,7 +4377,7 @@ function bate(t,x,y){const q=PECAS[t];for(let b=0;b<q.h;b++)for(let a=0;a<q.w;a+
    e escrito no link com o seu número. Objeto usa o mesmo motor dos capítulos: liga() só o registra na lista que o motor já lê.
    Para um elemento novo entrar no menu basta o campo "livre" em catalogo/elementos.json; para ir no link, uma linha em CODIGO ou em FICHAS. */
 let objs=[],soisL=[],deObj=new Uint8Array(0);     // os objetos, as janelas de sol, e de que objeto é cada célula
-const soisDe=()=>J?J.sois:soisL;
+const soisDe=()=>comoLivre()?soisL:J.sois;
 const PRESO=new Uint8Array(MATS);for(const m of[COMP,PREGO,SINO,PRATO,FENDA,CAULE,MOLDE,ESPELHO,FLOR,LENHA])PRESO[m]=1;   // pincel nenhum passa por cima destes
 const TETO={pecas:48,metal:40,espelhos:20,plantas:10,sementes:12,plumas:12,brotos:24,nuvens:16};
 const objDe=i=>{const d=deObj[i];if(!d)return null;const o=objs.find(o=>o.id===d);return o&&o.ms.has(mat[i])?o:null};
@@ -4703,9 +4751,22 @@ function coisas(z,l){                     // a lista de FICHAS: quantas, e de ca
     fora.push({f,v})}
   return fora;
 }
+/* a fase que alguém criou: a cena e, no bloco 3, o que quem joga tem na mão. O objetivo não vai escrito: sai do que há na cena (alvosDe).
+   MAO_F: [número no link, que é a posição em FERR e não muda de sentido; o que se tem no teste; o mínimo; 1 se conta peças] */
+const MAO_F=[[0,3000,120],[1,3000,120],[2,2000,60],[3,800,30],[4,3000,60],[5,200,5],[6,6,1,1],[7,3000,60],[9,6,1,1],[12,6,1,1],[13,4000,120],[14,6,1,1],[15,6,1,1],[16,12,2],[17,3000,120],[19,4000,120],[20,400,20],[21,6,1,1],[22,3000,120],[23,3000,60],[24,3000,120],[25,3000,60]];
+const MAOS=4,COTA_F=4095;
+function passaFase(z,l){                  // até quatro ferramentas, em ordem, cada uma com a sua quantidade
+  const n=z.n(MAOS-1,l&&l.length-1)+1,r=[];
+  for(let k=0;k<n;k++){const f=z.n(63,l&&l[k][0]),q=z.n(COTA_F,l&&l[k][1]);if(!MAO_F.some(m=>m[0]===f))throw NOVO;if(k&&f<=r[k-1][0]||!q)throw RUIM;r.push([f,q])}
+  return r;
+}
+/* o que há para cumprir na cena, pelos números de FICHAS: [tipo, quantos]. O que já está feito não conta, e tatu só conta se houver toca */
+const ALVOS_F=[['flor',30,v=>v[3]&&v[2]<SEDE_L],['fogueira',31,v=>!v[2]],['lampada',LAMPADA+1,()=>true],['girassol',38,v=>!v[2]&&v[3]<7],['tulipa',38,v=>v[2]>0&&v[3]<7],['sino',41,()=>true],['cata',35,()=>true],['tatu',65,()=>true]];
+const alvosDe=c=>ALVOS_F.map(([t,num,vale])=>[t,t==='tatu'&&!c.coisas.some(o=>o.f.num===66)?0:c.coisas.filter(o=>o.f.num===num&&vale(o.v)).length]).filter(a=>a[1]);
 function serializa(c){                    // {linhas, cel, coisas:[{f, v}]} vira bytes
   const a=escritor(),b=escritor();grade(a,{linhas:c.linhas,cel:c.cel});const l=[...bloco(1,a.fim())];
   if(c.coisas.length){if(c.coisas.length>255)throw NAO_CABE;coisas(b,c.coisas);l.push(...bloco(2,b.fim()))}
+  if(c.fase){const f=escritor();passaFase(f,c.fase);l.push(...bloco(3,f.fim()))}
   const r=[VERSAO,0,0,0,...l],h=soma24(r,4);for(let k=0;k<3;k++)r[1+k]=h>>>8*k&255;return Uint8Array.from(r);
 }
 const LEITORES={
@@ -4713,8 +4774,8 @@ const LEITORES={
     const c={linhas:0,cel:null,coisas:[]},vistos=new Set();let p=4;
     while(p<b.length){
       const tipo=b[p++];let n=0,k=0,q;do{if(p>=b.length||k>2)throw RUIM;q=b[p++];n|=(q&127)<<7*k++}while(q>127);if(p+n>b.length||vistos.has(tipo))throw RUIM;vistos.add(tipo);
-      if(tipo===1)grade(leitor(b,p,p+n),c);else if(tipo===2)c.coisas=coisas(leitor(b,p,p+n),[]);else if(tipo<128)throw NOVO;p+=n}
-    if(!c.cel)throw RUIM;return c}
+      if(tipo===1)grade(leitor(b,p,p+n),c);else if(tipo===2)c.coisas=coisas(leitor(b,p,p+n),[]);else if(tipo===3)c.fase=passaFase(leitor(b,p,p+n));else if(tipo<128)throw NOVO;p+=n}
+    if(!c.cel||c.fase&&!alvosDe(c).length)throw RUIM;return c}
 };
 function desserializa(b,max=ELO_MAX){     // {cena} ou {erro}. Não toca na cena que está na tela
   if(b.length<5||b.length>max)return{erro:RUIM};if(soma24(b,4)!==(b[1]|b[2]<<8|b[3]<<16))return{erro:RUIM};
@@ -6531,7 +6592,7 @@ function enfumaca(a,b,k){                  // fumaça grossa no caminho do sol f
   if(J.sombra)for(let x=a;x<=b;x++)solY[x]=Math.min(solY[x],J.ys+3*Math.sin(x*.35+tk*.03*CLAROS)|0);
 }
 function lente(x,y,quente){               // raios convergem a FOCO células da lupa
-  const s=J?J.def.sol:solEm(x);if(!s)return null;
+  const s=comoLivre()?solEm(x):J.def.sol;if(!s)return null;
   let n=0;for(let k=3;k<=21;k++)if(x+k>=s[0]&&x+k<=s[1]&&solY[x+k]>=y)n++;
   if(n<14)return null;
   const cx=x+12,yb=y+9,raiosL=[];let alvo=null;
@@ -6611,7 +6672,7 @@ function regras(){                        // chamada no fim de cada passo
 const cresceu=()=>plantas.reduce((s,p)=>s+40+p.ramos.reduce((a,r)=>a+r.p.length+(r.flor?20*r.flor.t:0)+(r.talho?4*(150-r.talho.resta):0),0),0)+conta(BORRACHA)*4;
 function gasto(){const l=Object.keys(J.def.cota).filter(k=>!FERR[k].desfaz);return Math.round(100*l.reduce((s,k)=>s+1-Math.max(0,J.cota[k])/J.def.cota[k],0)/l.length)}
 function acaba(r,motivo=''){
-  J.fim=r;J.motivo=motivo;J.depois=0;
+  J.fim=r;J.motivo=motivo;J.depois=0;if(feita()){acabaFeita();return}
   for(const id of[...dedos.keys()])dedos.delete(id);
   if(r==='ganhou'){const faltava=!placar.de(J.def),c=J.def.cap;J.novo=placar.grava(J.def,{tempo:Math.round(J.t/60),material:gasto()});J.tudo=faltava&&acabou();J.fechou=faltava&&completo(c);J.conq=anotaGanhas()}
 }
@@ -6632,7 +6693,7 @@ function apresenta(f){                    // no primeiro toque da fase: o que el
   if(l.length)diz(l.length>3?Tr`Novo no bestiário: ${l.length} elementos`:Tr`Novo no bestiário: ${l.join(', ')}`,2600);
 }
 function reage(id){                       // chamada de dentro da simulação: tem de custar quase nada quando já é conhecida
-  if(placar.livro.r[id]===1||modo!=='fase'&&modo!=='livre'||(J?!J.tocou:!mexeu||enfeite))return;
+  if(placar.livro.r[id]===1||modo!=='fase'&&modo!=='livre'||feita()||(J?!J.tocou:!mexeu||enfeite))return;
   const r=BESTIARIO.r.find(r=>r.id===id);if(!r)return;
   const nova=r.revela&&!conhece(BESTIARIO.e.find(e=>e.id===r.revela));
   placar.anota('r',[id]);placar.anota('e',r.de.filter(q=>!BESTIARIO.e.find(e=>e.id===q)?.oculto));
@@ -6716,7 +6777,7 @@ function mede(){
   const menu=modo==='menu';               // no início a cena aparece inteira: ela tem CENA linhas de altura, e o que sobra em cima é céu
   let w=Math.min(r.width,r.height*W/(menu?CENA:pe?PE:200)),h=Math.round(r.height/(w/W));
   h=Math.max(200,Math.min(340,h));
-  if(modo==='livre'&&(H>h||altoMin>h)){const a=Math.max(h,altoMin||Math.min(H,alturaUsada()));if(a>h){h=a;w=Math.min(r.width,r.height*W/h)}}   // girou: a criação encolhe em vez de perder o topo
+  if((modo==='livre'||feita())&&(H>h||altoMin>h)){const a=Math.max(h,altoMin||Math.min(H,alturaUsada()));if(a>h){h=a;w=Math.min(r.width,r.height*W/h)}}   // girou: a criação encolhe em vez de perder o topo
   if(joga&&H&&Math.abs(h-H)>=6)for(const id of[...dedos.keys()])larga(id);   // o que estava na ponta do dedo fica onde estava
   tela.style.width=w+'px';tela.style.height=Math.max(r.height,menu||pe?200*w/W:0)+'px';
   tela.className=(menu||pe)&&w<r.width-4?'solta':'';
@@ -6737,7 +6798,7 @@ function mede(){
   for(const e of espelhos){e.y0+=H-velho.H;e.y1+=H-velho.H;e.c=e.c.map(i=>i+o)}pousos=[];pingos=[];pontas=[];sopros=[];
   for(let k=0;k<np;k++)py[k]=Math.max(0,py[k]+H-velho.H);
   for(const n of nuvens)n.y=Math.max(4,n.y+H-velho.H);
-  if(J)for(let x=0;x<W;x++)if(!(J.def.sois||(J.def.sol?[J.def.sol]:[])).some(s=>x>=s[0]&&x<=s[1]))for(let h=200;h<H;h++)set(x,h,PAREDE);
+  if(J&&!feita())for(let x=0;x<W;x++)if(!(J.def.sois||(J.def.sol?[J.def.sol]:[])).some(s=>x>=s[0]&&x<=s[1]))for(let h=200;h<H;h++)set(x,h,PAREDE);
   deObj=new Uint8Array(N);for(const q of objs){if(!OBJ[q.t].ceu)q.y+=H-velho.H;q.c=q.c.map(i=>i+o).filter(i=>i>=0&&i<N);for(const i of q.c)deObj[i]=q.id}
   sujo=true;raios=[];semOndas();
 }
@@ -6824,6 +6885,7 @@ const ICONES={
   capitulos:'#####..#####|#####..#####|#####..#####|#####..#####|............|............|#####..#####|#####..#####|#####..#####|#####..#####',
   livro:'.####..####.|#....##....#|#.##.##.##.#|#....##....#|#.##.##.##.#|#....##....#|#.##.##.##.#|#....##....#|############|.....##.....',
   ajustes:'..###.......|############|..###.......|............|.......###..|############|.......###..|............|...###......|############|...###......',
+  bandeira:'.##.........|.#######....|.##########.|.##########.|.##########.|.##########.|.##..######.|.##.....###.|.##.........|.##.........|.##.........|.##.........',
   lapis:'........##..|.......####.|......#.####|.....#...##.|....#...##..|...#...##...|..#...##....|.##..##.....|.###.#......|.####.......|.##.........',
   coracao:'............|.###....###.|#####..#####|############|############|############|.##########.|..########..|...######...|....####....|.....##.....|............',
   copia:'########....|#......#....|#..########.|#..#......#.|#..#......#.|#..#......#.|####......#.|...#......#.|...#......#.|...########.',
@@ -6841,12 +6903,12 @@ function fala(t){$('fala').textContent=t}  // só para leitor de tela
 const SEM_CENA=['capitulo','capitulos','bestiario','opcoes','creditos','apoio','conquistas'],TITULO={conquistas:'conqt',menu:'topo',capitulos:'capst',capitulo:'capt',bestiario:'bestt',opcoes:'opt',creditos:'credt',apoio:'apt'};
 function vai(m,x,semRegistro){
   guardaLivre();fechaFolha(true);
-  const cap=m==='capitulo'?x:m==='fase'?x.cap:null;
-  if(!semRegistro)registra(m==='menu'?[]:cap?[{m:'capitulos'},{m:'capitulo',c:cap.id},...m==='fase'?[{m,c:cap.id,n:x.nome}]:[]]:m==='creditos'?[{m:'opcoes'},{m}]:m==='apoio'?[{m:'opcoes'},{m:'creditos'},{m}]:[{m}]);
+  const cap=m==='capitulo'?x:m==='fase'&&!x.feita?x.cap:null,minhaF=m==='fase'&&x.feita&&x.feita!=='veio';
+  if(!semRegistro)registra(m==='menu'?[]:m==='fase'&&x.feita?pilhaFeita(x):cap?[{m:'capitulos'},{m:'capitulo',c:cap.id},...m==='fase'?[{m,c:cap.id,n:x.nome}]:[]]:m==='creditos'?[{m:'opcoes'},{m}]:m==='apoio'?[{m:'opcoes'},{m:'creditos'},{m}]:[{m}]);
   if(modo==='opcoes'&&m!==modo)$('codigo').hidden=true;saiDoMenu();
-  esqueceCerteza();lendo=false;modo=m;capAtual=cap;fala('');document.body.dataset.tela=m;$('fim').hidden=true;fimVisto='';clearTimeout(some);dica.className='some';
-  for(const b of[$('voltar'),$('sair')])rotula(b,m==='fase'?Tr('Fases'):m==='capitulo'?Tr('Capítulos'):m==='creditos'?Tr('Opções'):m==='apoio'?Tr('Créditos'):Tr('Início'));
-  if(m==='fase'){$('alvo').textContent=numero(x)+'. '+x.alvo;limpaDiz('Recomeçar');J={def:x};montaPaleta(mao(x))}
+  esqueceCerteza();lendo=false;modo=m;capAtual=cap;fala('');document.body.dataset.tela=m;if(m==='fase'&&x.feita)document.body.dataset.feita=x.feita;else delete document.body.dataset.feita;$('fim').hidden=true;fimVisto='';clearTimeout(some);dica.className='some';
+  for(const b of[$('voltar'),$('sair')])rotula(b,minhaF?Tr('Editar'):m==='fase'&&x.feita?Tr('Início'):m==='fase'?Tr('Fases'):m==='capitulo'?Tr('Capítulos'):m==='creditos'?Tr('Opções'):m==='apoio'?Tr('Créditos'):Tr('Início'));
+  if(m==='fase'){$('alvo').textContent=x.feita?x.alvo:numero(x)+'. '+x.alvo;limpaDiz('Recomeçar');J={def:x};montaPaleta(mao(x))}
   else{
     J=null;$('alvo').textContent=Tr('Modo livre');limpaDiz('Limpar');
     if(m==='livre')montaLivre();else if(m==='menu')pintaMenu();else if(m==='capitulos')pintaCapitulos();else if(cap)pintaCapitulo(cap);else if(m==='bestiario')pintaBestiario();else if(m==='conquistas')pintaConquistas();else{vistas=[];if(m==='opcoes')pintaOpcoes()}
@@ -6872,11 +6934,12 @@ function registra(pilha){                 // deixa o histórico com uma entrada 
 function abreTela(t){                     // mostra a tela que uma entrada do histórico descreve
   const c=t&&CAPITULOS.find(c=>c.id===t.c&&c.fases.length),f=c&&c.fases.find(f=>f.nome===t.n);
   nivel=t?.nivel||0;
-  if(['livre','capitulos','bestiario','conquistas','opcoes','creditos',...APOIO.vale?['apoio']:[]].includes(t?.m))vai(t.m,null,true);else if(t?.m==='fase'&&f)vai('fase',f,true);else if(c)vai('capitulo',c,true);else{nivel=0;vai('menu',null,true)}
+  if(['livre','capitulos','bestiario','conquistas','opcoes','creditos',...APOIO.vale?['apoio']:[]].includes(t?.m))vai(t.m,null,true);else if(t?.m==='feita'&&guardada(t.r))vai('fase',guardada(t.r),true);else if(t?.m==='fase'&&f)vai('fase',f,true);else if(c)vai('capitulo',c,true);else{nivel=0;vai('menu',null,true)}
 }
 addEventListener('popstate',e=>{if(!e.state&&/^#[cq]=/.test(location.hash)){recebe(true);return}const t=e.state,m=t?.m||'menu';nivel=t?.nivel||0;
   if(volta&&chegou())return;
-  if(folha&&modo==='livre'&&!t?.f)fechaFolha(true);
+  if(folha&&(modo==='livre'||feita())&&!t?.f)fechaFolha(true);
+  if(m==='feita'&&feita()&&!!t.r===(J.def.feita==='veio'))return;
   if(m===modo&&(m!=='fase'&&m!=='capitulo'||t.c===capAtual?.id&&(m==='capitulo'||t.n===J?.def.nome)))return;   // já é a tela da vez: a volta veio do botão da página
   abreTela(t)});
 
@@ -7288,7 +7351,7 @@ function mostraFase(){                    // barras de material e cartão do fim
   for(const b of pal.children){if(b.id==='soltar')continue;const k=+b.id.slice(1);if(FERR[k].desfaz)continue;const q=Math.max(0,J.cota[k]/J.def.cota[k]);b.lastChild.style.setProperty('--q',q);b.className=q?'':'fim';
     const n=q?Tr`${Tr(FERR[k].n)}, resta ${Math.max(1,Math.ceil(q*10))*10}%`:Tr`${Tr(FERR[k].n)}, acabou`;if(b.getAttribute('aria-label')!==n){b.setAttribute('aria-label',n);if(!q&&!J.fim)fala(n)}}
   if(!J.fim||J.fim===fimVisto||J.depois<(J.fim==='ganhou'?J.def.fecho?FECHO:95:35))return;
-  fimVisto=J.fim;const f=J.def,ultima=numero(f)===f.cap.fases.length,inteiro=J.fechou||ultima&&completo(f.cap),g=J.fim==='ganhou',m=g&&placar.de(f);
+  fimVisto=J.fim;if(feita()){cartaoFeita();return}const f=J.def,ultima=numero(f)===f.cap.fases.length,inteiro=J.fechou||ultima&&completo(f.cap),g=J.fim==='ganhou',m=g&&placar.de(f);
   $('fimt').textContent=g?J.tudo?Tr('Você completou tudo!'):f.fecho?Tr('Tudo reagiu!'):(inteiro?Tr`Capítulo ${Tr(f.cap.nome)} completo!`:Tr('Fase resolvida!')):Tr(J.motivo);
   $('fiml').textContent=g?J.tudo?Tr`Parabéns! ${completou()}`:f.licao:'';
   $('fimr').textContent=g?[J.novo?Tr`${relogio(Math.round(J.t/60))} e ${gasto()}% do material. Recorde: ${relogio(m.tempo)} e ${m.material}%, agora`:Tr`${relogio(Math.round(J.t/60))} e ${gasto()}% do material. Recorde: ${relogio(m.tempo)} e ${m.material}%`,...J.conq?.length?[J.conq.length>1?Tr`Novas conquistas: ${J.conq.map(nomeGanha).join(', ')}`:Tr`Nova conquista: ${J.conq.map(nomeGanha).join(', ')}`]:[]].join('. '):'';
@@ -7299,7 +7362,7 @@ function mostraFase(){                    // barras de material e cartão do fim
 }
 const faltam=()=>CAPITULOS.flatMap(c=>c.fases).filter(f=>!placar.de(f)).length,acabou=()=>!faltam();   // quantas fases do jogo inteiro ainda não têm recorde
 const completou=()=>Tr`Você venceu todas as ${CAPITULOS.flatMap(c=>c.fases).length} fases. Aguarde: vêm fases novas por aí.`;
-$('voltar').onclick=()=>modo==='fase'?vai('capitulo',J.def.cap):vai(modo==='capitulo'?'capitulos':modo==='creditos'?'opcoes':modo==='apoio'?'creditos':'menu');
+$('voltar').onclick=()=>feita()?vai(J.def.feita==='veio'?'menu':'livre'):modo==='fase'?vai('capitulo',J.def.cap):vai(modo==='capitulo'?'capitulos':modo==='creditos'?'opcoes':modo==='apoio'?'creditos':'menu');
 $('vercap').onclick=()=>vai('capitulos');$('abrebest').onclick=()=>vai('bestiario');$('abreconq').onclick=()=>vai('conquistas');
 $('livre').onclick=()=>vai('livre');
 $('ajuda').onclick=()=>{
@@ -7307,13 +7370,13 @@ $('ajuda').onclick=()=>{
   if(J.fim){diz(J.def.dica,9000);return}
   diz(J.def.dica);lendo=true;dica.append(document.createElement('small'));dica.lastChild.textContent=Tr(' A cena está parada. Toque nela para continuar.');
 };
-$('denovo').onclick=()=>vai('fase',J.def);
-$('proxima').onclick=()=>{const c=J.def.cap,f=c.fases[numero(J.def)];J.def.fecho&&acabou()?vai('creditos'):J.def.fecho||J.tudo?vai('capitulos'):f?vai('fase',f):vai('capitulo',c)};
+$('denovo').onclick=()=>vai('fase',outraVez());
+$('proxima').onclick=()=>{if(feita()){seguinteFeita();return}const c=J.def.cap,f=c.fases[numero(J.def)];J.def.fecho&&acabou()?vai('creditos'):J.def.fecho||J.tudo?vai('capitulos'):f?vai('fase',f):vai('capitulo',c)};
 let certeza=0;                            // recomeçar fica ao lado de Dica: depois de dez segundos de jogo, pede um segundo toque
 function esqueceCerteza(){if(!certeza)return;clearTimeout(certeza);certeza=0;if(J)limpaDiz('Recomeçar')}
 $('limpar').onclick=()=>{if(J){
   if(!certeza&&!J.fim&&J.tocou&&J.t>600){certeza=setTimeout(esqueceCerteza,4000);rotula($('limpar'),Tr('Certeza?'),'recomeca');diz(Tr('Toque de novo para recomeçar. A fase volta ao começo.'),4000);return}
-  vai('fase',J.def)}else{limpa();mexeu=enfeite=criada=minha=false;diz(FERR[ferr].d||'',3200)}};
+  vai('fase',outraVez())}else{limpa();mexeu=enfeite=criada=minha=false;diz(FERR[ferr].d||'',3200)}};
 $('cena').onclick=()=>{fechaFolha();cena();enfeite=true;mexeu=criada=minha=false;diz(Tr('Desenhe com o dedo'),3200)};
 $('sair').onclick=()=>$('voltar').click();
 const mostra=/[?&]quadros\b/.test(location.search);   // quadros por segundo no lugar do objetivo, só para medir: abra com ?quadros
@@ -7736,8 +7799,8 @@ function daFase(){
   const l=TRILHA[capAtual.nome]||TRILHA.desafio,k=modo==='fase'?capAtual.fases.indexOf(J.def)+CAPITULOS.indexOf(capAtual):CAPITULOS.indexOf(capAtual),q=(k%l.length+l.length)%l.length;return[...l.slice(q),...l.slice(0,q)];
 }
 function trilha(){                        // chamar no fim de vai()
-  const pressa=modo==='fase'&&!!(J.def.pressa||J.def.espera&&!capAtual?.desafio);   // nos desafios, `espera` só segura o primeiro toque: ali ninguém corre, e a música é a do capítulo
-  som.musica(pressa?TRILHA.pressa:modo!=='livre'&&capAtual?.desafio?daFase():modo==='fase'&&TRILHA_FASE[capAtual.id]?.[J.def.nome]||TRILHA[modo==='livre'?'livre':capAtual?capAtual.id:'inicio']||TRILHA.livre,pressa?[0,0]:[1,3]);
+  const pressa=modo==='fase'&&!feita()&&!!(J.def.pressa||J.def.espera&&!capAtual?.desafio);   // nos desafios, `espera` só segura o primeiro toque: ali ninguém corre, e a música é a do capítulo
+  som.musica(pressa?TRILHA.pressa:modo!=='livre'&&capAtual?.desafio?daFase():modo==='fase'&&!feita()&&TRILHA_FASE[capAtual.id]?.[J.def.nome]||TRILHA[modo==='livre'||feita()?'livre':capAtual?capAtual.id:'inicio']||TRILHA.livre,pressa?[0,0]:[1,3]);
 }
 /* ───────── Apoie: Pix e GitHub Sponsors ─────────
    Tudo o que identifica quem recebe mora aqui, e só aqui. Vazio, o botão some do jogo.
@@ -8049,11 +8112,11 @@ const embaixo=v=>{for(const e of document.querySelectorAll('header,nav,main,body
 function abreFolha(id){
   if(folha)$(folha).hidden=true;else deOnde=document.activeElement;
   folha=id;for(const k of[...dedos.keys()])larga(k);$('fundo').hidden=$(id).hidden=false;embaixo(true);dica.className='some';
-  if(modo==='livre')registra([{m:'livre'},{m:'livre',f:1}]);
+  if(modo==='livre')registra([{m:'livre'},{m:'livre',f:1}]);else if(feita()){const l=pilhaFeita(J.def);registra([...l,{...l[l.length-1],f:1}])}
   $(id).querySelector('h2').focus({preventScroll:true});
 }
 function fechaFolha(historico){           // historico: quem fechou foi o Voltar do aparelho, e a entrada já saiu
-  if(!folha)return;$(folha).hidden=$('fundo').hidden=true;folha='';embaixo(false);if(!historico&&modo==='livre')registra([{m:'livre'}]);
+  if(!folha)return;$(folha).hidden=$('fundo').hidden=true;folha='';embaixo(false);if(!historico&&(modo==='livre'||feita()))registra(feita()?pilhaFeita(J.def):[{m:'livre'}]);
   if(deOnde?.isConnected)deOnde.focus({preventScroll:true});deOnde=null;
 }
 $('fundo').onclick=()=>{if(folha!=='troca')fechaFolha()};
@@ -8068,7 +8131,7 @@ const GUARDA='elementos:livre';
 let meu={},criada=false,minha=false;      // criada: a cena da tela é uma criação, e não a de abertura. minha: a pessoa mexeu nela
 function leMeu(){
   let d=null,antes=false;try{d=JSON.parse(localStorage.getItem(GUARDA)||'null');for(let k=0;k<localStorage.length;k++)antes||=/^(elementos|caixa-viva):/.test(localStorage.key(k))&&localStorage.key(k)!==GUARDA}catch{}
-  meu=d&&typeof d==='object'?{antiga:d.antiga===true,e:typeof d.e==='string'?d.e:'',m:d.m===true,r:d.r===true}:{antiga:antes,e:'',m:false,r:false};if(!d)poeMeu();
+  meu=d&&typeof d==='object'?{antiga:d.antiga===true,e:typeof d.e==='string'?d.e:'',m:d.m===true,r:d.r===true,f:typeof d.f==='string'?d.f:'',v:d.v===true,g:typeof d.g==='string'?d.g:''}:{antiga:antes,e:'',m:false,r:false,f:'',v:false,g:''};if(!d)poeMeu();
 }
 function poeMeu(){try{localStorage.setItem(GUARDA,JSON.stringify(meu))}catch{}}
 function guardaLivre(){                   // chamada ao sair do modo livre e quando a página some da vista
@@ -8087,24 +8150,24 @@ function entraLivre(nova){                // com nova, abre a criação que cheg
 function recebe(aberta){                        // o endereço trouxe uma criação? Ela sai do endereço, para que recarregar não a traga de novo
   const s=location.hash;if(!/^#[cq]=/.test(s))return;
   try{                                   // com a página aberta, trocar o # criou uma entrada nova no histórico, sem estado: ela passa a dizer a tela que está à vista
-    if(aberta&&!history.state)history.replaceState({nivel:++nivel,m:modo,...modo==='fase'?{c:capAtual.id,n:J.def.nome}:capAtual&&{c:capAtual.id}},'',location.pathname+location.search);
+    if(aberta&&!history.state)history.replaceState({nivel:++nivel,m:modo,...feita()?pilhaFeita(J.def).pop():modo==='fase'?{c:capAtual.id,n:J.def.nome}:capAtual&&{c:capAtual.id}},'',location.pathname+location.search);
     else history.replaceState(history.state,'',location.pathname+location.search)}catch{}
   const{cena:c,erro}=leElo(s);
   if(!c){avisa(erro===NOVO?Tr('Esta criação foi feita numa versão mais nova do jogo. Recarregue a página para abrir.'):Tr('O link desta criação está incompleto ou estragado. Peça para mandarem de novo.'));return}
   if(modo==='livre')guardaLivre();
-  const joga=J&&J.tocou&&!J.fim,abre=()=>{fechaFolha();meu.e='';meu.m=false;poeMeu();vai('livre',c)};
-  if(!meu.m&&!joga){abre();return}
-  $('trocap').textContent=meu.m?Tr('A sua criação, que está no modo livre, será trocada por ela.'):Tr('A fase que você está jogando volta ao começo.');rotula($('ficatroca'),meu.m?Tr('Ficar com a minha'):Tr('Continuar a fase'));
+  const joga=J&&J.tocou&&!J.fim,abre=()=>{fechaFolha();if(c.fase){meu.g=s;poeMeu();vai('fase',feitaDe(c,'veio'));return}meu.e='';meu.m=false;poeMeu();vai('livre',c)};
+  const perde=meu.m&&!c.fase;if(!perde&&!joga){abre();return}
+  $('trocat').textContent=c.fase?Tr('Abrir a fase do link?'):Tr('Abrir a criação do link?');$('trocap').textContent=perde?Tr('A sua criação, que está no modo livre, será trocada por ela.'):Tr('A fase que você está jogando volta ao começo.');rotula($('ficatroca'),perde?Tr('Ficar com a minha'):Tr('Continuar a fase'));
   $('abretroca').onclick=abre;$('ficatroca').onclick=()=>fechaFolha();abreFolha('troca');
 }
 addEventListener('hashchange',()=>recebe(true));
 
 /* compartilhar */
 const QR_VERSAO=22,QR_MAIOR=28;           // com correção M e com L. O QR code ocupa a largura toda da tela: no 28 são 137 quadradinhos com a margem, meio milímetro cada um num celular de 68 mm
-function qrDaCena(c,b){                   // {q, simples} ou null. Primeiro a criação exata; se não couber, junta os grãos só o quanto for preciso
+function qrDaCena(c,b,exata){                   // {q, simples} ou null. Primeiro a criação exata; se não couber, junta os grãos só o quanto for preciso
   const tenta=b=>{const d=digitos(b),i=SITE+'#q=';return qrcode(i,d,QR_VERSAO)||qrcode(i,d,QR_MAIOR,true)};
-  let q=tenta(b);if(q)return{q,simples:0};
-  for(let k=1;k<=NIVEIS_G;k++){c=simplifica(c,k);q=tenta(serializa(c));if(q)return{q,simples:k}}
+  let q=tenta(b);if(q)return{q,simples:0,c};if(exata)return null;
+  for(let k=1;k<=NIVEIS_G;k++){c=simplifica(c,k);q=tenta(serializa(c));if(q)return{q,simples:k,c}}
   return null;
 }
 let elo='';
@@ -8116,6 +8179,7 @@ function desenhaQR(q){
 }
 const ladoIcone=(n,L)=>{const k=Math.round(n*(L?.12:.19));return k%2?k:k-1};   // em quadradinhos, sempre ímpar. A correção de erros repõe o que ele cobre
 function compartilha(){
+  $('envt').textContent=feita()?Tr('Mandar a fase'):Tr('Compartilhar criação');if(feita()){mandaFeita();return}
   for(const k of[...dedos.keys()])larga(k);let c=null,b=null;
   try{c=retrata();if(c)b=serializa(c)}catch(q){if(q!==NAO_CABE)throw q}
   if(!c&&!b){let vazia=true;for(let i=0;i<N&&vazia;i++)vazia=!mat[i];if(vazia){diz(Tr('A cena está vazia. Crie alguma coisa primeiro.'),3200);return}}
@@ -8125,9 +8189,106 @@ function compartilha(){
   $('enviar').hidden=!elo||!navigator.share;$('copiar').hidden=!elo;rotula($('copiar'),Tr('Copiar link'));$('elo').hidden=true;$('elo').value=elo;abreFolha('envio');if(elo&&(mexeu||minha))criou();   // o QR code já é compartilhar, e daqui não dá para saber quem o leu
 }
 $('compartilhar').onclick=compartilha;
-$('enviar').onclick=async()=>{try{await navigator.share({title:'Elementos',text:Tr('Olhe o que eu criei no Elementos'),url:elo})}catch(e){if(e?.name!=='AbortError')mostraElo()}};
+$('enviar').onclick=async()=>{try{await navigator.share({title:'Elementos',text:feita()?Tr('Você consegue vencer esta fase? Ela foi criada no Elementos.'):Tr('Olhe o que eu criei no Elementos'),url:elo})}catch(e){if(e?.name!=='AbortError')mostraElo()}};
 function mostraElo(){const e=$('elo');e.hidden=false;e.focus();e.select();$('envp').textContent=Tr('Não deu para copiar sozinho. Segure o dedo no link abaixo e escolha Copiar.')}
 $('copiar').onclick=async()=>{try{await navigator.clipboard.writeText(elo);rotula($('copiar'),Tr('Link copiado'));fala(Tr('Link copiado'))}catch{mostraElo()}};
+/* ───────── criar fase: a cena do modo livre vira uma fase para mandar ─────────
+   O objetivo sai do que há na cena. Quem cria escolhe até MAOS ferramentas e precisa vencer: a quantidade que o outro recebe é a que ela gastou, com folga.
+   A fase que ela vence é a mesma que vai no link e no QR code: se for preciso juntar grãos para caber, junta-se antes do teste.
+   Nada aqui mexe em recorde, conquista de fase nem bestiário. def.feita: 'teste' (ainda por vencer), 'minha' (vencida, pode ir) ou 'veio' (chegou por link). */
+const NOMES_F={flor:['regue a flor',n=>Tr`regue as ${n} flores`],fogueira:['acenda a fogueira',n=>Tr`acenda as ${n} fogueiras`],lampada:['acenda a lâmpada',n=>Tr`acenda as ${n} lâmpadas`],girassol:['abra o girassol',n=>Tr`abra os ${n} girassóis`],
+  tulipa:['abra a tulipa',n=>Tr`abra as ${n} tulipas`],sino:['toque o sino',n=>Tr`toque os ${n} sinos`],cata:['gire o cata-vento',n=>Tr`gire os ${n} cata-ventos`],tatu:['leve o tatu à toca',n=>Tr`leve os ${n} tatus à toca`]};
+const maiuscula=f=>f[0].toUpperCase()+f.slice(1);
+function fraseDe(l){                      // "regue a flor e toque os 2 sinos"
+  const n=l.reduce((s,a)=>s+a[1],0);if(l.length>3)return Tr`cumpra os ${n} objetivos marcados`;
+  const p=l.map(([t,q])=>q>1?NOMES_F[t][1](q):Tr(NOMES_F[t][0])),f=p.length>1?Tr`${p.slice(0,-1).join(', ')} e ${p[p.length-1]}`:p[0];return f;
+}
+const CAP_F={id:'criada',nome:'',fases:[]};
+function feitaDe(c,feita){                // a cena lida, com c.fase, vira uma fase como as outras para o resto do jogo
+  const cota=Object.fromEntries(c.fase);if(c.fase.some(([k])=>[F_PLANTA,F_PEDRA,F_FIO,F_ESPELHO,F_METAL].includes(k)))cota[F_DESFAZ]=1;
+  return{cap:CAP_F,nome:'criada',feita,cena:c,cota,zona:[0,0,W-1,ALTO],cristais:[],espera:true,alvo:maiuscula(fraseDe(alvosDe(c))),licao:'',dica:'',
+    aviso:feita==='teste'?Tr('Vença uma vez para poder mandar. Toque na cena para começar.'):Tr('Toque na cena para começar.'),
+    monta(){
+      altoMin=c.linhas;if(c.linhas>H)mede();altoMin=0;poeCena(c);
+      for(const o of comps)if(o)o.fixo=1;for(const e of espelhos)e.fixo=true;for(const p of pecas)p.pago=0;for(let i=0;i<N;i++)if(mat[i]===FIO)ordem[i]=0;   // o que já estava na cena não sai dela
+      J.alvos=alvosVivos()}};
+}
+function alvosVivos(){                    // onde está cada objetivo, e como saber que foi cumprido
+  const l=[],casa=objs.some(o=>o.t==='toca'),cor=o=>[o.x,o.y-HASTE-9];
+  for(const o of objs)
+    if(o.t==='flor'&&o.viva&&o.b<SEDE_L)l.push({o,feito:()=>o.b>=SEDE_L,perdeu:()=>!o.viva,onde:()=>[o.x,o.y-19]});
+    else if(o.t==='fogueira'&&!o.acesa)l.push({o,feito:()=>!!o.acesa,onde:()=>[o.x,o.y-10]});
+    else if(o.t==='corola'&&o.a<7)l.push({o,feito:()=>o.r.a>=.97,onde:()=>cor(o)});
+    else if(o.t==='sino')l.push({o,feito:()=>o.r.tocou>0,onde:()=>[o.x,o.y-3]});
+    else if(o.t==='cata')l.push({o,gira:0,feito(){return this.gira>9},vive(){this.gira=o.r.v>.32?this.gira+1:this.gira>9?10:0},onde:()=>[o.x,o.y-13]});   // um segundo girando basta
+    else if(o.t==='tatu'&&casa)l.push({o,feito:()=>!!o.r.casa,onde:()=>[o.x,o.y-12]});
+  for(const c of comps)if(c&&c.k===LAMPADA)l.push({o:c,feito:()=>c.on>.8,onde:()=>[c.x+10,c.y-3]});
+  return l;
+}
+function regrasFeita(){
+  vivaLivre();if(J.tocou&&!J.fim)J.t++;if(J.fora)J.fora--;
+  if(J.fim){J.depois++;if(J.fim==='ganhou'&&J.depois<70&&J.depois%5===1){const[x,y]=J.alvos[ri(J.alvos.length)].onde();fagulhas(x-12+ri(25),Math.max(4,y-2),5,1.3)}return}
+  if(tk%6)return;
+  for(const a of J.alvos)a.vive?.();
+  if(J.alvos.some(a=>a.perdeu?.())){acaba('perdeu','A flor morreu');return}
+  const n=J.alvos.filter(a=>a.feito()).length;J.ok=n===J.alvos.length?J.ok+1:0;if(J.ok>=8){acaba('ganhou');return}
+  // sem nada na mão e sem nada novo por vinte segundos: lembra que dá para voltar ao começo
+  if(n!==J.avanco||dedos.size||J.def.cena.fase.some(([k])=>J.cota[k]>0)){J.avanco=n;J.parado=0}else if(++J.parado===200)diz(Tr('O material acabou. Se travou, toque em Recomeçar.'),6000);
+}
+function pintaAlvos(){                    // uma seta em cima do que falta, e um visto no que já foi
+  const claro=cordel&&!LUME.vale&&papel()[0]>.4,A=claro?[27,16,19]:[255,233,200],B=claro?[8,104,58]:[130,255,170],pt=(x,y,c)=>{x=Math.round(x);y=Math.round(y);if(x>=0&&x<W&&y>=0&&y<H)mescla(y*W+x,c[0],c[1],c[2],.95)};
+  for(const a of J.alvos||[]){
+    const[x,y0]=a.onde(),y=Math.max(10,y0);
+    if(a.feito())for(const[u,v]of[[-4,0],[-3,1],[-2,2],[-1,1],[0,0],[1,-1],[2,-2],[3,-3]])for(const k of[0,1,2])pt(x+u,y-5+v+k,B);
+    else{const s=Math.round(1.5*Math.sin(tk*.08*CLAROS));for(let v=0;v<5;v++)for(let u=v-4;u<=4-v;u++)pt(x+u,y-5+v+s,A)}}
+}
+function acabaFeita(){                    // venceu o teste: o que ela gastou, com metade a mais, é o que o outro recebe
+  for(const id of[...dedos.keys()])dedos.delete(id);if(J.fim!=='ganhou'||J.def.feita!=='teste')return;
+  const c=J.def.cena,usou=c.fase.map(([k,q])=>[k,Math.max(0,q-J.cota[k])]);J.sozinha=usou.every(u=>!u[1]);if(J.sozinha)return;
+  const fase=usou.map(([k,u])=>{const m=MAO_F.find(m=>m[0]===k);return[k,Math.min(COTA_F,Math.max(m[2],Math.ceil(m[3]?u:u*1.5)))]});
+  J.pronta={...c,fase};meu.f='#c='+texto(serializa(J.pronta));meu.v=true;poeMeu();
+}
+function cartaoFeita(){
+  const g=J.fim==='ganhou',d=J.def,teste=d.feita==='teste';
+  $('fimt').textContent=!g?Tr(J.motivo):J.sozinha?Tr('Ela se resolve sozinha'):teste?Tr('Você venceu a sua fase!'):Tr('Fase resolvida!');
+  $('fiml').textContent=!g?'':J.sozinha?Tr('Mude alguma coisa na cena, para quem jogar ter o que fazer.'):teste?Tr('Agora ela pode ir para quem você quiser.'):'';
+  $('fimr').textContent=g&&!teste?Tr`${relogio(Math.round(J.t/60))} e ${gasto()}% do material`:'';
+  rotula($('denovo'),g?Tr('De novo'):Tr('Recomeçar'));$('proxima').hidden=!g;
+  if(g)J.sozinha?rotula($('proxima'),Tr('Editar'),'lapis'):d.feita==='veio'?rotula($('proxima'),Tr('Criar a minha'),'lapis'):rotula($('proxima'),Tr('Mandar'),'envia');
+  let y=0;for(const a of J.alvos)y+=a.onde()[1]/J.alvos.length;dica.className='some';$('fim').className=y>H/2?'alto':'';$('fim').hidden=false;
+  fala(['fimt','fiml','fimr'].map(k=>$(k).textContent).filter(Boolean).join('. '));$(g?'proxima':'denovo').focus({preventScroll:true});
+}
+function seguinteFeita(){if(J.sozinha||J.def.feita==='veio'){vai('livre');return}compartilha()}
+const outraVez=()=>J.pronta?feitaDe(J.pronta,'minha'):J.def;   // vencido o teste, ela joga a fase como o outro vai receber
+const pilhaFeita=d=>d.feita==='veio'?[{m:'feita',r:1}]:[{m:'livre'},{m:'feita'}];
+function guardada(r){const c=leElo(r?meu.g:meu.f,GUARDA_MAX).cena;return c?.fase?feitaDe(c,r?'veio':meu.v?'minha':'teste'):null}   // a página recarregou no meio dela
+function mandaFeita(){
+  const d=J.def,c=J.pronta||d.cena,b=serializa(c);elo=SITE+'#c='+texto(b);const r=qrDaCena(c,b,true);$('qr').hidden=!r;if(r)desenhaQR(r.q);
+  $('envp').textContent=(r?Tr('Aponte a câmera de outro celular ou envie o link. Quem abrir joga esta fase.'):Tr('Desta vez só o link: a cena tem detalhes demais para um QR code. Quem abrir joga esta fase.'))+(elo.length>ELO_LONGO?Tr(' Ele é comprido, e algum aplicativo pode cortá-lo.'):'');
+  $('enviar').hidden=!navigator.share;$('copiar').hidden=false;rotula($('copiar'),Tr('Copiar link'));$('elo').hidden=true;$('elo').value=elo;abreFolha('envio');if(d.feita!=='veio')criou();
+}
+let maos=[],cenaF=null;                   // as ferramentas escolhidas, e a cena como estava quando a folha abriu
+const maosDe=()=>MAO_F.map(m=>acoes().find(a=>a.k===m[0]&&!a.e.oculto)).filter(Boolean);
+function abreCriar(){
+  for(const k of[...dedos.keys()])larga(k);cenaF=null;let grande=false;try{cenaF=retrata()}catch(q){if(q!==NAO_CABE)throw q;grande=true}
+  const l=cenaF?alvosDe(cenaF):[];if(!l.length)cenaF=null;
+  $('criap').textContent=grande?Tr('Esta criação é grande demais para caber num link. Tire algumas coisas e tente de novo.'):l.length?Tr`Objetivo: ${fraseDe(l)}.`:Tr('Falta um objetivo. Ponha na cena uma flor de vaso, uma fogueira apagada, uma lâmpada, um girassol, uma tulipa, um sino, um cata-vento, ou um tatu e a toca dele.');
+  pintaCriar();abreFolha('criar');$('criar').scrollTop=0;
+}
+function pintaCriar(){
+  const cheias=maos.length>=MAOS;$('criaq').hidden=$('maos').hidden=$('testar').hidden=!cenaF;$('criaq').textContent=Tr`O que quem joga pode usar: ${maos.length} de ${MAOS}`;
+  if(!$('maos').children.length)for(const{k,n}of maosDe()){const b=document.createElement('button'),c=document.createElement('canvas'),t=document.createElement('b');amostra(FERR[k],c);t.textContent=Tr(n);b.append(c,t);b.id='u-'+k;
+    b.onclick=()=>{if(maos.includes(k))maos=maos.filter(q=>q!==k);else if(maos.length<MAOS)maos=[...maos,k].sort((a,b)=>a-b);else{fala(Tr`São no máximo ${MAOS}`);return}pintaCriar()};$('maos').append(b)}
+  for(const b of $('maos').children){const tem=maos.includes(+b.id.slice(2));b.setAttribute('aria-pressed',tem);b.style.opacity=cheias&&!tem?.5:''}
+  $('testar').setAttribute('aria-disabled',!maos.length);
+}
+function testar(){
+  if(!cenaF||!maos.length){$('criaq').textContent=Tr('Escolha pelo menos uma ferramenta para quem joga.');fala($('criaq').textContent);return}
+  let c={...cenaF,fase:maos.map(k=>[k,MAO_F.find(m=>m[0]===k)[1]])},b=serializa(c);const r=qrDaCena(c,b);if(r){c=r.c;b=serializa(c)}   // a cena que ela vai vencer já é a que cabe no QR code
+  const e='#c='+texto(b);if(e.length>ELO_MAX){$('criap').textContent=Tr('Esta criação é grande demais para caber num link. Tire algumas coisas e tente de novo.');return}
+  if(!alvosDe(c).length)return;guardaLivre();meu.f=e;meu.v=false;poeMeu();fechaFolha();vai('fase',feitaDe(c,'teste'));
+}
+$('abrecriar').onclick=abreCriar;$('testar').onclick=testar;
 let larguraL=0;addEventListener('resize',()=>{if(modo==='livre'&&larguraL!==innerWidth){larguraL=innerWidth;montaLivre()}});
 let par=0,ult=0,sobra=0,qd=0,qt=0;
 function mostraCena(tx,ty){
@@ -8308,7 +8469,7 @@ function pintaConquistas(){
   $('conquistas').scrollTop=0;
 }
 if(hot?.ready)hot.ready(inicia);else inicia(hot?.data);
-window.jogo={ondeFoi,apoio:APOIO,codigoPix,crc16,qrcode,livre:{get objs(){return objs},get sois(){return soisL},acoes,gruposL,montaLivre,poeObj,tiraObj,OBJ,TETO,retrata,serializa,desserializa,poeCena,texto,digitos,deTexto,deDigitos,leElo,CODIGO,FICHAS,SEM_CODIGO,LEITORES,VERSAO,SITE,ELO_MAX,QR_VERSAO,QR_MAIOR,qrDaCena,simplifica,NIVEIS_G,MATS,PECAS,ladoIcone,qrcode,guardaLivre,compartilha,get elo(){return elo},get meu(){return meu},get dedos(){return dedos},get ferr(){return ferr}},W,som,surpresas:{SEGREDOS,segredos,ganhas,soltaLogo,tocaCeu,lugarDoCeu,get queda(){return queda},get ceu(){return astro},get sono(){return sono},adormece(ms=SONO){parado_=performance.now()-ms-1},get imagem(){return vistas[0]},cutuca:cutucaImagem},get cordel(){return cordel},poeVisual,lume:LUME,BESTIARIO,get net(){return net},get nuvens(){return nuvens},vai,placar,CAPITULOS,acha,conta,get J(){return J},get H(){return H},get mat(){return mat},get dat(){return dat},get comps(){return comps},get plantas(){return plantas},get imas(){return imas},gesto,get pontas(){return pontas},get sementes(){return sementes},abertas,get np(){return np},get vel(){return vel},get luz(){return{fachos,espelhos,corolas,jorros,get cores(){return luzM},get pontos(){return nL}}},get terra(){return{tatus,escoras,get toca(){return toca},get apoio(){return apoio}}},get lava(){return{bocas,get geada(){return geada},get quanta(){return nLava},get pomes(){return nPomes}}},get metal(){return{pecas,formas,sinos,pratos,corpo,forja,tiraPeca}},get vento(){return{ax,ay,respiros,cataventos,dentes,plumas,brotos,sopros}},logo(cv){const v=vista(cv,{id:'logo'},176,40);return{largura:v.w,altura:v.h,pontos:v.u}},get ondas(){return{agitada,altura:oH,quantas:oN,linha:oY}},empurra,get pm(){return pm},get buf(){return buf},get emCurto(){return emCurto},get tk(){return tk},get flow(){return flow},get raios(){return raios},FERR,poe,passo,pinta,limpa,cena,carimba,escolhe,mede};
+window.jogo={ondeFoi,apoio:APOIO,codigoPix,crc16,qrcode,livre:{get objs(){return objs},get sois(){return soisL},acoes,gruposL,montaLivre,poeObj,tiraObj,OBJ,TETO,retrata,serializa,desserializa,poeCena,texto,digitos,deTexto,deDigitos,leElo,MAO_F,MAOS,NOMES_F,fraseDe,alvosDe,feitaDe,abreCriar,testar,get maos(){return maos},CODIGO,FICHAS,SEM_CODIGO,LEITORES,VERSAO,SITE,ELO_MAX,QR_VERSAO,QR_MAIOR,qrDaCena,simplifica,NIVEIS_G,MATS,PECAS,ladoIcone,qrcode,guardaLivre,compartilha,get elo(){return elo},get meu(){return meu},get dedos(){return dedos},get ferr(){return ferr}},W,som,surpresas:{SEGREDOS,segredos,ganhas,soltaLogo,tocaCeu,lugarDoCeu,get queda(){return queda},get ceu(){return astro},get sono(){return sono},adormece(ms=SONO){parado_=performance.now()-ms-1},get imagem(){return vistas[0]},cutuca:cutucaImagem},get cordel(){return cordel},poeVisual,lume:LUME,BESTIARIO,get net(){return net},get nuvens(){return nuvens},vai,placar,CAPITULOS,acha,conta,get J(){return J},get H(){return H},get mat(){return mat},get dat(){return dat},get comps(){return comps},get plantas(){return plantas},get imas(){return imas},gesto,get pontas(){return pontas},get sementes(){return sementes},abertas,get np(){return np},get vel(){return vel},get luz(){return{fachos,espelhos,corolas,jorros,get cores(){return luzM},get pontos(){return nL}}},get terra(){return{tatus,escoras,get toca(){return toca},get apoio(){return apoio}}},get lava(){return{bocas,get geada(){return geada},get quanta(){return nLava},get pomes(){return nPomes}}},get metal(){return{pecas,formas,sinos,pratos,corpo,forja,tiraPeca}},get vento(){return{ax,ay,respiros,cataventos,dentes,plumas,brotos,sopros}},logo(cv){const v=vista(cv,{id:'logo'},176,40);return{largura:v.w,altura:v.h,pontos:v.u}},get ondas(){return{agitada,altura:oH,quantas:oN,linha:oY}},empurra,get pm(){return pm},get buf(){return buf},get emCurto(){return emCurto},get tk(){return tk},get flow(){return flow},get raios(){return raios},FERR,poe,passo,pinta,limpa,cena,carimba,escolhe,mede};
 }
 // Guarda o jogo no aparelho, para abrir sem internet (sw.js). Se não der, joga-se igual, só que com a rede.
 if('serviceWorker' in navigator&&document.querySelector('link[rel=manifest]'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}));
