@@ -2,7 +2,7 @@
   "id": "/",
   "name": "Elementos",
   "short_name": "Elementos",
-  "description": "A puzzle game where sand, water, fire, plants, electricity, wind and light react to one another.",
+  "description": "A puzzle game where sand, water, fire, plants, electricity, wind and light react with each other.",
   "lang": "en",
   "start_url": "./",
   "scope": "./",

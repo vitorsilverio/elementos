@@ -2,8 +2,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { abre as abreCru } from './pagina.js';
+import { abre as abreCru, fase } from './pagina.js';
 import { CENAS } from './criar.js';
+import { SOLUCOES } from './solucoes.js';
 
 const HTML = readFileSync(new URL('../site/index.html', import.meta.url), 'utf8');
 const com = (p) => Object.assign(p, { $: (id) => p.w.document.getElementById(id), falta: () => [...p.w.eval('Tr.falta')], ingles: p.w.eval('INGLES') });
@@ -49,6 +50,11 @@ test('em inglês, nenhuma tela mostra português: menus, fases, bestiário, conq
     p.$('abremenu')?.click(); p.quadros(2); confere(p, 'materiais'); J.livre.compartilha(); confere(p, 'compartilhar'); p.w.document.querySelector('#envio .fecha').click(); p.botao('limpar'); J.livre.compartilha(); confere(p, 'vazia');
     for (const c of J.CAPITULOS) { J.vai('capitulo', c); p.quadros(2); confere(p, c.nome); for (const f of c.fases) { J.vai('fase', f); p.quadros(3); p.$('dicab')?.click(); confere(p, `${c.nome}, ${f.nome}`); } }
   }
+});
+
+test('vencer uma fase em inglês: o cartão do fim e a conquista nova saem traduzidos, e o recorde fica na mesma chave', () => {
+  const p = com(fase('lava', 'Rojão', { idiomas: ['en-US'] })); assert.equal(SOLUCOES.lava['Rojão'](p), 'ganhou'); p.quadros(160);
+  assert.match(p.$('fim').textContent, /Level solved!.*New achievement: Light touch/s); confere(p, 'fim'); assert.ok(JSON.parse(p.w.localStorage.getItem('elementos:lava'))['Rojão']);
 });
 
 test('trocar de idioma guarda a escolha e não mexe em recorde nem em link', () => {
