@@ -246,7 +246,7 @@ test('nenhuma fase abre com Apagar na mão, e ele vem por último', () => {
   const p = abre(), l = [];
   for (const c of p.jogo.CAPITULOS) for (const f of c.fases) {
     p.jogo.vai('fase', p.jogo.acha(c.id, f.nome)); p.quadros(1);
-    const b = [...p.w.document.querySelectorAll('#paleta button')], nome = (x) => x?.textContent;
+    const b = [...p.w.document.querySelectorAll('#paleta button:not(#soltar)')], nome = (x) => x?.textContent;
     if (nome(b.find((x) => x.getAttribute('aria-pressed') === 'true')) !== nome(b[0]) || nome(b[0]) === 'Apagar' || b.slice(0, -1).some((x) => nome(x) === 'Apagar')) l.push(`${c.id} ${f.nome}`);
   }
   assert.deepEqual(l, []);
