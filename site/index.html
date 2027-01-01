@@ -1299,7 +1299,7 @@ const Tr=(s,...v)=>{
 };
 Tr.falta=new Set;
 if(idioma!=='pt'){
-  document.documentElement.lang='en';for(const[q,a]of[['link[rel=manifest]','href'],['meta[name=description]','content']]){const e=document.querySelector(q);e[a]=a==='href'?'manifest.en.webmanifest':Tr(e[a])}
+  document.documentElement.lang='en';for(const[q,a]of[['link[rel=manifest]','href'],['meta[name=description]','content']]){const e=document.querySelector(q);if(e)e[a]=a==='href'?'manifest.en.webmanifest':Tr(e[a])}
   const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);for(let n;n=w.nextNode();)if(n.data.trim()&&!n.parentElement.closest('script,style,#idiomas'))n.data=Tr(n.data.trim());
   for(const e of document.querySelectorAll('body [aria-label]'))e.setAttribute('aria-label',Tr(e.getAttribute('aria-label')));
 }
