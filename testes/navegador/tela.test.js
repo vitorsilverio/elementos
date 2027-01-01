@@ -9,6 +9,7 @@ const CONHECIDOS = {
 };
 const AXE = createRequire(import.meta.url).resolve('axe-core/axe.min.js');
 const EM_PE = TAMANHOS['celular em pé'];
+const EM_INGLES = ['celular em pé com as barras do navegador', 'celular estreito deitado', 'computador'];   // os textos têm outro tamanho: confere no menor em pé, no menor deitado e no computador
 const teste = emPartes((nome) => ({ todo: CONHECIDOS[nome] }));
 
 before(liga);
@@ -41,8 +42,8 @@ for (const [nome, tamanho] of Object.entries(TAMANHOS)) {
     const p = await abre(tamanho);
     try { assert.deepEqual(p.erros, []); } finally { await p.fecha(); }
   });
-  teste(`${nome} (${tamanho.join(' x ')}): tudo aparece e dá para tocar`, async () => {
-    const p = await abre(EM_PE), achados = {};
+  for (const ingles of EM_INGLES.includes(nome) ? [false, true] : [false]) teste(`${nome} (${tamanho.join(' x ')}): tudo aparece e dá para tocar${ingles ? ', em inglês' : ''}`, async () => {
+    const p = await abre(EM_PE, ingles ? { locale: 'en-US' } : {}), achados = {};
     try {
       await p.gira(tamanho);
       for (const { nome, vai } of await telas(p)) {
