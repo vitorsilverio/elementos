@@ -14,8 +14,9 @@ function ouve(cap, nome) {   // resolve a fase com um som de mentira e devolve o
 }
 
 test('a corda que queima chia como o pavio', () => {
-  for (const [c, n] of [['quase', 'Fósforo']]) { const { toca, nivel } = ouve(c, n); assert.ok(nivel.pavio > 0.5, n); assert.ok(!toca.calco, n); }
+  for (const [c, n] of [['quase', 'Fósforo'], ['grande', 'Trio']]) { const { toca, nivel } = ouve(c, n); assert.ok(nivel.pavio > 0.5, n); assert.ok(!toca.calco, n); }
 });
+test('a porta que para no alto toca a tranca', () => { assert.equal(ouve('grande', 'Sexteto').toca.tranca, 1); });
 test('Quase nada reveza as músicas dos desafios, e o Grande final fica com a dele em todas as fases', () => {
   const { jogo } = fase('quase', 'Um palmo'); let m = [];
   jogo.som.musica = (l) => { m = l; };
