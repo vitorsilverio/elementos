@@ -153,14 +153,14 @@ body:not([data-tela=livre]) #compartilhar{display:none}#compartilhar{flex:0 1 au
 #acoes button{display:grid;justify-items:center;align-content:start;gap:5px;padding:6px 2px;border:0;border-radius:14px;background:none;font-size:14px;line-height:1.12}
 #acoes canvas{width:60px;height:41px;border-radius:9px;image-rendering:pixelated;background:var(--noite);box-shadow:0 0 0 2px var(--borda)}#acoes button[aria-pressed=true] canvas{box-shadow:0 0 0 2px var(--tinta),0 0 0 5px var(--luz)}#acoes b{font-weight:700}
 #envio,#troca{top:50%;transform:translateY(-50%);width:calc(100% - 20px);max-width:380px;max-height:calc(100% - 16px);padding:14px 12px;border-radius:20px;text-align:center}
-#envio p,#troca p{margin:8px 0 0;font-size:16px;text-wrap:balance}#qr{width:min(100%,58vh);height:auto;aspect-ratio:1;margin:8px auto 0;border-radius:10px;image-rendering:pixelated;background:#fff}
+#envio p,#troca p{margin:8px 0 0;font-size:16px;text-wrap:balance}#envio{width:100%;max-width:640px;max-height:100%;padding:8px 0 12px;border-width:2px 0}#envio>:not(#qr){margin-left:12px;margin-right:12px}#envio #elo{width:calc(100% - 24px)}#envio .cab{flex-wrap:nowrap;text-align:left}#qr{display:block;width:min(100%,100vh - 190px);height:auto;aspect-ratio:1;margin:6px auto 0;image-rendering:pixelated;background:#fff}
 #elo{width:100%;margin-top:8px;padding:10px;border-radius:10px;border:2px solid var(--borda);background:var(--noite);color:var(--claro);font:inherit;font-size:16px;-webkit-user-select:text;user-select:text}
 .botoes{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.botoes button{flex:1 1 5.4em;display:grid;justify-items:center;align-content:center;gap:3px;min-height:52px;padding:4px 6px;border-radius:18px;font-size:15px;line-height:1.1}.botoes .ic{width:18px;height:18px}.botoes .forte{border:0;background:var(--brasa);color:var(--tinta)}
 #aviso{position:fixed;z-index:5;top:max(10px,env(safe-area-inset-top));left:12px;right:12px;margin:0 auto;max-width:420px;padding:12px 16px;border-radius:18px;border:2px solid var(--luz);background:#1b0f2bf7;text-align:center;cursor:pointer}
 @media(max-width:479px){[data-tela=livre] nav{flex-wrap:nowrap;padding:8px 6px 4px}[data-tela=livre] nav button{flex:1 1 40px;min-width:min-content;overflow:visible}[data-tela=livre] nav .longo{min-width:5.7em}}
 @media(max-height:560px) and (min-width:480px) and (orientation:landscape){#gaveta{left:auto;top:0;max-height:none;width:min(440px,62vw);border-width:0 0 0 2px;border-radius:0;margin:0}#compartilhar{grid-column:1/-1}[data-tela=livre] nav button{min-height:0}[data-tela=livre] #alvo{top:152px}
 [data-tela=livre] nav{align-items:center}[data-tela=livre] nav button b{padding:0;font-size:12px}#abremenu .ic{width:42px;height:27px}
-#envio:has(#qr:not([hidden])){display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 14px;max-width:560px;text-align:left}#envio #qr{grid-area:1/1/9/2;width:min(calc(100vh - 48px),46vw);margin:0}}
+#envio:has(#qr:not([hidden])){display:grid;grid-template-columns:auto minmax(0,1fr);align-content:start;height:100%;max-width:none;padding:0;border:0;border-radius:0;text-align:left}#envio #qr{grid-area:1/1/9/2;width:min(100vh,56vw);margin:0}#envio .cab{margin-top:6px}}
 </style>
 </head>
 <body data-tela="menu">
@@ -183,7 +183,7 @@ body:not([data-tela=livre]) #compartilhar{display:none}#compartilhar{flex:0 1 au
 <div id="visuais" role="group" aria-label="Visual do jogo" hidden><button id="vis-classico" class="porta" aria-pressed="true">Clássico</button><button id="vis-cartoon" class="porta" aria-pressed="false">Cartoon</button></div><button id="menosmov" class="porta" aria-pressed="false" data-i="quadro">Menos movimento</button><button id="abrecred" class="porta" data-i="estrela">Créditos</button><button id="abreapoio" class="porta leve" data-i="coracao">Apoie o jogo</button></section>
 <div id="fundo" hidden></div>
 <section id="gaveta" class="folha" role="dialog" aria-modal="true" aria-labelledby="gavt" hidden><div class="cab"><h2 id="gavt" tabindex="-1">Menu</h2><button id="cena" data-i="quadro">Cena</button><button class="fecha" data-i="fecha">Fechar</button></div><div id="grupos" role="group" aria-label="Grupos"></div><div id="acoes" role="group" aria-label="Materiais e ferramentas"></div></section>
-<section id="envio" class="folha" role="dialog" aria-modal="true" aria-labelledby="envt" hidden><h2 id="envt" tabindex="-1">Compartilhar criação</h2><canvas id="qr" role="img" aria-label="QR code do link desta criação"></canvas><p id="envp"></p><input id="elo" aria-label="Link da criação" readonly hidden><div class="botoes"><button id="enviar" class="forte" data-i="envia">Enviar</button><button id="copiar" data-i="copia">Copiar link</button><button class="fecha" data-i="fecha">Fechar</button></div></section>
+<section id="envio" class="folha" role="dialog" aria-modal="true" aria-labelledby="envt" hidden><div class="cab"><h2 id="envt" tabindex="-1">Compartilhar criação</h2><button class="fecha" data-i="fecha">Fechar</button></div><canvas id="qr" role="img" aria-label="QR code do link desta criação"></canvas><p id="envp"></p><input id="elo" aria-label="Link da criação" readonly hidden><div class="botoes"><button id="enviar" class="forte" data-i="envia">Enviar</button><button id="copiar" data-i="copia">Copiar link</button></div></section>
 <section id="troca" class="folha" role="dialog" aria-modal="true" aria-labelledby="trocat" hidden><h2 id="trocat" tabindex="-1">Abrir a criação do link?</h2><p id="trocap"></p><div class="botoes"><button id="abretroca" class="forte" data-i="toca">Abrir</button><button id="ficatroca" data-i="volta">Ficar com a minha</button></div></section>
 <p id="aviso" role="alert" hidden></p>
 <p id="codigo" hidden></p>
@@ -3571,6 +3571,33 @@ function poeCena(c){                      // apoia no chão; tela mais alta ganh
   poeL(1);temFundido=true;mexeuPedra=true;toques.length=0;sujo=true;
 }
 
+/* a versão simplificada, só para o QR code: junta aos vizinhos os grãos soltos de pó e de líquido, que são o que mais pesa nos bytes.
+   Só mexe em grão e no ar entre eles. Parede, fio, peça, vidro, metal, planta e o que queima ficam como estão, e perto do que conduz nada muda.
+   Se a água de sobra ligasse ou desligasse dois fios, a água também fica como estava. */
+const GRAOS=new Set([2,3,4,18,23,29,40,...Array.from({length:15},(_,k)=>41+k),59,61,162,163]),CONDUZ=new Set([30,32,56,57,62,63]),MOLHA=new Set([3,4]),NIVEIS_G=5;
+function simplifica(c,nivel){             // nivel de 1 (só os grãos sozinhos) a NIVEIS_G
+  const L=c.linhas,n=c.cel.length,fixo=new Uint8Array(n),perto=(x0,h0,x1,h1)=>{for(let h=Math.max(0,h0);h<=Math.min(L-1,h1);h++)for(let x=Math.max(0,x0);x<=Math.min(W-1,x1);x++)fixo[h*W+x]=1};
+  for(let i=0;i<n;i++){const q=c.cel[i];if(q&&!GRAOS.has(q))fixo[i]=1;if(CONDUZ.has(q))perto(i%W-2,(i/W|0)-2,i%W+2,(i/W|0)+2)}
+  for(const{f,v}of c.coisas)if(f.num<11){const k=PECAS[f.num-1];perto(v[0]-3,v[1]-3,v[0]+k.w+3,v[1]+k.h+3)}else if(f.num===33)perto(v[0]-14,v[1]-10,v[0]+14,v[1]+10);else if(f.num===45){const r=Math.ceil(Math.hypot(v.lw,v.lh)/2)+4,x=v.x>>3,h=v.y>>3;perto(x-r,h-r,x+r,h+r)}
+  const faz=agua=>{
+    let g=c.cel.slice();const r=nivel<3?1:nivel-1,conta_=new Uint16Array(256);
+    for(let vez=nivel<2?3:2;vez;vez--){
+      const o=g.slice();
+      for(let i=0;i<n;i++){
+        const q=g[i];if(fixo[i]||!agua&&MOLHA.has(q))continue;const x=i%W,h=i/W|0,vistos=[];
+        for(let b=Math.max(0,h-r);b<=Math.min(L-1,h+r);b++)for(let a=Math.max(0,x-r);a<=Math.min(W-1,x+r);a++){const u=g[b*W+a];if(u&&!GRAOS.has(u))continue;if(!conta_[u]++)vistos.push(u)}
+        let m=q;for(const u of vistos)if(conta_[u]>conta_[m]&&(agua||!MOLHA.has(u)))m=u;
+        if(m!==q&&(nivel>1||conta_[q]<3))o[i]=m;for(const u of vistos)conta_[u]=0}
+      g=o}
+    return g};
+  const ilhas=g=>{                        // que fios, e que peças, a água e o metal põem em contato
+    const de=new Int32Array(n).fill(-1),pilha=[],leva=q=>CONDUZ.has(q)||MOLHA.has(q);let k=0;
+    for(let i=0;i<n;i++)if(de[i]<0&&leva(g[i])){de[i]=k;pilha.push(i);while(pilha.length){const j=pilha.pop(),x=j%W;for(const u of[x?j-1:-1,x<W-1?j+1:-1,j-W,j+W])if(u>=0&&u<n&&de[u]<0&&leva(g[u])){de[u]=k;pilha.push(u)}}k++}
+    return de};
+  const mesmos=(a,b)=>{const A=ilhas(a),B=ilhas(b),ida=new Map,volta=new Map;for(let i=0;i<n;i++)if(fixo[i]&&A[i]>=0){if(B[i]<0||(ida.get(A[i])??B[i])!==B[i]||(volta.get(B[i])??A[i])!==A[i])return false;ida.set(A[i],B[i]);volta.set(B[i],A[i])}return true};
+  let g=faz(true);if(!mesmos(c.cel,g))g=faz(false);return{...c,cel:g};
+}
+
 /* os bytes viram letras (link) ou só algarismos (QR code, que guarda algarismo em menos espaço) */
 const ALFA='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_',CASAS=[0,3,5,8,10,13,15,17];
 const texto=b=>{let s='';for(let k=0;k<b.length;k+=3){const v=b[k]<<16|b[k+1]<<8|b[k+2];s+=ALFA[v>>18]+ALFA[v>>12&63]+(k+1<b.length?ALFA[v>>6&63]:'')+(k+2<b.length?ALFA[v&63]:'')}return s};
@@ -3588,20 +3615,23 @@ function leElo(s,max=ELO_MAX){            // '#c=letras' ou '#q=algarismos'. O t
   const l=/^#c=([\w-]+)/.exec(s),q=l?null:/^#q=(\d+)/.exec(s),b=l?deTexto(l[1]):q?deDigitos(q[1]):null;return b?desserializa(b,max):{erro:RUIM};
 }
 
-/* ───────── QR code (ISO 18004), correção M: um trecho em bytes para o endereço e um de algarismos para a criação ───────── */
+/* ───────── QR code (ISO 18004): um trecho em bytes para o endereço e um de algarismos para a criação ─────────
+   Dois níveis de correção. O M aguenta mais estrago; o L leva quase o dobro no mesmo tamanho, e só entra quando o M não basta. */
 const QR_EC=[0,10,16,26,18,24,16,18,22,22,26,30,22,22,24,24,28,28,26,26,26,26,28,28,28,28],QR_BL=[0,1,1,1,2,2,4,4,4,5,5,5,8,9,9,10,10,11,13,14,16,17,17,18,20,21];
+const QR_ECL=[0,7,10,15,20,26,18,20,24,30,18,20,24,26,30,22,24,28,30,28,28,28,28,30,30,26,28,30,30],QR_BLL=[0,1,1,1,1,1,2,2,2,2,4,4,4,4,4,6,6,6,6,7,8,8,9,9,10,12,12,12,13];
+const qrAlg=v=>v>26?14:v>9?12:10;            // bits que dizem quantos algarismos vêm
 const EXP=new Uint8Array(512),LOG=new Uint8Array(256);for(let k=0,v=1;k<255;k++){EXP[k]=EXP[k+255]=v;LOG[v]=k;v=v<<1^(v>>7)*285}
 const qrTotal=v=>{const a=v>1?(v/7|0)+2:0,l=v*4+17;return(l*l-192-31-2*(l-16)-(a?(a*a-3)*25-(a-2)*10:0)-(v>6?36:0))/8|0};
-const qrCabe=(v,letras,alg)=>12+(v>9?16:8)+letras*8+(v>9?12:10)-8+Math.ceil(alg*10/3)+8<=8*(qrTotal(v)-QR_EC[v]*QR_BL[v]);
-function qrcode(ini,alg,max=25){      // devolve {n, m} com m[y*n+x]=1 no escuro, ou null se não couber
-  let v=1;while(v<=max&&!qrCabe(v,ini.length,alg.length))v++;if(v>max)return null;
-  const n=v*4+17,dados=qrTotal(v)-QR_EC[v]*QR_BL[v],bits=[],p=(x,q)=>{for(let k=q-1;k>=0;k--)bits.push(x>>k&1)};
+const qrDados=(v,L)=>qrTotal(v)-(L?QR_ECL[v]*QR_BLL[v]:QR_EC[v]*QR_BL[v]),qrCabe=(v,letras,alg,L)=>12+(v>9?16:8)+letras*8+qrAlg(v)+Math.ceil(alg*10/3)<=8*qrDados(v,L);
+function qrcode(ini,alg,max=25,L=false){   // devolve {n, m} com m[y*n+x]=1 no escuro, ou null se não couber. L: correção menor
+  let v=1;while(v<=max&&!qrCabe(v,ini.length,alg.length,L))v++;if(v>max)return null;
+  const n=v*4+17,dados=qrDados(v,L),bits=[],p=(x,q)=>{for(let k=q-1;k>=0;k--)bits.push(x>>k&1)};
   p(4,4);p(ini.length,v>9?16:8);for(const c of ini)p(c.charCodeAt(0),8);
-  if(alg){p(1,4);p(alg.length,v>9?12:10)}for(let k=0;k<alg.length;k+=3){const t=alg.slice(k,k+3);p(+t,[0,4,7,10][t.length])}
+  if(alg){p(1,4);p(alg.length,qrAlg(v))}for(let k=0;k<alg.length;k+=3){const t=alg.slice(k,k+3);p(+t,[0,4,7,10][t.length])}
   for(let k=0;k<4&&bits.length<dados*8;k++)bits.push(0);while(bits.length%8)bits.push(0);
   const cw=[];for(let k=0;k<bits.length;k+=8)cw.push(parseInt(bits.slice(k,k+8).join(''),2));for(let k=0;cw.length<dados;k++)cw.push(k&1?17:236);
   // correção de erros: Reed-Solomon em cada bloco, e os blocos intercalados
-  const ec=QR_EC[v],nb=QR_BL[v],curto=dados/nb|0,longos=dados%nb,g=[1];
+  const ec=(L?QR_ECL:QR_EC)[v],nb=(L?QR_BLL:QR_BL)[v],curto=dados/nb|0,longos=dados%nb,g=[1];
   for(let k=0;k<ec;k++){g.push(0);for(let q=k+1;q>0;q--)g[q]^=g[q-1]&&EXP[LOG[g[q-1]]+k]}
   const D=[],E=[];for(let b=0,o=0;b<nb;b++){const t=curto+(b>=nb-longos),d=cw.slice(o,o+t),r=new Uint8Array(ec);o+=t;for(const x of d){const f=x^r[0];r.copyWithin(0,1);r[ec-1]=0;if(f)for(let q=0;q<ec;q++)r[q]^=EXP[LOG[g[q+1]]+LOG[f]]}D.push(d);E.push(r)}
   const fim=[];for(let k=0;k<=curto;k++)for(const d of D)if(k<d.length)fim.push(d[k]);for(let k=0;k<ec;k++)for(const e of E)fim.push(e[k]);
@@ -3612,7 +3642,7 @@ function qrcode(ini,alg,max=25){      // devolve {n, m} com m[y*n+x]=1 no escuro
   if(v>1){const q=(v/7|0)+2,passo=v===32?26:Math.ceil((n-13)/(q*2-2))*2,l=[6];for(let k=0;k<q-1;k++)l.splice(1,0,n-7-k*passo);
     for(const X of l)for(const Z of l)if(!(X===6&&Z===6||X===6&&Z===n-7||X===n-7&&Z===6))for(let b=-2;b<=2;b++)for(let a=-2;a<=2;a++)bota(X+a,Z+b,Math.max(Math.abs(a),Math.abs(b))!==1)}
   if(v>6){let r=v;for(let k=0;k<12;k++)r=r<<1^(r>>11)*0x1f25;r|=v<<12;for(let k=0;k<18;k++){const a=n-11+k%3,b=k/3|0;bota(a,b,r>>k&1);bota(b,a,r>>k&1)}}
-  const formato=(M,q)=>{let r=q;for(let k=0;k<10;k++)r=r<<1^(r>>9)*0x537;r=(q<<10|r)^0x5412;const B=(x,y,k)=>{M[y*n+x]=r>>k&1;f[y*n+x]=1};
+  const formato=(M,q)=>{if(L)q|=8;let r=q;for(let k=0;k<10;k++)r=r<<1^(r>>9)*0x537;r=(q<<10|r)^0x5412;const B=(x,y,k)=>{M[y*n+x]=r>>k&1;f[y*n+x]=1};
     for(let k=0;k<6;k++)B(8,k,k);B(8,7,6);B(8,8,7);B(7,8,8);for(let k=9;k<15;k++)B(14-k,8,k);
     for(let k=0;k<8;k++)B(n-1-k,8,k);for(let k=8;k<15;k++)B(8,n-15+k,k);M[(n-8)*n+8]=1;f[(n-8)*n+8]=1};
   formato(m,0);
@@ -3620,7 +3650,7 @@ function qrcode(ini,alg,max=25){      // devolve {n, m} com m[y*n+x]=1 no escuro
   const MASC=[(x,y)=>(x+y)%2,(x,y)=>y%2,x=>x%3,(x,y)=>(x+y)%3,(x,y)=>((x/3|0)+(y/2|0))%2,(x,y)=>x*y%2+x*y%3,(x,y)=>(x*y%2+x*y%3)%2,(x,y)=>((x+y)%2+x*y%3)%2];
   let melhor=null,nota=1e9;
   for(let q=0;q<8;q++){const M=m.slice();for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(!f[y*n+x]&&!MASC[q](x,y))M[y*n+x]^=1;formato(M,q);const s=feiura(M,n);if(s<nota){nota=s;melhor=M}}
-  return{n,m:melhor,v};
+  return{n,m:melhor,v,L};
 }
 function feiura(m,n){                     // a máscara boa é a que não cria manchas nem imita os cantos
   let s=0,e=0;for(const v of m)e+=v;
@@ -6742,22 +6772,28 @@ function recebe(aberta){                        // o endereço trouxe uma criaç
 addEventListener('hashchange',()=>recebe(true));
 
 /* compartilhar */
-const QR_VERSAO=22;                       // acima disso cada quadradinho fica com menos de meio milímetro na tela de um celular, e a câmera erra
+const QR_VERSAO=22,QR_MAIOR=28;           // com correção M e com L. O QR code ocupa a largura toda da tela: no 28 são 137 quadradinhos com a margem, meio milímetro cada um num celular de 68 mm
+function qrDaCena(c,b){                   // {q, simples} ou null. Primeiro a criação exata; se não couber, junta os grãos só o quanto for preciso
+  const tenta=b=>{const d=digitos(b),i=SITE+'#q=';return qrcode(i,d,QR_VERSAO)||qrcode(i,d,QR_MAIOR,true)};
+  let q=tenta(b);if(q)return{q,simples:0};
+  for(let k=1;k<=NIVEIS_G;k++){c=simplifica(c,k);q=tenta(serializa(c));if(q)return{q,simples:k}}
+  return null;
+}
 let elo='';
 function desenhaQR(q){
   const c=$('qr'),s=8,n=q.n+8,L=n*s;c.width=c.height=L;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,L,L);g.fillStyle='#1b1020';
   for(let y=0;y<q.n;y++)for(let x=0;x<q.n;x++)if(q.m[y*q.n+x])g.fillRect((x+4)*s,(y+4)*s,s,s);
-  const k=ladoIcone(q.n)*s,o=(L-k)/2;g.fillStyle='#fff';g.fillRect(o,o,k,k);
+  const k=ladoIcone(q.n,q.L)*s,o=(L-k)/2;g.fillStyle='#fff';g.fillRect(o,o,k,k);
   const i=new Image();i.onload=()=>g.drawImage(i,o+s*.6,o+s*.6,k-s*1.2,k-s*1.2);i.src=document.querySelector('link[rel=icon]').href;   // o ícone do jogo, no meio
 }
-const ladoIcone=n=>{const k=Math.round(n*.19);return k%2?k:k-1};   // em quadradinhos, sempre ímpar. A correção de erros repõe o que ele cobre
+const ladoIcone=(n,L)=>{const k=Math.round(n*(L?.12:.19));return k%2?k:k-1};   // em quadradinhos, sempre ímpar. A correção de erros repõe o que ele cobre
 function compartilha(){
   for(const k of[...dedos.keys()])larga(k);let c=null,b=null;
   try{c=retrata();if(c)b=serializa(c)}catch(q){if(q!==NAO_CABE)throw q}
   if(!c&&!b){let vazia=true;for(let i=0;i<N&&vazia;i++)vazia=!mat[i];if(vazia){diz('A cena está vazia. Crie alguma coisa primeiro.',3200);return}}
   elo=b?SITE+'#c='+texto(b):'';if(elo.length-SITE.length>ELO_MAX)elo='';
-  const q=elo&&qrcode(SITE+'#q=',digitos(b),QR_VERSAO);$('qr').hidden=!q;if(q)desenhaQR(q);
-  $('envp').textContent=!elo?'Esta criação é grande demais para caber num link. Tire algumas coisas e tente de novo.':q?'Aponte a câmera de outro celular ou envie o link. Quem abrir vê a sua criação.':'Esta criação tem detalhes demais para um QR code que a câmera leia. Envie o link.'+(elo.length>ELO_LONGO?' Ele é comprido, e algum aplicativo pode cortá-lo.':'');
+  const r=elo&&qrDaCena(c,b);$('qr').hidden=!r;if(r)desenhaQR(r.q);
+  $('envp').textContent=!elo?'Esta criação é grande demais para caber num link. Tire algumas coisas e tente de novo.':r?r.simples?'Aponte a câmera de outro celular. O QR code leva a criação com menos grãos soltos; o link leva ela exata.':'Aponte a câmera de outro celular ou envie o link. Quem abrir vê a sua criação.':'Desta vez não deu para fazer o QR code: a criação tem detalhes demais, mesmo juntando os grãos soltos. Para ter um, apague um pouco dela. O link leva tudo.'+(elo.length>ELO_LONGO?' Ele é comprido, e algum aplicativo pode cortá-lo.':'');
   $('enviar').hidden=!elo||!navigator.share;$('copiar').hidden=!elo;rotula($('copiar'),'Copiar link');$('elo').hidden=true;$('elo').value=elo;abreFolha('envio');if(elo&&(mexeu||minha))criou();   // o QR code já é compartilhar, e daqui não dá para saber quem o leu
 }
 $('compartilhar').onclick=compartilha;
@@ -6932,7 +6968,7 @@ function pintaConquistas(){
   $('conquistas').scrollTop=0;
 }
 if(hot?.ready)hot.ready(inicia);else inicia(hot?.data);
-window.jogo={ondeFoi,apoio:APOIO,codigoPix,crc16,qrcode,livre:{get objs(){return objs},get sois(){return soisL},acoes,gruposL,montaLivre,poeObj,tiraObj,OBJ,TETO,retrata,serializa,desserializa,poeCena,texto,digitos,deTexto,deDigitos,leElo,CODIGO,FICHAS,SEM_CODIGO,LEITORES,VERSAO,SITE,ELO_MAX,QR_VERSAO,MATS,PECAS,ladoIcone,qrcode,guardaLivre,compartilha,get elo(){return elo},get meu(){return meu},get dedos(){return dedos},get ferr(){return ferr}},W,som,surpresas:{SEGREDOS,segredos,ganhas,soltaLogo,tocaCeu,lugarDoCeu,get queda(){return queda},get ceu(){return astro},get sono(){return sono},adormece(ms=SONO){parado_=performance.now()-ms-1},get imagem(){return vistas[0]},cutuca:cutucaImagem},get cordel(){return cordel},poeVisual,lume:LUME,BESTIARIO,get net(){return net},get nuvens(){return nuvens},vai,placar,CAPITULOS,acha,conta,get J(){return J},get H(){return H},get mat(){return mat},get dat(){return dat},get comps(){return comps},get plantas(){return plantas},get imas(){return imas},gesto,get pontas(){return pontas},get sementes(){return sementes},abertas,get np(){return np},get vel(){return vel},get luz(){return{fachos,espelhos,corolas,jorros,get cores(){return luzM},get pontos(){return nL}}},get terra(){return{tatus,escoras,get toca(){return toca},get apoio(){return apoio}}},get lava(){return{bocas,get geada(){return geada},get quanta(){return nLava},get pomes(){return nPomes}}},get metal(){return{pecas,formas,sinos,pratos,corpo,forja,tiraPeca}},get vento(){return{ax,ay,respiros,cataventos,dentes,plumas,brotos,sopros}},logo(cv){const v=vista(cv,{id:'logo'},176,40);return{largura:v.w,altura:v.h,pontos:v.u}},get ondas(){return{agitada,altura:oH,quantas:oN,linha:oY}},empurra,get pm(){return pm},get buf(){return buf},get emCurto(){return emCurto},get tk(){return tk},get flow(){return flow},get raios(){return raios},FERR,poe,passo,pinta,limpa,cena,carimba,escolhe,mede};
+window.jogo={ondeFoi,apoio:APOIO,codigoPix,crc16,qrcode,livre:{get objs(){return objs},get sois(){return soisL},acoes,gruposL,montaLivre,poeObj,tiraObj,OBJ,TETO,retrata,serializa,desserializa,poeCena,texto,digitos,deTexto,deDigitos,leElo,CODIGO,FICHAS,SEM_CODIGO,LEITORES,VERSAO,SITE,ELO_MAX,QR_VERSAO,QR_MAIOR,qrDaCena,simplifica,NIVEIS_G,MATS,PECAS,ladoIcone,qrcode,guardaLivre,compartilha,get elo(){return elo},get meu(){return meu},get dedos(){return dedos},get ferr(){return ferr}},W,som,surpresas:{SEGREDOS,segredos,ganhas,soltaLogo,tocaCeu,lugarDoCeu,get queda(){return queda},get ceu(){return astro},get sono(){return sono},adormece(ms=SONO){parado_=performance.now()-ms-1},get imagem(){return vistas[0]},cutuca:cutucaImagem},get cordel(){return cordel},poeVisual,lume:LUME,BESTIARIO,get net(){return net},get nuvens(){return nuvens},vai,placar,CAPITULOS,acha,conta,get J(){return J},get H(){return H},get mat(){return mat},get dat(){return dat},get comps(){return comps},get plantas(){return plantas},get imas(){return imas},gesto,get pontas(){return pontas},get sementes(){return sementes},abertas,get np(){return np},get vel(){return vel},get luz(){return{fachos,espelhos,corolas,jorros,get cores(){return luzM},get pontos(){return nL}}},get terra(){return{tatus,escoras,get toca(){return toca},get apoio(){return apoio}}},get lava(){return{bocas,get geada(){return geada},get quanta(){return nLava},get pomes(){return nPomes}}},get metal(){return{pecas,formas,sinos,pratos,corpo,forja,tiraPeca}},get vento(){return{ax,ay,respiros,cataventos,dentes,plumas,brotos,sopros}},logo(cv){const v=vista(cv,{id:'logo'},176,40);return{largura:v.w,altura:v.h,pontos:v.u}},get ondas(){return{agitada,altura:oH,quantas:oN,linha:oY}},empurra,get pm(){return pm},get buf(){return buf},get emCurto(){return emCurto},get tk(){return tk},get flow(){return flow},get raios(){return raios},FERR,poe,passo,pinta,limpa,cena,carimba,escolhe,mede};
 }
 // Guarda o jogo no aparelho, para abrir sem internet (sw.js). Se não der, joga-se igual, só que com a rede.
 if('serviceWorker' in navigator&&document.querySelector('link[rel=manifest]'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}));

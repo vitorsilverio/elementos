@@ -153,12 +153,53 @@ test('compartilhar: o endereço é sempre o do jogo, o QR code se lê com o íco
   const nada = nova(); nada.botao('compartilhar'); assert.equal($(nada, 'envio').hidden, true); assert.match($(nada, 'dica').textContent, /vazia/);
 });
 
-test('o QR code de todo tamanho usado se lê de volta, com o ícone por cima e sobra na correção', () => {
+test('o QR code de todo tamanho usado se lê de volta, nos dois níveis de correção, com o ícone por cima e sobra', () => {
   const p = nova(), l = p.jogo.livre, ini = l.SITE + '#q='; let pior = 0; const vistas = new Set();
-  for (let n = 5; n < 900; n += 9) {
-    const alg = l.digitos(p.w.Uint8Array.from({ length: n }, (_, k) => (k * 73 + n * 31) & 255)), q = l.qrcode(ini, alg, l.QR_VERSAO); if (!q) break; if (vistas.has(q.v)) continue; vistas.add(q.v);
-    const limpo = leQR(q.m, q.n); assert.equal(limpo.texto, ini + alg); assert.equal(limpo.erros, 0);
-    for (const cor of [0, 1]) { const m = [...q.m], k = l.ladoIcone(q.n), a = (q.n - k) / 2; assert.equal(a % 1, 0); for (let y = 0; y < k; y++) for (let x = 0; x < k; x++) m[(a + y) * q.n + a + x] = cor; const r = leQR(m, q.n); assert.equal(r.texto, ini + alg, `versão ${q.v}`); pior = Math.max(pior, r.erros / r.folga); }
+  for (const L of [false, true]) for (let n = L ? 620 : 5; n < 1600; n += L ? 17 : 9) {
+    const alg = l.digitos(p.w.Uint8Array.from({ length: n }, (_, k) => (k * 73 + n * 31) & 255)), q = l.qrcode(ini, alg, L ? l.QR_MAIOR : l.QR_VERSAO, L); if (!q) break; const nome = (L ? 'L' : 'M') + q.v; if (vistas.has(nome)) continue; vistas.add(nome);
+    const limpo = leQR(q.m, q.n); assert.equal(limpo.texto, ini + alg); assert.equal(limpo.erros, 0); assert.equal(limpo.nivel, nome[0]);
+    for (const cor of [0, 1]) { const m = [...q.m], k = l.ladoIcone(q.n, L), a = (q.n - k) / 2; assert.equal(a % 1, 0); for (let y = 0; y < k; y++) for (let x = 0; x < k; x++) m[(a + y) * q.n + a + x] = cor; const r = leQR(m, q.n); assert.equal(r.texto, ini + alg, `versão ${nome}`); pior = Math.max(pior, r.erros / r.folga); }
   }
-  assert.ok(vistas.has(l.QR_VERSAO) && vistas.size > 12, [...vistas].join()); assert.ok(pior < 0.75, `o ícone gasta ${Math.round(pior * 100)}% da correção`);
+  assert.ok(vistas.has('M' + l.QR_VERSAO) && vistas.has('L' + l.QR_MAIOR) && vistas.size > 18, [...vistas].join()); assert.ok(pior < 0.75, `o ícone gasta ${Math.round(pior * 100)}% da correção`);
+  // com a margem, cada quadradinho tem perto de meio milímetro na largura de um celular comum
+  assert.ok(68 / (l.QR_MAIOR * 4 + 17 + 8) > 0.495);
+});
+
+// Só grão solto e ar podem mudar. Devolve quantos quadradinhos mudaram
+function soGraos(a, b) {
+  const grao = new Set([0, 2, 3, 4, 18, 23, 29, 40, 59, 61, 162, 163, ...Array.from({ length: 15 }, (_, k) => 41 + k)]); let n = 0;
+  assert.equal(a.cel.length, b.cel.length); for (let i = 0; i < a.cel.length; i++) if (a.cel[i] !== b.cel[i]) { n++; assert.ok(grao.has(a.cel[i]) && grao.has(b.cel[i]), `${a.cel[i]} virou ${b.cel[i]}`); }
+  assert.deepEqual(a.coisas.map((o) => JSON.stringify(o.v)), b.coisas.map((o) => JSON.stringify(o.v))); return n;
+}
+const leTela = (p) => { const c = p.w.document.getElementById('qr'), n = c.width / 8 - 8; return n; };
+
+test('a cena de abertura do modo livre, mexida ou não, tem QR code com a criação exata', () => {
+  for (const mexe of [false, true]) {
+    const p = abre({ largura: 320, altura: 376, semente: 2 }); p.jogo.vai('livre'); p.quadros(5); if (mexe) { risco(p, 'Areia', [[90, 60], [120, 66], [150, 70]]); risco(p, 'Água', [[30, 30], [140, 36]]); risco(p, 'Fogo', [[110, 90], [150, 95]]); } p.quadros(200);
+    const l = p.jogo.livre, c = l.retrata(), b = l.serializa(c), r = l.qrDaCena(c, b); assert.ok(r, 'sem QR code'); assert.equal(r.simples, 0); assert.ok(leQR(r.q.m, r.q.n).texto.endsWith(l.digitos(b)));
+    p.botao('compartilhar'); assert.equal($(p, 'qr').hidden, false); assert.equal(leTela(p), r.q.n); assert.doesNotMatch($(p, 'envp').textContent, /grãos/); assert.deepEqual(falhas(p), []);
+  }
+});
+
+test('criação cheia de grãos: o QR code leva ela com menos grãos soltos, o link leva ela exata, e as duas abrem', () => {
+  const p = abre({ largura: 320, altura: 376, semente: 3 }); p.jogo.vai('livre'); p.quadros(5); const l = p.jogo.livre, H = p.jogo.H;
+  // barulho de areia, água e lava no ar, em volta do que já estava lá
+  let z = 7; for (let k = 0; k < 2600; k++) { z = (z * 48271) % 2147483647; const x = z % 176; z = (z * 48271) % 2147483647; const y = 8 + z % (H - 60); if (!p.jogo.mat[y * 176 + x]) p.jogo.poe(y * 176 + x, [2, 3, 38][k % 3], 0); }
+  const c = l.retrata(), b = l.serializa(c), r = l.qrDaCena(c, b); assert.ok(b.length > 1500, `${b.length} bytes`); assert.ok(r && r.simples > 0);
+  const lido = leQR(r.q.m, r.q.n).texto, q = abre({ largura: 320, altura: 376 }); chega(q, lido.slice(l.SITE.length));
+  let s = c; for (let k = 1; k <= r.simples; k++) s = l.simplifica(s, k); assert.ok(soGraos(c, s) > 100);
+  assert.deepEqual([...l.desserializa(l.deDigitos(lido.slice(lido.indexOf('=') + 1))).cena.cel], [...s.cel], 'o QR code leva a versão simplificada, e só ela');
+  q.quadros(300); assert.deepEqual(falhas(q), []);
+  p.botao('compartilhar'); assert.equal($(p, 'qr').hidden, false); assert.match($(p, 'envp').textContent, /menos grãos soltos.*link.*exata/); assert.ok(l.elo.endsWith(l.texto(b)));
+});
+
+test('juntar os grãos não liga nem desliga fio, e não mexe em parede, peça nem no que está perto do fio', () => {
+  const p = nova(), l = p.jogo.livre; CENAS.circuito?.(p); for (const nome of Object.keys(CENAS)) { const q = nova(); CENAS[nome](q); const c = q.jogo.livre.retrata(); let s = c; for (let k = 1; k <= q.jogo.livre.NIVEIS_G; k++) { s = q.jogo.livre.simplifica(s, k); soGraos(c, s); } }
+  // dois fios separados por um fiapo de água: a água continua ligando os dois. E dois fios com uma poça perto: continuam separados
+  const L = 60, cel = new p.w.Uint8Array(176 * L), c = { linhas: L, cel, coisas: [] }, em = (x, h) => h * 176 + x;
+  for (let x = 10; x < 60; x++) cel[em(x, 30)] = 30; for (let x = 80; x < 130; x++) cel[em(x, 30)] = 30; for (let x = 60; x < 80; x++) cel[em(x, 30)] = 3;
+  for (let x = 20; x < 120; x += 2) for (let h = 5; h < 20; h += 2) cel[em(x, h)] = 3;
+  let s = c; for (let k = 1; k <= l.NIVEIS_G; k++) s = l.simplifica(s, k); for (let x = 60; x < 80; x++) assert.equal(s.cel[em(x, 30)], 3, `furou a água em ${x}`);
+  cel[em(70, 30)] = 0; s = c; for (let k = 1; k <= l.NIVEIS_G; k++) s = l.simplifica(s, k); const fila = [em(10, 30)], visto = new Set(fila); while (fila.length) { const i = fila.pop(); for (const u of [i - 1, i + 1, i - 176, i + 176]) if ([3, 4, 30].includes(s.cel[u]) && !visto.has(u)) { visto.add(u); fila.push(u); } }
+  assert.ok(!visto.has(em(129, 30)), 'a água ligou os dois fios'); assert.ok(soGraos(c, s) > 50);
 });
