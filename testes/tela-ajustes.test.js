@@ -38,6 +38,11 @@ test('o aviso do começo da fase fica doze segundos, e só o dedo que chega nele
   p = comRecado('agua', 'Dois furos'); p.solta('Pedra fria', 62, baixo); p.jogo.vai('menu'); p.jogo.vai('fase', p.jogo.acha('agua', 'Nuvem')); assert.equal(p.vejo(), '', 'a novidade não atravessa de uma fase para outra');
 });
 
+test('a descoberta aparece na hora, e o aviso da fase volta depois dela', () => {
+  const p = comRecado('agua', 'Dois furos'), baixo = p.jogo.H - 44; p.solta('Pedra fria', 62, baixo); for (let k = 0; k < 900 && !/descobriu/.test(p.vejo()); k++) p.quadros(1); assert.match(p.vejo(), /^Você descobriu/);
+  p.passa(3400); assert.match(p.vejo(), /arrastar/); p.passa(6000); assert.match(p.vejo(), /^Novo no bestiário/); p.passa(3200); assert.equal(p.vejo(), ''); assert.deepEqual(p.erros, []);
+});
+
 test('no modo livre, o recado de limite aparece no toque que passou da conta, e o toque seguinte o apaga', () => {
   const p = comRecado('livre'); p.jogo.limpa(); p.usa('Sino'); const t = p.jogo.livre.OBJ.sino.teto; for (let k = 0; k <= t; k++) { p.ev('pointerdown', 20 + k * 30, 120); p.quadros(2); if (k < t) p.ev('pointerup', 20 + k * 30, 120); }
   assert.match(p.vejo(), /máximo/); p.ev('pointerup', 20 + t * 30, 120); assert.match(p.vejo(), /máximo/, 'levantar o dedo não apaga'); p.usa('Parede'); p.ev('pointerdown', 20, 60); assert.equal(p.vejo(), '');

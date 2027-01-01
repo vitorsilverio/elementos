@@ -6694,14 +6694,15 @@ function apresenta(f){                    // no primeiro toque da fase: o que el
   const aqui=f.cap.id+':'+f.nome,novos=BESTIARIO.e.filter(e=>!e.oculto&&e.em.includes(aqui)&&!conhece(e));
   if(!novos.length)return;
   placar.anota('e',novos.map(e=>e.id));const l=novos.filter(e=>grupos().some(g=>g[1].includes(e))).map(e=>Tr(e.nome));
-  if(l.length)recado=l.length>3?Tr`Novo no bestiário: ${l.length} elementos`:Tr`Novo no bestiário: ${l.join(', ')}`;   // daRecado mostra quando a caixa estiver livre
+  if(l.length)filaV.push([l.length>3?Tr`Novo no bestiário: ${l.length} elementos`:Tr`Novo no bestiário: ${l.join(', ')}`,3200]);   // daRecado mostra quando a caixa estiver livre
 }
 function reage(id){                       // chamada de dentro da simulação: tem de custar quase nada quando já é conhecida
   if(placar.livro.r[id]===1||modo!=='fase'&&modo!=='livre'||feita()||(J?!J.tocou:!mexeu||enfeite))return;
   const r=BESTIARIO.r.find(r=>r.id===id);if(!r)return;
   const nova=r.revela&&!conhece(BESTIARIO.e.find(e=>e.id===r.revela));
   placar.anota('r',[id]);placar.anota('e',r.de.filter(q=>!BESTIARIO.e.find(e=>e.id===q)?.oculto));
-  if(visivel(r))diz(nova?Tr`Você descobriu: ${Tr(BESTIARIO.e.find(e=>e.id===r.revela).oculto)}. ${r.texto}`:Tr`Reação nova: ${r.texto}`,3400);
+  if(visivel(r)){if(avisoV)filaV.unshift([avisoV,6000]);   // a descoberta aparece na hora, e o aviso da fase volta depois dela
+    diz(nova?Tr`Você descobriu: ${Tr(BESTIARIO.e.find(e=>e.id===r.revela).oculto)}. ${r.texto}`:Tr`Reação nova: ${r.texto}`,3400)}
 }
 
 /* Progresso e recordes passam só por aqui. Ficam no aparelho; para guardar em outro lugar, basta trocar ler e guardar. */
@@ -6809,17 +6810,17 @@ function mede(){
 const pos=e=>{const r=tela.getBoundingClientRect();return[(e.clientX-r.left)/r.width*W,(e.clientY-r.top)/r.height*H]};
 let some=0;
 let lendo=false;                          // a dica da fase está aberta: a cena espera até o próximo toque
-let fica=false,recado='';                 // fica: recado que só o dedo por perto apaga. recado: novidade do bestiário à espera de vez
-function diz(t,ms,firme){lendo=false;fica=!!firme;dica.textContent=t;dica.className='';clearTimeout(some);if(ms)some=setTimeout(()=>{cala();daRecado()},ms)}
-function cala(){fica=false;dica.className='some'}
-function abreAviso(f){diz(f.aviso,f.espera?0:12000,!f.espera)}   // na fase que espera, o aviso é justamente para tocar: o toque o apaga
+let fica=false,avisoV='',filaV=[];          // fica: recado que só o dedo por perto apaga. avisoV: o do começo da fase, enquanto está na tela. filaV: o que espera a vez, [texto, tempo]
+function diz(t,ms,firme){lendo=false;fica=!!firme;avisoV='';dica.textContent=t;dica.className='';clearTimeout(some);if(ms)some=setTimeout(()=>{cala();daRecado()},ms)}
+function cala(){fica=false;avisoV='';dica.className='some'}
+function abreAviso(f){diz(f.aviso,f.espera?0:12000,!f.espera);if(!f.espera)avisoV=f.aviso}   // na fase que espera, o aviso é justamente para tocar: o toque o apaga
 const noAlto=y=>y<dica.getBoundingClientRect().bottom+12;
 function desvia(e){if(!fica||noAlto(e.clientY))cala()}   // o dedo chegou ao recado: ele sai da frente
 function daRecado(){                      // só com a caixa livre, a partida andando e nenhum dedo no alto da cena
-  if(!recado||dica.className!=='some')return;const t=recado;
-  if(!J||J.fim||feita()){recado='';return}
+  if(!filaV.length||dica.className!=='some')return;
+  if(!J||J.fim||feita()){filaV=[];return}
   const r=tela.getBoundingClientRect();for(const p of dedos.values())if(noAlto(r.top+p.y/H*r.height))return;
-  recado='';diz(t,3200,true);
+  diz(...filaV.shift(),true);
 }
 tela.addEventListener('pointerdown',e=>{e.preventDefault();try{tela.setPointerCapture(e.pointerId)}catch{}if(!J&&modo!=='livre'){cutuca(...pos(e));return}lendo=false;desvia(e);aperta(e.pointerId,...pos(e));daRecado()});   // primeiro tira o recado velho: o que o toque disser tem de ficar
 tela.addEventListener('pointermove',e=>{if(!dedos.has(e.pointerId))return;if(fica)desvia(e);const l=e.getCoalescedEvents?.()||[];for(const c of l.length?l:[e])arrasta(e.pointerId,...pos(c))});
@@ -6921,7 +6922,7 @@ function vai(m,x,semRegistro){
   const cap=m==='capitulo'?x:m==='fase'&&!x.feita?x.cap:null,minhaF=m==='fase'&&x.feita&&x.feita!=='veio';
   if(!semRegistro)registra(m==='menu'?[]:m==='fase'&&x.feita?pilhaFeita(x):cap?[{m:'capitulos'},{m:'capitulo',c:cap.id},...m==='fase'?[{m,c:cap.id,n:x.nome}]:[]]:m==='creditos'?[{m:'opcoes'},{m}]:m==='apoio'?[{m:'opcoes'},{m:'creditos'},{m}]:[{m}]);
   if(modo==='opcoes'&&m!==modo)$('codigo').hidden=true;saiDoMenu();
-  esqueceCerteza();lendo=fica=false;recado='';modo=m;capAtual=cap;fala('');document.body.dataset.tela=m;if(m==='fase'&&x.feita)document.body.dataset.feita=x.feita;else delete document.body.dataset.feita;$('fim').hidden=true;fimVisto='';clearTimeout(some);dica.className='some';
+  esqueceCerteza();lendo=fica=false;avisoV='';filaV=[];modo=m;capAtual=cap;fala('');document.body.dataset.tela=m;if(m==='fase'&&x.feita)document.body.dataset.feita=x.feita;else delete document.body.dataset.feita;$('fim').hidden=true;fimVisto='';clearTimeout(some);dica.className='some';
   for(const b of[$('voltar'),$('sair')])rotula(b,minhaF?Tr('Editar'):m==='fase'&&x.feita?Tr('Início'):m==='fase'?Tr('Fases'):m==='capitulo'?Tr('Capítulos'):m==='creditos'?Tr('Opções'):m==='apoio'?Tr('Créditos'):Tr('Início'));
   if(m==='fase'){$('alvo').textContent=x.feita?x.alvo:numero(x)+'. '+x.alvo;limpaDiz('Recomeçar');J={def:x};montaPaleta(mao(x))}
   else{
