@@ -30,7 +30,7 @@ Depois vêm os desafios, que misturam os elementos:
 
 O que cada capítulo apresenta está em [`ELEMENTOS.md`](ELEMENTOS.md), sem estragar as surpresas.
 
-O **modo livre** deixa todos os materiais à mão, sem objetivo. O que você cria vai inteiro num link, e num QR code quando cabe, para mandar a quem quiser.
+O **modo livre** deixa todos os materiais à mão, sem objetivo. O que você cria vai inteiro num link, e quase sempre também num QR code, para mandar a quem quiser.
 
 ## Como funciona
 
