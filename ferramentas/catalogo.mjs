@@ -68,7 +68,7 @@ const estreia = (e) => (e.apresentado?.includes(':') ? e.apresentado.split(':') 
 export function pendencias(elementos, { lista, onde }) {
   const ordem = (f) => lista.findIndex(([c, n]) => c === f.cap && n === f.nome);
   return elementos.flatMap((e) => {
-    const u = onde[e.id]; if (!u.length) return [];
+    const u = onde[e.id]; if (!u.length || e.semFase) return [];   // semFase: alguém decidiu que ele não precisa de fase própria, e o campo diz quem
     const nova = e.apresentado && lista.findIndex(([c, n]) => c === estreia(e)[0] && n === estreia(e)[1]);
     const antes = e.apresentado ? u.filter((f) => ordem(f) < nova) : u;
     return antes.length ? [{ e, antes }] : [];
@@ -84,7 +84,7 @@ const VIVOS = ['agua', 'nascente', 'vapor', 'nuvem', 'sol', 'fogo', 'fumaca', 'f
 export function paraPagina(elementos, surpresas, reacoes, onde) {   // o que o bestiário precisa, e só dos elementos que já estão no jogo
   const e = elementos.filter((x) => x.situacao === 'no jogo').map((x) => {
     const [tipo, v] = x.figura.split(':'), s = surpresas.find((y) => y.id === x.id);
-    const em = x.surpresa ? [`${x.capitulo}:${x.apresentado}`] : onde[x.id].map((f) => `${f.cap}:${f.nome}`);
+    const em = x.surpresa || !x.codigo ? [`${x.capitulo}:${x.apresentado}`] : onde[x.id].map((f) => `${f.cap}:${f.nome}`);
     return { id: x.id, g: x.capitulo, nome: x.nome, faz: s?.faz ?? x.faz, fig: v ? [tipo, tipo === 'm' ? numeros[v] : v] : ['d', tipo], em, ...(s && { oculto: s.nome }), ...(VIVOS.includes(x.id) && { vivo: 1 }), ...(x.livre && { lv: comNumero(x.livre) }) };
   });
   return { e, r: reacoes };
@@ -98,6 +98,7 @@ async function main() {
   const lembrete = falta.length
     ? falta.map(({ e, antes }) => `- **${e.nome}**, de ${CAPS[e.capitulo]}: ${e.apresentado ? `só é apresentado em ${estreia(e)[1]}, mas já aparece em` : 'aparece em'} ${fases(antes)}.`).join('\n')
     : 'Nada: todo elemento em uso tem a sua fase de apresentação.';
+  const sem = elementos.filter((e) => e.semFase).map((e) => `\nSem fase própria: **${e.nome}**, de ${CAPS[e.capitulo]}, por ${e.semFase}.\n`).join('');
   if (process.argv.includes('--resumo')) { console.log(`## Falta apresentar\n\n${lembrete}\n\nÉ só um lembrete: não impede nada.`); return; }
   const linhas = (cap) => elementos.filter((e) => e.capitulo === cap).map((e) => {
     const depois = u.onde[e.id].filter((f) => f.nome !== estreia(e)[1] || f.cap !== estreia(e)[0]);
@@ -116,7 +117,7 @@ Esta página é escrita por \`npm run catalogo\`, que joga todas as fases. Para 
 Usar um elemento antes da hora é permitido. Esta lista só lembra de fazer a fase que o apresenta.
 
 ${lembrete}
-${Object.entries(CAPS).filter(([c]) => elementos.some((e) => e.capitulo === c)).map(([c, n]) => `
+${sem}${Object.entries(CAPS).filter(([c]) => elementos.some((e) => e.capitulo === c)).map(([c, n]) => `
 ## ${n}
 
 | Elemento | Categoria | Apresentado em | Também aparece em | Situação |

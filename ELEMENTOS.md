@@ -8,7 +8,9 @@ Esta página é escrita por `npm run catalogo`, que joga todas as fases. Para mu
 
 Usar um elemento antes da hora é permitido. Esta lista só lembra de fazer a fase que o apresenta.
 
-- **Fumaça**, de Fogo: só é apresentado em Fumaceira, mas já aparece em Planta (Capa, Estufa); Fogo (Pavio, Atalho, Degelo, Chuva, Ampulheta, Curto, Fogão, Atrito, Esmeril, Sol, Vidraça, Tudo junto); Eletricidade (Mergulho, Chaleira, Ladrão); Vento (Dragão, Fagulha).
+Nada: todo elemento em uso tem a sua fase de apresentação.
+
+Sem fase própria: **Fumaça**, de Fogo, por decisão do dono do jogo, em 1/1/2027.
 
 ## Água
 
