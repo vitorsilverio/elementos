@@ -62,7 +62,7 @@ header span{flex:1}
 #fases button{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;align-items:center;min-height:62px;padding:8px 14px;border-radius:18px;background:var(--nicho);text-align:left;font-size:16px;line-height:1.2}
 #fases :is(span,small){grid-column:2}#fases b{grid-area:1/1/3/2;font-size:24px;font-weight:800}
 #fases small{font-size:13px;font-weight:600}#fases span:only-of-type:last-child{grid-row:1/3}
-#fases button.ok{background:#4d2745f0;border-color:var(--luz)}
+#fases button.ok{background:#4d2745f0;border-color:var(--luz)}#fases button.ok small::before{content:"✓ "}[data-cordel] #fases button:not(.ok){border-color:#6b4a26}
 #fim{position:absolute;inset:auto 16px 16px;margin:0 auto;max-width:420px;padding:16px;border-radius:22px;border:2px solid var(--luz);background:#1b0f2bf5;text-align:center}
 #fim.alto{inset:16px 16px auto}#fim[hidden]{display:none}#fim h2{font-size:23px}#fim p{margin:6px 0 0;font-size:16px;text-wrap:balance}#fim #fimr{font-size:14px}
 #fim div{display:flex;gap:8px;margin-top:14px}#fim button{flex:1;min-height:50px;padding:4px 8px;line-height:1.1;border-radius:25px;border:0;background:var(--brasa);color:var(--tinta);font-size:16px}
@@ -79,7 +79,7 @@ canvas{display:block}
 #tela{image-rendering:pixelated;touch-action:none;cursor:crosshair}#tela.solta{-webkit-mask:linear-gradient(90deg,#0000,#000 5%,#000 95%,#0000);mask:linear-gradient(90deg,#0000,#000 5%,#000 95%,#0000)}
 #dica{position:absolute;top:10px;left:16px;right:16px;margin:0 auto;width:fit-content;max-width:calc(100% - 32px);padding:8px 14px;border-radius:18px;
   border:2px solid var(--borda);background:#1b0f2bee;color:var(--claro);text-align:center;pointer-events:none;transition:opacity .5s}
-#dica.some{opacity:0}
+#dica.some{opacity:0}#dica small{display:block;margin-top:4px;font-size:14px;opacity:.85}
 nav{flex:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;padding:8px 10px 10px;width:100%;max-width:640px;margin:0 auto}
 nav button{border:0;display:flex;flex-direction:column;align-items:center;gap:4px;padding:5px 0 6px;border-radius:14px;background:none;font-size:13px;letter-spacing:-.01em}
 nav canvas{width:44px;height:30px;border-radius:9px;image-rendering:pixelated;background:var(--noite)}
@@ -96,13 +96,13 @@ button:focus-visible{outline:3px solid #fff6e4;outline-offset:2px;box-shadow:0 0
 [data-cordel] nav button{border:0}[data-cordel] nav canvas{border-radius:3px 6px 4px 5px}[data-cordel] #fim{border-color:#f8c52e;border-radius:8px 14px 7px 12px;background:#1b1013f7}[data-cordel] #dica{border-radius:6px 10px 5px 9px;background:#1b1013f2}
 [data-cordel] :is(#alvo,h1,#capp,#bestp,#calado,.volume,#fichas h2){text-shadow:1px 2px 0 #1b1013}[data-cordel] #logo{image-rendering:auto}[data-cordel] .volume input::-webkit-slider-thumb{border-radius:6px 10px 5px 9px}[data-cordel] .volume input::-moz-range-thumb{border-radius:6px 10px 5px 9px}
 #prateleira{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px 6px;max-width:420px;width:100%;align-self:center;margin:18px 0 6px;padding-bottom:7px;border-bottom:5px solid #6b4a58}#prateleira button{min-width:0;min-height:52px;padding:3px 0 0;border:0!important;border-radius:10px;background:none}#prateleira canvas{display:block;width:100%;max-width:88px;height:auto;aspect-ratio:44/30;margin:auto;image-rendering:pixelated;opacity:.8}
-#abrecred{position:relative;overflow:hidden}#abrecred i{position:absolute;right:14px;top:50%;width:46px;margin-top:-15px;opacity:.15;transform:rotate(-13deg);pointer-events:none}#abrecred i svg{display:block}#apoio p,#pix h2,#gh h2{margin:0}#apoio p{font-size:16px}#pix,#gh{display:grid;gap:12px}#pix h2,#gh h2{font-size:22px;font-weight:800}#qrpix{width:min(100%,300px);height:auto;aspect-ratio:1;margin:0 auto;border-radius:10px;image-rendering:pixelated;background:#fff}#pixe{width:100%;min-height:48px;padding:8px 12px;border-radius:14px;border:2px solid var(--borda);background:var(--noite);color:var(--claro);font:inherit;font-size:16px}#sponsors{color:inherit;text-decoration:none;border:2px solid var(--borda)}:is(#pix,#gh,#abreapoio,#apoiar,#pixe)[hidden]{display:none}.porta.leve{align-self:center;padding:6px 18px;border-color:#0000;background:none;font-size:16px}#visuais{display:grid;grid-template-columns:1fr 1fr;gap:8px}#visuais[hidden]{display:none}#visuais button{min-height:54px;font-size:17px}#visuais [aria-pressed=true]{background:var(--claro);color:var(--tinta)}
+#abrecred{position:relative;overflow:hidden}#abrecred i{position:absolute;right:14px;top:50%;width:46px;margin-top:-15px;opacity:.15;transform:rotate(-13deg);pointer-events:none}#abrecred i svg{display:block}#apoio p,#pix h2,#gh h2{margin:0}#apoio p{font-size:16px}#pix,#gh{display:grid;gap:12px}#pix h2,#gh h2{font-size:22px;font-weight:800}#qrpix{width:min(100%,300px);height:auto;aspect-ratio:1;margin:0 auto;border-radius:10px;image-rendering:pixelated;background:#fff}#pixe{width:100%;min-height:48px;padding:8px 12px;border-radius:14px;border:2px solid var(--borda);background:var(--noite);color:var(--claro);font:inherit;font-size:16px}#sponsors{color:inherit;text-decoration:none;border:2px solid var(--borda)}:is(#pix,#gh,#abreapoio,#apoiar,#pixe)[hidden]{display:none}.porta.leve{align-self:center;padding:6px 18px;border-color:#0000;background:none;font-size:16px}#visuais{display:grid;grid-template-columns:1fr 1fr;gap:8px}#visuais[hidden]{display:none}#visuais button{min-height:54px;font-size:17px}#menosmov[aria-pressed=true],#visuais [aria-pressed=true]{background:var(--claro);color:var(--tinta)}
 /* as surpresas da caverna: nada aqui recebe toque */
 #ceu,#sono,#solto{position:fixed;inset:0;pointer-events:none}#ceu,#sono{z-index:-1;width:100%;height:100%}#ceu svg{position:absolute;inset:0;width:100%;height:100%;transition:opacity 1.1s}#solto{inset:0 auto auto 0;z-index:4;display:none;image-rendering:pixelated}
 #ceu circle{fill:#fff;opacity:.45}#ceu .acesa{opacity:1;r:3.2px;filter:drop-shadow(0 0 5px currentColor)}#ceu line{stroke:currentColor;stroke-width:1.6;stroke-linecap:round;opacity:.9;stroke-dasharray:1;animation:liga .45s ease-out both}#ceu polygon{fill:currentColor;opacity:.16}#ceu .pronta line{stroke-width:2.6;filter:drop-shadow(0 0 6px currentColor)}
 @keyframes liga{from{stroke-dashoffset:1}}[data-cordel] #ceu line{stroke-width:4;filter:none}[data-cordel] #ceu circle{fill:#fff0c9}
 #sono{opacity:0;background:#07030fb8;transition:opacity .5s}[data-sono] #sono{opacity:1;transition:opacity 6s}body:not([data-lume]) #sono{z-index:1;background:none}body:not([data-lume]) #palco{transition:filter .5s}[data-sono]:not([data-lume]) #palco{filter:brightness(.4);transition:filter 6s}
-@media(prefers-reduced-motion:reduce){#ceu line{animation:none}#sono,[data-sono] #sono,#palco,#ceu svg{transition:none!important}}
+@media(prefers-reduced-motion:reduce){#ceu line{animation:none}#sono,[data-sono] #sono,#palco,#ceu svg{transition:none!important}}[data-calma] #ceu line{animation:none}[data-calma] :is(#sono,#palco,#ceu svg){transition:none!important}
 #nanquim{position:fixed;inset:0;z-index:5;display:none;background:#1b1013;pointer-events:none}
 @media(max-width:340px){#fim button{padding:4px}header{gap:3px;padding:4px}header button{padding:2px;min-width:46px}}
 @media(max-width:479px){#fases{display:flex;flex-wrap:wrap}#fases button{flex:1 1 calc(50% - 5px);min-width:min-content;grid-template-columns:auto minmax(min-content,1fr);column-gap:8px;padding:8px 10px}#fases:after{content:"";flex:1 1 calc(50% - 5px)}
@@ -179,7 +179,7 @@ body:not([data-tela=livre]) #compartilhar{display:none}#compartilhar{flex:0 1 au
 <div class="volume"><label for="v-musica">Música</label><output id="t-musica" for="v-musica" aria-hidden="true"></output><input id="v-musica" type="range" min="0" max="100" step="5"></div>
 <div class="volume"><label for="v-efeitos">Efeitos</label><output id="t-efeitos" for="v-efeitos" aria-hidden="true"></output><input id="v-efeitos" type="range" min="0" max="100" step="5"></div>
 <p id="calado" hidden>O som está desligado. Mexa em um dos volumes ou toque no alto-falante para ligar.</p>
-<div id="visuais" role="group" aria-label="Visual do jogo" hidden><button id="vis-classico" class="porta" aria-pressed="true">Clássico</button><button id="vis-cartoon" class="porta" aria-pressed="false">Cartoon</button></div><button id="abrecred" class="porta" data-i="estrela">Créditos</button><button id="abreapoio" class="porta leve" data-i="coracao">Apoie o jogo</button></section>
+<div id="visuais" role="group" aria-label="Visual do jogo" hidden><button id="vis-classico" class="porta" aria-pressed="true">Clássico</button><button id="vis-cartoon" class="porta" aria-pressed="false">Cartoon</button></div><button id="menosmov" class="porta" aria-pressed="false" data-i="quadro">Menos movimento</button><button id="abrecred" class="porta" data-i="estrela">Créditos</button><button id="abreapoio" class="porta leve" data-i="coracao">Apoie o jogo</button></section>
 <div id="fundo" hidden></div>
 <section id="gaveta" class="folha" role="dialog" aria-modal="true" aria-labelledby="gavt" hidden><div class="cab"><h2 id="gavt" tabindex="-1">Menu</h2><button id="cena" data-i="quadro">Cena</button><button class="fecha" data-i="fecha">Fechar</button></div><div id="grupos" role="group" aria-label="Grupos"></div><div id="acoes" role="group" aria-label="Materiais e ferramentas"></div></section>
 <section id="envio" class="folha" role="dialog" aria-modal="true" aria-labelledby="envt" hidden><h2 id="envt" tabindex="-1">Compartilhar criação</h2><canvas id="qr" role="img" aria-label="QR code do link desta criação"></canvas><p id="envp"></p><input id="elo" aria-label="Link da criação" readonly hidden><div class="botoes"><button id="enviar" class="forte" data-i="envia">Enviar</button><button id="copiar" data-i="copia">Copiar link</button><button class="fecha" data-i="fecha">Fechar</button></div></section>
@@ -2633,7 +2633,8 @@ void main(){
 })();
 
 /* ───────── desenho ───────── */
-const CLAROS=typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches?.35:1;
+const CALMA='elementos:calma';let calma=false;try{calma=localStorage.getItem(CALMA)==='true'}catch{}   // Menos movimento, em Opções: vale como o ajuste do aparelho
+const CALMO_DELE=typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches,CLAROS=calma||CALMO_DELE?.35:1;
 let img,buf;
 function pinta(){
   // 1. luzes emitidas
@@ -5069,7 +5070,7 @@ function regras(){                        // chamada no fim de cada passo
   if(d.lago)for(let x=d.lago[0];x<=d.lago[1];x+=1+ri(6)){const i=Y(d.lago[2])*W+x;if(gas(mat[i])&&!gas(mat[i+W]))poe(i,AGUA,ri(2))}   // o lago não seca: a pessoa pode tentar de novo
   if(J.fora)J.fora--;
   if(J.fim){J.depois++;if(J.tudo&&J.depois<600&&J.depois%8===1)fagulhas(14+ri(W-28),Y(H*(.45+R()*.5)|0),9,1.5);   // a última que faltava: a caverna inteira comemora
-    if(J.fim==='ganhou'&&J.depois<70&&J.depois%5===1){const l=abertas(),[x,h]=(toca&&[toca.x,H-1-toca.y+4])||J.festa||J.fog||(corolas.length?(o=>[o.x|0,H-1-o.y+HASTE])(corolas[ri(corolas.length)]):0)||(l.length?(f=>[f.x|0,H-5-f.y|0])(l[ri(l.length)].flor):J.flor?[(J.flor[0]+J.flor[2])/2|0,J.flor[3]]:J.tanque?[(J.tanque[0]+J.tanque[2])/2|0,J.tanque[3]]:J.janela?[(J.janela[0]+J.janela[1])/2|0,100]:comps.length?(c=>[c.x+10,H-1-c.y+4])(comps[ri(comps.length)]):[W>>1,100]);fagulhas(x-12+ri(25),Y(h+4),5,1.3)}return}
+    if(J.fim==='ganhou'&&J.depois<70&&J.depois%5===1){const[x,h]=ondeFoi();fagulhas(x-12+ri(25),Y(h+4),5,1.3)}return}
   if(tk%6)return;
   const mal=d.perde&&d.perde();
   if(mal){acaba('perdeu',mal);return}
@@ -5173,10 +5174,11 @@ function pintaFase(){
   if(J.brilho){J.brilho--;const z=J.brilho/60*150;for(const l of comps)if(l&&l.k===LUPA)for(let y=l.y;y<l.y+9;y++)for(let x=l.x;x<l.x+25;x++)soma(y*W+x,z,z,z)}
   // o que a fase pede: linha cheia com setas nas pontas, que fica verde conforme se chega lá
   const claro=cordel&&!LUME.vale&&papel()[0]>.4,VAI=claro?[27,16,19]:[255,233,200],VAI2=claro?[8,104,58]:[130,255,170],pt=(x,y,c,o=.92)=>{if(x>=0&&x<W&&y>=0&&y<H)mescla(y*W+x,c[0],c[1],c[2],o)};
-  const alvo=(a,b,y,q)=>{const k=a+(b-a)*Math.min(1,q);for(let x=a;x<=b;x++)pt(x,y,q>0&&x<=k?VAI2:VAI);for(const[u,e]of[[a,1],[b,-1]])for(let v=0;v<4;v++)for(let z=v-3;z<=3-v;z++)if(v||z)pt(u+e*v,y+z,q>=1?VAI2:VAI)};
+  const certo=(x,y,c)=>{for(const[a,b]of[[-4,0],[-3,1],[-2,2],[-1,1],[0,0],[1,-1],[2,-2],[3,-3]])for(const v of[0,1,2])pt(x+a,y+b+v,c,1)};   // quem não distingue as cores vê a linha engrossar e, no fim, o visto
+  const alvo=(a,b,y,q)=>{const k=a+(b-a)*Math.min(1,q);for(let x=a;x<=b;x++){const ja=q>0&&x<=k;pt(x,y,ja?VAI2:VAI);if(ja){pt(x,y-1,VAI2);pt(x,y+1,VAI2)}}if(q>=1)certo((a+b)>>1,y-9,VAI2);for(const[u,e]of[[a,1],[b,-1]])for(let v=0;v<4;v++)for(let z=v-3;z<=3-v;z++)if(v||z)pt(u+e*v,y+z,q>=1?VAI2:VAI)};
   if(J.pocos)for(const p of J.pocos)alvo(p[0],p[2],Y(p[1]),baixo(p)?1:0);
   if(J.tanque){const[x0,,x1,h1]=J.tanque;alvo(x0,x1,Y(h1),conta(J.mede||AGUA,...J.tanque)/(J.cheio+1))}
-  for(const j of[J.janela,J.janela2])if(j){const c=florNo(...j)?VAI2:VAI,b=solY[Math.max(0,j[0])]-1;for(const[x,e]of[[j[0]-1,1],[j[1]+1,-1]]){const y1=solY[Math.max(j[0],Math.min(j[1],x))]-1;for(let y=0;y<=y1;y++)pt(x,y,c,.8);for(let v=1;v<4;v++)for(let z=v-3;z<=3-v;z++)for(const y of[y1-4,Y(192)])pt(x+e*v,y+z,c,.9)}}
+  for(const j of[J.janela,J.janela2])if(j){const ja=florNo(...j),c=ja?VAI2:VAI,b=solY[Math.max(0,j[0])]-1;for(const[x,e]of[[j[0]-1,1],[j[1]+1,-1]]){const y1=solY[Math.max(j[0],Math.min(j[1],x))]-1;for(let y=0;y<=y1;y++){pt(x,y,c,.8);if(ja)pt(x-e,y,c,.8)}if(ja&&e===1)certo((j[0]+j[1])>>1,Y(184),c);for(let v=1;v<4;v++)for(let z=v-3;z<=3-v;z++)for(const y of[y1-4,Y(192)])pt(x+e*v,y+z,c,.9)}}
   if(J.fim)return;
   // até onde o dedo alcança: só os quatro cantos, para não se confundir com o alvo
   const o=J.fora?1:.85,c=J.fora?[255,130,90]:VAI;
@@ -5229,8 +5231,9 @@ function mede(){
 }
 const pos=e=>{const r=tela.getBoundingClientRect();return[(e.clientX-r.left)/r.width*W,(e.clientY-r.top)/r.height*H]};
 let some=0;
-function diz(t,ms){dica.textContent=t;dica.className='';clearTimeout(some);if(ms)some=setTimeout(()=>dica.className='some',ms)}
-tela.addEventListener('pointerdown',e=>{e.preventDefault();try{tela.setPointerCapture(e.pointerId)}catch{}if(!J&&modo!=='livre'){cutuca(...pos(e));return}aperta(e.pointerId,...pos(e));dica.className='some'});
+let lendo=false;                          // a dica da fase está aberta: a cena espera até o próximo toque
+function diz(t,ms){lendo=false;dica.textContent=t;dica.className='';clearTimeout(some);if(ms)some=setTimeout(()=>dica.className='some',ms)}
+tela.addEventListener('pointerdown',e=>{e.preventDefault();try{tela.setPointerCapture(e.pointerId)}catch{}if(!J&&modo!=='livre'){cutuca(...pos(e));return}lendo=false;aperta(e.pointerId,...pos(e));dica.className='some'});
 tela.addEventListener('pointermove',e=>{if(!dedos.has(e.pointerId))return;const l=e.getCoalescedEvents?.()||[];for(const c of l.length?l:[e])arrasta(e.pointerId,...pos(c))});
 for(const t of['pointerup','pointercancel','lostpointercapture'])tela.addEventListener(t,e=>larga(e.pointerId));
 for(const t of['touchstart','touchmove'])tela.addEventListener(t,e=>e.preventDefault(),{passive:false});
@@ -5328,7 +5331,7 @@ function vai(m,x,semRegistro){
   const cap=m==='capitulo'?x:m==='fase'?x.cap:null;
   if(!semRegistro)registra(m==='menu'?[]:cap?[{m:'capitulos'},{m:'capitulo',c:cap.id},...m==='fase'?[{m,c:cap.id,n:x.nome}]:[]]:m==='creditos'?[{m:'opcoes'},{m}]:m==='apoio'?[{m:'opcoes'},{m:'creditos'},{m}]:[{m}]);
   if(modo==='opcoes'&&m!==modo)$('codigo').hidden=true;saiDoMenu();
-  modo=m;capAtual=cap;fala('');document.body.dataset.tela=m;$('fim').hidden=true;fimVisto='';clearTimeout(some);dica.className='some';
+  esqueceCerteza();lendo=false;modo=m;capAtual=cap;fala('');document.body.dataset.tela=m;$('fim').hidden=true;fimVisto='';clearTimeout(some);dica.className='some';
   for(const b of[$('voltar'),$('sair')])rotula(b,m==='fase'?'Fases':m==='capitulo'?'Capítulos':m==='creditos'?'Opções':m==='apoio'?'Créditos':'Início');
   if(m==='fase'){$('alvo').textContent=numero(x)+'. '+x.alvo;limpaDiz('Recomeçar');J={def:x};montaPaleta(mao(x))}
   else{
@@ -5738,9 +5741,11 @@ function moveVistas(){                    // doze vezes por segundo basta; com m
   if(modo==='bestiario'&&CLAROS===1){bestT+=5;for(const[e,v]of fotos)if(e.vivo)retrato(e,v,true)}
 }
 const relogio=s=>(s/60|0)+':'+String(s%60).padStart(2,'0');
-function foco(){                          // altura do que a fase pedia, contada do chão
-  const l=abertas();return J.fog?J.fog[1]:l.length&&J.def.sois?H-l[0].flor.y:J.flor?J.flor[1]:J.tanque?J.tanque[1]:100;
+function ondeFoi(){                       // onde está o que a fase pedia: [x, altura contada do chão]
+  const l=abertas(),luzes=comps.filter(c=>c&&c.k===LAMPADA);
+  return (toca&&[toca.x,H-1-toca.y+4])||J.festa||J.fog||(corolas.length?(o=>[o.x|0,H-1-o.y+HASTE])(corolas[ri(corolas.length)]):0)||(l.length?(f=>[f.x|0,H-5-f.y|0])(l[ri(l.length)].flor):J.flor?[(J.flor[0]+J.flor[2])/2|0,J.flor[3]]:J.tanque?[(J.tanque[0]+J.tanque[2])/2|0,J.tanque[3]]:J.janela?[(J.janela[0]+J.janela[1])/2|0,100]:luzes.length?(c=>[c.x+10,H-1-c.y+4])(luzes[ri(luzes.length)]):[W>>1,100]);
 }
+const foco=()=>ondeFoi()[1];
 function mostraFase(){                    // barras de material e cartão do fim
   for(const b of pal.children){const k=+b.id.slice(1);if(FERR[k].desfaz)continue;const q=Math.max(0,J.cota[k]/J.def.cota[k]);b.lastChild.style.setProperty('--q',q);b.className=q?'':'fim';
     const n=FERR[k].n+(q?`, resta ${Math.max(1,Math.ceil(q*10))*10}%`:', acabou');if(b.getAttribute('aria-label')!==n){b.setAttribute('aria-label',n);if(!q&&!J.fim)fala(n)}}
@@ -5750,7 +5755,7 @@ function mostraFase(){                    // barras de material e cartão do fim
   $('fiml').textContent=g?J.tudo?`Parabéns! ${completou()}`:J.def.licao:'';
   $('fimr').textContent=g?`${relogio(Math.round(J.t/60))} e ${gasto()}% do material. Recorde: ${relogio(m.tempo)} e ${m.material}%`+(J.novo?', agora':'')+(J.conq?.length?`. ${J.conq.length>1?'Novas conquistas':'Nova conquista'}: ${J.conq.map(nomeGanha).join(', ')}`:''):'';
   rotula($('denovo'),g?'De novo':'Recomeçar');$('proxima').hidden=!g;rotula($('proxima'),J.tudo?'Ver capítulos':ultima?'Ver as fases':'Próxima fase');
-  dica.className='some';$('fim').className=foco()<100?'alto':'';$('fim').hidden=false;   // o cartão fica na metade em que o alvo não está
+  dica.className='some';$('fim').className=foco()<H/2?'alto':'';$('fim').hidden=false;   // o cartão fica na metade em que o alvo não está
   fala(['fimt','fiml','fimr'].map(k=>$(k).textContent).filter(Boolean).join('. '));$(g?'proxima':'denovo').focus({preventScroll:true});
 }
 const faltam=()=>CAPITULOS.flatMap(c=>c.fases).filter(f=>!placar.de(f)).length,acabou=()=>!faltam();   // quantas fases do jogo inteiro ainda não têm recorde
@@ -5758,10 +5763,18 @@ const completou=()=>`Você venceu todas as ${CAPITULOS.flatMap(c=>c.fases).lengt
 $('voltar').onclick=()=>modo==='fase'?vai('capitulo',J.def.cap):vai(modo==='capitulo'?'capitulos':modo==='creditos'?'opcoes':modo==='apoio'?'creditos':'menu');
 $('vercap').onclick=()=>vai('capitulos');$('abrebest').onclick=()=>vai('bestiario');$('abreconq').onclick=()=>vai('conquistas');
 $('livre').onclick=()=>vai('livre');
-$('ajuda').onclick=()=>diz(J.def.dica,9000);
+$('ajuda').onclick=()=>{
+  if(lendo){lendo=false;dica.className='some';return}
+  if(J.fim){diz(J.def.dica,9000);return}
+  diz(J.def.dica);lendo=true;dica.append(document.createElement('small'));dica.lastChild.textContent=' A cena está parada. Toque nela para continuar.';
+};
 $('denovo').onclick=()=>vai('fase',J.def);
 $('proxima').onclick=()=>{const c=J.def.cap,f=c.fases[numero(J.def)];J.tudo?vai('capitulos'):f?vai('fase',f):vai('capitulo',c)};
-$('limpar').onclick=()=>{if(J)vai('fase',J.def);else{limpa();mexeu=enfeite=criada=minha=false;diz(FERR[ferr].d||'',3200)}};
+let certeza=0;                            // recomeçar fica ao lado de Dica: depois de dez segundos de jogo, pede um segundo toque
+function esqueceCerteza(){if(!certeza)return;clearTimeout(certeza);certeza=0;if(J)limpaDiz('Recomeçar')}
+$('limpar').onclick=()=>{if(J){
+  if(!certeza&&!J.fim&&J.tocou&&J.t>600){certeza=setTimeout(esqueceCerteza,4000);rotula($('limpar'),'Certeza?','recomeca');diz('Toque de novo para recomeçar. A fase volta ao começo.',4000);return}
+  vai('fase',J.def)}else{limpa();mexeu=enfeite=criada=minha=false;diz(FERR[ferr].d||'',3200)}};
 $('cena').onclick=()=>{fechaFolha();cena();enfeite=true;mexeu=criada=minha=false;diz('Desenhe com o dedo',3200)};
 $('sair').onclick=()=>$('voltar').click();
 const mostra=/[?&]quadros\b/.test(location.search);   // quadros por segundo no lugar do objetivo, só para medir: abra com ?quadros
@@ -6232,6 +6245,8 @@ function pintaOpcoes(){
   $('calado').hidden=!v.mudo;pintaMudo();if(LUME.codigo)$('codigo').hidden=false;
 }
 for(const k of['musica','efeitos'])$('v-'+k).oninput=e=>{som.muda({[k]:e.target.value/100,mudo:false});if(k==='efeitos')som.amostra();pintaOpcoes()};
+if(calma)document.body.setAttribute('data-calma','');$('menosmov').hidden=CALMO_DELE;$('menosmov').setAttribute('aria-pressed',calma);
+$('menosmov').onclick=()=>{try{localStorage.setItem(CALMA,JSON.stringify(!calma))}catch{return}location.reload()};   // a página volta nesta mesma tela
 for(const b of document.querySelectorAll('.mudo'))b.onclick=()=>{const v=som.volumes(),zero=!v.musica&&!v.efeitos;som.muda(zero?{musica:.6,efeitos:.8,mudo:false}:{mudo:!v.mudo});if(modo==='opcoes')pintaOpcoes();else pintaMudo()};
 /* O outro visual. Fica escondido na prateleira do fundo dos créditos, entre objetos que só reagem. Como se acha está em catalogo/surpresas.json.
    Depois de achado, Opções ganha os dois botões para trocar. Só a pintura muda. Para o jogador, os nomes são Clássico e Cartoon. */
@@ -6572,7 +6587,7 @@ function quadro(t){
   if(SEM_CENA.includes(modo)&&semPalco&&!LUME.vale||!H||apertado){escuta();sobra%=15.6;return}   // sem cena à vista, nada para simular
   if(sobra<15.6)return;                   // telas de 90/120 Hz continuam a 60 passos por segundo
   const n=Math.min(2,Math.max(1,Math.round(sobra/16.67)));sobra=Math.max(0,Math.min(10,sobra-n*16.67));
-  if(!(J&&J.def.espera&&!J.tocou))for(let k=0;k<n;k++){for(const p of dedos.values())if(p.peca===undefined&&![FIO,VAZIO].includes(FERR[ferr].m)&&!FERR[ferr].corta)traco(p);passo()}
+  if(!lendo&&!(J&&J.def.espera&&!J.tocou))for(let k=0;k<n;k++){for(const p of dedos.values())if(p.peca===undefined&&![FIO,VAZIO].includes(FERR[ferr].m)&&!FERR[ferr].corta)traco(p);passo()}
   const v=tremor&&CLAROS===1?tremor--/7:tremor=0;mostraCena(Math.round((R()*2-1)*v),Math.round((R()*2-1)*v));if(J)mostraFase();escuta();
   if(mostra){qd++;if(t-qt>500){$('alvo').textContent=Math.round(qd*1000/(t-qt))+' quadros/s';qt=t;qd=0}}
 }
@@ -6722,7 +6737,7 @@ function pintaConquistas(){
   $('conquistas').scrollTop=0;
 }
 if(hot?.ready)hot.ready(inicia);else inicia(hot?.data);
-window.jogo={apoio:APOIO,codigoPix,crc16,qrcode,livre:{get objs(){return objs},get sois(){return soisL},acoes,gruposL,montaLivre,poeObj,tiraObj,OBJ,TETO,retrata,serializa,desserializa,poeCena,texto,digitos,deTexto,deDigitos,leElo,CODIGO,FICHAS,SEM_CODIGO,LEITORES,VERSAO,SITE,ELO_MAX,QR_VERSAO,MATS,PECAS,ladoIcone,qrcode,guardaLivre,compartilha,get elo(){return elo},get meu(){return meu},get dedos(){return dedos},get ferr(){return ferr}},W,som,surpresas:{SEGREDOS,segredos,ganhas,soltaLogo,tocaCeu,lugarDoCeu,get queda(){return queda},get ceu(){return astro},get sono(){return sono},adormece(ms=SONO){parado_=performance.now()-ms-1},get imagem(){return vistas[0]},cutuca:cutucaImagem},get cordel(){return cordel},poeVisual,lume:LUME,BESTIARIO,get net(){return net},get nuvens(){return nuvens},vai,placar,CAPITULOS,acha,conta,get J(){return J},get H(){return H},get mat(){return mat},get dat(){return dat},get comps(){return comps},get plantas(){return plantas},get imas(){return imas},gesto,get pontas(){return pontas},get sementes(){return sementes},abertas,get np(){return np},get vel(){return vel},get luz(){return{fachos,espelhos,corolas,jorros,get cores(){return luzM},get pontos(){return nL}}},get terra(){return{tatus,escoras,get toca(){return toca},get apoio(){return apoio}}},get lava(){return{bocas,get geada(){return geada},get quanta(){return nLava},get pomes(){return nPomes}}},get metal(){return{pecas,formas,sinos,pratos,corpo,forja,tiraPeca}},get vento(){return{ax,ay,respiros,cataventos,dentes,plumas,brotos,sopros}},logo(cv){const v=vista(cv,{id:'logo'},176,40);return{largura:v.w,altura:v.h,pontos:v.u}},get ondas(){return{agitada,altura:oH,quantas:oN,linha:oY}},empurra,get pm(){return pm},get buf(){return buf},get emCurto(){return emCurto},get tk(){return tk},get flow(){return flow},get raios(){return raios},FERR,poe,passo,pinta,limpa,cena,carimba,escolhe,mede};
+window.jogo={ondeFoi,apoio:APOIO,codigoPix,crc16,qrcode,livre:{get objs(){return objs},get sois(){return soisL},acoes,gruposL,montaLivre,poeObj,tiraObj,OBJ,TETO,retrata,serializa,desserializa,poeCena,texto,digitos,deTexto,deDigitos,leElo,CODIGO,FICHAS,SEM_CODIGO,LEITORES,VERSAO,SITE,ELO_MAX,QR_VERSAO,MATS,PECAS,ladoIcone,qrcode,guardaLivre,compartilha,get elo(){return elo},get meu(){return meu},get dedos(){return dedos},get ferr(){return ferr}},W,som,surpresas:{SEGREDOS,segredos,ganhas,soltaLogo,tocaCeu,lugarDoCeu,get queda(){return queda},get ceu(){return astro},get sono(){return sono},adormece(ms=SONO){parado_=performance.now()-ms-1},get imagem(){return vistas[0]},cutuca:cutucaImagem},get cordel(){return cordel},poeVisual,lume:LUME,BESTIARIO,get net(){return net},get nuvens(){return nuvens},vai,placar,CAPITULOS,acha,conta,get J(){return J},get H(){return H},get mat(){return mat},get dat(){return dat},get comps(){return comps},get plantas(){return plantas},get imas(){return imas},gesto,get pontas(){return pontas},get sementes(){return sementes},abertas,get np(){return np},get vel(){return vel},get luz(){return{fachos,espelhos,corolas,jorros,get cores(){return luzM},get pontos(){return nL}}},get terra(){return{tatus,escoras,get toca(){return toca},get apoio(){return apoio}}},get lava(){return{bocas,get geada(){return geada},get quanta(){return nLava},get pomes(){return nPomes}}},get metal(){return{pecas,formas,sinos,pratos,corpo,forja,tiraPeca}},get vento(){return{ax,ay,respiros,cataventos,dentes,plumas,brotos,sopros}},logo(cv){const v=vista(cv,{id:'logo'},176,40);return{largura:v.w,altura:v.h,pontos:v.u}},get ondas(){return{agitada,altura:oH,quantas:oN,linha:oY}},empurra,get pm(){return pm},get buf(){return buf},get emCurto(){return emCurto},get tk(){return tk},get flow(){return flow},get raios(){return raios},FERR,poe,passo,pinta,limpa,cena,carimba,escolhe,mede};
 }
 // Guarda o jogo no aparelho, para abrir sem internet (sw.js). Se não der, joga-se igual, só que com a rede.
 if('serviceWorker' in navigator&&document.querySelector('link[rel=manifest]'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}));
