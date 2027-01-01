@@ -28,6 +28,8 @@ Depois vêm os desafios, que misturam os elementos:
 
 O que cada capítulo apresenta está em [`ELEMENTOS.md`](ELEMENTOS.md), sem estragar as surpresas.
 
+O jogo está em português e em inglês. Ele abre no idioma do aparelho, e dá para trocar em Opções.
+
 O **modo livre** deixa todos os materiais à mão, sem objetivo. O que você cria vai inteiro num link, e quase sempre também num QR code, para mandar a quem quiser.
 
 ## Como funciona

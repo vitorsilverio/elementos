@@ -9,6 +9,7 @@ const CONHECIDOS = {
 };
 const AXE = createRequire(import.meta.url).resolve('axe-core/axe.min.js');
 const EM_PE = TAMANHOS['celular em pé'];
+const EM_INGLES = ['celular em pé com as barras do navegador', 'celular estreito deitado', 'computador'];   // os textos têm outro tamanho: confere no menor em pé, no menor deitado e no computador
 const teste = emPartes((nome) => ({ todo: CONHECIDOS[nome] }));
 
 before(liga);
@@ -41,8 +42,8 @@ for (const [nome, tamanho] of Object.entries(TAMANHOS)) {
     const p = await abre(tamanho);
     try { assert.deepEqual(p.erros, []); } finally { await p.fecha(); }
   });
-  teste(`${nome} (${tamanho.join(' x ')}): tudo aparece e dá para tocar`, async () => {
-    const p = await abre(EM_PE), achados = {};
+  for (const ingles of EM_INGLES.includes(nome) ? [false, true] : [false]) teste(`${nome} (${tamanho.join(' x ')}): tudo aparece e dá para tocar${ingles ? ', em inglês' : ''}`, async () => {
+    const p = await abre(EM_PE, ingles ? { locale: 'en-US' } : {}), achados = {};
     try {
       await p.gira(tamanho);
       for (const { nome, vai } of await telas(p)) {
@@ -159,7 +160,7 @@ teste('o ícone fica junto do nome, e os dois no meio do botão', async () => {
           const todos = [...document.body.querySelectorAll('*')].filter((e) => !e.closest('svg,script')), t = todos.map((e) => parseFloat(getComputedStyle(e).fontSize));
           if (letra > 1) todos.forEach((e, k) => { e.style.fontSize = t[k] * letra + 'px'; });
           const une = (rs) => ({ e: Math.min(...rs.map((r) => r.left)), d: Math.max(...rs.map((r) => r.right)), c: Math.min(...rs.map((r) => r.top)), b: Math.max(...rs.map((r) => r.bottom)) });
-          const l = [...document.querySelectorAll('#portas button,.porta,#jogar,#fim button')].filter((b) => b.checkVisibility()).map((b) => {
+          const l = [...document.querySelectorAll('#portas button,.porta,#jogar,#fim button')].filter((b) => b.checkVisibility() && !b.closest('#idiomas')).map((b) => {   // os de idioma não têm ícone
             const q = document.createRange(); q.selectNodeContents(b.querySelector('span'));
             const x = une([...q.getClientRects()].filter((r) => r.width)), i = une([b.querySelector('.ic').getBoundingClientRect()]), u = une([{ left: x.e, right: x.d, top: x.c, bottom: x.b }, { left: i.e, right: i.d, top: i.c, bottom: i.b }]), B = b.getBoundingClientRect();
             const longe = Math.max(x.e - i.d, i.e - x.d, x.c - i.b, i.c - x.b), torto = Math.max(Math.abs((u.e + u.d - B.left - B.right) / 2), Math.abs((u.c + u.b - B.top - B.bottom) / 2));

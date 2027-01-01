@@ -15,7 +15,7 @@ function sorteio(semente) {
   };
 }
 
-export function abre({ largura = 400, altura = 570, semente = 1, parado = false, lume = false, placa = {}, guardado = {}, lugares = {} } = {}) {
+export function abre({ largura = 400, altura = 570, semente = 1, parado = false, lume = false, placa = {}, guardado = {}, lugares = {}, idiomas = ['pt-BR'] } = {}) {
   const erros = [];
   const vc = new VirtualConsole();
   vc.on('jsdomError', (e) => erros.push(e.detail || e.message));
@@ -25,6 +25,7 @@ export function abre({ largura = 400, altura = 570, semente = 1, parado = false,
   const dom = new JSDOM(HTML, {
     runScripts: 'dangerously', url: 'https://exemplo.test/', virtualConsole: vc,
     beforeParse(w) {
+      Object.defineProperty(w.navigator, 'languages', { value: idiomas });   // os idiomas do aparelho, na ordem de preferência
       w.Math.random = sorteio(semente);
       for (const [k, v] of Object.entries(guardado)) w.localStorage.setItem(k, JSON.stringify(v));   // o que o aparelho já tinha salvo
       if (parado) w.matchMedia = () => ({ matches: true });   // aparelho com movimento reduzido
@@ -65,11 +66,12 @@ export function abre({ largura = 400, altura = 570, semente = 1, parado = false,
     }
     p.ev('pointerup', ...pts.at(-1), id);
   };
+  const Tr = w.eval('Tr');   // os testes chamam tudo pelo nome em português, também no jogo em inglês
   p.usa = (nome) => {
-    let b = [...w.document.querySelectorAll('#paleta button')].find((b) => b.textContent === nome);
+    let b = [...w.document.querySelectorAll('#paleta button')].find((b) => b.textContent === Tr(nome));
     if (!b && w.document.body.dataset.tela === 'livre') {   // no modo livre, o que não está na barra está no menu, no grupo dele
       const g = jogo.livre.gruposL().find(([, l]) => l.some((a) => a.n === nome));
-      if (g) { p.botao('abremenu'); p.botao(`g-${g[0].id}`); b = [...w.document.querySelectorAll('#acoes button')].find((b) => b.textContent === nome); }
+      if (g) { p.botao('abremenu'); p.botao(`g-${g[0].id}`); b = [...w.document.querySelectorAll('#acoes button')].find((b) => b.textContent === Tr(nome)); }
     }
     if (!b) throw new Error(`não há ${nome} na paleta`);
     b.click();

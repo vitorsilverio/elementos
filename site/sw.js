@@ -1,6 +1,6 @@
 // Guarda o jogo no aparelho, para ele abrir sem internet. A rede vem sempre primeiro: o guardado só vale quando ela falta.
 const CAIXA = 'elementos-1', JOGO = './', ESPERA = 5000;   // ESPERA: com sinal que não anda, abre o guardado depois disso
-const BASE = [JOGO, 'manifest.webmanifest', 'icones/192.png', 'icones/512.png'];
+const BASE = [JOGO, 'manifest.webmanifest', 'manifest.en.webmanifest', 'icones/192.png', 'icones/512.png'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CAIXA).then((c) => c.addAll(BASE.map((u) => new Request(u, { cache: 'no-cache' })))).then(() => self.skipWaiting()));

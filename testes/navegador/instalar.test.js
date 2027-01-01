@@ -31,7 +31,7 @@ test('o jogo instalado abre sem internet e troca de versão com ela', async (t) 
   const cdp = await c.newCDPSession(p), { errors, url } = await cdp.send('Page.getAppManifest'); assert.match(url, /manifest\.webmanifest$/); assert.deepEqual(errors, []);
   const { installabilityErrors: falta } = await cdp.send('Page.getInstallabilityErrors'); assert.deepEqual(falta.map((e) => e.errorId).filter((e) => e !== 'in-incognito'), [], 'o Chrome aceita instalar');
 
-  assert.deepEqual(await guardados(p), ['/', '/icones/192.png', '/icones/512.png', '/manifest.webmanifest'], 'nenhum som baixa sozinho');
+  assert.deepEqual(await guardados(p), ['/', '/icones/192.png', '/icones/512.png', '/manifest.en.webmanifest', '/manifest.webmanifest'], 'nenhum som baixa sozinho');
   await p.evaluate(async () => { localStorage.setItem('elementos-teste', 'fica'); await fetch('sons/m-settlers.mp3'); });
   await p.waitForFunction(async () => !!(await caches.match('sons/m-settlers.mp3')));
 
