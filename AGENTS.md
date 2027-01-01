@@ -152,7 +152,9 @@ Não vão no link, porque somem ou renascem sozinhos: fumaça, faísca, respingo
 
 **Material novo no jogo:** (1) uma linha em `CODIGO`, `[número, MATERIAL, dat ao abrir]`, com o número da faixa dele; (2) uma linha em `numeros.json`; (3) o campo `livre` no catálogo. Se ele não é célula solta, mas parte de um objeto, entra em `SEM_CODIGO` e ganha uma ficha. **Peça nova em `PECAS`:** o número dela, mais um, na lista do começo de `FICHAS`. **Mecânica nova:** um objeto em `OBJ` e uma linha com `deObjeto` em `FICHAS`. Os testes dizem o que faltou.
 
-**QR code** (`qrcode`): escrito na página, correção M, até a versão `QR_VERSAO`. Acima disso cada quadradinho teria menos de meio milímetro num celular, e a folha oferece só o link. O ícone cobre no máximo um quinto do lado, e `testes/qr.js`, um leitor à parte, cobra que sobre correção.
+**QR code** (`qrcode`): escrito na página. Ocupa a largura toda da tela, e o limite é meio milímetro por quadradinho num celular de 68 mm. `qrDaCena` tenta, nesta ordem: a criação exata em correção M, até a versão `QR_VERSAO`; a criação exata em correção L, até `QR_MAIOR`; e a criação com menos grãos soltos (`simplifica`, de 1 a `NIVEIS_G`, parando no primeiro nível que couber). Só quando nada disso cabe a folha fica sem QR code, e diz por quê. O link leva sempre a criação exata.
+`simplifica` só troca grão de pó, líquido ou vapor e o ar entre eles (`GRAOS`). Não toca em parede, fio, peça, metal, planta nem no que fica perto do que conduz, e recusa a troca que ligaria ou desligaria dois fios. Material novo que seja grão solto entra em `GRAOS`; o que conduz, em `CONDUZ`.
+O ícone do meio cobre um quinto do lado em M e um oitavo em L, e `testes/qr.js`, um leitor à parte, cobra que sobre correção.
 
 ## Fases
 
