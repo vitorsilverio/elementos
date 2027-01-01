@@ -11,11 +11,11 @@ const abre = (o) => com(abreCru(o));
 const vence = (p, c, menos = 0) => { for (const f of c.fases.slice(0, c.fases.length - menos)) p.jogo.placar.grava(f, { tempo: 5, material: 5 }); };
 const cheio = (caps) => Object.fromEntries(caps.map((c) => ['elementos:' + c.id, Object.fromEntries(c.fases.map((f) => [f.nome, { tempo: 5, material: 5 }]))]));
 
-test('as comuns têm nome desde o começo; o segredo é só uma interrogação, sem nome, lugar nem ordem', () => {
+test('as comuns têm nome desde o começo; o segredo é uma interrogação com um enigma, sem o nome', () => {
   const p = abre(); p.$('abreconq').click(); assert.equal(p.w.document.body.dataset.tela, 'conquistas'); assert.equal(p.w.document.activeElement.id, 'conqt');
   const t = p.$('ganhos').textContent; for (const n of ['Todas as fases', 'Bestiário completo', 'Mão leve', 'Todos os segredos', 'Criador']) assert.ok(t.includes(n), n); assert.doesNotMatch(t, /sem dica/i); for (const c of p.jogo.CAPITULOS) assert.ok(t.includes(c.nome), c.nome);
   const l = [...p.$('ganhos').querySelectorAll('.falta')], n = p.s.segredos().length; assert.equal(l.length, n); assert.ok(n >= 8);
-  assert.equal(new Set(l.map((e) => e.outerHTML)).size, 1, 'as interrogações são iguais'); assert.equal(l[0].textContent, '');
+const enigmas = l.map((e) => e.textContent); assert.equal(new Set(enigmas).size, n, 'cada segredo tem o seu enigma'); for (const e of enigmas) { assert.ok(e.length > 40 && e.length < 125, e); assert.match(e, /\.$/); }
   for (const [, nome] of p.s.SEGREDOS) assert.ok(!p.$('conquistas').innerHTML.includes(nome), nome);
   assert.match(p.$('conqp').textContent, new RegExp(`^Você tem 0 de ${n + p.jogo.CAPITULOS.length + 5}\\.$`)); p.$('voltar').click(); assert.equal(p.w.document.body.dataset.tela, 'menu'); assert.deepEqual(p.erros, []);
 });
