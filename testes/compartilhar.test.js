@@ -73,7 +73,7 @@ test('link de versão mais nova: o jogo não adivinha, e avisa', () => {
   assert.ok(manda({ linhas: 3, cel: cel(), coisas: [] }).cena); const comNovo = cel(); comNovo[40] = 230;
   assert.equal(manda({ linhas: 3, cel: comNovo, coisas: [] }).erro, 'novo'); assert.equal(manda({ linhas: 3, cel: cel(), coisas: [{ f: F, v: [4] }] }).erro, 'novo');
   const b = [...n.serializa({ linhas: 3, cel: cel(), coisas: [] })], le = (l) => { const r = v.desserializa(bytes(velho, carimba(l))); return r.cena ? 'abriu' : r.erro; };
-  assert.equal(le([...b, 3, 2, 7, 7]), 'novo', 'bloco essencial que não conheço'); assert.equal(le([...b, 200, 2, 7, 7]), 'abriu', 'bloco dispensável: pula'); assert.equal(le([2, ...b.slice(1)]), 'novo'); assert.equal(le([0, ...b.slice(1)]), 'ruim');
+  assert.equal(le([...b, 4, 2, 7, 7]), 'novo', 'bloco essencial que não conheço'); assert.equal(le([...b, 200, 2, 7, 7]), 'abriu', 'bloco dispensável: pula'); assert.equal(le([2, ...b.slice(1)]), 'novo'); assert.equal(le([0, ...b.slice(1)]), 'ruim');
   chega(velho, '#c=' + v.texto(bytes(velho, carimba([2, ...b.slice(1)])))); assert.match($(velho, 'aviso').textContent, /versão mais nova/); assert.equal($(velho, 'aviso').hidden, false); assert.deepEqual(falhas(velho), []);
 });
 
