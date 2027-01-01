@@ -41,3 +41,10 @@ test('Menos movimento, em Opções: guarda a escolha e vale como o ajuste do apa
   $(q, 'menosmov').click(); assert.equal(q.w.localStorage.getItem('elementos:calma'), 'false');
   assert.equal($(abre({ parado: true }), 'menosmov').hidden, true, 'o aparelho já pede menos movimento');
 });
+
+test('no Cartoon, fase por fazer não parece feita: só a resolvida tem a moldura dourada e o visto', () => {
+  const p = abre({ guardado: { 'elementos:visual': { achado: true, cordel: true }, 'elementos:agua': { Rampa: { tempo: 9, material: 20 } } } }); p.jogo.vai('capitulo', p.jogo.CAPITULOS.find((c) => c.id === 'agua'));
+  const [feita, outra] = [...$(p, 'fases').children], cor = (b) => p.w.getComputedStyle(b).getPropertyValue('border-color') || p.w.getComputedStyle(b).borderTopColor;
+  assert.equal(feita.className, 'ok'); assert.equal(outra.className, ''); assert.notEqual(cor(feita), cor(outra), cor(outra));
+  const css = [...p.w.document.querySelectorAll('style')].map((e) => e.textContent).join(''); assert.match(css, /#fases button\.ok small::before\{content:"✓ "\}/);
+});
