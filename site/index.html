@@ -1779,6 +1779,12 @@ const FUNDO_T=27;                         // degrau que ele ainda desce
 const vazaT=(x,y)=>{if(x<1||x>=W-1||y>=H)return false;if(y<0)return true;const m=mat[y*W+x];return gas(m)||m===AGUA||m===ESCORA};
 const cabeT=(x,y)=>{for(let k=0;k<5;k++)if(!vazaT(x,y-k))return false;return true};
 const teme=(x,y)=>{if(x<1||x>=W-1)return false;for(let i=(y-1)*W+x;i>=0;i-=W)if(!vazaT(x,i/W|0))return mat[i]===TERRA&&vel[i]>3;return false};   // o teto logo acima está rachando
+const coberto=(x,y)=>{if(x<1||x>=W-1)return false;for(let i=(y-1)*W+x;i>=0;i-=W)if(!vazaT(x,i/W|0))return mat[i]===TERRA||mat[i]===TIJOLO||mat[i]===SOLTA;return false};   // há teto de terra em cima dele
+function rachaAtras(t,x){                 // algum teto está rachando entre ele e a boca por onde entrou no túnel
+  const s=Math.sign(t.boca-x);if(!s)return false;let y=t.y,v=0;
+  for(let X=x;X!==t.boca;X+=s){while(v<12&&!vazaT(X,y)){y--;v++}if(v>=12)return false;v=0;while(v<12&&vazaT(X,y+1)){y++;v++}v=0;if(teme(X,y))return true}
+  return false;
+}
 const frouxo=(x,y)=>{if(y<0||y>=H||x<0||x>=W)return false;const m=mat[y*W+x];return grao(m)||m===LAMA};
 function andaT(t){
   const x=Math.round(t.x);t.z+=(t.y-t.z)*.35;if(t.medo)t.medo--;if(t.casa){t.casa++;return}
@@ -1794,15 +1800,19 @@ function andaT(t){
   if(toca&&Math.abs(t.x-toca.x)<3&&Math.abs(t.y-toca.y)<7){t.casa=1;reage('tatu-toca');return}
   if(t.vira){t.vira--;return}
   if(t.bola){t.bola--;t.ang+=t.d*.05;return}
+  // a racha que nasce atrás dele também assusta: ele corre para fora do túnel, por onde entrou, e só volta quando o teto se firma ou cai
+  if(t.boca===undefined||!coberto(x,t.y)){t.boca=x;if(t.corre){t.corre=0;t.d=-t.d;t.vira=26;t.medo=90;return}}
+  else if(!t.corre&&tk%6===0&&rachaAtras(t,x)){t.corre=1;t.d=Math.sign(t.boca-x);t.foge=0;t.vira=10;return}
+  if(t.corre){if(tk%6===0&&!rachaAtras(t,x)&&!teme(x,t.y)){t.corre=0;t.d=-t.d;t.vira=26;return}}else
   if(!teme(x,t.y)&&(teme(x+t.d*5,t.y)||teme(x+t.d*8,t.y))){   // não entra debaixo de teto rachado: leva um susto, dá meia-volta, passeia uns passos e volta para olhar, até a escora chegar ou o teto cair
     if(!t.medo){t.medo=90;t.d=-t.d;t.vira=26;t.foge=60}else if(t.medo<60&&!teme(x-t.d*5,t.y)&&!teme(x-t.d*8,t.y)){t.medo=90;t.d=-t.d;t.vira=26;t.foge=60}   // com racha dos dois lados, fica onde está
     else t.medo=Math.max(t.medo,59);return}
   if(t.foge&&!--t.foge){t.d=-t.d;t.vira=26;return}
-  t.passo+=.3;t.x+=t.d*.3;const X=Math.round(t.x);if(X===x)return;
+  const pe=t.corre?.6:.3;t.passo+=pe;t.x+=t.d*pe;const X=Math.round(t.x);if(X===x)return;
   let q=null;for(let k=0;k<=10;k++)if(cabeT(X,t.y-k)){q=t.y-k;if(k>3)t.vira=k;break}   // num degrau mais alto que o focinho, ele se ajeita e sobe
   if(q!==null){let ok=false;for(let k=-2;k<12&&!ok;k++)ok=cabeT(X+t.d*2,q-k);if(!ok)q=null}   // o focinho bate antes
   if(q!==null){let f=0;while(f<=FUNDO_T&&vazaT(X+t.d*3,q+f))f++;if(f>FUNDO_T)q=null}   // na beira de um buraco fundo, volta
-  if(q===null){t.x-=t.d*.6;t.d=-t.d;t.vira=26;return}
+  if(q===null){t.x-=t.d*.6;if(t.corre){t.bola=60;return}t.d=-t.d;t.vira=26;return}
   t.y=q;for(let k=0;k<2&&vazaT(X,t.y+1)&&!vazaT(X,t.y+3);k++)if(vazaT(X,t.y+1))t.y++;
 }
 const emCasa=()=>tatus.length>0&&tatus.every(t=>t.casa>30);
@@ -4686,16 +4696,16 @@ const TERRA_FASES=[
  ganha:emCasa},
 
 {nome:'Escora',cristais:[[3,150,1,0],[172,150,-1,1],[88,6,1,0]],alvo:'Leve o tatu até a toca',dica:'Túnel curto fica de pé. Quando o teto rachar, ele cai em alguns segundos e vira terra solta: ponha uma escora debaixo da racha.',
- licao:'Teto largo cai. Teto escorado fica.',aviso:'Toque no vão para pôr uma escora. Tocar nela de novo a tira',
+ licao:'Teto largo cai. Teto escorado fica.',refeita:1,aviso:'Toque no vão para pôr uma escora. Tocar nela de novo a tira',
  zona:[34,45,142,92],cota:{[F_CAVAR]:1300,[F_ESCORA]:4},
  monta(){caverna();chao(3,172,44);serra(44,131,58,116);ret(44,45,131,130,VAZIO,0);terra(44,45,131,75);for(let h=76;h<=94;h++)for(let x=44;x<=131;x++)set(x,h,AREIA,(x*2+h*9)&255);capim(90);tatu(20,45);abriga(154,45)},
  ganha:emCasa},
 
-{nome:'Arco',cristais:[[3,150,1,1],[172,150,-1,0],[172,20,-1,1]],alvo:'Leve o tatu até a toca',dica:'Sem escora, o teto reto cai. E um caminho que sobe até o meio e depois desce?',
- licao:'Em arco, a terra se segura sozinha.',
+{nome:'Arco',cristais:[[3,150,1,1],[172,150,-1,0],[172,20,-1,1]],alvo:'Leve o tatu até a toca sem derrubar o teto',dica:'Sem escora, o teto reto cai. E um caminho que sobe até o meio e depois desce?',
+ licao:'Em arco, a terra se segura sozinha.',refeita:1,
  zona:[40,45,136,104],cota:{[F_CAVAR]:1050},
  monta(){caverna();chao(3,172,44);serra(52,123,58,134);terra(52,45,123,57);capim(90);tatu(22,45);abriga(152,45)},
- ganha:emCasa},
+ ganha:emCasa,perde:()=>tk%12===0&&conta(SOLTA)>250&&'O teto reto caiu inteiro'},
 
 {nome:'Monte',cristais:[[3,150,1,0],[172,160,-1,1],[88,6,1,1]],alvo:'Leve o tatu até a toca lá em cima',dica:'Terra solta se amontoa em ladeira, e ladeira o tatu sobe. Onde o monte rende mais?',
  licao:'Encostado na parede, meio monte já é uma rampa.',aviso:'Segure o dedo para despejar terra',
@@ -4742,11 +4752,11 @@ const TERRA_FASES=[
  ganha:tocaram},
 
 {nome:'Forno',cristais:[[3,40,1,1],[172,150,-1,0],[172,24,-1,1]],alvo:'Leve o tatu até a toca',dica:'Em cima há areia solta: se o teto cair, ela desce toda. Do que é feito um forno?',
- licao:'Terra no fogo vira tijolo, e tijolo não cai.',
+ licao:'Terra no fogo vira tijolo, e tijolo não cai.',refeita:1,
  zona:[46,45,130,62],cota:{[F_CAVAR]:760,[F_FOGO]:520},
  monta(){caverna();chao(3,172,44);ret(52,58,57,112,PAREDE);ret(118,58,123,112,PAREDE);
   terra(58,45,117,69);terra(52,45,57,57);terra(118,45,123,57);
-  for(let h=70;h<=84;h++)for(let x=58;x<=117;x++)if(mat[Y(h)*W+x]===VAZIO)set(x,h,AREIA,(x*2+h*9)&255);
+  for(let h=70;h<=96;h++)for(let x=58;x<=117;x++)if(mat[Y(h)*W+x]===VAZIO)set(x,h,AREIA,(x*2+h*9)&255);
   tatu(22,45);abriga(152,45)},
  ganha:emCasa},
 
@@ -4759,7 +4769,7 @@ const TERRA_FASES=[
  ganha:bebida},
 
 {nome:'Mina',cristais:[[3,30,1,1],[172,160,-1,0],[88,6,1,1]],alvo:'Leve o tatu até a toca',dica:'As duas escoras já estão em uso. Depois que o tatu desce o degrau, elas ainda fazem falta ali?',
- licao:'Escora boa é a que está segurando alguma coisa.',aviso:'Tocar numa escora a tira do lugar',
+ licao:'Escora boa é a que está segurando alguma coisa.',refeita:1,aviso:'Tocar numa escora a tira do lugar',
  zona:[12,70,76,96],zona2:[92,45,160,80],cota:{[F_ESCORA]:2,[F_CAVAR]:1000},
  monta(){caverna();chao(3,80,68);chao(81,172,44);ret(78,88,96,150,PAREDE);
   for(let x=18;x<=77;x++)terra(x,85+Math.round(1.2*Math.sin(x*.3)),x,120);ret(3,82,17,150,PAREDE);terra(18,121,77,128);
