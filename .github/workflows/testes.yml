@@ -28,10 +28,20 @@ jobs:
           cache: npm
       - run: npm ci
       - run: node --test --test-shard=${{ matrix.parte }}/12 testes/*.test.js
-      - name: Falta apresentar (só um lembrete)
-        if: always() && matrix.parte == 1
-        continue-on-error: true
-        run: node ferramentas/catalogo.mjs --resumo >> "$GITHUB_STEP_SUMMARY"
+
+  # O que falta apresentar, no resumo da página: só um lembrete. Joga todas as fases, então anda à parte e nunca segura os testes.
+  lembrete:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: node ferramentas/catalogo.mjs --resumo >> "$GITHUB_STEP_SUMMARY"
 
   # Usa o Chrome que já vem na máquina do GitHub: não baixa navegador.
   tela:
