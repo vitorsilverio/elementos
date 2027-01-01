@@ -309,4 +309,26 @@ const duplas = {
   Florada: (p) => { reflete(p, [159, 112], [1, 0], [159, 172], 11, passa(149, 140, 169, 140)); reflete(p, [159, 172], [0, 1], [120, 172], 11, passa(142, 160, 142, 184)); return p.ate(4000); },
 };
 
-export const SOLUCOES = { agua, planta, eletricidade, fogo, vento, luz, metal, lava, terra, forca, duplas };
+// Reação em cadeia: monta tudo, solta e só olha. Se não deu, De novo, apaga e monta outra vez, como a pessoa faria.
+const cadeiaDe = (monta, max) => (p) => {
+  for (let k = 0; k < 4; k++) {
+    if (k) { p.usa('De novo'); p.quadros(5); p.usa('Apagar'); const d = p.jogo.J.def; for (const [x0, h0, x1, h1] of [d.zona, d.zona2].filter(Boolean)) for (let h = h0; h <= h1; h += 3) p.t([[x0, h], [x1, h]], 12); }
+    monta(p, k); p.usa('Soltar'); if (p.ate(max) !== 'segue') break;
+  }
+  return p.jogo.J.fim || 'segue';
+};
+const parede = (p, ...l) => { p.usa('Parede'); for (const pts of l) p.t(pts, 6); };
+const cadeia = {
+  Partida: cadeiaDe((p) => rampas(p, [[42, 148], [64, 124]], [[166, 96], [142, 78]]), 900),
+  'Três sinos': cadeiaDe((p) => rampas(p, [[42, 146], [74, 134]], [[92, 100], [56, 86]], [[42, 58], [118, 38]]), 1500),
+  Caco: cadeiaDe((p) => { rampas(p, [[42, 144], [74, 108]], [[160, 92], [142, 66]]); espelho(p, [38, 90], [0, 1], [80, 60], 11); }, 1500),
+  Estopim: cadeiaDe((p) => { p.usa('Cipó'); p.t([[20, 54], [40, 90], [60, 124]]); rampas(p, [[50, 84], [90, 62]]); }, 2500),
+  Regata: cadeiaDe((p) => { rampas(p, [[88, 172], [15, 152]]); p.usa('Fio'); p.t([[11, 112], [11, 100]]); p.t([[31, 112], [31, 98]]); }, 2000),
+  'Peso leve': cadeiaDe((p) => { rampas(p, [[42, 148], [60, 126]], [[98, 104], [144, 66]]); espelho(p, [66, 70], [1, 0], [66, 20], 11); }, 2000),
+  'Cubo de gelo': cadeiaDe((p) => { rampas(p, [[160, 112], [122, 84]], [[90, 80], [64, 50]]); reflete(p, [24, 136], [0, 1], [70, 136], 14, passa(50, 126, 50, 146, 7, 5)); }, 2500),
+  'Faísca': cadeiaDe((p) => { rampas(p, [[56, 142], [28, 104]], [[114, 92], [146, 56]]); p.usa('Cipó'); p.t([[108, 48], [106, 102], [128, 112]]); }, 3000),
+  Passagem: cadeiaDe((p, k) => { if (!k) { cava(p, [[34, 49], [60, 49]]); escora(p, 54, 48); cava(p, [[58, 49], [84, 49]]); escora(p, 74, 48); cava(p, [[82, 49], [92, 49]]); } rampas(p, [[42, 146], [92, 122]]); }, 1500),
+  'Um empurrão': cadeiaDe((p) => rampas(p, [[42, 144], [68, 126]], [[40, 62], [55, 46]], [[146, 108], [119, 84]]), 1500),
+};
+
+export const SOLUCOES = { agua, planta, eletricidade, fogo, vento, luz, metal, lava, terra, forca, duplas, cadeia };
