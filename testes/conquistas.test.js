@@ -88,6 +88,11 @@ test('Bestiário completo e Todos os segredos: contam o que já está guardado, 
   assert.deepEqual([...p.erros, ...q.erros, ...v.erros], []);
 });
 
+test('quem vence todas as fases conhece todo elemento, e pode completar o Bestiário', () => {
+  const p = abre({ guardado: cheio(abre().jogo.CAPITULOS) }); p.jogo.vai('bestiario'); assert.deepEqual([...p.w.document.querySelectorAll('#fichas .falta')].map((b) => b.textContent), []);
+  assert.deepEqual([...p.jogo.BESTIARIO.e].filter((e) => !e.em.length).map((e) => e.nome), [], 'elemento que nenhuma fase apresenta'); p.tela(); assert.ok(p.salvo().c.includes('bestiario'));
+});
+
 test('Criador: só uma criação da própria pessoa conta, e uma vez', () => {
   const p = abre(); p.jogo.vai('livre'); p.quadros(5); p.jogo.livre.compartilha(); assert.ok(!(p.salvo().c || []).includes('criador'), 'a cena de abertura não é dela'); p.w.document.querySelector('#envio .fecha').click();
   p.botao('limpar'); p.jogo.livre.poeObj({ t: 'sino', x: 60, y: 80 }); p.jogo.livre.compartilha(); assert.ok(!(p.salvo().c || []).includes('criador')); p.w.document.querySelector('#envio .fecha').click();
