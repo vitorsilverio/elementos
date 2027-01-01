@@ -21,6 +21,23 @@ test('com a dica aberta a cena espera; um toque nela, ou na própria Dica, conti
   p.botao('ajuda'); p.botao('ajuda'); const u = p.jogo.J.t; p.quadros(30); assert.ok(p.jogo.J.t > u); assert.deepEqual(p.erros, []);
 });
 
+test('o aviso do começo da fase fica doze segundos, e só o dedo que chega nele o apaga antes', () => {
+  const lugares = { dica: [20, 10, 280, 50] }, abreFase = (cap, n) => {
+    const p = abre({ semente: 2, lugares }), ms = [], st = p.w.setTimeout.bind(p.w); p.w.setTimeout = (f, t) => { ms.push([f, t]); return st(() => {}, 0); };
+    p.jogo.vai('fase', p.jogo.acha(cap, n)); p.quadros(3); return [p, ms]; };
+  let [p, ms] = abreFase('agua', 'Dois furos'); const d = $(p, 'dica'); assert.match(d.textContent, /pedra fria.*arrastar/);
+  p.solta('Pedra fria', 62, p.jogo.H - 50); assert.ok(p.jogo.J.tocou); assert.equal(d.className, '', 'o primeiro toque não apaga'); assert.match(d.textContent, /arrastar/, 'nem troca o texto');
+  const [fecha] = ms.find(([, t]) => t === 12000); fecha(); assert.equal(d.className, 'some');
+  [p] = abreFase('agua', 'Dois furos'); p.ev('pointerdown', 62, p.jogo.H - 50); p.ev('pointermove', 62, 5); assert.equal($(p, 'dica').className, 'some', 'o dedo passou por cima dele');
+  [p] = abreFase('agua', 'Dois furos'); p.botao('ajuda'); p.solta('Pedra fria', 62, p.jogo.H - 50); assert.equal($(p, 'dica').className, 'some', 'a dica do botão fecha no toque, como antes');
+  [p, ms] = abreFase('fogo', 'Ampulheta'); assert.ok(!ms.some(([, t]) => t === 12000)); p.ev('pointerdown', 5, p.jogo.H - 60); assert.equal($(p, 'dica').className, 'some', 'quem pede para tocar sai no toque');
+});
+
+test('a pedra fria de Dois furos entra com um toque e muda de lugar arrastada', () => {
+  const p = fase('agua', 'Dois furos', { semente: 2 }), onde = () => p.jogo.comps.filter(Boolean).map((c) => c.x); p.solta('Pedra fria', 62, p.jogo.H - 60); assert.equal(onde().length, 1); const x = onde()[0];
+  p.traco([[62, p.jogo.H - 60], [100, p.jogo.H - 60]]); assert.equal(onde().length, 1); assert.ok(onde()[0] > x + 25); assert.deepEqual(p.erros, []);
+});
+
 test('o cartão do fim fica na metade em que a fase não foi vencida', () => {
   for (const [cap, n] of [['agua', 'Canal'], ['lava', 'Represa'], ['metal', null], ['forca', 'Moinho'], ['vento', null]]) {
     const p = fase(cap, n || 1, { semente: 2 }), nome = n || p.jogo.J.def.nome; assert.equal(SOLUCOES[cap][nome](p), 'ganhou', nome); p.quadros(140);

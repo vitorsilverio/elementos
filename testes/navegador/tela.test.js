@@ -216,6 +216,14 @@ teste('nenhum som baixa antes do primeiro toque, e depois dele a música toca', 
   } finally { await p.fecha(); }
 });
 
+teste('no celular, o aviso da pedra fria cabe, continua depois do toque e sai da frente do dedo', async () => {
+  const p = await abre([320, 551], { isMobile: true, firme: true }); await fase(p, 'agua', 'Dois furos'); await p.waitForTimeout(700);
+  const ve = () => p.evaluate(() => { const d = document.getElementById('dica'), r = d.getBoundingClientRect(), t = document.getElementById('tela').getBoundingClientRect(); return { opaca: +getComputedStyle(d).opacity, cabe: r.left >= t.left && r.right <= t.right && r.height < 70, meio: [(r.left + r.right) / 2, (r.top + r.bottom) / 2], furo: [t.left + t.width * .36, t.bottom - t.height * .22] }; });
+  const a = await ve(); assert.equal(a.opaca, 1); assert.ok(a.cabe);
+  await p.mouse.click(...a.furo); await p.waitForTimeout(800); assert.equal((await ve()).opaca, 1); assert.ok(await p.evaluate(() => jogo.J.tocou));
+  await p.mouse.click(...a.meio); await p.waitForTimeout(800); assert.equal((await ve()).opaca, 0); await p.fecha?.();
+});
+
 teste('girar o celular no meio da fase não perde nada', async () => {
   const p = await abre(EM_PE);
   try {
