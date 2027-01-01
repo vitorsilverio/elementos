@@ -271,6 +271,11 @@ const forca = {
 // o dedo que cava, a escora que se ajusta ao vão, a terra que se despeja e a chama que coze
 export const cava = (p, ...l) => { p.usa('Cavar'); for (const r of l) { p.t(r, 2); p.quadros(4); } };
 export const escora = (p, x, h) => { p.usa('Escora'); p.segura(x, h, 3); p.quadros(6); };
+// cava aos poucos, um palmo na frente do tatu, que vem atrás do dedo: ninguém escora nada
+export const acompanha = (p, x0, x1, h = 49, atras = 14, n = 1500) => {
+  const t = p.jogo.terra.tatus[0]; p.usa('Cavar'); let x = x0, parado = 0;
+  for (let k = 0; k < n && !p.jogo.J.fim; k += 4) { if (x <= x1 && (t.x + atras >= x || (parado += 4) > 90)) { p.t([[x, h], [x, h + 4]], 2); x += 5; parado = 0; } else p.quadros(4); }
+};
 export const joga = (p, x, h, n) => { p.usa('Terra'); p.segura(x, h, n); };
 export const chama = (p, pts) => { p.usa('Fogo'); p.t(pts, 1); };
 // quem erra um pouco olha e passa o dedo de novo onde sobrou terra
